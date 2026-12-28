@@ -1,0 +1,2 @@
+id,name,apiName,primaryStageId,subcategory,classification,role,meaning,example,notes,sourceIds,sourceUrl,status
+EXAMPLE-J136,Coupon,Coupon,STG-PROMOTIONS,Coupons and redemption,Standard / system,Main,One coupon code used to unlock an eligible promotion.,WOUND10.,,SRC-074,https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_coupon.htm,active

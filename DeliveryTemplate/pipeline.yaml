@@ -1,0 +1,241 @@
+# Ordered delivery pipeline. Rules are copied from the B2B run files named in each stage.
+version: 0.1
+runId: TEMPLATE-1
+stages:
+  - id: S1
+    name: sources
+    owner: Agentic IDE A, high
+    input:
+      - run.yaml
+      - allowed source domains
+    output:
+      - data/source/sources.csv
+      - data/source/decisions.csv
+    template:
+      - templates/sources.csv
+      - templates/decisions.csv
+    rules:
+      - Search allowed domains only. In official-docs-only mode research official Salesforce docs and Trailhead only; every capability row cites a page.
+      - Record each page in sources.csv with id, title, url, versionOrState, lastChecked, supports, limits, category, useFor, topics, authorityTier and status.
+      - URLs live in sources.csv. Never paste raw URLs into stories, acceptance criteria or capabilities except data-entities sourceUrl on the allowlist.
+      - Never invent a URL, API name, id, flow or field. Unknown is TODO plus an open question.
+      - Stop and ask the owner when a product area has no official page.
+      - See sources-step.md.
+    gate:
+      - check_template.py PASS and every source has id, title, url on an allowed domain, lastChecked, versionOrState, category, authorityTier, useFor, topics and status.
+      - Owner approves source scope.
+      - Duet review.
+  - id: S2
+    name: capabilities
+    owner: Agentic IDE A, high
+    input:
+      - data/source/sources.csv
+      - data/source/decisions.csv
+    output:
+      - data/source/capabilities.csv
+      - data/source/data-entities.csv
+    template:
+      - templates/capabilities.csv
+      - templates/data-entities.csv
+    rules:
+      - Build capabilities only from recorded active official pages. Every capability row has at least one active sourceId.
+      - Each capability records name, primaryStageId, route, whatItDoes, prerequisites, limits, relatedObjects, disposition, reason or decision, evidenceStatus Documented or Candidate and verificationStatus NOT RUN.
+      - Prefer standard Salesforce objects and features. Custom objects or fields only when unavoidable, marked [OPEN] and (candidate).
+      - Data entities record name, apiName, classification, role, meaning, sourceIds and status; sourceUrl uses only official object reference pages.
+      - Non in scope capabilities need a reason or decision. Do not invent product behavior without a source.
+    gate:
+      - check_template.py PASS and every capability has primary stage, route, disposition, at least one active sourceId, evidenceStatus Documented or Candidate and verificationStatus NOT RUN.
+      - Every data entity has classification, role, meaning, sourceIds and status.
+      - Every in scope capability is covered by a story at S5.
+      - Duet review.
+  - id: S3
+    name: stages
+    owner: Agentic IDE A, high
+    input:
+      - data/source/capabilities.csv
+      - data/source/sources.csv
+    output:
+      - data/source/stages.csv
+      - data/source/external-screens.csv
+    template:
+      - templates/stages.csv
+      - templates/external-screens.csv
+    rules:
+      - Stages are the journey spine in order. Each stage has id, name, narrative and primaryPersonaIds.
+      - Screens cover only the user facing surfaces in scope for the product. B2B example: external LWR storefront only; internal Salesforce pages are out of scope.
+      - Each screen has title, route, primary stage, personas, purpose, key states, related capabilities, data entities, sources and status.
+    gate:
+      - check_template.py PASS and stage ids are unique with narrative and primary personas that resolve at S4.
+      - Every capability primaryStageId resolves to a stage.
+      - Screens cover only the user facing surfaces in scope for the product; each screen cites stage, capabilities, data entities and sources.
+      - Duet review.
+  - id: S4
+    name: personas
+    owner: Agentic IDE A, high
+    input:
+      - data/source/stages.csv
+    output:
+      - data/source/personas.csv
+    template:
+      - templates/personas.csv
+    rules:
+      - One row per persona with id, name and role. Role states what the persona does in the process.
+      - Every primary persona named by a stage or screen resolves to a persona row.
+    gate:
+      - check_template.py PASS and persona ids are unique with name and role.
+      - Every stage primary persona and screen persona resolves.
+      - Duet review.
+  - id: S5
+    name: stories
+    owner: Agentic IDE A, high
+    input:
+      - data/source/stages.csv
+      - data/source/personas.csv
+      - data/source/capabilities.csv
+      - data/source/external-screens.csv
+      - data/source/decisions.csv
+    output:
+      - data/source/stories.csv
+    template:
+      - templates/stories.csv
+    rules:
+      - Every in scope capability has at least one story. Delete wrong stories; do not keep Deferred clutter.
+      - Stories stay DRAFT with NOT RUN verification, evidenceStatus Documented or Candidate and a fictional or industry applicability.
+      - Each story has stage, persona, capabilityIds, screenIds, asA, iWant, soThat, scope, outOfScope, route and an Accepted requirementSource decision.
+      - Empty states are Positive. Stay standard first; reuse standard features before custom.
+      - Fictional company only, no real client names.
+    gate:
+      - check_template.py PASS and story ids are unique; stage, persona, capabilities, screens and requirementSource resolve.
+      - Every requirementSource decision is Accepted.
+      - Every in scope capability has at least one story; every story has 2 to 5 acceptance criteria at S6 with at least one Positive.
+      - Duet review.
+  - id: S6
+    name: acceptance criteria
+    owner: Agentic IDE A, high
+    input:
+      - data/source/stories.csv
+      - data/source/capabilities.csv
+      - data/source/sources.csv
+    output:
+      - data/source/acceptance-criteria.csv
+    template:
+      - templates/acceptance-criteria.csv
+    rules:
+      - Each AC has id, storyId, type, tags, scenario, given, when, then, evidence, sourceIds, verificationStatus NOT RUN and status.
+      - Given, When, Then and evidence are non empty. One When per AC. Multiple lines use |.
+      - Negative, Permission, Failure and Boundary only where a cited excerpt supports one; otherwise record a named gap.
+      - Empty states are Positive. AC sourceIds resolve to active sources in the story capability and screen source union.
+      - No invented numbers, fields, URLs or behavior; verificationStatus stays NOT RUN until a sandbox run.
+    gate:
+      - check_template.py PASS and every story has 2 to 5 ACs with at least one Positive.
+      - Types, tags and fields are valid; sourceIds resolve and are active; Positive covers empty states.
+      - Negative, Permission, Failure and Boundary are supported by a cited excerpt or recorded as a named gap.
+      - Duet review.
+  - id: S7
+    name: journeys and steps
+    owner: Agentic IDE A, high
+    input:
+      - data/source/stories.csv
+      - data/source/acceptance-criteria.csv
+      - data/source/stages.csv
+      - data/source/personas.csv
+    output:
+      - data/source/journeys.csv
+      - data/source/journey-steps.csv
+    template:
+      - templates/journeys.csv
+      - templates/journey-steps.csv
+    rules:
+      - Journeys are the process flow. Each journey has id, name, personaId, narrative and storyIds in step order.
+      - Each step has journeyId, stepNo, stageId, storyId, acId, personaId and handoff naming the record passed to the next step.
+      - Each step uses one Positive or Boundary AC that belongs to its story. Every active story maps to at least one step.
+    gate:
+      - check_template.py PASS and journey ids and step numbers are valid and sequential.
+      - Every step resolves stage, story, AC and persona; storyIds match steps in order; every active story is in a journey.
+      - Duet review.
+  - id: S8
+    name: KPIs and dashboards
+    owner: Agentic IDE A, high
+    input:
+      - data/source/stages.csv
+      - data/source/capabilities.csv
+      - data/source/stories.csv
+      - data/source/journeys.csv
+      - data/source/journey-steps.csv
+      - data/source/data-entities.csv
+    output:
+      - data/source/kpis.csv
+      - data/source/dashboards.csv
+    template:
+      - templates/kpis.csv
+      - templates/dashboards.csv
+    rules:
+      - Simple KPIs cover every journey step, story and capability. Each KPI has exactly one dashboard and every dashboard has at least one KPI.
+      - Baseline and target are TODO for fictional data. evidenceStatus Candidate and verificationStatus NOT RUN.
+      - Reports list 2 to 4 items per dashboard as name and primary Salesforce object already in data-entities.csv.
+      - Where a KPI needs data Salesforce does not store, dataSource is External event: TODO and say so.
+      - Sources are existing active sourceIds or new official source rows.
+    gate:
+      - check_template.py PASS and every stage has at least one KPI, every journey reaches a KPI through step stages, and every story and capability reaches a KPI through its stage.
+      - Every KPI has one dashboard and every dashboard has at least one KPI; baseline and target are TODO; report objects exist in data-entities.csv.
+      - Duet review.
+  - id: S9
+    name: build specs
+    owner: Agentic IDE B, medium
+    input:
+      - all data/source CSVs
+      - build-spec/build-profile.yaml
+      - build-spec/build-spec.template.yaml
+    output:
+      - build-spec/build-specs/<storyId>.yaml
+    template:
+      - build-spec/build-spec.template.yaml
+    rules:
+      - One build spec per story, DRAFT, with steps, checks for every acceptance criterion, testData, requires and open questions.
+      - Never invent an API name, id, flow, field or URL. Unknown is TODO plus an open question.
+      - Every AC has at least one check with exact expected values. Prefer CLI or MCP reads where an API path exists.
+      - Never write credentials, tokens, passwords, org IDs, real customer emails or private paths.
+    gate:
+      - check_spec.py PASS with 0 errors and 0 warnings for every spec; run by Agentic IDE A.
+      - G0 in ORCHESTRATION passes before build work starts.
+  - id: S10
+    name: e2e scripts
+    owner: Agentic IDE B, medium
+    input:
+      - data/source/journeys.csv
+      - data/source/journey-steps.csv
+      - data/source/acceptance-criteria.csv
+      - build-spec/e2e/e2e-journey.template.yaml
+    output:
+      - build-spec/e2e/JRN-NN.yaml
+    template:
+      - build-spec/e2e/e2e-journey.template.yaml
+    rules:
+      - One journey script per journey in step order. Each step names story, AC, setup, uses, carries, evidence and stopOnFail.
+      - Use only sourceIds and ids in the source CSVs. Never invent API names, fields or URLs.
+      - Live execution is deferred to S11. Scripts stay DRAFT until a sandbox run records results.
+    gate:
+      - check_e2e.py PASS with 0 errors and 0 warnings for every script; dry run exits 0; run by Agentic IDE A.
+      - G0 in ORCHESTRATION passes before build work starts.
+  - id: S11
+    name: build test demo deploy
+    owner: Agentic IDE A ORCH; B BUILDER; C UNIT_TESTER fresh; D E2E_TESTER fresh; E then F escalation
+    input:
+      - build-spec/build-specs/*.yaml
+      - build-spec/e2e/JRN-NN.yaml
+      - build-spec/build-profile.yaml
+    output:
+      - build-spec/orchestration.yaml
+      - build-spec/ORCHESTRATION.md
+      - runs/<journeyId>/<runId>/results.yaml
+    template:
+      - build-spec/orchestration.yaml
+    rules:
+      - Gates G0 to G5, sandbox lock, dependsOn build order, pre run fixture reset and escalation ladder are defined in build-spec/orchestration.yaml and ORCHESTRATION.md.
+      - BUILDER never marks its own checks PASS. UNIT_TESTER and E2E_TESTER labels differ from the builder label, including after escalation.
+      - Stop and ask the owner on missing access, scope change, outside write or final escalation failure.
+    gate:
+      - G0 to G5 in build-spec/orchestration.yaml. No PASS until an independent tester label records evidence.
+      - Results live in runs/<journeyId>/<runId>/results.yaml with screenshots and record links.
+supportingTemplates:
+  - templates/ui-copy.csv

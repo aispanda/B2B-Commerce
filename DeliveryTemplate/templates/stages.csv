@@ -1,0 +1,2 @@
+id,name,narrative,primaryPersonaIds
+EXAMPLE-STG-ACCESS,Buyer access,"An account is enabled as a buyer, placed in a buyer group and given entitlements that determine the store, products and prices it can see. Buyer administrators manage users and approval access.",PER-BUYER;PER-ADMIN

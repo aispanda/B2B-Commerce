@@ -1,0 +1,21 @@
+# Run config. Fill every TODO before S1.
+# Allowed sourceMode values: official-docs-only | sheets
+runId: TODO
+product: TODO
+release: TODO
+# Company rule: fictional name only; never a real client or legacy name.
+company: TODO
+sandbox:
+  licenses: []
+  features: []
+sourceMode: official-docs-only
+# Used only when sourceMode is sheets. List sheet ids and tabs.
+sourceSheets: []
+allowedSourceDomains:
+  - help.salesforce.com
+  - developer.salesforce.com
+  - trailhead.salesforce.com
+  - architect.salesforce.com
+  - salesforce.com   # product and release notes pages only, not blog or partner posts
+  # Add product doc domains per run when official, e.g. help.tableau.com for Tableau products.
+status: DRAFT

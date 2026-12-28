@@ -1,0 +1,2 @@
+id,name,primaryStageId,route,whatItDoes,prerequisites,limits,relatedObjects,sourceIds,disposition,reason,decisionId,evidenceStatus,verificationStatus
+EXAMPLE-CAP-048,Quick order entry,STG-CART,Configurable,Lets buyers enter SKUs or product lines on the Quick Order page to add multiple products to the cart quickly.,Quick Order page and Quick Order component configured in Experience Builder.,Component availability and SKU entry behavior depend on store configuration; exact org setup is unverified.,Product2; WebCart; CartItem,SRC-004;SRC-075,In scope,,DEC-004,Documented,NOT RUN

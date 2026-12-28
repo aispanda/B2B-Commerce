@@ -1,0 +1,2 @@
+id,title,route,primaryStageId,personaIds,purpose,keyStates,relatedCapabilityIds,dataEntityIds,sourceIds,status
+EXAMPLE-SCR-001,Cart page,/cart,STG-CART,PER-BUYER,Review cart lines and product subtotal; change a valid quantity or remove a line; show empty-cart state.,loading;empty;populated;invalid-quantity;denied,CAP-005;CAP-023;CAP-024,J002;J006;J007;J013;J017,SRC-001;SRC-002;SRC-004,active

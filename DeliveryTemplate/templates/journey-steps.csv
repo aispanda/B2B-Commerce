@@ -1,0 +1,2 @@
+journeyId,stepNo,stageId,storyId,acId,personaId,handoff
+EXAMPLE-JRN-02,6,STG-CART,US-002,US-002-AC-01,PER-BUYER,cart

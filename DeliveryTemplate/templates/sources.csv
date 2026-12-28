@@ -1,0 +1,2 @@
+id,title,url,versionOrState,lastChecked,supports,limits,category,useFor,topics,authorityTier,status
+EXAMPLE-SRC-008,Commerce Resources,https://help.salesforce.com/s/articleView?id=commerce.comm_resources.htm&language=en_US&type=5,Current,2026-10-23,"Index of Salesforce Commerce learning, setup and extension resources.",Index/entry point; review linked pages for authoritative detail.,Salesforce B2B Commerce,capability-catalog,documentation-index,primary-official,active
