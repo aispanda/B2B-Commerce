@@ -46,6 +46,14 @@ tooling:
   sf_cli:
     role: metadata deploy and retrieve, Apex tests, SOQL
     auth: logged in to the sandbox
+  sf_skills:
+    role: Salesforce platform patterns for Apex, Flow, LWC, SOQL, objects and fields, permission sets
+    install: npx skills add forcedotcom/sf-skills (in the build repo, version pinned in the build repo)
+    loadedBy: BUILDER and ESCALATION sessions; testers do not need it
+    note: Does not replace sf CLI steps for deploy, retrieve and Apex tests.
+    source: https://github.com/forcedotcom/sf-skills
+  local_models:
+    contextWindow: 32k to 64k tokens for medium roles (tool schemas, spec and excerpts must fit)
   browser:
     role: browser checks and Playwright screenshots
     note: used only for user checks or when no API path exists.
@@ -153,6 +161,7 @@ gates:
     checks:
       - "PF-01: Salesforce MCP responds to a read only call."
       - "PF-02: sf CLI org limits works for the sandbox login."
+      - "PF-03: sf-skills present in the build repo at the recorded version."
     onFail: stop and ask Rajeev.
   - id: G2
     name: Build and pre merge deploy
@@ -273,6 +282,7 @@ stopAndAsk:
 ownerPrerequisites:
   - Create the sandbox and provide the alias, login and Salesforce MCP setup.
   - Name the build repo.
+  - Install sf-skills in the build repo and record its version.
   - Turn on branch protection for main in the build repo.
   - Set sandbox auth in build repo CI secrets.
 

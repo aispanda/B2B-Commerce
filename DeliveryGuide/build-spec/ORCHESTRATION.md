@@ -6,6 +6,8 @@ Plan only. No live calls now. Anything not yet known about the sandbox stays TOD
 
 * Salesforce MCP: records and API.
 * sf CLI logged in to the sandbox: metadata deploy and retrieve, Apex tests and SOQL.
+* sf-skills: Salesforce platform patterns for Apex, Flow, LWC, SOQL, objects and fields, and permission sets. Install with `npx skills add forcedotcom/sf-skills` in the build repo, with the version pinned in the build repo. Loaded by BUILDER and ESCALATION sessions; testers do not need it. Does not replace sf CLI steps for deploy, retrieve and Apex tests. Source: https://github.com/forcedotcom/sf-skills
+* Local models: context window 32k to 64k tokens for medium roles; tool schemas, spec and excerpts must fit.
 * Browser with Playwright: user checks and screenshots.
 * GitHub: branches, pull requests, CI status and deploy on merge.
 
@@ -46,7 +48,7 @@ Transitions: READY to BUILDING; BUILDING to BUILT; BUILT to UNIT_PASS or UNIT_FA
 ## Gates and escalation
 
 * G0: `check_spec.py` and `check_e2e.py` pass. Attempts: 1. Failure stops the run as a plan defect.
-* G1: PF-01 Salesforce MCP read only call works; PF-02 `sf org limits` works for the sandbox login. Attempts: 1. Failure stops and asks Rajeev.
+* G1: PF-01 Salesforce MCP read only call works; PF-02 `sf org limits` works for the sandbox login; PF-03 sf-skills present in the build repo at the recorded version. Attempts: 1. Failure stops and asks Rajeev.
 * G2: every spec step meets expect on the exact branch build; CI deploy validate and Apex tests pass. After CI validate passes, BUILDER deploys build/<storyId> to the sandbox with `sf project deploy start` and `RunSpecifiedTests` for touched classes, under the sandbox lock. G3 runs against that deployed branch state. Attempts per step: 3. Same error twice moves from Agentic IDE B medium to Agentic IDE E high. Second failed cycle or exhausted attempts moves to Agentic IDE F frontier. Final escalation failure sets BLOCKED and stops.
 * G3: UNIT_TESTER fresh session runs every check for every acceptance criterion on the deployed branch state in the sandbox. Fix cycles: 3, counted on the same ladder. Failure sets UNIT_FAIL with exact expected and actual error and returns to BUILDER. UNIT_TESTER label must differ from the builder label, including after escalation.
 * G4: dry run once, then live run in journey order after every story in it is merged and deployed. Runs only when no story holds the sandbox lock. Dry run failure stops the run. Live failure sets UNIT_FAIL on the failing story with the exact error from `results.yaml`, returns to BUILDER and captures no deck screenshot. Fix cycles: 3 on the same ladder. E2E_TESTER label must differ from the builder label, including after escalation.
