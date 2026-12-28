@@ -88,7 +88,7 @@
 
 - The GitHub spreadsheet is a frozen copy. Google Sheets remains the live register.
 - Links connect these artifacts; the infographic does not imply automatic synchronization.
-- [Related spreadsheet snapshot](../ABCMed-page-register-SNAPSHOT-2026-11-12_141222_EST.xlsm).
+- [Related spreadsheet snapshot](../ABCMed-page-register-SNAPSHOT-2026-11-12_141222_EST.xlsx).
 - [Current design and build story](https://app.clickup.com/t/1k59juum0nr).
 - [Outstanding verification story](https://app.clickup.com/t/1k59juum1mh).
 

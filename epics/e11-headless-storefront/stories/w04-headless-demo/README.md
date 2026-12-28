@@ -166,7 +166,7 @@ The historical scoped deployment inventory did not establish a service for this 
 
 ### Worksheet snapshot
 
-- [ABCMed-page-register-SNAPSHOT-2026-11-12_141222_EST.xlsm](snapshots/ABCMed-page-register-SNAPSHOT-2026-11-12_141222_EST.xlsm) — Frozen worksheet; live register remains in Google Sheets
+- [ABCMed-page-register-SNAPSHOT-2026-11-12_141222_EST.xlsx](snapshots/ABCMed-page-register-SNAPSHOT-2026-11-12_141222_EST.xlsx) — Frozen worksheet; live register remains in Google Sheets
 
 ### Delivery-process infographic
 
