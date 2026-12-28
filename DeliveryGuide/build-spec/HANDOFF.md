@@ -61,7 +61,7 @@ Work one batch at a time. After each batch, stop and report.
 - Permission ACs need a second user or account in testData.
 - Never write credentials, tokens, passwords, org IDs, real customer emails or private paths into specs or logs.
 - Keep each spec lean. No prose sections. Comments one line.
-- Review YAMLs from Claude Duet stay out of the public repo; record review outcomes in `build-specs/REVIEW-LOG.md`.
+- Review YAMLs from the independent reviewer stay out of the public repo; record review outcomes in `build-specs/REVIEW-LOG.md`.
 
 ## Batch report (send to the owner)
 

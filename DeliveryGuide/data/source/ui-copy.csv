@@ -1,0 +1,220 @@
+key,text,notes
+site.title,ABC Med · B2B Commerce Delivery Guide,document and tab title
+site.titleShort,ABC Med Delivery Guide,page title suffix
+site.skip,Skip to content,skip link
+site.brand.eyebrow,Salesforce B2B Commerce,topbar eyebrow
+site.brand.name,ABC Med · Delivery Guide,topbar brand link
+site.noscript,Enable JavaScript to use the Delivery Guide.,generated into index.html between ui:noscript markers
+site.githubBase,https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/,public repository base for read-only links
+site.separator,·,separator between inline facts
+nav.label,Guide views,navigation landmark label
+nav.overview,Overview,tab label
+nav.stages,Stages,tab label
+nav.journeys,Journeys,tab label
+nav.stories,Stories,tab label
+nav.coverage,Coverage,tab label
+nav.sources,Sources,tab label
+back.overview,← Overview,back link
+back.stages,← All stages,back link
+back.stories,← All stories,back link
+back.journeys,← All journeys,back link
+export.button,Export & sources,export disclosure button
+export.caret,▾,decorative caret text
+export.menu.label,Export and sources,export disclosure label
+export.copyJson,Copy JSON,export menu item
+export.viewJson,View JSON,export menu item
+export.downloadJson,Download JSON,export menu item
+export.downloadMd,Download Markdown,export menu item
+export.downloadStoriesCsv,Download stories CSV,export menu item
+export.downloadBundle,Download CSV bundle,export menu item
+export.sourcesLink,Sources register →,export menu link
+export.file.json,delivery-guide-data.json,download filename
+export.file.md,delivery-guide.md,download filename
+export.file.storiesCsv,delivery-guide-stories.csv,download filename
+export.file.bundle,delivery-guide-csv-bundle.zip,download filename
+footer.disclaimer,"ABC Med · Delivery Guide · v{version} — Fictional illustrative example, synthetic data; not a real company, not approved requirements, not org-verified.",footer disclaimer
+footer.csvSource,CSV source,footer link
+footer.sources,Sources,footer link
+dialog.json.title,DeliveryGuide JSON,JSON dialog heading
+dialog.close,Close,JSON dialog button
+toast.copied,{label} copied.,toast template
+toast.copyFailed,Copy failed.,toast message
+toast.downloaded,Downloaded {filename},toast template
+toast.bundleFailed,Could not fetch CSV sources: {name},bundle fetch error toast
+copy.label.json,JSON,copy toast label
+copy.label.gherkin,Gherkin for {id},copy toast label
+copy.label.markdown,Markdown for {id},copy toast label
+copy.label.journeyGherkin,Journey Gherkin for {id},copy toast label
+error.data,DeliveryGuide data failed to load.,fatal load message
+error.stage,Stage not found: {id},not-found message
+story.notFound,Story not found: {id},not-found message
+error.journey,Journey not found: {id},not-found message
+overview.eyebrow,Reusable reference · worked example,overview hero eyebrow
+overview.title,B2B Commerce Delivery Guide,overview hero heading
+overview.lead,"ABC Med is a fictional medical-device provider used as a worked example for a reusable industry reference. It covers the full buying journey in {stages} stages, with {stories} user stories, {acceptanceCriteria} Gherkin acceptance criteria and {journeys} end to end journeys, each tied to official Salesforce sources.",overview hero lead
+overview.note.title,Read this correctly,hero note heading
+overview.note.body,All rows are DRAFT candidates with verification NOT RUN — adapt them; do not treat them as accepted policy.,hero note body
+overview.banner.label,Coverage:,coverage banner prefix
+overview.banner.ok,{covered}/{inScope} in-scope capabilities mapped to stories. Every story appears in at least one end to end journey.,overview coverage banner ok
+overview.banner.gap,Gaps present — not complete. {gapCount} capability gap(s) require attention before coverage can be considered complete. Every story appears in at least one end to end journey.,overview coverage banner gap
+stat.stages,Stages,stat tile label
+stat.journeys,Journeys,stat tile label
+stat.capabilities,Capabilities,stat label
+stat.stories,Stories,stat label
+stat.acceptanceCriteria,Acceptance criteria,stat tile label
+stat.screens,Screens,stat label
+stat.dataEntities,Data entities,stat label
+stat.sources,Sources,stat label
+overview.stages.eyebrow,Journey spine,section eyebrow
+overview.stages.title,Stages,section heading
+overview.stages.lead,"Each stage collects its capabilities, stories, screens and data entities. Open a stage to see the linked slice.",section lead
+overview.path.label,Stage path,stage path aria label
+overview.journeys.eyebrow,End to end journeys,section eyebrow
+overview.journeys.title,Journeys,section heading
+overview.journeys.lead,"Each journey is one path through the buying lifecycle, with story and acceptance-criterion steps in order.",section lead
+overview.browseStories,Browse all {count} stories,link to stories index
+stage.eyebrow,Stage · {id},stage detail eyebrow
+stage.capabilities.title,Capabilities,stage detail section
+stage.screens.title,Screens (external storefront),stage detail section
+stage.screens.note,External LWR storefront screens only; internal Salesforce pages are out of scope.,stage detail note
+stage.entities.title,Data entities,stage detail section
+stage.stories.title,Stories in this stage,stage detail section
+stage.journeys.title,Journeys in this stage,stage detail section
+stage.journeys.none,No journeys use this stage.,stage journey empty message
+stage.meta.prerequisites,Prerequisites,capability details summary
+stage.meta.limits,Limits,capability details summary
+stage.meta.related,Related objects,capability details summary
+stage.meta.stories,Stories:,capability meta label
+stage.meta.sources,Sources:,capability meta label
+stages.eyebrow,Journey spine,stages list eyebrow
+stages.title,Stages,stages list heading
+stages.lead,"Each stage collects its capabilities, stories, screens and data entities.",stages list lead
+unit.capabilities.one,{count} capability,badge plural
+unit.capabilities.other,{count} capabilities,badge plural
+unit.stories.one,{count} story,badge plural
+unit.stories.other,{count} stories,badge plural
+unit.screens.one,{count} screen,badge plural
+unit.screens.other,{count} screens,badge plural
+unit.dataEntities.one,{count} data entity,badge plural
+unit.dataEntities.other,{count} data entities,badge plural
+unit.acs.one,{count} AC,badge plural
+unit.acs.other,{count} ACs,badge plural
+unit.steps.one,{count} step,badge plural
+unit.steps.other,{count} steps,badge plural
+journeys.eyebrow,End to end journeys,journey list eyebrow
+journeys.title,Journeys,journey list heading
+journeys.lead,"Each journey is one path through the buying lifecycle. Open a journey to see its steps, handoffs and linked journey script.",journey list lead
+journeys.copyGherkin,Copy journey as Gherkin,journey detail button
+journeys.handoff,Hands off: {handoff},journey step handoff line
+journeys.scriptLink,End to end script: {file},journey script link label
+journeys.scriptPath,build-spec/e2e/{id}.yaml,journey script path shown in link
+journeys.gherkinFeature,Feature: {id} — {name},journey Gherkin export
+journeys.gherkinScenario,Scenario: {stepNo}. {scenario},journey Gherkin export
+journeys.gherkinContext,# Journey {id} · Step {stepNo} · {storyId} / {acId},journey Gherkin export comment
+journeys.persona,Persona: {persona},journey detail meta
+stories.eyebrow,Story catalogue,stories list eyebrow
+stories.title,Stories,stories list heading
+stories.lead,All stories are DRAFT candidates with requirement sources and Gherkin acceptance criteria.,stories list lead
+stories.search.label,Search stories,search input aria label
+stories.search.placeholder,"Search story, actor, capability...",search placeholder
+stories.filter.stage,Stage,filter label
+stories.filter.persona,Persona,filter label
+stories.filter.capability,Capability,filter label
+stories.filter.journey,Journey,filter label
+stories.filter.allStages,All stages,filter option
+stories.filter.allPersonas,All personas,filter option
+stories.filter.allCapabilities,All capabilities,filter option
+stories.filter.allJourneys,All journeys,filter option
+stories.count,{visible} of {total} stories,visible count
+stories.empty,No stories match your filters.,empty state
+stories.clearFilters,Clear filters,empty state action
+stories.legend.title,Badge legend,legend heading
+stories.legend.route,Route,legend label
+stories.legend.draft,DRAFT story,legend label
+stories.legend.notRun,Verification NOT RUN,legend label
+stories.legend.acPositive,Positive AC,legend label
+stories.legend.acNegative,Negative AC,legend label
+stories.legend.acBoundary,Boundary AC,legend label
+stories.legend.acFailure,Failure AC,legend label
+stories.legend.acPermission,Permission AC,legend label
+story.eyebrow,{id} · {status},story detail eyebrow
+story.scope,Scope,story detail heading
+story.outOfScope,Out of scope,story detail subheading
+story.acs,Acceptance criteria,story detail heading
+story.traceability,Traceability,story aside heading
+story.copyGherkin,Copy Gherkin,story action button
+story.copyMarkdown,Copy Markdown,story action button
+ac.given,Given,acceptance criterion row label
+ac.when,When,acceptance criterion row label
+ac.then,Then,acceptance criterion row label
+ac.and,And,acceptance criterion continuation label
+ac.showGherkin,Show Gherkin,acceptance criterion toggle
+ac.evidence,Evidence:,Gherkin export comment
+ac.verification,Verification:,Gherkin export comment
+trace.stage,Stage,traceability row
+trace.screens,Screens,traceability row
+trace.persona,Persona,traceability row
+trace.capabilities,Capabilities,traceability row
+trace.journeys,Journeys,traceability row
+trace.requirementSource,Requirement source,traceability row
+trace.applicability,Applicability,traceability row
+trace.docs,Docs,traceability row
+trace.evidence,Evidence,traceability row
+trace.verification,Verification,traceability row
+trace.journeyStep,{journeyId} step {stepNo},traceability journey link
+trace.dash,—,empty traceability value
+coverage.eyebrow,Generated from child-side links,coverage eyebrow
+coverage.title,Coverage,coverage heading
+coverage.lead,Coverage is computed by the exporter. It never reports complete while a gap remains.,coverage lead
+coverage.stat.covered,In-scope covered,stat label
+coverage.stat.status,Coverage status,stat label
+coverage.stat.stories,Stories,stat label
+coverage.stat.acs,ACs,stat label
+coverage.gapYes,Gap,gap badge
+coverage.gapNo,None,no-gap badge
+table.coverage.capability,Capability,table header
+table.coverage.disposition,Disposition,table header
+table.coverage.stories,Stories,table header
+table.coverage.decision,Decision / reason,table header
+table.coverage.gap,Gap,table header
+table.screens.id,ID,table header
+table.screens.screen,Screen / route,table header
+table.screens.purpose,Purpose,table header
+table.screens.states,Key states,table header
+table.screens.capabilities,Capabilities,table header
+table.screens.entities,Data entities,table header
+table.screens.sources,Sources,table header
+table.entities.id,ID,table header
+table.entities.object,Object / API,table header
+table.entities.role,Role / class,table header
+table.entities.meaning,Meaning,table header
+table.entities.example,Example / notes,table header
+table.entities.source,Source,table header
+table.sources.id,ID,table header
+table.sources.source,Source,table header
+table.sources.version,Version / checked,table header
+table.sources.supports,Supports,table header
+table.sources.limits,Limits,table header
+table.sources.tier,Tier / status,table header
+table.decisions.id,ID,table header
+table.decisions.statement,Statement,table header
+table.decisions.owner,Owner,table header
+table.decisions.date,Date,table header
+table.decisions.status,Status,table header
+table.decisions.authority,Authority,table header
+sources.eyebrow,Official documentation as capability harness,sources eyebrow
+sources.title,Sources,sources heading
+sources.lead,"Salesforce docs describe candidate functionality, not target-org verification or ABC Med requirements authority.",sources lead
+sources.decisions.eyebrow,Owner decisions,decisions eyebrow
+sources.decisions.title,Decisions,decisions heading
+sources.decisions.lead,Requirement sources for the fictional worked example.,decisions lead
+sources.entityReference,Object reference,object source link
+sources.use,Use: {use},source meta
+sources.topics,Topics: {topics},source meta
+sources.checked,Checked {date},source meta
+sources.unknown,—,empty value
+stage.meta.details,Prerequisites & limits,capability details summary
+coverage.ok.title,No capability gaps in this slice.,coverage banner title
+coverage.ok.text,"{covered} of {inScope} in-scope capabilities are mapped to at least one story; this is a coverage check, not org verification or acceptance.",coverage banner text
+coverage.gap.title,Gaps present — not complete.,coverage banner title
+coverage.gap.text,{gapCount} capability gap(s) require attention before coverage can be considered complete.,coverage banner text

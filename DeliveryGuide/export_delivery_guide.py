@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Export DeliveryGuide source CSV files to delivery-guide-data.json and .js. Stdlib only."""
 import csv
+import html
 import json
+import re
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 SRC = BASE / "data" / "source"
 OUT_JSON = BASE / "data" / "delivery-guide-data.json"
 OUT_JS = BASE / "data" / "delivery-guide-data.js"
+TOKENS_JSON = BASE / "design" / "tokens.json"
+TOKENS_CSS = BASE / "design" / "tokens.css"
+INDEX_HTML = BASE / "index.html"
 
 TABLE_FILES = {
     "stages": "stages.csv",
@@ -36,7 +41,59 @@ def split_pipe(value):
     return [x.strip() for x in (value or "").split("|") if x.strip()]
 
 
+def read_ui_copy():
+    path = SRC / "ui-copy.csv"
+    with path.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    if not rows or list(rows[0].keys()) != ["key", "text", "notes"]:
+        raise ValueError("header must be key,text,notes")
+    ui, seen = {}, set()
+    for row in rows:
+        key = (row.get("key") or "").strip()
+        text = (row.get("text") or "").strip()
+        if not key:
+            raise ValueError("empty key")
+        if key in seen:
+            raise ValueError(f"duplicate key {key}")
+        if not text:
+            raise ValueError(f"empty text for {key}")
+        seen.add(key)
+        ui[key] = text
+    return ui
+
+
+def build_tokens_css(tokens):
+    lines = []
+
+    def walk(prefix, node):
+        for key, value in node.items():
+            if key.startswith("$"):
+                continue
+            if isinstance(value, dict) and "$value" in value:
+                name = "--" + "-".join(prefix + [key])
+                lines.append(f"  {name}: {value['$value']};")
+            elif isinstance(value, dict):
+                walk(prefix + [key], value)
+
+    walk([], tokens)
+    body = "\n".join(sorted(lines))
+    return "/* Generated from design/tokens.json by export_delivery_guide.py. Do not edit. */\n:root {\n" + body + "\n}\n"
+
+
+def write_noscript(ui):
+    text = INDEX_HTML.read_text(encoding="utf-8")
+    pattern = re.compile(r"(<!-- ui:noscript:start -->).*?(<!-- ui:noscript:end -->)", re.S)
+    if not pattern.search(text):
+        raise ValueError("index.html is missing ui:noscript markers")
+    replacement = r"\1" + html.escape(ui.get("site.noscript", "")) + r"\2"
+    INDEX_HTML.write_text(pattern.sub(replacement, text, count=1), encoding="utf-8")
+
+
 def main():
+    try:
+        ui = read_ui_copy()
+    except ValueError as exc:
+        raise SystemExit(f"ERROR: ui-copy.csv: {exc}")
     data = {k: read_csv(v) for k, v in TABLE_FILES.items()}
 
     for r in data["stages"]:
@@ -125,18 +182,28 @@ def main():
     in_scope = [c for c in data["capabilities"] if c.get("disposition") == "In scope"]
     covered = [c for c in in_scope if c.get("storyIds")]
     gaps = [c for c in coverage if c["gapFlag"]]
-    source_files = {}
-    for name in sorted(TABLE_FILES.values()):
-        source_files[name] = (SRC / name).read_text(encoding="utf-8")
-    template_map = SRC / "om-template-map.csv"
-    if template_map.is_file():
-        source_files[template_map.name] = template_map.read_text(encoding="utf-8")
+    source_file_names = sorted(p.name for p in SRC.glob("*.csv"))
     journeys, journey_steps = [], []
     if (SRC / "journeys.csv").is_file() and (SRC / "journey-steps.csv").is_file():
         journeys = read_csv("journeys.csv")
         journey_steps = read_csv("journey-steps.csv")
-        for name in ("journeys.csv", "journey-steps.csv"):
-            source_files[name] = (SRC / name).read_text(encoding="utf-8")
+        for step in journey_steps:
+            step["stepNo"] = int(step["stepNo"])
+        journey_steps.sort(key=lambda s: (s["journeyId"], int(s["stepNo"])))
+        for journey in journeys:
+            jid = journey["id"]
+            journey["storyIds"] = split_semicolon(journey.get("storyIds", ""))
+            steps = [s for s in journey_steps if s["journeyId"] == jid]
+            journey["stepCount"] = len(steps)
+            stage_ids = []
+            for step in steps:
+                if step["stageId"] not in stage_ids:
+                    stage_ids.append(step["stageId"])
+            journey["stageIds"] = stage_ids
+
+    build_dir = BASE / "build-spec"
+    build_specs = sorted((build_dir / "build-specs").glob("*.yaml"))
+    e2e_scripts = sorted((build_dir / "e2e").glob("JRN-*.yaml"))
 
     payload = {
         "meta": {
@@ -158,18 +225,27 @@ def main():
                 "inScopeCapabilities": len(in_scope),
                 "coveredCapabilities": len(covered),
                 "gapCount": len(gaps),
+                "journeys": len(journeys),
+                "journeySteps": len(journey_steps),
+                "buildSpecs": len(build_specs),
+                "e2eScripts": len(e2e_scripts),
             },
+            "sourceFileNames": source_file_names,
         },
         **data,
         "coverage": coverage,
         "journeys": journeys,
         "journeySteps": journey_steps,
-        "sourceFiles": source_files,
+        "ui": ui,
     }
 
     OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     OUT_JS.write_text("window.DELIVERY_GUIDE_DATA = " + json.dumps(payload, indent=2, ensure_ascii=False) + ";\n", encoding="utf-8")
-    print(f"Wrote {OUT_JSON.name} and {OUT_JS.name}")
+    if TOKENS_JSON.is_file():
+        tokens = json.loads(TOKENS_JSON.read_text(encoding="utf-8"))
+        TOKENS_CSS.write_text(build_tokens_css(tokens), encoding="utf-8")
+    write_noscript(ui)
+    print(f"Wrote {OUT_JSON.name}, {OUT_JS.name} and {TOKENS_CSS.name}")
     print(json.dumps(payload["meta"]["counts"], ensure_ascii=False))
 
 

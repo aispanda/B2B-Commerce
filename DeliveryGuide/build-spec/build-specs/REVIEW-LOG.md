@@ -1,6 +1,6 @@
 # Build-spec review log
 
-Reviewer: Claude Duet (independent reviewer). Review artifacts and fix records are kept outside the public repo; this log records outcomes only.
+Reviewer: independent reviewer. Review artifacts and fix records are kept outside the public repo; this log records outcomes only.
 
 | Batch | Scope | Review verdict | Fixes | Verification |
 |---|---|---|---|---|

@@ -5,7 +5,10 @@ import json
 import re
 import sys
 from collections import Counter
+from html.parser import HTMLParser
 from pathlib import Path
+
+from export_delivery_guide import build_tokens_css
 
 BASE = Path(__file__).resolve().parent
 SRC = BASE / "data" / "source"
@@ -13,6 +16,17 @@ DATA_JSON = BASE / "data" / "delivery-guide-data.json"
 TEMPLATE_MAP = SRC / "om-template-map.csv"
 JOURNEYS = SRC / "journeys.csv"
 JOURNEY_STEPS = SRC / "journey-steps.csv"
+UI_COPY = SRC / "ui-copy.csv"
+TOKENS_JSON = BASE / "design" / "tokens.json"
+TOKENS_CSS = BASE / "design" / "tokens.css"
+GUIDE_CSS = BASE / "guide.css"
+INDEX_HTML = BASE / "index.html"
+_FORBIDDEN_PARTS = (
+    ("cl", "aude", " duet"), ("cl", "aude"), ("open", "code"), ("open", " code"),
+    ("deep", "seek"), ("deep", " seek"), ("as", "tra"), ("open", "claw"),
+    ("med", "tronic"), ("mini", "med"),
+)
+FORBIDDEN_NAMES = tuple("".join(parts) for parts in _FORBIDDEN_PARTS)
 
 PATTERNS = {
     "stages": r"STG-[A-Z0-9]+",
@@ -96,6 +110,51 @@ def split_semicolon(v):
 
 def split_pipe(v):
     return [x.strip() for x in (v or "").split("|") if x.strip()]
+
+
+
+class _IndexTextParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.violations = []
+
+    def handle_starttag(self, tag, attrs):
+        data_ui = any(k == "data-ui" for k, _ in attrs)
+        parent_ui = self.stack[-1][1] if self.stack else False
+        parent_skip = self.stack[-1][2] if self.stack else False
+        skip = parent_skip or tag in ("script", "style", "noscript")
+        self.stack.append((tag, parent_ui or data_ui, skip))
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        if not self.stack or self.stack[-1][1] or self.stack[-1][2]:
+            return
+        if data.strip():
+            self.violations.append(data.strip())
+
+
+def _hex_luminance(value):
+    value = value.lstrip("#")
+    if len(value) == 3:
+        value = "".join(ch * 2 for ch in value)
+    r, g, b = (int(value[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+    def channel(c):
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+
+
+def _contrast(fg, bg):
+    hi, lo = max(_hex_luminance(fg), _hex_luminance(bg)), min(_hex_luminance(fg), _hex_luminance(bg))
+    return (hi + 0.05) / (lo + 0.05)
 
 
 def main():
@@ -420,6 +479,116 @@ def main():
             print(f"Coverage: {covered}/{in_scope} in-scope capabilities covered; gaps={gaps}; stories={len(tables['stories'])}; ACs={len(tables['acceptanceCriteria'])}")
         except Exception as exc:
             check(False, f"generated JSON parses: {exc}")
+
+    # Public hygiene: no assistant/model/private-repo names in public files
+    bad = []
+    for path in sorted(BASE.rglob("*")):
+        if not path.is_file() or "__pycache__" in path.parts or "runs" in path.parts or path.name == "validate_guide.py":
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        low = text.lower()
+        for term in FORBIDDEN_NAMES:
+            if term in low:
+                bad.append(f"{path.relative_to(BASE)} contains {term!r}")
+    for item in bad:
+        failures.append("public hygiene: " + item)
+    check(not bad, "public hygiene: no forbidden assistant, model or private-repo names under DeliveryGuide")
+
+    # ui-copy.csv and UI key checks (U01-U05 simplified)
+    ui_keys = []
+    if UI_COPY.is_file():
+        with UI_COPY.open(encoding="utf-8", newline="") as f:
+            ui_rows = list(csv.DictReader(f))
+        check(bool(ui_rows) and list(ui_rows[0].keys()) == ["key", "text", "notes"], "ui-copy: header matches key,text,notes")
+        seen = set()
+        for row in ui_rows:
+            key, text = (row.get("key") or "").strip(), (row.get("text") or "").strip()
+            check(bool(key), "ui-copy: key present")
+            if key:
+                check(key not in seen, f"ui-copy: key unique: {key}")
+                seen.add(key)
+                ui_keys.append(key)
+            check(bool(text), f"ui-copy: text present: {key or '<empty>'}")
+        ui_key_set = set(ui_keys)
+        used = set()
+        for name in ("guide.js", "components.js", "index.html"):
+            path = BASE / name
+            if not path.is_file():
+                continue
+            text = path.read_text(encoding="utf-8")
+            for m in re.finditer(r"\bt\(\s*(['\"])([^'\"]+)\1", text):
+                used.add(m.group(2))
+            for m in re.finditer(r"\bplural\(\s*(['\"])([^'\"]+)\1", text):
+                base = m.group(2)
+                used.add(base + ".one")
+                used.add(base + ".other")
+            for m in re.finditer(r'data-ui="([^"]+)"', text):
+                used.add(m.group(1))
+        export_text = (BASE / "export_delivery_guide.py").read_text(encoding="utf-8")
+        for key in ui_key_set:
+            if '"' + key + '"' in export_text or "'" + key + "'" in export_text:
+                used.add(key)
+        missing = sorted(k for k in used if k not in ui_key_set)
+        for key in missing:
+            failures.append(f"ui-copy: missing key used by page: {key}")
+        check(not missing, "ui-copy: every t() and data-ui key exists")
+        unused = sorted(k for k in ui_key_set if k not in used)
+        for key in unused:
+            warnings.append(f"ui-copy: key not used: {key}")
+        check(True, "ui-copy: unused key warning check ran")
+    else:
+        check(False, "ui-copy.csv exists")
+
+    # index.html must have no visible text outside data-ui elements
+    if INDEX_HTML.is_file():
+        index_text = INDEX_HTML.read_text(encoding="utf-8")
+        index_text = re.sub(r"<!-- ui:noscript:start -->.*?<!-- ui:noscript:end -->", "", index_text, flags=re.S)
+        parser = _IndexTextParser()
+        parser.feed(index_text)
+        for item in parser.violations:
+            failures.append(f"index.html: visible text outside data-ui element: {item!r}")
+        check(not parser.violations, "index.html: no visible text outside data-ui elements")
+    else:
+        check(False, "index.html exists")
+
+    # Design tokens, generated CSS, token-only guide.css and contrast
+    if TOKENS_JSON.is_file() and TOKENS_CSS.is_file() and GUIDE_CSS.is_file():
+        tokens = json.loads(TOKENS_JSON.read_text(encoding="utf-8"))
+        expected_css = build_tokens_css(tokens)
+        check(TOKENS_CSS.read_text(encoding="utf-8") == expected_css, "tokens.css matches a fresh export of tokens.json")
+        css = re.sub(r"/\*.*?\*/", "", GUIDE_CSS.read_text(encoding="utf-8"), flags=re.S)
+        media_pres = re.findall(r"@media\s*([^{]+)\{", css)
+        media_px = set()
+        for pre in media_pres:
+            media_px.update(re.findall(r"(\d+(?:\.\d+)?px)", pre))
+        bp_md = tokens.get("breakpoint", {}).get("md", {}).get("$value", "")
+        bp_sm = tokens.get("breakpoint", {}).get("sm", {}).get("$value", "")
+        check(media_px == {bp_md, bp_sm}, f"guide.css: @media breakpoints match tokens.json ({bp_md}, {bp_sm})")
+        scan = re.sub(r"@media\s*[^{]+\{", "{", css)
+        color_hits = re.findall(r"#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(", scan)
+        check(not color_hits, "guide.css: no colour literals outside @media" + (f" ({sorted(set(color_hits))[:5]})" if color_hits else ""))
+        px_hits = re.findall(r"(?<![\w-])\d*\.?\d+(?:px|rem)\b", scan)
+        check(not px_hits, "guide.css: no px or rem literals outside @media" + (f" ({sorted(set(px_hits))[:5]})" if px_hits else ""))
+        colors = {k: v.get("$value") for k, v in tokens.get("color", {}).items() if isinstance(v, dict)}
+        text_keys = [k for k in colors if k == "ink" or k == "ink-muted" or k.endswith("-ink") or k == "accent"]
+        contrast_bad = []
+        for fg in text_keys:
+            for bg in ("bg", "surface"):
+                if colors.get(fg, "").startswith("#") and colors.get(bg, "").startswith("#"):
+                    ratio = _contrast(colors[fg], colors[bg])
+                    if ratio < 4.5:
+                        contrast_bad.append(f"{fg} on {bg} {ratio:.2f}")
+        for fg, bg in (("on-accent", "accent"), ("on-accent", "accent-ink")):
+            if colors.get(fg, "").startswith("#") and colors.get(bg, "").startswith("#"):
+                ratio = _contrast(colors[fg], colors[bg])
+                if ratio < 4.5:
+                    contrast_bad.append(f"{fg} on {bg} {ratio:.2f}")
+        check(not contrast_bad, "tokens.json: text and accent contrast meets AA 4.5:1" + (f" ({contrast_bad[:5]})" if contrast_bad else ""))
+    else:
+        check(False, "design/tokens.json, design/tokens.css and guide.css exist")
 
     for line in warnings:
         print("WARN: " + line)

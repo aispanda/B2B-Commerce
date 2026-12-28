@@ -3,53 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ABC Med · B2B Commerce Delivery Guide</title>
+  <title data-ui="site.title"></title>
+  <link rel="stylesheet" href="design/tokens.css">
   <link rel="stylesheet" href="guide.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-ui="site.skip"></a>
   <header class="topbar">
     <div class="brand">
-      <span class="eyebrow">Salesforce B2B Commerce</span>
-      <a class="brand-name" href="#/overview">ABC Med · Delivery Guide</a>
+      <span class="eyebrow" data-ui="site.brand.eyebrow"></span>
+      <a class="brand-name" href="#/overview" data-ui="site.brand.name"></a>
     </div>
     <div class="top-actions">
       <div class="export-wrap">
-        <button id="exportBtn" class="btn export-btn" type="button" aria-haspopup="true" aria-expanded="false">Export &amp; sources <span class="caret">▾</span></button>
-        <div id="exportMenu" class="export-menu" hidden role="menu" aria-label="Export and sources">
-          <button type="button" role="menuitem" data-export="copy-json">Copy JSON</button>
-          <button type="button" role="menuitem" data-export="view-json">View JSON</button>
-          <button type="button" role="menuitem" data-export="download-json">Download JSON</button>
-          <button type="button" role="menuitem" data-export="download-md">Download Markdown</button>
-          <button type="button" role="menuitem" data-export="download-csv">Download stories CSV</button>
-          <button type="button" role="menuitem" data-export="download-bundle">Download CSV bundle</button>
-          <a href="#/sources" role="menuitem" class="menu-link">Sources register →</a>
+        <button id="exportBtn" class="btn export-btn" type="button" aria-controls="exportMenu" aria-expanded="false"><span data-ui="export.button"></span> <span class="caret" aria-hidden="true" data-ui="export.caret"></span></button>
+        <div id="exportMenu" class="export-menu" hidden data-ui="export.menu.label" data-ui-attr="aria-label">
+          <button type="button" data-export="copy-json" data-ui="export.copyJson"></button>
+          <button type="button" data-export="view-json" data-ui="export.viewJson"></button>
+          <button type="button" data-export="download-json" data-ui="export.downloadJson"></button>
+          <button type="button" data-export="download-md" data-ui="export.downloadMd"></button>
+          <button type="button" data-export="download-csv" data-ui="export.downloadStoriesCsv"></button>
+          <button type="button" data-export="download-bundle" data-ui="export.downloadBundle"></button>
+          <a href="#/sources" class="menu-link" data-ui="export.sourcesLink"></a>
         </div>
       </div>
     </div>
   </header>
 
-  <nav class="tabs" aria-label="Guide views">
-    <a href="#/overview" data-nav="overview">Overview</a>
-    <a href="#/stages" data-nav="stages">Stages</a>
-    <a href="#/stories" data-nav="stories">Stories</a>
-    <a href="#/coverage" data-nav="coverage">Coverage</a>
-    <a href="#/sources" data-nav="sources">Sources</a>
+  <nav class="tabs" data-ui="nav.label" data-ui-attr="aria-label">
+    <a href="#/overview" data-nav="overview" data-ui="nav.overview"></a>
+    <a href="#/stages" data-nav="stages" data-ui="nav.stages"></a>
+    <a href="#/journeys" data-nav="journeys" data-ui="nav.journeys"></a>
+    <a href="#/stories" data-nav="stories" data-ui="nav.stories"></a>
+    <a href="#/coverage" data-nav="coverage" data-ui="nav.coverage"></a>
+    <a href="#/sources" data-nav="sources" data-ui="nav.sources"></a>
   </nav>
 
   <main id="main" tabindex="-1">
     <div id="view" aria-live="polite"></div>
   </main>
 
+  <noscript id="noscriptFallback"><!-- ui:noscript:start -->Enable JavaScript to use the Delivery Guide.<!-- ui:noscript:end --></noscript>
+
   <footer class="site-footer">
-    <div>ABC Med · Delivery Guide · v<span id="footerVersion">0.1</span> — Fictional illustrative example, synthetic data; not a real company, not approved requirements, not org-verified.</div>
-    <div class="footer-links"><a href="data/source/stages.csv" download>CSV source</a> · <a href="#/sources">Sources</a></div>
+    <div data-ui="footer.disclaimer"></div>
+    <div class="footer-links"><a href="data/source/stages.csv" download data-ui="footer.csvSource"></a><span data-ui="site.separator"></span><a href="#/sources" data-ui="footer.sources"></a></div>
   </footer>
 
   <dialog id="jsonDialog" class="json-dialog">
     <div class="dialog-head">
-      <h2>DeliveryGuide JSON</h2>
-      <button type="button" id="jsonClose" class="btn">Close</button>
+      <h2 data-ui="dialog.json.title"></h2>
+      <button type="button" id="jsonClose" class="btn" data-ui="dialog.close"></button>
     </div>
     <pre id="jsonView" tabindex="0"></pre>
   </dialog>
@@ -57,6 +61,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data/delivery-guide-data.js"></script>
+  <script src="components.js"></script>
   <script src="guide.js"></script>
 </body>
 </html>
