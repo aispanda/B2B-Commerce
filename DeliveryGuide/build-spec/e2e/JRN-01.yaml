@@ -1,3 +1,4 @@
+# JRN-01 setup.provides buyerGroupId and buyerCart: fixture creates an existing account based buyer group for US-005-AC-01 and a buyer_a cart with an in scope product for US-036-AC-01.
 e2eVersion: 0.1
 profile: build-profile.yaml
 journeyId: JRN-01
@@ -16,6 +17,9 @@ setup:
   create: scripts/fixture.py --journey JRN-01
   reset: scripts/reset.py --journey JRN-01
   state: .run-state.json
+  provides:
+  - buyerGroupId
+  - buyerCart
 
 run:
   order: sequential
@@ -41,8 +45,8 @@ steps:
     storyId: US-005
     acId: US-005-AC-01
     actor: commerce_admin
-    uses: [buyerAccountId]
-    carries: [buyerGroupId]
+    uses: [buyerAccountId, buyerGroupId]
+    carries: []
     evidence: BuyerGroupMember query result
   - stepNo: 4
     storyId: US-005
@@ -104,7 +108,7 @@ steps:
     storyId: US-036
     acId: US-036-AC-01
     actor: buyer_a
-    uses: [buyerUserId, storeId, productIds]
+    uses: [buyerUserId, storeId, productIds, buyerCart]
     carries: []
     evidence: checkout tax screenshot and query result
   - stepNo: 13

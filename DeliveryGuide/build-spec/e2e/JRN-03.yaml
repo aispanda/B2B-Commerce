@@ -1,3 +1,4 @@
+# JRN-03 setup.provides activatedOrderId and cartWithProducts: fixture creates an activated order for US-030-AC-01 and a buyer_a cart with products for US-023-AC-02.
 e2eVersion: 0.1
 profile: build-profile.yaml
 journeyId: JRN-03
@@ -22,6 +23,7 @@ setup:
   state: .run-state.json
   provides:
   - activatedOrderId
+  - cartWithProducts
 run:
   order: sequential
   stopOnFail: true
@@ -31,7 +33,8 @@ steps:
   storyId: US-023
   acId: US-023-AC-02
   actor: buyer_a
-  uses: []
+  uses:
+  - cartWithProducts
   carries:
   - quoteId
   evidence: Quote and QuoteLineItem query result

@@ -1,4 +1,5 @@
 # JRN-04 setup.provides deliveredOrderId: fixture delivers an order for US-056 and US-039; US-035 is a prerequisite for fulfillment.
+# Fixture action after step 4: activate the managed RMA return order created in step 4 and mark returned items received before step 5.
 e2eVersion: 0.1
 profile: build-profile.yaml
 journeyId: JRN-04
@@ -96,7 +97,7 @@ steps:
   uses:
   - creditMemoId
   carries: []
-  evidence: refund request background operation log and payment provider request record
+  evidence: refund request background operation log, payment provider request record and query result showing exactly one refund request for the credit memo
 - stepNo: 9
   storyId: US-049
   acId: US-049-AC-02

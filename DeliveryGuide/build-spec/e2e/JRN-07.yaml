@@ -1,3 +1,4 @@
+# JRN-07 setup.provides productSetId: fixture creates a configured product set for US-016-AC-02 in step 3.
 e2eVersion: 0.1
 profile: build-profile.yaml
 journeyId: JRN-07
@@ -19,7 +20,8 @@ setup:
   create: scripts/fixture.py --journey JRN-07
   reset: scripts/reset.py --journey JRN-07
   state: .run-state.json
-  provides: []
+  provides:
+  - productSetId
 run:
   order: sequential
   stopOnFail: true
@@ -43,7 +45,8 @@ steps:
   storyId: US-016
   acId: US-016-AC-02
   actor: buyer_a
-  uses: []
+  uses:
+  - productSetId
   carries:
   - cart
   evidence: Cart page screenshot after adding selected product set items

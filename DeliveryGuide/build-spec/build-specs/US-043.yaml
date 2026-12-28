@@ -93,6 +93,10 @@ checks:
     tool: cli
     command: TODO                # query refund request and background operation status
     expect: refund request sent to payment provider and background operation recorded
+  - acId: US-043-AC-05
+    tool: cli
+    command: TODO                # count refund requests for the credit memo
+    expect: exactly one refund request exists for the credit memo and no duplicate refund is created
 
 knownPitfalls:
   - Payment capture timing, partial refunds and provider behavior require configuration and target-org verification.

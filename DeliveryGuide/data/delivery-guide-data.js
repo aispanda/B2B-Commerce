@@ -354,7 +354,8 @@ window.DELIVERY_GUIDE_DATA = {
       "narrative": "Fulfillment orders assign work to locations and contain product lines; shipments and shipment items describe goods sent to the buyer, potentially split across carriers or deliveries.",
       "primaryPersonaIds": [
         "PER-INVENTORY",
-        "PER-ADMIN"
+        "PER-ADMIN",
+        "PER-BUYER"
       ],
       "capabilityIds": [
         "CAP-031",
@@ -398,7 +399,8 @@ window.DELIVERY_GUIDE_DATA = {
       "narrative": "Tax is estimated in the cart, recorded on order and fulfillment lines, and reduced on returns. Credit memo and invoice lines may also carry tax.",
       "primaryPersonaIds": [
         "PER-FINANCE",
-        "PER-ADMIN"
+        "PER-ADMIN",
+        "PER-BUYER"
       ],
       "capabilityIds": [
         "CAP-034",
@@ -19741,7 +19743,7 @@ window.DELIVERY_GUIDE_DATA = {
       "id": "JRN-06",
       "name": "Guest to registered buyer",
       "personaId": "PER-BUYER",
-      "narrative": "A visitor browses and places an order as a guest, then registers, signs in with the guest cart kept, maintains profile and saved addresses, and recovers access.",
+      "narrative": "A visitor browses and places an order as a guest, then registers, signs in with the guest cart kept, maintains profile and saved addresses, and requests a password reset.",
       "storyIds": [
         "US-010",
         "US-009",
@@ -19934,7 +19936,7 @@ window.DELIVERY_GUIDE_DATA = {
       "stageId": "STG-PRICING",
       "storyId": "US-019",
       "acId": "US-019-AC-01",
-      "personaId": "PER-ADMIN",
+      "personaId": "PER-BUYER",
       "handoff": "tier adjustment"
     },
     {
@@ -19943,7 +19945,7 @@ window.DELIVERY_GUIDE_DATA = {
       "stageId": "STG-PRICING",
       "storyId": "US-020",
       "acId": "US-020-AC-01",
-      "personaId": "PER-ADMIN",
+      "personaId": "PER-BUYER",
       "handoff": "contract price"
     },
     {
@@ -19970,7 +19972,7 @@ window.DELIVERY_GUIDE_DATA = {
       "stageId": "STG-TAX",
       "storyId": "US-036",
       "acId": "US-036-AC-01",
-      "personaId": "PER-ADMIN",
+      "personaId": "PER-BUYER",
       "handoff": "tax calculation"
     },
     {
@@ -20015,7 +20017,7 @@ window.DELIVERY_GUIDE_DATA = {
       "stageId": "STG-PRICING",
       "storyId": "US-018",
       "acId": "US-018-AC-02",
-      "personaId": "PER-ADMIN",
+      "personaId": "PER-BUYER",
       "handoff": "resolved buyer price"
     },
     {
@@ -20051,7 +20053,7 @@ window.DELIVERY_GUIDE_DATA = {
       "stageId": "STG-PROMOTIONS",
       "storyId": "US-021",
       "acId": "US-021-AC-02",
-      "personaId": "PER-ADMIN",
+      "personaId": "PER-BUYER",
       "handoff": "promotion discount"
     },
     {
@@ -20069,7 +20071,7 @@ window.DELIVERY_GUIDE_DATA = {
       "stageId": "STG-TAX",
       "storyId": "US-036",
       "acId": "US-036-AC-02",
-      "personaId": "PER-ADMIN",
+      "personaId": "PER-BUYER",
       "handoff": "cart tax"
     },
     {
@@ -20078,7 +20080,7 @@ window.DELIVERY_GUIDE_DATA = {
       "stageId": "STG-PAYMENTS",
       "storyId": "US-042",
       "acId": "US-042-AC-02",
-      "personaId": "PER-ADMIN",
+      "personaId": "PER-BUYER",
       "handoff": "payment method choice"
     },
     {
@@ -20132,7 +20134,7 @@ window.DELIVERY_GUIDE_DATA = {
       "stageId": "STG-FULFILLMENT",
       "storyId": "US-035",
       "acId": "US-035-AC-02",
-      "personaId": "PER-INVENTORY",
+      "personaId": "PER-BUYER",
       "handoff": "shipment status"
     },
     {

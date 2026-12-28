@@ -62,11 +62,11 @@ An administrator enables the buyer account, links the buyer group to the store, 
 - Step 5: Store & catalog · Organize products in catalogs and assign them to the store (US-013) · US-013-AC-01 · Actor Admin · Handoff catalog on store
 - Step 6: Store & catalog · Organize products in catalogs and assign them to the store (US-013) · US-013-AC-02 · Actor Admin · Handoff categorized products
 - Step 7: Pricing · Assign price books and determine buyer prices (US-018) · US-018-AC-01 · Actor Admin · Handoff price books
-- Step 8: Pricing · Apply tiered price adjustments (US-019) · US-019-AC-01 · Actor Admin · Handoff tier adjustment
-- Step 9: Pricing · Apply contract based buyer pricing (US-020) · US-020-AC-01 · Actor Admin · Handoff contract price
+- Step 8: Pricing · Apply tiered price adjustments (US-019) · US-019-AC-01 · Actor Buyer · Handoff tier adjustment
+- Step 9: Pricing · Apply contract based buyer pricing (US-020) · US-020-AC-01 · Actor Buyer · Handoff contract price
 - Step 10: Promotions & coupons · Create promotions and apply eligible cart discounts (US-021) · US-021-AC-01 · Actor Admin · Handoff promotion
 - Step 11: Cart & checkout · Configure shipping profiles, rates and split shipment (US-029) · US-029-AC-01 · Actor Admin · Handoff shipping profile
-- Step 12: Tax · Calculate estimated tax in cart and checkout (US-036) · US-036-AC-01 · Actor Admin · Handoff tax calculation
+- Step 12: Tax · Calculate estimated tax in cart and checkout (US-036) · US-036-AC-01 · Actor Buyer · Handoff tax calculation
 - Step 13: Payments & refunds · Configure payment gateways and methods at checkout (US-042) · US-042-AC-01 · Actor Admin · Handoff payment gateway
 
 ### JRN-02 — Buy to pay
@@ -76,20 +76,20 @@ A signed in buyer finds a product, builds a cart with a coupon, submits checkout
 - Step 1: Buyer access · Sign in and recover store access (US-011) · US-011-AC-01 · Actor Buyer · Handoff buyer session
 - Step 2: Store & catalog · Browse and search the product assortment (US-014) · US-014-AC-01 · Actor Buyer · Handoff category product list
 - Step 3: Store & catalog · View product details and select a variation (US-015) · US-015-AC-01 · Actor Buyer · Handoff product detail
-- Step 4: Pricing · Assign price books and determine buyer prices (US-018) · US-018-AC-02 · Actor Admin · Handoff resolved buyer price
+- Step 4: Pricing · Assign price books and determine buyer prices (US-018) · US-018-AC-02 · Actor Buyer · Handoff resolved buyer price
 - Step 5: Cart & checkout · Choose a permitted product quantity (US-001) · US-001-AC-01 · Actor Buyer · Handoff valid quantity
 - Step 6: Cart & checkout · Review, update and remove cart lines (US-002) · US-002-AC-01 · Actor Buyer · Handoff cart
 - Step 7: Promotions & coupons · Apply a coupon code in the cart (US-022) · US-022-AC-01 · Actor Buyer · Handoff coupon adjustment
-- Step 8: Promotions & coupons · Create promotions and apply eligible cart discounts (US-021) · US-021-AC-02 · Actor Admin · Handoff promotion discount
+- Step 8: Promotions & coupons · Create promotions and apply eligible cart discounts (US-021) · US-021-AC-02 · Actor Buyer · Handoff promotion discount
 - Step 9: Cart & checkout · Choose shipping address and delivery method at checkout (US-053) · US-053-AC-01 · Actor Buyer · Handoff delivery address and method
-- Step 10: Tax · Calculate estimated tax in cart and checkout (US-036) · US-036-AC-02 · Actor Admin · Handoff cart tax
-- Step 11: Payments & refunds · Configure payment gateways and methods at checkout (US-042) · US-042-AC-02 · Actor Admin · Handoff payment method choice
+- Step 10: Tax · Calculate estimated tax in cart and checkout (US-036) · US-036-AC-02 · Actor Buyer · Handoff cart tax
+- Step 11: Payments & refunds · Configure payment gateways and methods at checkout (US-042) · US-042-AC-02 · Actor Buyer · Handoff payment method choice
 - Step 12: Cart & checkout · Submit a purchase order checkout (US-003) · US-003-AC-01 · Actor Buyer · Handoff order number
 - Step 13: Order capture · Maintain order summaries after checkout (US-030) · US-030-AC-01 · Actor Admin · Handoff order summary id
 - Step 14: Tax · Record tax on orders, fulfillment and returns (US-037) · US-037-AC-01 · Actor Finance · Handoff order line tax
 - Step 15: Fulfillment & shipping · Route ordered products to inventory and create fulfillment work (US-034) · US-034-AC-01 · Actor Inventory · Handoff fulfillment order id
 - Step 16: Fulfillment & shipping · Create shipments and present shipment status (US-035) · US-035-AC-01 · Actor Inventory · Handoff shipment id
-- Step 17: Fulfillment & shipping · Create shipments and present shipment status (US-035) · US-035-AC-02 · Actor Inventory · Handoff shipment status
+- Step 17: Fulfillment & shipping · Create shipments and present shipment status (US-035) · US-035-AC-02 · Actor Buyer · Handoff shipment status
 - Step 18: Invoices & credits · Generate invoices from fulfillment orders (US-040) · US-040-AC-01 · Actor Finance · Handoff invoice id
 - Step 19: Payments & refunds · Accept payments and ensure funds and refunds (US-043) · US-043-AC-04 · Actor Finance · Handoff funds applied
 - Step 20: Order capture · Review order history and reorder items (US-031) · US-031-AC-02 · Actor Buyer · Handoff order detail view
@@ -135,7 +135,7 @@ Service logs a case for a buyer issue, checks warranty coverage, applies a goodw
 - Step 8: Service & warranty · Create a case for a buyer issue after an order (US-045) · US-045-AC-03 · Actor Service · Handoff closed case
 
 ### JRN-06 — Guest to registered buyer
-A visitor browses and places an order as a guest, then registers, signs in with the guest cart kept, maintains profile and saved addresses, and recovers access.
+A visitor browses and places an order as a guest, then registers, signs in with the guest cart kept, maintains profile and saved addresses, and requests a password reset.
 
 - Step 1: Buyer access · Shop and check out as a guest (US-010) · US-010-AC-01 · Actor Buyer · Handoff guest session
 - Step 2: Buyer access · Shop and check out as a guest (US-010) · US-010-AC-04 · Actor Buyer · Handoff guest order confirmation

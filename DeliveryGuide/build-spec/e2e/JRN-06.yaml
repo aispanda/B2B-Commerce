@@ -1,4 +1,4 @@
-# JRN-06 setup.provides guestCartBeforeOrder and guestCartItems: fixture seeds a guest cart before guest checkout, and seeds guest cart items after step 2 for the Preserve Guest Cart check in step 5.
+# JRN-06 fixture: setup provides guestCartBeforeOrder and guestCartItems; guest cart is seeded before checkout and guestCartItems after step 2. Registration is configured so step 3 creates a login user without pending email verification for step 4 sign in with newBuyerUser; step 5 checks guestCartItems remain after that sign in.
 e2eVersion: 0.1
 profile: build-profile.yaml
 journeyId: JRN-06
@@ -49,14 +49,14 @@ steps:
   actor: visitor
   uses: []
   carries:
-  - newBuyerAccountId
-  evidence: Register page success or verification-pending screenshot and buyer Account query result
+  - newBuyerUser
+  evidence: Register page success screenshot and buyer Account query result
 - stepNo: 4
   storyId: US-011
   acId: US-011-AC-01
   actor: buyer_a
   uses:
-  - newBuyerAccountId
+  - newBuyerUser
   carries: []
   evidence: signed-in profile menu screenshot
 - stepNo: 5
@@ -66,7 +66,7 @@ steps:
   uses:
   - guestCartItems
   carries: []
-  evidence: cart page after sign-in screenshot showing preserved guest items
+  evidence: cart page after the step 4 sign-in screenshot showing preserved guest items
 - stepNo: 6
   storyId: US-006
   acId: US-006-AC-01

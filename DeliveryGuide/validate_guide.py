@@ -425,6 +425,7 @@ def main():
         check(bool(jrows) and list(jrows[0].keys()) == ["id", "name", "personaId", "narrative", "storyIds", "demoScenario"], "journeys: header matches expected columns")
         check(bool(srows) and list(srows[0].keys()) == ["journeyId", "stepNo", "stageId", "storyId", "acId", "personaId", "handoff"], "journey-steps: header matches expected columns")
         story_by_id = {s["id"]: s for s in tables["stories"]}
+        stage_by_id = {s["id"]: s for s in tables["stages"]}
         ac_by_id = {a["id"]: a for a in tables["acceptanceCriteria"]}
         jids = set()
         for j in jrows:
@@ -456,9 +457,11 @@ def main():
                 check(ac.get("type") in ("Positive", "Boundary"), f"journey-steps: {key} uses a Positive or Boundary AC")
             st = story_by_id.get(r.get("storyId"))
             check(st is not None, f"journey-steps: {key} storyId resolves")
+            check(r.get("personaId") in ids["personas"], f"journey-steps: {key} personaId resolves")
             if st:
                 check(st.get("stageId") == r.get("stageId"), f"journey-steps: {key} stageId matches story")
-                check(st.get("personaId") == r.get("personaId"), f"journey-steps: {key} personaId matches story")
+                stage = stage_by_id.get(st.get("stageId"), {})
+                check(r.get("personaId") in split_semicolon(stage.get("primaryPersonaIds")), f"journey-steps: {key} personaId allowed in stage")
             check(bool((r.get("handoff") or "").strip()), f"journey-steps: {key} handoff present")
         in_journey = {r.get("storyId") for r in srows}
         for st in tables["stories"]:

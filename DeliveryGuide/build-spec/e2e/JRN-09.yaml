@@ -1,3 +1,4 @@
+# JRN-09 setup.provides subscriptionId: fixture creates a subscription with an amendment for US-033-AC-02 in step 2.
 e2eVersion: 0.1
 profile: build-profile.yaml
 journeyId: JRN-09
