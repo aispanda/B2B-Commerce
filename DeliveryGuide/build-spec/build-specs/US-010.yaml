@@ -8,13 +8,13 @@ status: DRAFT
 requires:                      # story-specific features from CAP-010 prerequisites
   - guest access enabled for the store
   - guest buyer profile and buyer group entitlements
-  - product field-level security for searchable fields
+  - product field level security for searchable fields
   - optional Preserve Guest Cart enabled
 
-dependsOn: [US-004, US-011]    # buyer account and storefront login for the sign-in check
+dependsOn: [US-004, US-011]    # buyer account and storefront login for the sign in check
 
 devDocs:
-  - {sourceId: SRC-084, use: guest access settings, guest buyer group entitlements, Preserve Guest Cart and field-level security, section: TODO}
+  - {sourceId: SRC-084, use: guest access settings, guest buyer group entitlements, Preserve Guest Cart and field level security, section: TODO}
 
 components:
   - id: C-01
@@ -47,7 +47,7 @@ testData:
     - one product visible to the guest buyer profile
     - Preserve Guest Cart enabled
     - guest cart with one visible product seeded before step 2 and written to .run-state.json as guestCartBeforeOrder for the guest order check
-    - guest cart items seeded by the fixture after guest checkout and written to .run-state.json as guestCartItems for the Preserve Guest Cart sign-in check
+    - guest cart items seeded by the fixture after guest checkout and written to .run-state.json as guestCartItems for the Preserve Guest Cart sign in check
     - guest access disabled state fixture for the negative check
   users:
     - alias: guest
@@ -109,7 +109,7 @@ checks:
   - acId: US-010-AC-02
     tool: browser
     asUser: buyer_a
-    expect: guest cart items remain in the cart after sign-in with Preserve Guest Cart enabled
+    expect: guest cart items remain in the cart after sign in with Preserve Guest Cart enabled
   - acId: US-010-AC-03
     tool: browser
     asUser: guest
@@ -125,10 +125,10 @@ checks:
 
 knownPitfalls:
   - Guest visibility and checkout depend on store, market, entitlement and field-security configuration.
-  - Preserve Guest Cart must be enabled before testing cart retention across sign-in.
+  - Preserve Guest Cart must be enabled before testing cart retention across sign in.
   - Guest access is not available for every store template or product.
 
 openQuestions:
-  - Sandbox store, guest buyer profile, guest buyer group, entitlements and product field-level security.
+  - Sandbox store, guest buyer profile, guest buyer group, entitlements and product field level security.
   - Exact store setting fields for guest access and Preserve Guest Cart.
   - Fixture command for disabling guest access and the product visible to guests.

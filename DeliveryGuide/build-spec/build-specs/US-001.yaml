@@ -62,10 +62,10 @@ steps:
     expect: ids written to .run-state.json
     maxAttempts: 2
   - id: S-02
-    do: Open the product page as the buyer and add a valid quantity to the cart
+    do: Open the product page as the buyer and add a quantity allowed by the rule to the cart
     tool: browser
     asUser: buyer_a
-    expect: product page shows minimum 5, maximum 50 and increment 5; valid quantity is accepted in cart
+    expect: product page shows minimum 5, maximum 50 and increment 5; quantity allowed by the rule is accepted in cart
     maxAttempts: 2
   - id: S-03
     do: Set the cart line quantity to 7 (not a multiple of the increment 5)
@@ -78,7 +78,7 @@ checks:
   - acId: US-001-AC-01
     tool: browser
     asUser: buyer_a
-    expect: product page shows minimum 5, maximum 50 and increment 5; selected valid quantity appears as a cart line
+    expect: product page shows minimum 5, maximum 50 and increment 5; selected quantity allowed by the rule appears as a cart line
   - acId: US-001-AC-02
     tool: cli
     command: sf data query --query "SELECT Quantity FROM CartItem WHERE CartId='<cartId>' AND Product2Id='<productId>'" --json

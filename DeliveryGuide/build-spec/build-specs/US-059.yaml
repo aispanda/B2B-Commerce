@@ -1,0 +1,78 @@
+# Build spec: review business, order and promotion dashboards. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-059
+capabilityIds: [CAP-055]
+title: Review business, order and promotion dashboards
+status: DRAFT
+requires:                      # story-specific features from CAP-055 prerequisites
+  - Commerce Analytics dashboards installed
+  - store Insights access
+  - report viewer access
+
+dependsOn: [US-058]            # Commerce Analytics dashboards installed
+
+devDocs:
+  - {sourceId: SRC-145, use: Commerce Orders Dashboard and Commerce Promotions Dashboard content and metrics, section: TODO}
+  - {sourceId: SRC-146, use: dashboard access and report viewer steps, section: TODO}
+
+components:
+  - id: C-01
+    type: Commerce Orders and Commerce Promotions dashboards
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-145, SRC-146]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-059
+  reset: scripts/reset.py --story US-059
+  records:
+    - Commerce Analytics dashboards installed for the store
+    - Commerce Orders Dashboard and Commerce Promotions Dashboard available
+  users:
+    - alias: admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create analytics dashboard fixture
+    tool: cli
+    command: scripts/fixture.py --story US-059
+    components: [C-01]
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open Commerce Orders Dashboard as admin
+    tool: browser
+    asUser: admin
+    components: [C-01]
+    expect: the dashboard shows order volume, fulfillment efficiency, returns and refunds
+    maxAttempts: 2
+  - id: S-03
+    do: Open Commerce Promotions Dashboard as admin
+    tool: browser
+    asUser: admin
+    components: [C-01]
+    expect: the dashboard shows promotional effectiveness alongside the other preconfigured Commerce Analytics dashboards
+    maxAttempts: 2
+
+checks:
+  - acId: US-059-AC-01
+    tool: browser
+    asUser: admin
+    expect: the dashboard shows order volume, fulfillment efficiency, returns and refunds
+  - acId: US-059-AC-02
+    tool: browser
+    asUser: admin
+    expect: the dashboard shows promotional effectiveness alongside the other preconfigured Commerce Analytics dashboards
+
+knownPitfalls:
+  - Dashboard report names and metric availability depend on store data and target org install.
+  - Do not claim metric values until the target org confirms the dashboard content.
+
+openQuestions:
+  - Exact report and filter controls for Commerce Orders and Commerce Promotions.
+  - Target org store data population for meaningful review.

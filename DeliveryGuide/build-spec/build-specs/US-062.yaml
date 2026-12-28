@@ -1,0 +1,79 @@
+# Build spec: view Advanced Insights Overview and Shopper Intelligence dashboards. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-062
+capabilityIds: [CAP-058]
+title: View Advanced Insights Overview and Shopper Intelligence dashboards
+status: DRAFT
+requires:                      # story-specific features from CAP-058 prerequisites
+  - Data 360 for B2B Commerce configured
+  - Intelligence Analytics dashboards installed
+  - access to Analytics dashboards
+
+dependsOn: [US-061]            # Data 360 configured and Intelligence Analytics installed
+
+devDocs:
+  - {sourceId: SRC-147, use: Advanced Insights Overview and Shopper Intelligence dashboard content, section: TODO}
+  - {sourceId: SRC-148, use: Data 360 for B2B Commerce overview, section: TODO}
+  - {sourceId: SRC-045, use: Data 360 development overview, section: TODO}
+
+components:
+  - id: C-01
+    type: Advanced Insights Overview and Shopper Intelligence dashboards
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-147, SRC-148]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-062
+  reset: scripts/reset.py --story US-062
+  records:
+    - Data 360 for B2B Commerce configured and Intelligence Analytics dashboards installed
+    - shopper data available from connected stores
+  users:
+    - alias: admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create Intelligence Analytics dashboard fixture
+    tool: cli
+    command: scripts/fixture.py --story US-062
+    components: [C-01]
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open Advanced Insights Overview dashboard as admin
+    tool: browser
+    asUser: admin
+    components: [C-01]
+    expect: the dashboard shows trends, calculated insights tied to goals and recommended actions plus real time visualizations of key performance indicators by store
+    maxAttempts: 2
+  - id: S-03
+    do: Open Shopper Intelligence Analytics Dashboard for B2B Stores as admin
+    tool: browser
+    asUser: admin
+    components: [C-01]
+    expect: the dashboard shows behavior for active, at risk and churned customers plus first time and repeat purchase behavior
+    maxAttempts: 2
+
+checks:
+  - acId: US-062-AC-01
+    tool: browser
+    asUser: admin
+    expect: the dashboard shows trends, calculated insights tied to goals and recommended actions plus real time visualizations of key performance indicators by store
+  - acId: US-062-AC-02
+    tool: browser
+    asUser: admin
+    expect: the dashboard shows behavior for active, at risk and churned customers plus first time and repeat purchase behavior
+
+knownPitfalls:
+  - Dashboard data freshness and calculated insights depend on Data 360 setup.
+  - Do not present sample or incomplete data as production results.
+
+openQuestions:
+  - Exact dashboard names, segment definitions and data refresh timing in the target org.
+  - Administrator access to Intelligence Analytics dashboards.

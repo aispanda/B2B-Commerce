@@ -1,4 +1,4 @@
-# Build spec: buyer sign-in and forgot password. No earlier run observed; all org values are TODO.
+# Build spec: buyer sign in and forgot password. No earlier run observed; all org values are TODO.
 specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-011
@@ -49,13 +49,13 @@ steps:
     expect: ids written to .run-state.json
     maxAttempts: 2
   - id: S-02
-    do: Submit valid sign-in credentials as buyer_a
+    do: Submit valid sign in credentials as buyer_a
     tool: browser
     asUser: buyer_a
     expect: buyer is signed in to the store
     maxAttempts: 2
   - id: S-03
-    do: Submit invalid sign-in credentials as buyer_a in a fresh session
+    do: Submit invalid sign in credentials as buyer_a in a fresh session
     tool: browser
     asUser: buyer_a
     expect: Login page shows validation error and no signed-in session
@@ -84,10 +84,10 @@ checks:
 knownPitfalls:
   - Display states for validation and submitted are inferred from screen keyStates, not excerpts.
   - Exact login providers, password policy and redirects require target-org verification.
-  - Change password is out of scope; use fresh sessions for negative and forgot-password checks.
+  - Change password is out of scope; use fresh sessions for negative and forgot password checks.
   - Test passwords come only from the fixture state file; never write them in the spec, run log or chat.
 
 openQuestions:
   - Sandbox Experience Cloud site, Login and Forgot Password page routes and buyer credentials.
   - Exact invalid credential fixture and whether the Forgot Password form requires a registered email.
-  - Buyer permission set and redirect behavior after sign-in.
+  - Buyer permission set and redirect behavior after sign in.

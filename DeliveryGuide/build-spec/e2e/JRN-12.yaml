@@ -1,0 +1,72 @@
+# JRN-12 covers Commerce Analytics install and review, Data 360 setup and Intelligence Analytics dashboards.
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-12
+name: Monitor commerce performance
+status: DRAFT
+
+prerequisiteStories: []
+
+users:
+  - alias: admin
+    fromStory: US-058
+  - alias: finance_user
+    fromStory: US-060
+
+setup:
+  create: scripts/fixture.py --journey JRN-12
+  reset: scripts/reset.py --journey JRN-12
+  state: .run-state.json
+  provides: []
+
+run:
+  order: sequential
+  stopOnFail: true
+  buildBeforeCheck: true
+
+steps:
+  - stepNo: 1
+    storyId: US-058
+    acId: US-058-AC-01
+    actor: admin
+    uses: []
+    carries: []
+    evidence: Commerce Setup Assistant installation status screenshot after refresh
+  - stepNo: 2
+    storyId: US-059
+    acId: US-059-AC-01
+    actor: admin
+    uses: []
+    carries: []
+    evidence: Commerce Orders Dashboard screenshot showing order volume, fulfillment efficiency, returns and refunds
+  - stepNo: 3
+    storyId: US-060
+    acId: US-060-AC-01
+    actor: finance_user
+    uses: []
+    carries: []
+    evidence: Commerce Payments dashboard screenshot showing payment processing information for the store
+  - stepNo: 4
+    storyId: US-061
+    acId: US-061-AC-04
+    actor: admin
+    uses: []
+    carries: []
+    evidence: Intelligence Analytics installation status screenshot and View Intelligence Analytics menu
+  - stepNo: 5
+    storyId: US-062
+    acId: US-062-AC-01
+    actor: admin
+    uses: []
+    carries: []
+    evidence: Advanced Insights Overview dashboard screenshot showing trends and recommended actions
+  - stepNo: 6
+    storyId: US-063
+    acId: US-063-AC-01
+    actor: admin
+    uses: []
+    carries: []
+    evidence: Inventory Intelligence dashboard screenshot showing inventory levels and units sold
+
+teardown:
+  reset: scripts/reset.py --journey JRN-12

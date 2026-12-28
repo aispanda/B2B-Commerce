@@ -71,7 +71,7 @@ steps:
     do: Search for a term with no matching products as buyer_a
     tool: browser
     asUser: buyer_a
-    expect: Search Results page shows no-results state
+    expect: Search Results page shows no results state
     maxAttempts: 2
 
 checks:
@@ -90,7 +90,7 @@ checks:
   - acId: US-014-AC-04
     tool: browser
     asUser: buyer_a
-    expect: Search Results page shows the no-results state for an unmatched term
+    expect: Search Results page shows the no results state for an unmatched term
 
 knownPitfalls:
   - The Results component supports up to 4 product fields.

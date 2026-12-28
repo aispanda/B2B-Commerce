@@ -8,7 +8,7 @@ status: DRAFT
 requires:                      # story-specific features from CAP-044 prerequisites
   - Assets and warranty terms configured
   - service entitlement setup
-  - product-to-warranty links
+  - product to warranty links
 
 dependsOn: [US-003, US-045]    # order/asset and service case context
 
@@ -22,7 +22,7 @@ devDocs:
   - {sourceId: SRC-113, use: Warranty Lifecycle Management workflow, section: TODO}
   - {sourceId: SRC-115, use: Asset service lifecycle in Manufacturing Cloud, section: TODO}
   - {sourceId: SRC-109, use: Entitlement history and associated objects list, section: TODO}
-  - {sourceId: SRC-110, use: ProductWarrantyTerm product-to-warranty link fields, section: TODO}
+  - {sourceId: SRC-110, use: ProductWarrantyTerm product to warranty link fields, section: TODO}
   - {sourceId: SRC-034, use: Order Management order and asset context, section: TODO}
   - {sourceId: SRC-036, use: Order Management objects and Account/Contact context, section: TODO}
 

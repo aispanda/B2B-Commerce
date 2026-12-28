@@ -7,21 +7,21 @@ title: Associate a buyer group with a store and assign accounts
 status: DRAFT
 requires:                      # story-specific features from CAP-008 prerequisites
   - B2B store
-  - account-based buyer groups
+  - account based buyer groups
   - store association
   - entitlement policies and price books matching the buyer population
 
 dependsOn: [US-004]            # buyer accounts must exist before group assignment
 
 devDocs:
-  - {sourceId: SRC-087, use: create account-based buyer groups and assign buyer accounts as members, section: TODO}
+  - {sourceId: SRC-087, use: create account based buyer groups and assign buyer accounts as members, section: TODO}
   - {sourceId: SRC-088, use: associate a buyer group with a store and understand default buyer group, section: TODO}
   - {sourceId: SRC-085, use: buyer account, buyer group and store access context, section: TODO}
 
 components:
   - id: C-01
     type: BuyerGroup
-    apiName: TODO                # account-based buyer group
+    apiName: TODO                # account based buyer group
     action: create
     tool: cli
     source: data plan in scripts/fixture.py
@@ -57,7 +57,7 @@ testData:
   records:
     - one B2B store with entitlement policies and price books for the buyer population
     - two buyer accounts for buyer group membership
-    - one account-based buyer group
+    - one account based buyer group
   users:
     - alias: commerce_admin
       persona: PER-ADMIN
@@ -74,7 +74,7 @@ steps:
     expect: ids written to .run-state.json
     maxAttempts: 2
   - id: S-02
-    do: Assign both buyer accounts to the account-based buyer group as commerce_admin
+    do: Assign both buyer accounts to the account based buyer group as commerce_admin
     tool: mcp
     asUser: commerce_admin
     expect: both buyer accounts appear as buyer group members

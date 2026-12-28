@@ -1,13 +1,13 @@
-# Build spec: purchase-order checkout. No earlier run observed; all org values are TODO.
+# Build spec: purchase order checkout. No earlier run observed; all org values are TODO.
 specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-003
 capabilityIds: [CAP-006]
-title: Submit a purchase-order checkout
+title: Submit a purchase order checkout
 status: DRAFT
 requires:                      # story-specific features from CAP-006 prerequisites
   - B2B LWR store
-  - published purchase-order component
+  - published purchase order component
   - valid buyer, cart, pricing, delivery and tax configuration
 
 dependsOn: [US-004, US-001, US-002]    # buyer enablement and cart line setup
@@ -47,8 +47,8 @@ testData:
   reset: scripts/reset.py --story US-003
   records:
     - Account A buyer account with an authorized buyer
-    - valid cart for Account A with priced product, delivery address and tax configuration
-    - purchase-order field enabled and a valid purchase-order reference
+    - cart that passes validation for Account A with priced product, delivery address and tax configuration
+    - purchase order field enabled and a valid purchase order reference
   users:
     - alias: buyer_a
       persona: PER-BUYER
@@ -62,13 +62,13 @@ steps:
     expect: ids written to .run-state.json
     maxAttempts: 2
   - id: S-02
-    do: Open checkout as buyer_a, enter a valid purchase-order reference and submit
+    do: Open checkout as buyer_a, enter a valid purchase order reference and submit
     tool: browser
     asUser: buyer_a
     expect: order confirmation reference is shown
     maxAttempts: 2
   - id: S-03
-    do: Attempt checkout with an empty purchase-order reference
+    do: Attempt checkout with an empty purchase order reference
     tool: browser
     asUser: buyer_a
     expect: submission is blocked with a validation error and no confirmation reference
@@ -78,7 +78,7 @@ checks:
   - acId: US-003-AC-01
     tool: browser
     asUser: buyer_a
-    expect: order confirmation reference is shown after valid purchase-order submission
+    expect: order confirmation reference is shown after valid purchase order submission
   - acId: US-003-AC-01
     tool: cli
     command: sf data query --query "SELECT Id FROM Order WHERE AccountId='<accountAId>'" --json
@@ -86,7 +86,7 @@ checks:
   - acId: US-003-AC-02
     tool: browser
     asUser: buyer_a
-    expect: actionable validation error shown and no confirmation reference issued for empty purchase-order reference
+    expect: actionable validation error shown and no confirmation reference issued for empty purchase order reference
 
 acceptance:
   - acId: US-003-AC-03
@@ -95,8 +95,8 @@ acceptance:
 
 knownPitfalls:
   - Start Checkout reuses an existing Checkout Session; isolate each run and cart.
-  - Purchase-order validation message and exact field mapping are not in excerpts; confirm on the sandbox checkout page.
+  - Purchase order validation message and exact field mapping are not in excerpts; confirm on the sandbox checkout page.
 
 openQuestions:
-  - Sandbox store, buyer permission sets, purchase-order field API name and fixture command.
+  - Sandbox store, buyer permission sets, purchase order field API name and fixture command.
   - Exact checkout flow API name and component names.

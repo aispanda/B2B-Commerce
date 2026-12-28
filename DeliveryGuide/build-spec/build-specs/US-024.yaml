@@ -99,7 +99,7 @@ checks:
 
 knownPitfalls:
   - Quote List page and empty state are inferred from the screen map; confirm the storefront pages in the sandbox.
-  - Seller-side quote management occurs in Sales Cloud or Revenue Cloud; buyer status editing is not expected.
+  - Seller side quote management occurs in Sales Cloud or Revenue Cloud; buyer status editing is not expected.
   - Access and status visibility must be configured for the buyer.
 
 openQuestions:

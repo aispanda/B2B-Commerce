@@ -8,7 +8,7 @@ status: DRAFT
 requires:                      # story-specific features from CAP-040 prerequisites
   - Payment provider account and credentials
   - checkout page components
-  - Salesforce Payments or third-party payment service setup
+  - Salesforce Payments or third party payment service setup
 
 dependsOn: [US-003, US-004, US-011]    # checkout, buyer and storefront fixtures
 
@@ -16,7 +16,7 @@ devDocs:
   - {sourceId: SRC-019, use: Commerce payment component options, section: TODO}
   - {sourceId: SRC-023, use: checkout payment processing behavior, section: TODO}
   - {sourceId: SRC-101, use: Salesforce Payments merchant account setup for B2B checkout, section: TODO}
-  - {sourceId: SRC-102, use: third-party payment service setup and Alternate Provider selection, section: TODO}
+  - {sourceId: SRC-102, use: third party payment service setup and Alternate Provider selection, section: TODO}
 
 components:
   - id: C-01

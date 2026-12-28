@@ -55,15 +55,15 @@ Background jobs, events, logs and integrations record operational activity, exce
 An administrator enables the buyer account, links the buyer group to the store, publishes the catalog and sets prices, promotions, shipping, tax and payment, leaving the store ready for a buyer to order.
 - Demo scenario: A commerce administrator enables a hospital account as a buyer and a contact as a customer user, associates the account buyer group with the store, assigns products to catalog categories, sets price books and a contract price, and configures a promotion, shipping profile, tax and payment method for checkout.
 
-- Step 1: Buyer access · Enable a business or person account as a buyer (US-004) · US-004-AC-01 · Actor Admin · Handoff buyer account
-- Step 2: Buyer access · Enable a business or person account as a buyer (US-004) · US-004-AC-03 · Actor Admin · Handoff buyer user
+- Step 1: Buyer access · Enable a business or person account as a buyer account (US-004) · US-004-AC-01 · Actor Admin · Handoff buyer account
+- Step 2: Buyer access · Enable a business or person account as a buyer account (US-004) · US-004-AC-03 · Actor Admin · Handoff buyer user
 - Step 3: Buyer access · Associate a buyer group with a store and assign accounts (US-005) · US-005-AC-01 · Actor Admin · Handoff buyer group membership
 - Step 4: Buyer access · Associate a buyer group with a store and assign accounts (US-005) · US-005-AC-02 · Actor Admin · Handoff store to buyer group link
 - Step 5: Store & catalog · Organize products in catalogs and assign them to the store (US-013) · US-013-AC-01 · Actor Admin · Handoff catalog on store
 - Step 6: Store & catalog · Organize products in catalogs and assign them to the store (US-013) · US-013-AC-02 · Actor Admin · Handoff categorized products
-- Step 7: Pricing · Assign price books and resolve buyer prices (US-018) · US-018-AC-01 · Actor Admin · Handoff price books
+- Step 7: Pricing · Assign price books and determine buyer prices (US-018) · US-018-AC-01 · Actor Admin · Handoff price books
 - Step 8: Pricing · Apply tiered price adjustments (US-019) · US-019-AC-01 · Actor Admin · Handoff tier adjustment
-- Step 9: Pricing · Apply contract-based buyer pricing (US-020) · US-020-AC-01 · Actor Admin · Handoff contract price
+- Step 9: Pricing · Apply contract based buyer pricing (US-020) · US-020-AC-01 · Actor Admin · Handoff contract price
 - Step 10: Promotions & coupons · Create promotions and apply eligible cart discounts (US-021) · US-021-AC-01 · Actor Admin · Handoff promotion
 - Step 11: Cart & checkout · Configure shipping profiles, rates and split shipment (US-029) · US-029-AC-01 · Actor Admin · Handoff shipping profile
 - Step 12: Tax · Calculate estimated tax in cart and checkout (US-036) · US-036-AC-01 · Actor Admin · Handoff tax calculation
@@ -76,7 +76,7 @@ A signed in buyer finds a product, builds a cart with a coupon, submits checkout
 - Step 1: Buyer access · Sign in and recover store access (US-011) · US-011-AC-01 · Actor Buyer · Handoff buyer session
 - Step 2: Store & catalog · Browse and search the product assortment (US-014) · US-014-AC-01 · Actor Buyer · Handoff category product list
 - Step 3: Store & catalog · View product details and select a variation (US-015) · US-015-AC-01 · Actor Buyer · Handoff product detail
-- Step 4: Pricing · Assign price books and resolve buyer prices (US-018) · US-018-AC-02 · Actor Admin · Handoff resolved buyer price
+- Step 4: Pricing · Assign price books and determine buyer prices (US-018) · US-018-AC-02 · Actor Admin · Handoff resolved buyer price
 - Step 5: Cart & checkout · Choose a permitted product quantity (US-001) · US-001-AC-01 · Actor Buyer · Handoff valid quantity
 - Step 6: Cart & checkout · Review, update and remove cart lines (US-002) · US-002-AC-01 · Actor Buyer · Handoff cart
 - Step 7: Promotions & coupons · Apply a coupon code in the cart (US-022) · US-022-AC-01 · Actor Buyer · Handoff coupon adjustment
@@ -84,7 +84,7 @@ A signed in buyer finds a product, builds a cart with a coupon, submits checkout
 - Step 9: Cart & checkout · Choose shipping address and delivery method at checkout (US-053) · US-053-AC-01 · Actor Buyer · Handoff delivery address and method
 - Step 10: Tax · Calculate estimated tax in cart and checkout (US-036) · US-036-AC-02 · Actor Admin · Handoff cart tax
 - Step 11: Payments & refunds · Configure payment gateways and methods at checkout (US-042) · US-042-AC-02 · Actor Admin · Handoff payment method choice
-- Step 12: Cart & checkout · Submit a purchase-order checkout (US-003) · US-003-AC-01 · Actor Buyer · Handoff order number
+- Step 12: Cart & checkout · Submit a purchase order checkout (US-003) · US-003-AC-01 · Actor Buyer · Handoff order number
 - Step 13: Order capture · Maintain order summaries after checkout (US-030) · US-030-AC-01 · Actor Admin · Handoff order summary id
 - Step 14: Tax · Record tax on orders, fulfillment and returns (US-037) · US-037-AC-01 · Actor Finance · Handoff order line tax
 - Step 15: Fulfillment & shipping · Route ordered products to inventory and create fulfillment work (US-034) · US-034-AC-01 · Actor Inventory · Handoff fulfillment order id
@@ -103,7 +103,7 @@ A buyer requests a quote from the cart, reviews it once approved, accepts it int
 - Step 2: Quotes · Seller reviews and approves a buyer quote (US-055) · US-055-AC-01 · Actor Admin · Handoff approved quote
 - Step 3: Quotes · Review quote details, line items and notes (US-024) · US-024-AC-02 · Actor Buyer · Handoff quote detail
 - Step 4: Quotes · Accept, renegotiate or decline an approved quote (US-025) · US-025-AC-01 · Actor Buyer · Handoff cart at approved prices
-- Step 5: Cart & checkout · Submit a purchase-order checkout (US-003) · US-003-AC-01 · Actor Buyer · Handoff order number
+- Step 5: Cart & checkout · Submit a purchase order checkout (US-003) · US-003-AC-01 · Actor Buyer · Handoff order number
 - Step 6: Order capture · Maintain order summaries after checkout (US-030) · US-030-AC-01 · Actor Admin · Handoff order summary id
 
 ### JRN-04 — Cancel, return and refund
@@ -125,14 +125,14 @@ Service cancels an unshipped item, then returns a delivered item; finance issues
 Service logs a case for a buyer issue, checks warranty coverage, applies a goodwill discount, places an assisted order with a payment link and closes the case.
 - Demo scenario: A buyer opens a post-order case for a damaged product; service links it to the buyer account and contact, checks asset warranty and support coverage, applies a post-order discount through change orders, places an order on behalf of the buyer with a payment link, and closes the solved case with a contact notification.
 
-- Step 1: Service & warranty · Create a case for a post-order buyer issue (US-045) · US-045-AC-01 · Actor Service · Handoff case id
+- Step 1: Service & warranty · Create a case for a buyer issue after an order (US-045) · US-045-AC-01 · Actor Service · Handoff case id
 - Step 2: Service & warranty · Determine support coverage from assets, warranties and entitlements (US-046) · US-046-AC-01 · Actor Service · Handoff asset warranty
 - Step 3: Service & warranty · Determine support coverage from assets, warranties and entitlements (US-046) · US-046-AC-02 · Actor Service · Handoff coverage
-- Step 4: Service & warranty · Apply a post-order discount to an order item (US-051) · US-051-AC-01 · Actor Service · Handoff item discount
-- Step 5: Service & warranty · Apply a post-order discount to an order item (US-051) · US-051-AC-02 · Actor Service · Handoff change order
+- Step 4: Service & warranty · Apply a discount to an order item after the order is placed (US-051) · US-051-AC-01 · Actor Service · Handoff item discount
+- Step 5: Service & warranty · Apply a discount to an order item after the order is placed (US-051) · US-051-AC-02 · Actor Service · Handoff change order
 - Step 6: Service & warranty · Place an assisted order and generate a payment link (US-052) · US-052-AC-01 · Actor Service · Handoff assisted order
 - Step 7: Service & warranty · Place an assisted order and generate a payment link (US-052) · US-052-AC-02 · Actor Service · Handoff payment link
-- Step 8: Service & warranty · Create a case for a post-order buyer issue (US-045) · US-045-AC-03 · Actor Service · Handoff closed case
+- Step 8: Service & warranty · Create a case for a buyer issue after an order (US-045) · US-045-AC-03 · Actor Service · Handoff closed case
 
 ### JRN-06 — Guest to registered buyer
 A visitor browses and places an order as a guest, then registers, signs in with the guest cart kept, maintains profile and saved addresses, and recovers access.
@@ -161,7 +161,7 @@ A buyer saves favorites, adds products in bulk, saves and shares carts and templ
 - Step 6: Cart & checkout · Create and share saved carts (US-026) · US-026-AC-02 · Actor Buyer · Handoff shared cart
 - Step 7: Cart & checkout · Save and reuse order templates (US-028) · US-028-AC-01 · Actor Buyer · Handoff order template
 - Step 8: Cart & checkout · Save and reuse order templates (US-028) · US-028-AC-02 · Actor Buyer · Handoff template items in cart
-- Step 9: Cart & checkout · Submit a purchase-order checkout (US-003) · US-003-AC-01 · Actor Buyer · Handoff order number
+- Step 9: Cart & checkout · Submit a purchase order checkout (US-003) · US-003-AC-01 · Actor Buyer · Handoff order number
 
 ### JRN-08 — Buy for a managed account
 A buyer manager switches to an external managed account, orders for it and sees the order in that account's history.
@@ -181,11 +181,11 @@ A buyer reviews subscription products and terms, sees the amendment history and 
 An administrator handles a pending or failed payment, records and retriggers a failed order operation, releases reservations and audits the changes.
 - Demo scenario: A buyer checkout payment is polled while pending and a gateway error is recorded; operations records and retriggers a failed order placement process exception, releases reserved items, and audits the change event, order status change and change order in logs.
 
-- Step 1: Payments & refunds · Handle pending and failed asynchronous payments (US-044) · US-044-AC-01 · Actor Admin · Handoff payment status
-- Step 2: Payments & refunds · Handle pending and failed asynchronous payments (US-044) · US-044-AC-02 · Actor Admin · Handoff payment failure record
-- Step 3: Operations & audit · Track asynchronous order operations and process exceptions (US-047) · US-047-AC-01 · Actor Admin · Handoff process exception
-- Step 4: Operations & audit · Track asynchronous order operations and process exceptions (US-047) · US-047-AC-03 · Actor Admin · Handoff released reservations
-- Step 5: Operations & audit · Track asynchronous order operations and process exceptions (US-047) · US-047-AC-02 · Actor Admin · Handoff retriggered placement
+- Step 1: Payments & refunds · Handle pending and failed payments (US-044) · US-044-AC-01 · Actor Admin · Handoff payment status
+- Step 2: Payments & refunds · Handle pending and failed payments (US-044) · US-044-AC-02 · Actor Admin · Handoff payment failure record
+- Step 3: Operations & audit · Track order operations that run in the background and record process exceptions (US-047) · US-047-AC-01 · Actor Admin · Handoff process exception
+- Step 4: Operations & audit · Track order operations that run in the background and record process exceptions (US-047) · US-047-AC-03 · Actor Admin · Handoff released reservations
+- Step 5: Operations & audit · Track order operations that run in the background and record process exceptions (US-047) · US-047-AC-02 · Actor Admin · Handoff retriggered placement
 - Step 6: Operations & audit · Audit order and setup changes with events and logs (US-048) · US-048-AC-01 · Actor Admin · Handoff change event
 - Step 7: Operations & audit · Audit order and setup changes with events and logs (US-048) · US-048-AC-02 · Actor Admin · Handoff status change event
 - Step 8: Operations & audit · Audit order and setup changes with events and logs (US-048) · US-048-AC-04 · Actor Admin · Handoff change order
@@ -626,10 +626,10 @@ Track catalog readiness, buyer data protection and measurement trust for commerc
 As a hospital buyer, I want to select a permitted product quantity, so that I can prepare a valid order.
 
 ## Scope
-Native quantity-rule configuration on a simple product or variation. Shows minimum, maximum and increment and prevents adding an invalid quantity.
+Standard quantity rule setup on a simple product or variation. Shows minimum, maximum and increment and prevents adding an invalid quantity.
 
 ## Out of scope
-Unit conversion, clinical limits, cross-order quota, custom/headless cart enforcement and pricing beyond the standard component.
+Unit conversion, clinical limits, cross order quota, custom or headless cart enforcement and pricing beyond the standard cart component.
 
 ## Acceptance criteria
 
@@ -639,7 +639,7 @@ Unit conversion, clinical limits, cross-order quota, custom/headless cart enforc
 Scenario: Quantity rule is shown and applied
   Given an authorized buyer opens a product with a configured purchase quantity rule
   And the rule display is enabled with minimum 5, maximum 50 and increment 5
-  When selects a valid quantity
+  When selects a quantity allowed by the rule
   Then minimum 5, maximum 50 and increment 5 are shown and the selected quantity is accepted
   # Evidence: Product page quantity display and accepted cart quantity; rule display on the product page from screen map, SRC-001 documents rule values only  Verification: NOT RUN
 ```
@@ -674,7 +674,7 @@ Scenario: Reject or correct an invalid quantity
 As a hospital buyer, I want to review, update and remove cart lines, so that my cart contains the intended products and quantities.
 
 ## Scope
-Standard cart component for an authorized buyer. Reviews cart lines and subtotal, applies a valid quantity change, removes a line and shows the empty-cart state when the last line is removed.
+Standard cart component for an authorized buyer. Reviews cart lines and subtotal, applies a valid quantity change, removes a line and shows the empty cart state when the last line is removed.
 
 ## Out of scope
 Guest quick order, wishlist transfer, promotions and coupons, saved carts and pricing beyond the standard cart component.
@@ -718,14 +718,14 @@ Scenario: Remove the last cart line
   Given a cart with one cart line
   When the buyer removes the last line
   Then the line is removed
-  And the empty-cart state appears
+  And the empty cart state appears
   # Evidence: Empty-cart state and cart line count of zero  Verification: NOT RUN
 ```
 
 
 ---
 
-# US-003 — Submit a purchase-order checkout
+# US-003 — Submit a purchase order checkout
 
 - Stage: Cart & checkout
 - Capabilities: CAP-006 — Submit a purchase-order checkout
@@ -738,35 +738,35 @@ Scenario: Remove the last cart line
 - Status: DRAFT
 
 ## User story
-As an authorized hospital buyer, I want to submit an order with a purchase-order reference, so that I can receive a confirmation reference for replenishment.
+As an authorized hospital buyer, I want to submit an order with a purchase order reference, so that I can receive a confirmation reference for replenishment.
 
 ## Scope
-Standard purchase-order component for one authorized buyer and account. Captures a purchase-order reference, shows recalculated charges, submits the order and displays a confirmation reference.
+Standard purchase order component for one authorized buyer and account. Captures a purchase order reference, shows recalculated charges, submits the order and displays a confirmation reference.
 
 ## Out of scope
 Invoicing, credit approval, payment collection and gateway configuration; guest checkout; order changes after submission.
 
 ## Acceptance criteria
 
-### US-003-AC-01 — Positive — Submit a purchase-order checkout
+### US-003-AC-01 — Positive — Submit a purchase order checkout
 ```gherkin
 @US-003-AC-01 @positive @opt-cap006-01 @opt-cap006-02 @opt-cap006-03 @opt-cap006-04
-Scenario: Submit a purchase-order checkout
-  Given an authorized buyer on an active account has a valid cart
+Scenario: Submit a purchase order checkout
+  Given an authorized buyer on an active account has a cart that passes validation
   And delivery and tax are configured
-  And a published purchase-order component is available
-  And the buyer has entered a valid purchase-order reference and reviewed the recalculated charges
+  And a published purchase order component is available
+  And the buyer has entered a valid purchase order reference and reviewed the recalculated charges
   When the buyer submits the order
   Then an order confirmation reference is shown
   # Evidence: Confirmation reference and the created order record; purchase-order field not in excerpts; SRC-003 documents order creation on place order  Verification: NOT RUN
 ```
 
-### US-003-AC-02 — Negative — Block a missing purchase-order reference
+### US-003-AC-02 — Negative — Block a missing purchase order reference
 ```gherkin
 @US-003-AC-02 @negative @opt-cap006-01
-Scenario: Block a missing purchase-order reference
-  Given an authorized buyer has a valid cart
-  And the purchase-order reference is empty
+Scenario: Block a missing purchase order reference
+  Given an authorized buyer has a cart that passes validation
+  And the purchase order reference is empty
   When the buyer attempts to submit the order
   Then submission is blocked with an actionable error and no confirmation reference is issued
   # Evidence: Validation error and absence of confirmation reference; validation message not in excerpts  Verification: NOT RUN
@@ -776,7 +776,7 @@ Scenario: Block a missing purchase-order reference
 ```gherkin
 @US-003-AC-03 @failure @opt-cap006-01
 Scenario: Reconcile an uncertain submission before retry
-  Given the buyer has submitted a purchase-order checkout and the outcome is pending or failed
+  Given the buyer has submitted a purchase order checkout and the outcome is pending or failed
   When the buyer attempts to retry the submission
   Then the existing pending or failed submission status is shown
   And no second order reference is created
@@ -786,7 +786,7 @@ Scenario: Reconcile an uncertain submission before retry
 
 ---
 
-# US-004 — Enable a business or person account as a buyer
+# US-004 — Enable a business or person account as a buyer account
 
 - Stage: Buyer access
 - Capabilities: CAP-007 — Enable buyer accounts
@@ -805,7 +805,7 @@ As a commerce administrator, I want to enable a business or person account as a 
 Enable an existing business account or person account as a buyer account and create buyer users from its contacts.
 
 ## Out of scope
-Disabling a buyer account and its removal of buyer group associations; target org role and permission verification; self-registration, login and identity provider setup.
+Disabling a buyer account and its removal of buyer group associations; target org role and permission verification; self registration, login and identity provider setup.
 
 ## Acceptance criteria
 
@@ -813,7 +813,7 @@ Disabling a buyer account and its removal of buyer group associations; target or
 ```gherkin
 @US-004-AC-01 @positive @opt-cap007-01 @opt-cap007-02 @opt-cap007-03
 Scenario: Enable a business account as a buyer
-  Given a B2B LWR store exists
+  Given a B2B Lightning Web Runtime (LWR) store exists
   And a business account exists
   And a contact exists on the account
   And the account currency is set
@@ -826,7 +826,7 @@ Scenario: Enable a business account as a buyer
 ```gherkin
 @US-004-AC-02 @positive @opt-cap007-01 @opt-cap007-02
 Scenario: Enable a person account as a buyer
-  Given a B2B LWR store exists
+  Given a B2B Lightning Web Runtime (LWR) store exists
   And a person account exists
   When the administrator enables the person account as a buyer account
   Then the person account is enabled as a buyer account
@@ -872,21 +872,21 @@ Scenario: Deny store access without the Buyer permission set
 - Status: DRAFT
 
 ## User story
-As a commerce administrator, I want to associate an account-based buyer group with a store and assign buyer accounts to it, so that buyers in those accounts receive the store access, price books and entitlement policies tied to the group.
+As a commerce administrator, I want to associate an account based buyer group with a store and assign buyer accounts to it, so that buyers in those accounts receive the store access, price books and entitlement policies tied to the group.
 
 ## Scope
-Create an account-based buyer group, assign buyer accounts, and associate the buyer group with a store.
+Create an account based buyer group, assign buyer accounts, and associate the buyer group with a store.
 
 ## Out of scope
 Product and price outcomes for buyers, which depend on store, market and entitlement configuration; disabling buyer accounts; price book and entitlement policy setup.
 
 ## Acceptance criteria
 
-### US-005-AC-01 — Positive — Assign buyer accounts to an account-based buyer group
+### US-005-AC-01 — Positive — Assign buyer accounts to an account based buyer group
 ```gherkin
 @US-005-AC-01 @positive @opt-cap008-01 @opt-cap008-04
-Scenario: Assign buyer accounts to an account-based buyer group
-  Given an account-based buyer group exists
+Scenario: Assign buyer accounts to an account based buyer group
+  Given an account based buyer group exists
   And buyer accounts exist
   And an administrator has permission to manage buyer group members
   When the administrator assigns buyer accounts to the buyer group
@@ -898,7 +898,7 @@ Scenario: Assign buyer accounts to an account-based buyer group
 ```gherkin
 @US-005-AC-02 @positive @opt-cap008-01 @opt-cap008-03 @opt-cap008-05 @opt-cap008-06
 Scenario: Associate a buyer group with a store
-  Given an account-based buyer group exists
+  Given an account based buyer group exists
   And a B2B store exists
   And entitlement policies and price books exist for the buyer population
   When the administrator associates the buyer group with the store
@@ -1027,10 +1027,10 @@ Scenario: Edit a saved address
   # Evidence: Updated Address List row and Contact Point Address record  Verification: NOT RUN
 ```
 
-### US-007-AC-03 — Failure — Reject a non-ISO country or state value
+### US-007-AC-03 — Failure — Reject a country or state value that is not in ISO format
 ```gherkin
 @US-007-AC-03 @failure @opt-cap011-01 @opt-cap011-06
-Scenario: Reject a non-ISO country or state value
+Scenario: Reject a country or state value that is not in ISO format
   Given an authenticated buyer is on the Address Form page
   When the buyer submits a country or state value that is not an ISO code
   Then the address is not saved with that value
@@ -1117,10 +1117,10 @@ Scenario: Cancel removal of a saved address
 As a hospital buyer, I want to create a buyer account from the Register page, so that I can sign in and access my buyer account.
 
 ## Scope
-Self-registration from the Register page with the configured profile, permission set group, account record type and default buyer groups.
+Self registration from the Register page with the configured profile, permission set group, account record type and default buyer groups.
 
 ## Out of scope
-Identity verification, password policy, SSO and identity-provider setup; default group assignment beyond 20; manual buyer group assignment.
+Identity verification, password policy, SSO and identity provider setup; default group assignment beyond 20; manual buyer group assignment.
 
 ## Acceptance criteria
 
@@ -1130,10 +1130,10 @@ Identity verification, password policy, SSO and identity-provider setup; default
 Scenario: Register a buyer from the Register page
   Given the store is published
   And site membership is configured for the customer profile
-  And self-registration is enabled with an account record type and optional permission set group
+  And self registration is enabled with an account record type and optional permission set group
   When the visitor submits the registration form with valid details
   Then a buyer account is created for the visitor
-  And the Register page shows a success or verification-pending state
+  And the Register page shows a success or verification pending state
   # Evidence: Buyer account record and Register page confirmation state; display state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
@@ -1141,8 +1141,8 @@ Scenario: Register a buyer from the Register page
 ```gherkin
 @US-009-AC-02 @boundary @opt-cap009-01 @opt-cap009-04 @opt-cap009-06
 Scenario: Assign the maximum default buyer groups
-  Given self-registration is configured with 20 default account-based buyer groups
-  When the visitor completes self-registration
+  Given self registration is configured with 20 default account based buyer groups
+  When the visitor completes self registration
   Then the new buyer account is assigned to the 20 default buyer groups
   # Evidence: Buyer group membership records show 20 default groups  Verification: NOT RUN
 ```
@@ -1151,7 +1151,7 @@ Scenario: Assign the maximum default buyer groups
 ```gherkin
 @US-009-AC-03 @failure @opt-cap009-01 @opt-cap009-08
 Scenario: Reject an invalid registration form
-  Given the Register page is available with self-registration enabled
+  Given the Register page is available with self registration enabled
   When the visitor submits the registration form with invalid or missing details
   Then the Register page shows an error state
   And no buyer account is created
@@ -1190,16 +1190,16 @@ Guest order lookup (owner decision DEC-007); authenticated buyer pricing, saved 
 Scenario: Browse the store as a guest
   Given guest access is enabled
   And entitlements and price books are assigned to the market
-  And product field-level security allows guest search fields
+  And product field level security allows guest search fields
   When the guest shopper browses the store
   Then the guest sees products allowed by the guest buyer profile entitlements
   # Evidence: Guest storefront product view  Verification: NOT RUN
 ```
 
-### US-010-AC-02 — Positive — Keep a guest cart after sign-in
+### US-010-AC-02 — Positive — Keep a guest cart after sign in
 ```gherkin
 @US-010-AC-02 @positive @opt-cap010-01 @opt-cap010-04
-Scenario: Keep a guest cart after sign-in
+Scenario: Keep a guest cart after sign in
   Given Preserve Guest Cart is enabled
   And the guest has items in the cart
   When the guest signs in to the store
@@ -1249,7 +1249,7 @@ Scenario: Place an order as a guest
 As a hospital buyer, I want to sign in and request a password reset from storefront pages, so that I can access and maintain my buyer account.
 
 ## Scope
-Standard Experience Builder login and forgot-password pages.
+Standard Experience Builder login and forgot password pages.
 
 ## Out of scope
 Change password: US-006 (CAP-011); password policy, SSO, MFA, identity-provider setup and redirect rules; login provider configuration; storefront page layout beyond the standard pages.
@@ -1262,15 +1262,15 @@ Change password: US-006 (CAP-011); password policy, SSO, MFA, identity-provider 
 Scenario: Sign in from the Login page
   Given the Experience Cloud site login pages are configured and published
   And a registered buyer user exists
-  When the buyer submits valid sign-in credentials
+  When the buyer submits valid sign in credentials
   Then the buyer is signed in to the store
   # Evidence: Signed-in session  Verification: NOT RUN
 ```
 
-### US-011-AC-02 — Positive — Submit a forgot-password request
+### US-011-AC-02 — Positive — Submit a forgot password request
 ```gherkin
 @US-011-AC-02 @positive @opt-cap012-01 @opt-cap012-02
-Scenario: Submit a forgot-password request
+Scenario: Submit a forgot password request
   Given the Forgot Password page is available
   When the buyer submits the Forgot Password form
   Then the page shows the submitted state
@@ -1282,7 +1282,7 @@ Scenario: Submit a forgot-password request
 @US-011-AC-03 @failure @opt-cap012-01 @opt-cap012-06
 Scenario: Reject invalid login credentials
   Given the Login page is available
-  When the buyer submits invalid sign-in credentials
+  When the buyer submits invalid sign in credentials
   Then the Login page shows a validation error
   # Evidence: Validation error on the Login page and no signed-in session; display state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
@@ -1369,7 +1369,7 @@ Scenario: Stop at the external managed account limit
 As a commerce administrator, I want to organize products into catalogs and category hierarchies and assign them to the store, so that buyers can browse the assortment assigned to the store.
 
 ## Scope
-Create product catalogs and categories, assign products to categories, and assign the catalog to the B2B LWR store.
+Create product catalogs and categories, assign products to categories, and assign the catalog to the B2B Lightning Web Runtime (LWR) store.
 
 ## Out of scope
 Category depth limits, product count limits and entitlement filtering outcomes; storefront page design; custom objects.
@@ -1380,7 +1380,7 @@ Category depth limits, product count limits and entitlement filtering outcomes; 
 ```gherkin
 @US-013-AC-01 @positive @opt-cap014-01 @opt-cap014-02 @opt-cap014-03 @opt-cap014-04
 Scenario: Assign a product catalog to the store
-  Given a B2B LWR store exists
+  Given a B2B Lightning Web Runtime (LWR) store exists
   And product records exist
   And a catalog with category hierarchy exists
   When the administrator assigns the catalog to the store
@@ -1469,14 +1469,14 @@ Scenario: Display four product fields on search results
   # Evidence: Product cards show 4 configured product fields; the 4 field limit comes from the capability text, not the excerpts  Verification: NOT RUN
 ```
 
-### US-014-AC-04 — Negative — Show no-results state for a search
+### US-014-AC-04 — Negative — Show no results state for a search
 ```gherkin
 @US-014-AC-04 @negative @opt-cap015-13 @opt-cap015-14
-Scenario: Show no-results state for a search
+Scenario: Show no results state for a search
   Given the Search Results page is available
   And no products match the search term
   When the buyer searches for that term
-  Then the Search Results page shows the no-results state
+  Then the Search Results page shows the no results state
   # Evidence: No-results state on the Search Results page  Verification: NOT RUN
 ```
 
@@ -1663,10 +1663,10 @@ Scenario: Show empty My Lists state
   # Evidence: Empty state on the My Lists page; empty state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
-### US-017-AC-04 — Negative — Bulk move all wishlist items is not supported in the LWR UI
+### US-017-AC-04 — Negative — Bulk move all wishlist items is not supported in the Lightning Web Runtime (LWR) UI
 ```gherkin
 @US-017-AC-04 @negative @opt-cap018-01
-Scenario: Bulk move all wishlist items is not supported in the LWR UI
+Scenario: Bulk move all wishlist items is not supported in the Lightning Web Runtime (LWR) UI
   Given the buyer has wishlist items in the LWR storefront
   When the buyer opens a wishlist page
   Then no action is offered to move all wishlist items to a cart
@@ -1676,7 +1676,7 @@ Scenario: Bulk move all wishlist items is not supported in the LWR UI
 
 ---
 
-# US-018 — Assign price books and resolve buyer prices
+# US-018 — Assign price books and determine buyer prices
 
 - Stage: Pricing
 - Capabilities: CAP-019 — Apply price books and buyer-group pricing
@@ -1689,13 +1689,13 @@ Scenario: Bulk move all wishlist items is not supported in the LWR UI
 - Status: DRAFT
 
 ## User story
-As a commerce administrator, I want to assign price books to stores and buyer groups and resolve the effective price for each buyer, so that buyers see the price book that applies to their account context.
+As a commerce administrator, I want to assign price books to stores and buyer groups and determine the effective price for each buyer, so that buyers see the price book that applies to their account context.
 
 ## Scope
-Assign price books to stores and buyer groups and resolve effective product prices from price book entries.
+Assign price books to stores and buyer groups and determine effective product prices from price book entries.
 
 ## Out of scope
-Market-specific currency conversion; entitlement policy setup; live price verification outside the target org.
+Market specific currency conversion; entitlement policy setup; live price verification outside the target org.
 
 ## Acceptance criteria
 
@@ -1792,7 +1792,7 @@ Scenario: Apply an override tier price
 
 ---
 
-# US-020 — Apply contract-based buyer pricing
+# US-020 — Apply contract based buyer pricing
 
 - Stage: Pricing
 - Capabilities: CAP-021 — Apply contract and advanced pricing
@@ -1805,10 +1805,10 @@ Scenario: Apply an override tier price
 - Status: DRAFT
 
 ## User story
-As a commerce administrator, I want to apply contract-based and advanced pricing for contracted products and buyers, so that contracted buyers receive their negotiated prices.
+As a commerce administrator, I want to apply contract based and advanced pricing for contracted products and buyers, so that contracted buyers receive their negotiated prices.
 
 ## Scope
-Configure contract-based pricing for contracted products and buyers using Commerce pricing entitlements and procedures.
+Configure contract based pricing for contracted products and buyers using Commerce pricing entitlements and procedures.
 
 ## Out of scope
 Contract authoring and legal terms; pricing entitlement licensing; live effective price verification.
@@ -2044,7 +2044,7 @@ As a hospital buyer, I want to review quote details, line items, notes and statu
 Review quotes from the Quote List, Quote Details and Quote Summary Details pages.
 
 ## Out of scope
-Seller-side quote management in Sales Cloud or Revenue Cloud; quote access and status visibility configuration; subscription quote behavior.
+Seller side quote management in Sales Cloud or Revenue Cloud; quote access and status visibility configuration; subscription quote behavior.
 
 ## Acceptance criteria
 
@@ -2112,7 +2112,7 @@ As a hospital buyer, I want to accept an approved quote, request renegotiation o
 Accept an approved quote and copy quoted items to the cart at approved prices, or request renegotiation or decline the quote.
 
 ## Out of scope
-Quotes that are not approved; subscription and advanced pricing behavior; seller-side acceptance terms.
+Quotes that are not approved; subscription and advanced pricing behavior; seller side acceptance terms.
 
 ## Acceptance criteria
 
@@ -2244,7 +2244,7 @@ Scenario: Block saved carts for a guest shopper
 - Status: DRAFT
 
 ## User story
-As a hospital buyer, I want to enter SKUs or product lines on the Quick Order page and add multiple products to the cart, so that I can build a large order faster.
+As a hospital buyer, I want to enter stock keeping unit (SKU) values or product lines on the Quick Order page and add multiple products to the cart, so that I can build a large order faster.
 
 ## Scope
 Enter SKUs or product lines on the Quick Order page and add multiple products to the cart.
@@ -2260,15 +2260,15 @@ Component availability and exact org setup; SKU entry behavior outside the confi
 Scenario: Add multiple products from Quick Order
   Given the Quick Order page and Quick Order component are configured
   And the buyer is authenticated
-  When the buyer enters SKUs on the Quick Order page and adds the lines to the cart
+  When the buyer enters stock keeping unit (SKU) values on the Quick Order page and adds the lines to the cart
   Then the matching products are added to the cart
   # Evidence: Cart lines for the entered SKUs  Verification: NOT RUN
 ```
 
-### US-027-AC-02 — Failure — Show Quick Order error state for an invalid SKU
+### US-027-AC-02 — Failure — Show Quick Order error state for an invalid stock keeping unit (SKU)
 ```gherkin
 @US-027-AC-02 @failure @opt-cap048-01 @opt-cap048-04
-Scenario: Show Quick Order error state for an invalid SKU
+Scenario: Show Quick Order error state for an invalid stock keeping unit (SKU)
   Given the Quick Order page is available
   When the buyer submits a SKU line that cannot be resolved
   Then the Quick Order page shows an error state and the unresolved line is not added to the cart
@@ -2297,7 +2297,7 @@ As a hospital buyer, I want to save products or a cart as an order template and 
 Save products or carts as order templates and add templates back to a cart from the Order Templates list and detail pages.
 
 ## Out of scope
-Template data model and object implementation; store releases before Winter 27; target-org verification of template behavior.
+Template data model and object implementation; store releases before Winter 27; target org verification of template behavior.
 
 ## Acceptance criteria
 
@@ -2401,12 +2401,12 @@ Scenario: Exclude unsupported products from split shipment
   # Evidence: Split Shipment page leaves the unsupported product unassigned; SRC-082 states no support, storefront response inferred  Verification: NOT RUN
 ```
 
-### US-029-AC-04 — Negative — Address validation fails without ship-to countries
+### US-029-AC-04 — Negative — Address validation fails without ship to countries
 ```gherkin
 @US-029-AC-04 @negative @opt-cap033-02
-Scenario: Address validation fails without ship-to countries
+Scenario: Address validation fails without ship to countries
   Given native shipping is set up
-  And no ship-to countries are selected
+  And no ship to countries are selected
   When a buyer enters a delivery address at checkout
   Then address validation fails
   # Evidence: Checkout address validation failure  Verification: NOT RUN
@@ -2434,7 +2434,7 @@ As a commerce administrator, I want to maintain order, order summary and order p
 Create and maintain order, order summary and order product summary records after checkout and reflect later order changes.
 
 ## Out of scope
-Order Management installation, licensing and flow activation; synchronous summary availability; external system reconciliation.
+Order Management installation, licensing and flow activation; order summaries appearing immediately after the order is placed; external system reconciliation.
 
 ## Acceptance criteria
 
@@ -2482,7 +2482,7 @@ As a hospital buyer, I want to view previous orders, order details and product s
 View previous orders, order details and product summaries from My Account order pages and start a new order from a previous order.
 
 ## Out of scope
-Order visibility outside the buyer sharing and account-switching context; order data field configuration; order management internals.
+Order visibility outside the buyer sharing and account switching context; order data field configuration; internal order management processing.
 
 ## Acceptance criteria
 
@@ -2628,7 +2628,7 @@ As an inventory operations specialist, I want to route ordered products to inven
 Route ordered products to inventory locations and create fulfillment work for lines assigned to a location.
 
 ## Out of scope
-Order Management and Omnichannel Inventory installation and licensing; routing algorithm tuning; target-org configuration verification.
+Order Management and Omnichannel Inventory installation and licensing; routing algorithm tuning; target org configuration verification.
 
 ## Acceptance criteria
 
@@ -2860,7 +2860,7 @@ Scenario: Allocated or fulfilled item is not listed for cancel
 As a customer service agent, I want to create return orders for delivered products, with optional fees, so that returned products and adjustments are tracked against the order.
 
 ## Scope
-Create return orders after fulfillment through the Return Item or RMA flows, with optional return fees, and record received and rejected quantities when closing a managed RMA return.
+Create return orders after fulfillment through the Return Item or return merchandise authorization (RMA) flows, with optional return fees, and record received and rejected quantities when closing a managed RMA return.
 
 ## Out of scope
 Return authorization policy; refund handoff and finance reconciliation; credit memo creation.
@@ -2890,20 +2890,20 @@ Scenario: Add a return fee to a return order
   # Evidence: Return order line item of type Fee for the specified fee product  Verification: NOT RUN
 ```
 
-### US-039-AC-03 — Negative — No refund before an RMA return is closed
+### US-039-AC-03 — Negative — No refund before a return merchandise authorization (RMA) return is closed
 ```gherkin
 @US-039-AC-03 @negative @opt-cap037-04
-Scenario: No refund before an RMA return is closed
+Scenario: No refund before a return merchandise authorization (RMA) return is closed
   Given an RMA return order exists and is not Closed
   When the return order is saved with items not yet returned
   Then no refund is processed
   # Evidence: No refund processed for the open RMA return  Verification: NOT RUN
 ```
 
-### US-039-AC-04 — Positive — Record received and rejected items and close a managed RMA return
+### US-039-AC-04 — Positive — Record received and rejected items and close a managed return merchandise authorization (RMA) return
 ```gherkin
 @US-039-AC-04 @positive @opt-cap037-05 @opt-cap037-07
-Scenario: Record received and rejected items and close a managed RMA return
+Scenario: Record received and rejected items and close a managed return merchandise authorization (RMA) return
   Given an activated managed RMA return order exists
   And returned items are received
   When the agent closes the return order with expected, received and rejected quantities
@@ -2933,7 +2933,7 @@ As a commerce administrator, I want to configure payment gateways and payment me
 Configure payment gateways and payment methods and expose enabled methods to buyers at checkout.
 
 ## Out of scope
-Payment provider credentials and PCI compliance; provider-specific 3D Secure behavior; payment method availability without gateway configuration.
+Payment provider credentials and PCI compliance; provider specific 3D Secure behavior; payment method availability without gateway configuration.
 
 ## Acceptance criteria
 
@@ -2943,7 +2943,7 @@ Payment provider credentials and PCI compliance; provider-specific 3D Secure beh
 Scenario: Configure a payment gateway and method
   Given a payment provider account exists
   And checkout page components are configured
-  And Salesforce Payments or a third-party payment service setup exists
+  And Salesforce Payments or a third party payment service setup exists
   When the administrator selects Alternate Provider and a gateway in Settings, Checkout, Payments
   Then checkout uses that gateway
   # Evidence: Payment gateway configuration and enabled payment method record  Verification: NOT RUN
@@ -3042,7 +3042,7 @@ Scenario: Ensure refunds for a credit memo or excess funds
 
 ---
 
-# US-044 — Handle pending and failed asynchronous payments
+# US-044 — Handle pending and failed payments
 
 - Stage: Payments & refunds
 - Capabilities: CAP-042 — Process asynchronous payments and failures
@@ -3055,20 +3055,20 @@ Scenario: Ensure refunds for a credit memo or excess funds
 - Status: DRAFT
 
 ## User story
-As a commerce administrator, I want to handle pending payment processing states, asynchronous status polling and gateway errors during checkout, so that pending and failed payments are visible and recorded for operations.
+As a commerce administrator, I want to handle pending payment states, check payment status while a payment is pending, and record gateway errors during checkout, so that pending and failed payments are visible and recorded for operations.
 
 ## Scope
-Handle pending payment processing states, asynchronous status polling and gateway errors during checkout.
+Handle pending payment states, check payment status while a payment is pending, and record gateway errors during checkout.
 
 ## Out of scope
-Operational monitoring and reconciliation procedures; orphaned payment cleanup; gateway provider behavior.
+Operational monitoring and reconciliation procedures; cleanup of payments left without an order; gateway provider behavior.
 
 ## Acceptance criteria
 
-### US-044-AC-01 — Positive — Poll a pending payment status
+### US-044-AC-01 — Positive — Check a pending payment status
 ```gherkin
 @US-044-AC-01 @positive @opt-cap042-01 @opt-cap042-02 @opt-cap042-03
-Scenario: Poll a pending payment status
+Scenario: Check a pending payment status
   Given asynchronous checkout and payment processing are configured
   And polling or event handling is configured
   When the payment processing status is pending
@@ -3089,7 +3089,7 @@ Scenario: Record a gateway error during checkout
 
 ---
 
-# US-045 — Create a case for a post-order buyer issue
+# US-045 — Create a case for a buyer issue after an order
 
 - Stage: Service & warranty
 - Capabilities: CAP-043 — Manage post-order cases for buyer issues
@@ -3102,10 +3102,10 @@ Scenario: Record a gateway error during checkout
 - Status: DRAFT
 
 ## User story
-As a customer service agent, I want to record buyer post-order issues in cases linked to the buyer account and contact, so that service can investigate and resolve the buyer issue.
+As a customer service agent, I want to record buyer issues after an order in cases linked to the buyer account and contact, so that service can investigate and resolve the buyer issue.
 
 ## Scope
-Record buyer post-order issues in cases linked to the buyer account and contact, and close solved cases with optional contact notification.
+Record buyer issues after an order in cases linked to the buyer account and contact, and close solved cases with optional contact notification.
 
 ## Out of scope
 Service Cloud licensing and case process configuration; entitlement policy setup; buyer portal case experience.
@@ -3128,7 +3128,7 @@ Scenario: Create a case for a damaged product
 ```gherkin
 @US-045-AC-02 @positive @opt-cap043-01
 Scenario: View case context for the buyer issue
-  Given a case exists for a buyer post-order issue
+  Given a case exists for a buyer issue after an order
   When the service specialist opens the case
   Then the case shows the buyer account and contact
   # Evidence: Case page shows the buyer account and contact  Verification: NOT RUN
@@ -3167,7 +3167,7 @@ As a customer service agent, I want to associate purchased assets with warranty 
 Associate purchased assets with warranty terms and customer service entitlements to determine support coverage.
 
 ## Out of scope
-Manufacturing Cloud Warranty Lifecycle Management licensing and enablement; Service Cloud entitlement configuration; supplier recovery and claims adjudication.
+Manufacturing Cloud Warranty Lifecycle Management licensing and enablement; Service Cloud entitlement configuration; supplier recovery and supplier claim decisions.
 
 ## Acceptance criteria
 
@@ -3176,7 +3176,7 @@ Manufacturing Cloud Warranty Lifecycle Management licensing and enablement; Serv
 @US-046-AC-01 @positive @opt-cap044-01 @opt-cap044-02 @opt-cap044-03
 Scenario: Associate a purchased asset with a warranty term
   Given assets and warranty terms are configured
-  And product-to-warranty links exist
+  And product to warranty links exist
   And a buyer asset exists
   When the service specialist associates the asset with a warranty term
   Then an asset warranty record links the asset to the warranty term
@@ -3206,7 +3206,7 @@ Scenario: Deny warranty term creation without permission
 
 ---
 
-# US-047 — Track asynchronous order operations and process exceptions
+# US-047 — Track order operations that run in the background and record process exceptions
 
 - Stage: Operations & audit
 - Capabilities: CAP-045 — Monitor asynchronous order processing and exceptions
@@ -3219,13 +3219,13 @@ Scenario: Deny warranty term creation without permission
 - Status: DRAFT
 
 ## User story
-As a commerce operations administrator, I want to track asynchronous order and integration operations and record process exceptions for failed or stalled transactions, so that failed or stalled order processing can be investigated.
+As a commerce operations administrator, I want to track order and integration operations that run in the background and record process exceptions for failed or stalled transactions, so that failed or stalled order processing can be investigated.
 
 ## Scope
-Track asynchronous order and integration operations and record process exceptions for failed or stalled transactions.
+Track order and integration operations that run in the background and record process exceptions for failed or stalled transactions.
 
 ## Out of scope
-Alerting setup; integration-specific failure modes; automatic remediation beyond the Retrigger Place Order flow.
+Alerting setup; integration specific failure modes; automatic fixes beyond the Retrigger Place Order flow.
 
 ## Acceptance criteria
 
@@ -3294,7 +3294,7 @@ As an inventory operations specialist, I want to create shipments and shipment i
 Create shipments and shipment items from fulfillment work and present shipment status progress with the Shipment Tracking component.
 
 ## Out of scope
-Carrier integration setup; multi-carrier behavior; live tracking events without target-org verification.
+Carrier integration setup; multiple carrier behavior; live tracking events without target org verification.
 
 ## Acceptance criteria
 
@@ -3364,7 +3364,7 @@ Scenario: Generate an invoice from a fulfillment order
   Given a fulfillment order exists without an invoice
   And the Create an Invoice from Fulfillment Order flow action is configured
   When the flow action runs for the fulfillment order
-  Then an invoice is created and the action returns the invoice ID
+  Then an invoice is created and the action returns the invoice record ID
   # Evidence: Invoice record for the fulfillment order and returned invoice ID  Verification: NOT RUN
 ```
 
@@ -3472,7 +3472,7 @@ Scenario: Record substantive order changes as change orders
 - Status: DRAFT
 
 ## User story
-As a finance operations specialist, I want to have credit memos generated for closed managed RMA returns and view their details and line items, so that the credit and refund for returned items are recorded against the order.
+As a finance operations specialist, I want to have credit memos generated for closed managed return merchandise authorization (RMA) returns and view their details and line items, so that the credit and refund for returned items are recorded against the order.
 
 ## Scope
 Generate credit memos when a managed RMA return order closes and view credit memo details, amount available for allocation and line items.
@@ -3482,10 +3482,10 @@ External finance system refund reconciliation; payment application policy; finan
 
 ## Acceptance criteria
 
-### US-041-AC-01 — Positive — Generate a credit memo when a managed RMA return closes
+### US-041-AC-01 — Positive — Generate a credit memo when a managed return merchandise authorization (RMA) return closes
 ```gherkin
 @US-041-AC-01 @positive @opt-cap039-01 @opt-cap039-02 @opt-cap039-03
-Scenario: Generate a credit memo when a managed RMA return closes
+Scenario: Generate a credit memo when a managed return merchandise authorization (RMA) return closes
   Given a managed RMA return order is activated
   And Order Management returns flows are configured
   When the managed return order closes
@@ -3517,7 +3517,7 @@ Scenario: Show the credit memo amount available for allocation
 ```gherkin
 @US-041-AC-04 @negative @opt-cap039-01 @opt-cap039-05
 Scenario: No credit memo before the return closes
-  Given a managed RMA return order is not closed
+  Given a managed return merchandise authorization (RMA) return order is not closed
   When the return order is saved with items not yet returned
   Then no credit memo or refund is created
   # Evidence: No credit memo or refund for the open return order  Verification: NOT RUN
@@ -3539,13 +3539,13 @@ Scenario: No credit memo before the return closes
 - Status: DRAFT
 
 ## User story
-As a customer service agent, I want to exchange an order item for a replacement before fulfillment or after fulfillment with an RMA return, so that the buyer receives a replacement product with any price difference handled.
+As a customer service agent, I want to exchange an order item for a replacement before fulfillment or after fulfillment with a return merchandise authorization (RMA) return, so that the buyer receives a replacement product with any price difference handled.
 
 ## Scope
 Exchange an order item through an even exchange before fulfillment or an RMA exchange after fulfillment.
 
 ## Out of scope
-Exchange authorization policy; buyer-facing LWR entry; carrier logistics; finance reconciliation.
+Exchange authorization policy; buyer facing Lightning Web Runtime (LWR) entry; carrier logistics; finance reconciliation.
 
 ## Acceptance criteria
 
@@ -3553,17 +3553,17 @@ Exchange authorization policy; buyer-facing LWR entry; carrier logistics; financ
 ```gherkin
 @US-049-AC-01 @positive @opt-cap050-01 @opt-cap050-02 @opt-cap050-03 @opt-cap050-04 @opt-cap050-05
 Scenario: Process an even exchange before fulfillment
-  Given an order item is eligible for a same-value pre-fulfillment exchange
+  Given an order item is eligible for a same value exchange before fulfillment
   And the Even Exchange flow is configured
   When the service agent submits an even exchange for the item
   Then the original order items are canceled and the replacement items are added
   # Evidence: Original items canceled and replacement items added  Verification: NOT RUN
 ```
 
-### US-049-AC-02 — Positive — Process an uneven exchange after fulfillment with an RMA return
+### US-049-AC-02 — Positive — Process an uneven exchange after fulfillment with a return merchandise authorization (RMA) return
 ```gherkin
 @US-049-AC-02 @positive @opt-cap050-01 @opt-cap050-06
-Scenario: Process an uneven exchange after fulfillment with an RMA return
+Scenario: Process an uneven exchange after fulfillment with a return merchandise authorization (RMA) return
   Given an order item has been fulfilled
   And the Exchanges with RMA flow is configured
   When the service agent places an exchange with an RMA return
@@ -3578,7 +3578,7 @@ Scenario: Even exchange unavailable after fulfillment
   Given the order item has already been fulfilled
   And the requested replacement has a different value
   When the service agent attempts an even exchange
-  Then the even exchange is not available and an exchange with an RMA return is required
+  Then the even exchange is not available and an exchange with a return merchandise authorization (RMA) return is required
   # Evidence: Even Exchange unavailable; RMA exchange path required  Verification: NOT RUN
 ```
 
@@ -3614,7 +3614,7 @@ As a customer service agent, I want to create a reship fulfillment order for mis
 Create a reship fulfillment order for eligible missing or lost order items.
 
 ## Out of scope
-Reship eligibility policy; buyer-facing LWR entry; carrier claim handling; finance reconciliation.
+Reship eligibility policy; buyer facing Lightning Web Runtime (LWR) entry; carrier claim handling; finance reconciliation.
 
 ## Acceptance criteria
 
@@ -3652,7 +3652,7 @@ Scenario: Ineligible items are not listed for reshipment
 
 ---
 
-# US-051 — Apply a post-order discount to an order item
+# US-051 — Apply a discount to an order item after the order is placed
 
 - Stage: Service & warranty
 - Capabilities: CAP-052 — Apply post-order discounts and price adjustments
@@ -3671,7 +3671,7 @@ As a customer service agent, I want to apply an amount or percentage discount to
 Apply an amount or percentage discount to eligible order items through the Discount flow and record the resulting change orders and updated order summary totals.
 
 ## Out of scope
-Buyer-initiated discounts; cart promotions; discount approval authority; external finance reconciliation.
+Buyer initiated discounts; cart promotions; who can approve discounts; external finance reconciliation.
 
 ## Acceptance criteria
 
@@ -3722,22 +3722,22 @@ Scenario: Ineligible items are not listed for discount
 - Status: DRAFT
 
 ## User story
-As a customer service agent, I want to place an order on behalf of a customer and generate a payment link for the amount owed, so that the customer receives a link to pay for the assisted order.
+As a customer service agent, I want to place an order on behalf of a buyer and generate a payment link for the amount owed, so that the buyer receives a link to pay for the assisted order.
 
 ## Scope
-Create an order on behalf of a B2B customer with the Order on Behalf Of flow and generate a payment link for payment.
+Create an order on behalf of a B2B buyer with the Order on Behalf Of flow and generate a payment link for payment.
 
 ## Out of scope
-Buyer self-service checkout; payment processor settlement; finance reconciliation; storefront LWR entry.
+Buyer self service checkout; payment processor settlement; finance reconciliation; storefront Lightning Web Runtime (LWR) entry.
 
 ## Acceptance criteria
 
-### US-052-AC-01 — Positive — Place an order on behalf of a B2B customer
+### US-052-AC-01 — Positive — Place an order on behalf of a B2B buyer
 ```gherkin
 @US-052-AC-01 @positive @opt-cap053-01 @opt-cap053-02 @opt-cap053-03 @opt-cap053-04
-Scenario: Place an order on behalf of a B2B customer
+Scenario: Place an order on behalf of a B2B buyer
   Given the Order on Behalf Of flow is configured
-  And a customer account and buyer context exist
+  And a buyer account and buyer context exist
   When the service agent completes the Order on Behalf Of flow for the buyer
   Then an order is created on behalf of the buyer
   # Evidence: Order created for the buyer from the assisted order flow  Verification: NOT RUN
@@ -3748,7 +3748,7 @@ Scenario: Place an order on behalf of a B2B customer
 @US-052-AC-02 @positive @opt-cap053-01 @opt-cap053-05
 Scenario: Generate a payment link for the amount owed
   Given Payments is configured for payment links
-  And an amount is owed by the customer
+  And an amount is owed by the buyer
   When the service agent runs the Generate Payment Link flow with a predefined amount
   Then a payment link is generated with the chosen expiry setting
   # Evidence: Generated payment link for the amount owed  Verification: NOT RUN
@@ -3768,8 +3768,8 @@ Scenario: Unsupported store features are unavailable in assisted ordering
 ```gherkin
 @US-052-AC-04 @positive @opt-cap053-01 @opt-cap053-06
 Scenario: Select a buyer owner for a B2B assisted order
-  Given a B2B order is being placed on behalf of a customer
-  And the customer has a related buyer account
+  Given a B2B order is being placed on behalf of a buyer
+  And the buyer has a related buyer account
   When the service agent places the B2B order
   Then the selected buyer is the order owner
   # Evidence: Buyer selected as order owner on the assisted order  Verification: NOT RUN
@@ -3885,7 +3885,7 @@ Scenario: Show card payment option at checkout
 - Status: DRAFT
 
 ## User story
-As a commerce administrator acting as seller, I want to review a buyer quote and approve it, so that the buyer can see the approved status and proceed with the quoted items.
+As a commerce administrator, I want to review a buyer quote and approve it, so that the buyer can see the approved status and proceed with the quoted items.
 
 ## Scope
 Review a buyer quote and its line items, update pricing or status as needed, and approve the quote so the buyer sees the approved status in the store.
@@ -3934,10 +3934,10 @@ Scenario: Seller reviews quote details
 As a hospital buyer, I want to start a return for eligible items from my order history, so that I can return delivered products without contacting support.
 
 ## Scope
-Start a self-service return for eligible items from the buyer order history; the store validates the return before a refund is issued.
+Start a self service return for eligible items from the buyer order history; the store validates the return before a refund is issued.
 
 ## Out of scope
-Return receipt and inspection; refund settlement; return label provider setup; buyer-facing LWR component design.
+Return receipt and inspection; refund settlement; return label provider setup; buyer facing Lightning Web Runtime (LWR) component design.
 
 ## Acceptance criteria
 
@@ -3946,7 +3946,7 @@ Return receipt and inspection; refund settlement; return label provider setup; b
 @US-056-AC-01 @positive @opt-cap037-01 @opt-cap037-02
 Scenario: Buyer starts a return from order history
   Given the buyer has a delivered order in order history
-  And self-service returns are enabled
+  And self service returns are enabled
   When the buyer selects eligible items to return and submits the return request
   Then a return request is created and awaits store validation
   # Evidence: Return request created from the buyer order  Verification: NOT RUN
@@ -3956,7 +3956,7 @@ Scenario: Buyer starts a return from order history
 ```gherkin
 @US-056-AC-02 @positive @opt-cap037-04
 Scenario: Store validates return before refund
-  Given a buyer-submitted return request exists
+  Given a buyer submitted return request exists
   When the store validates the return
   Then the refund is issued only after the return is validated
   # Evidence: Store validation record before refund  Verification: NOT RUN
@@ -3978,7 +3978,7 @@ Scenario: Store validates return before refund
 - Status: DRAFT
 
 ## User story
-As a commerce operations administrator, I want to install the Commerce Analytics dashboards and reports from Commerce Setup Assistant, so that I can open the preconfigured dashboards from the store Insights menu and review store performance.
+As a commerce operations administrator, I want to install the Commerce Analytics dashboards and reports from Commerce Setup Assistant, so that I can open the standard dashboards from the store Insights menu and review store performance.
 
 ## Scope
 Install Dashboards from Commerce Setup Assistant Additional Setup; refresh to check installation status; open Business Overview Dashboard from store Insights; select All time range and open a report in Report Viewer to customize it.
@@ -4039,7 +4039,7 @@ Scenario: Open a dashboard report in Report Viewer
 As a commerce operations administrator, I want to use the standard Commerce Analytics business overview, order and promotion dashboards, so that I can monitor store metrics, order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.
 
 ## Scope
-Use the preconfigured Business Overview Dashboard for key store metrics and the Commerce Orders and Commerce Promotions dashboards for order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.
+Use the standard Business Overview Dashboard for key store metrics and the Commerce Orders and Commerce Promotions dashboards for order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.
 
 ## Out of scope
 Custom analytics builds; CRM Analytics apps; Tableau; creating new reports beyond opening a preconfigured report in Report Viewer.
@@ -4082,10 +4082,10 @@ Scenario: Review promotional effectiveness
 - Status: DRAFT
 
 ## User story
-As a finance operations analyst, I want to review the standard Commerce Analytics payments and finance dashboards, so that I can monitor payment processing and overall financial well-being.
+As a finance operations analyst, I want to review the standard Commerce Analytics payments and finance dashboards, so that I can monitor payment processing and overall financial well being.
 
 ## Scope
-Use the Commerce Analytics Commerce Payments and Commerce Finance dashboards to monitor payment processing, revenue and financial well-being.
+Use the Commerce Analytics Commerce Payments and Commerce Finance dashboards to monitor payment processing, revenue and financial well being.
 
 ## Out of scope
 Custom finance reconciliation; external finance systems; custom analytics builds; Tableau or CRM Analytics apps.
@@ -4103,10 +4103,10 @@ Scenario: Open Commerce Payments dashboard
   # Evidence: Commerce Payments Dashboard  Verification: NOT RUN
 ```
 
-### US-060-AC-02 — Positive — Review financial well-being in Commerce Finance dashboard
+### US-060-AC-02 — Positive — Review financial well being in Commerce Finance dashboard
 ```gherkin
 @US-060-AC-02 @positive @opt-cap056-01 @opt-cap056-03
-Scenario: Review financial well-being in Commerce Finance dashboard
+Scenario: Review financial well being in Commerce Finance dashboard
   Given the Commerce Finance Dashboard is available
   When the finance user opens the Commerce Finance Dashboard
   Then the Commerce Finance Dashboard shows the store's overall financial well being
@@ -4197,13 +4197,13 @@ Scenario: Install Intelligence Analytics dashboards
 - Status: DRAFT
 
 ## User story
-As a commerce operations administrator, I want to view the Data 360 powered Advanced Insights Overview and Shopper Intelligence dashboards, so that I can act on store performance insights and understand active, at-risk and churned customer behavior.
+As a commerce operations administrator, I want to view the Data 360 powered Advanced Insights Overview and Shopper Intelligence dashboards, so that I can act on store performance insights and understand active, at risk and churned customer behavior.
 
 ## Scope
-Review trends, calculated insights, goals, recommended actions and key performance indicators by store in Advanced Insights Overview; review active, at-risk and churned customers and first-time and repeat purchase behavior in Shopper Intelligence.
+Review trends, calculated insights, goals, recommended actions and key performance indicators by store in Advanced Insights Overview; review active, at risk and churned customers and first time and repeat purchase behavior in Shopper Intelligence.
 
 ## Out of scope
-Custom calculated insights; editing dashboard configuration; customer-level personalization; custom analytics builds.
+Custom calculated insights; editing dashboard configuration; customer level personalization; custom analytics builds.
 
 ## Acceptance criteria
 
@@ -4214,7 +4214,7 @@ Scenario: View Advanced Insights Overview insights
   Given Data 360 for B2B Commerce is configured
   And Intelligence Analytics dashboards are installed
   When the administrator opens the Advanced Insights Overview dashboard
-  Then the dashboard shows trends, calculated insights tied to goals and recommended actions plus real-time visualizations of key performance indicators by store
+  Then the dashboard shows trends, calculated insights tied to goals and recommended actions plus real time visualizations of key performance indicators by store
   # Evidence: Advanced Insights Overview dashboard  Verification: NOT RUN
 ```
 
@@ -4225,7 +4225,7 @@ Scenario: Review Shopper Intelligence segments
   Given Intelligence Analytics dashboards are installed
   And shopper data is available from connected stores
   When the administrator opens the Shopper Intelligence Analytics Dashboard for B2B Stores
-  Then the dashboard shows behavior for active, at-risk and churned customers plus first-time and repeat purchase behavior
+  Then the dashboard shows behavior for active, at risk and churned customers plus first time and repeat purchase behavior
   # Evidence: Shopper Intelligence Analytics Dashboard for B2B Stores  Verification: NOT RUN
 ```
 
@@ -4248,7 +4248,7 @@ Scenario: Review Shopper Intelligence segments
 As a commerce operations administrator, I want to view the Data 360 powered Inventory, Product and Search Intelligence dashboards, so that I can review inventory health, product and category performance, product searches and storefront search behavior.
 
 ## Scope
-Use Inventory Intelligence for inventory levels, orders and units sold across locations and location groups; Product Intelligence for top-selling categories and regions, low-selling products, product searches and products bought together; Search Intelligence for search terms with no results, click-through rates and search trends.
+Use Inventory Intelligence for inventory levels, orders and units sold across locations and location groups; Product Intelligence for top selling categories and regions, low selling products, product searches and products bought together; Search Intelligence for search terms with no results, click through rates and search trends.
 
 ## Out of scope
 Configuring Omnichannel Inventory beyond the setup prerequisite; custom data streams; changing search ranking; custom analytics builds.
@@ -4273,7 +4273,7 @@ Scenario: Review product and category performance
   Given Intelligence Analytics dashboards are installed
   And product data is available
   When the administrator opens the Product Intelligence Analytics Dashboard
-  Then the dashboard shows top-selling categories across regions, low-selling products, product searches and frequently bought together products
+  Then the dashboard shows top selling categories across regions, low selling products, product searches and frequently bought together products
   # Evidence: Product Intelligence Analytics Dashboard  Verification: NOT RUN
 ```
 
@@ -4284,7 +4284,7 @@ Scenario: Review storefront search performance
   Given Intelligence Analytics dashboards are installed
   And storefront engagement data is shared with Data 360
   When the administrator opens the Search Intelligence Analytics Dashboard for B2B Stores
-  Then the dashboard shows search terms that return no results, click-through rates and search trends over time
+  Then the dashboard shows search terms that return no results, click through rates and search trends over time
   # Evidence: Search Intelligence Analytics Dashboard for B2B Stores  Verification: NOT RUN
 ```
 

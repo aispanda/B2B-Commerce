@@ -90,7 +90,7 @@ checks:
 knownPitfalls:
   - Only eligible items are listed for reshipment; fixture must create an ineligible item state.
   - Reship Order Flow is Growth-licensed; confirm flow availability.
-  - Buyer-facing entry and LWR support require verification; use the service flow.
+  - Buyer facing entry and LWR support require verification; use the service flow.
   - No-additional-cost behavior and original-item recovery handling need target-org verification.
 
 openQuestions:

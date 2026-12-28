@@ -3,10 +3,10 @@ specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-047
 capabilityIds: [CAP-045]
-title: Track asynchronous order operations and process exceptions
+title: Track order operations that run in the background and record process exceptions
 status: DRAFT
 requires:                      # story-specific features from CAP-045 prerequisites
-  - Order Management asynchronous processing
+  - Order Management processing that runs in the background
   - platform events and process exception queues
   - monitoring and retry procedures
 
@@ -38,8 +38,8 @@ testData:
   create: scripts/fixture.py --story US-047
   reset: scripts/reset.py --story US-047
   records:
-    - failed asynchronous order F1 with PlaceOrderFailed process exception (kept failed for the release check)
-    - second failed asynchronous order F2 with PlaceOrderFailed process exception for the retrigger check; exception id written to .run-state.json as retriggerExceptionId
+    - failed order F1 that runs in the background with PlaceOrderFailed process exception (kept failed for the release check)
+    - second failed order F2 that runs in the background with PlaceOrderFailed process exception for the retrigger check; exception id written to .run-state.json as retriggerExceptionId
     - order failure management enabled with reserved item and coupon redemption for release check
     - processing issue not automatically identified for manual process exception check
   users:
@@ -88,9 +88,9 @@ checks:
 knownPitfalls:
   - Retry automation and alerting require setup and operational testing; failure modes vary by integration.
   - Admin needs access to Process Exception object and Retrigger Place Order flow active.
-  - PlaceOrderFailed exception and reservation/coupon release require asynchronous order failure fixture; do not fake with synchronous order.
+  - PlaceOrderFailed exception and reservation/coupon release require a failed order that runs in the background; do not fake with synchronous order.
 
 openQuestions:
-  - Sandbox asynchronous order failure fixture, ProcessException access, Retrigger Place Order flow and failure management settings.
+  - Sandbox failed order fixture that runs in the background, ProcessException access, Retrigger Place Order flow and failure management settings.
   - Exact ProcessException query fields, exception type value and admin permission set.
   - How fixture creates failed order with reserved inventory and coupon redemption.

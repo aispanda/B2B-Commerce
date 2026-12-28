@@ -112,7 +112,7 @@ checks:
     expect: Orders page in the managed account context lists the order placed for that account
 
 knownPitfalls:
-  - Order visibility depends on sharing and account-switching context; use buyer_a's own order.
+  - Order visibility depends on sharing and account switching context; use buyer_a's own order.
   - Empty state and Reorder Button behavior come from screen map/components; confirm in the storefront.
   - Order data field configuration can change which fields appear; confirm against fixture values.
 

@@ -3,7 +3,7 @@ specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-004
 capabilityIds: [CAP-007]
-title: Enable a business or person account as a buyer
+title: Enable a business or person account as a buyer account
 status: DRAFT
 requires:                      # story-specific features from CAP-007 prerequisites
   - B2B LWR store

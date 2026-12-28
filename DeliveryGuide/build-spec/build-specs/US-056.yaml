@@ -1,4 +1,4 @@
-# Build spec: buyer self-service return from order history. No earlier run observed; all org values are TODO.
+# Build spec: buyer self service return from order history. No earlier run observed; all org values are TODO.
 specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-056
@@ -36,7 +36,7 @@ testData:
   reset: scripts/reset.py --story US-056
   records:
     - buyer_a delivered order visible in order history with one eligible item to return; written to .run-state.json as deliveredOrderId for the return journey
-    - self-service return entry enabled and store validation configured
+    - self service return entry enabled and store validation configured
   users:
     - alias: buyer_a
       persona: PER-BUYER
@@ -44,7 +44,7 @@ testData:
 
 steps:
   - id: S-01
-    do: Create delivered order, eligible item and self-service return fixture
+    do: Create delivered order, eligible item and self service return fixture
     tool: cli
     command: scripts/fixture.py --story US-056
     expect: ids written to .run-state.json

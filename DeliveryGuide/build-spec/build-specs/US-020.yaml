@@ -1,9 +1,9 @@
-# Build spec: contract-based buyer pricing. No earlier run observed; all org values are TODO.
+# Build spec: contract based buyer pricing. No earlier run observed; all org values are TODO.
 specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-020
 capabilityIds: [CAP-021]
-title: Apply contract-based buyer pricing
+title: Apply contract based buyer pricing
 status: DRAFT
 requires:                      # story-specific features from CAP-021 prerequisites
   - Applicable Commerce pricing entitlements

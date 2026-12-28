@@ -14,8 +14,8 @@ dependsOn: [US-004, US-011, US-005]    # buyer, login and store/buyer group cont
 
 devDocs:
   - {sourceId: SRC-004, use: shipping and split shipment components, section: TODO}
-  - {sourceId: SRC-082, use: split shipping setup, ship-to-multiple-addresses and unsupported products, section: TODO}
-  - {sourceId: SRC-095, use: native shipping setup, general shipping profile and ship-to countries, section: TODO}
+  - {sourceId: SRC-082, use: split shipping setup, shipping to multiple addresses and unsupported products, section: TODO}
+  - {sourceId: SRC-095, use: native shipping setup, general shipping profile and ship to countries, section: TODO}
   - {sourceId: SRC-097, use: shipping zones and rates configuration, section: TODO}
 
 components:
@@ -47,9 +47,9 @@ testData:
   reset: scripts/reset.py --story US-029
   records:
     - store with shipping provider or native shipping setup, location and general shipping profile
-    - shipping zone with rate and configured ship-to countries
+    - shipping zone with rate and configured ship to countries
     - buyer_a cart with shippable product and a second cart with a subscription product
-    - store configuration variant with no ship-to countries for the validation failure check
+    - store configuration variant with no ship to countries for the validation failure check
   users:
     - alias: commerce_admin
       persona: PER-ADMIN
@@ -83,7 +83,7 @@ steps:
     expect: subscription product cannot be split across delivery addresses
     maxAttempts: 2
   - id: S-05
-    do: Enter delivery address at checkout as buyer_a with no ship-to countries configured
+    do: Enter delivery address at checkout as buyer_a with no ship to countries configured
     tool: browser
     asUser: buyer_a
     expect: address validation fails
@@ -105,16 +105,16 @@ checks:
   - acId: US-029-AC-04
     tool: browser
     asUser: buyer_a
-    expect: address validation fails when no ship-to countries are selected
+    expect: address validation fails when no ship to countries are selected
 
 knownPitfalls:
   - Split shipping doesn't work with legacy checkout components; enable shipping to multiple addresses first.
   - Digital and subscription products are not supported for split shipment.
-  - If no ship-to countries are selected, address validation fails; confirm configuration steps in target org.
+  - If no ship to countries are selected, address validation fails; confirm configuration steps in target org.
   - Unsupported product page response is inferred; confirm in storefront.
-  - Run S-05 last and restore ship-to countries in reset.py; clearing them breaks checkout for all other stories on the store.
+  - Run S-05 last and restore ship to countries in reset.py; clearing them breaks checkout for all other stories on the store.
 
 openQuestions:
-  - Sandbox store, shipping provider/native shipping setup, locations, general shipping profile and ship-to countries.
+  - Sandbox store, shipping provider/native shipping setup, locations, general shipping profile and ship to countries.
   - Exact ShippingConfigurationSet, zone, rate, LocationShippingCarrierMethod and OrderDeliveryMethod query fields.
-  - Fixture values for zone/rate and how to toggle shipping to multiple addresses/ship-to countries.
+  - Fixture values for zone/rate and how to toggle shipping to multiple addresses/ship to countries.

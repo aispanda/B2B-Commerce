@@ -1,0 +1,113 @@
+# Build spec: set up Data 360 for B2B Commerce and install Intelligence Analytics. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-061
+capabilityIds: [CAP-057]
+title: Set up Data 360 for B2B Commerce and install Intelligence Analytics
+status: DRAFT
+requires:                      # story-specific features from CAP-057 prerequisites
+  - Data 360 for B2B Commerce setup
+  - Commerce Setup Assistant
+  - matching data space in Experience Builder and Commerce Setup Assistant
+  - Data 360 Admin, Commerce Intelligence Admin and Einstein Analytics Admin permission sets
+  - store publish after setup
+
+dependsOn: []
+
+devDocs:
+  - {sourceId: SRC-149, use: Data 360 setup, data space assignment and Intelligence Analytics installation, section: TODO}
+  - {sourceId: SRC-148, use: Data 360 for B2B Commerce overview and sharing site data, section: TODO}
+  - {sourceId: SRC-045, use: Data 360 development overview, section: TODO}
+
+components:
+  - id: C-01
+    type: Data 360 for B2B Commerce setup and data space assignment
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-148, SRC-149]
+    observed: false
+  - id: C-02
+    type: Intelligence Analytics installation
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-149]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-061
+  reset: scripts/reset.py --story US-061
+  records:
+    - Data 360 entitlement, data space and store assignment
+    - Experience Builder site data sharing and published store
+    - Intelligence Analytics dashboards installed
+  users:
+    - alias: admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create Data 360 setup fixture
+    tool: cli
+    command: scripts/fixture.py --story US-061
+    components: [C-01]
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open Builder Settings Integrations as admin, select Add to Site on the Data 360 card and turn on Share site data with Data Cloud
+    tool: browser
+    asUser: admin
+    components: [C-01]
+    expect: the site is configured to share site data with Data Cloud for the selected data space
+    maxAttempts: 2
+  - id: S-03
+    do: Open Commerce Setup Assistant as admin and click Set Up for Data 360 Connections
+    tool: browser
+    asUser: admin
+    components: [C-01]
+    expect: Data 360 setup completes and the Data 360 Admin, Commerce Intelligence Admin and Einstein Analytics Admin permission sets are assigned to the logged in user
+    maxAttempts: 2
+  - id: S-04
+    do: Select a data space and assign the store as admin
+    tool: browser
+    asUser: admin
+    components: [C-01]
+    expect: the store is assigned to the data space and the same data space is available to Experience Builder and Commerce Setup Assistant
+    maxAttempts: 2
+  - id: S-05
+    do: Click Install next to Install Intelligence Analytics as admin and refresh until installation completes
+    tool: browser
+    asUser: admin
+    components: [C-01, C-02]
+    expect: View Intelligence Analytics becomes available and opens the Intelligence Analytics dashboards
+    maxAttempts: 2
+
+checks:
+  - acId: US-061-AC-01
+    tool: browser
+    asUser: admin
+    expect: the site is configured to share site data with Data Cloud for the selected data space
+  - acId: US-061-AC-02
+    tool: browser
+    asUser: admin
+    expect: Data 360 setup completes and the Data 360 Admin, Commerce Intelligence Admin and Einstein Analytics Admin permission sets are assigned to the logged in user
+  - acId: US-061-AC-03
+    tool: browser
+    asUser: admin
+    expect: the store is assigned to the data space and the same data space is available to Experience Builder and Commerce Setup Assistant
+  - acId: US-061-AC-04
+    tool: browser
+    asUser: admin
+    expect: View Intelligence Analytics becomes available and opens the Intelligence Analytics dashboards
+
+knownPitfalls:
+  - Data 360 setup can take up to 60 minutes; wait for completion rather than assuming immediate availability.
+  - Once a store is assigned to a data space it cannot be unassigned; verify the data space before assignment.
+  - Connecting engagement or inventory data overrides dashboard customizations.
+
+openQuestions:
+  - Data 360 entitlement, data space name and store assignment in the target org.
+  - Site consent and publish state after sharing site data.
+  - Exact Experience Builder and Commerce Setup Assistant navigation labels.

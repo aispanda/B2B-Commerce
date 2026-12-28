@@ -3,7 +3,7 @@ specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-018
 capabilityIds: [CAP-019]
-title: Assign price books and resolve buyer prices
+title: Assign price books and determine buyer prices
 status: DRAFT
 requires:                      # story-specific features from CAP-019 prerequisites
   - Products with price book entries

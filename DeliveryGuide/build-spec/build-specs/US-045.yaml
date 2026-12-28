@@ -1,9 +1,9 @@
-# Build spec: post-order service cases. No earlier run observed; all org values are TODO.
+# Build spec: buyer issue service cases after an order. No earlier run observed; all org values are TODO.
 specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-045
 capabilityIds: [CAP-043]
-title: Create a case for a post-order buyer issue
+title: Create a case for a buyer issue after an order
 status: DRAFT
 requires:                      # story-specific features from CAP-043 prerequisites
   - Salesforce Service setup

@@ -1,0 +1,97 @@
+# Build spec: install Commerce Analytics dashboards and reports. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-058
+capabilityIds: [CAP-054]
+title: Install Commerce Analytics dashboards and reports
+status: DRAFT
+requires:                      # story-specific features from CAP-054 prerequisites
+  - Commerce store
+  - Commerce Setup Assistant
+  - Dashboards and Reports available under Additional Setup
+  - permissions to install and view reports
+
+dependsOn: []
+
+devDocs:
+  - {sourceId: SRC-146, use: install Commerce Analytics dashboards and reports and open Business Overview, section: TODO}
+  - {sourceId: SRC-145, use: dashboard and report reference for Business Overview Dashboard, section: TODO}
+
+components:
+  - id: C-01
+    type: Commerce Setup Assistant Dashboards and Reports installation
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-146]
+    observed: false
+  - id: C-02
+    type: Business Overview Dashboard and Lightning reports
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-145, SRC-146]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-058
+  reset: scripts/reset.py --story US-058
+  records:
+    - Commerce Setup Assistant with Additional Setup Dashboards and Reports available
+    - Commerce Analytics dashboards and reports installed for the store
+  users:
+    - alias: admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create Commerce Analytics installation fixture
+    tool: cli
+    command: scripts/fixture.py --story US-058
+    components: [C-01]
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open Additional Setup under Dashboards and Reports as admin and click Install Dashboards
+    tool: browser
+    asUser: admin
+    components: [C-01]
+    expect: Commerce Analytics dashboard installation starts and its status can be checked by refreshing the page
+    maxAttempts: 2
+  - id: S-03
+    do: Open Business Overview Dashboard from store Insights as admin and select All time range
+    tool: browser
+    asUser: admin
+    components: [C-02]
+    expect: the Business Overview Dashboard opens and its Time Range menu offers All to apply to the dashboard reports
+    maxAttempts: 2
+  - id: S-04
+    do: Open a dashboard report in Report Viewer as admin
+    tool: browser
+    asUser: admin
+    components: [C-02]
+    expect: the report opens in Report Viewer where the administrator can change the chart type or add filters
+    maxAttempts: 2
+
+checks:
+  - acId: US-058-AC-01
+    tool: browser
+    asUser: admin
+    expect: Commerce Analytics dashboard installation starts and its status can be checked by refreshing the page
+  - acId: US-058-AC-02
+    tool: browser
+    asUser: admin
+    expect: the Business Overview Dashboard opens and its Time Range menu offers All to apply to the dashboard reports
+  - acId: US-058-AC-03
+    tool: browser
+    asUser: admin
+    expect: the report opens in Report Viewer where the administrator can change the chart type or add filters
+
+knownPitfalls:
+  - Installation status is read from the page after refresh; allow for setup processing time.
+  - Do not claim installation state until the target org page confirms it.
+
+openQuestions:
+  - Target org edition, permission sets and exact Commerce Setup Assistant route.
+  - Exact dashboard report names and time range control labels in the target org.

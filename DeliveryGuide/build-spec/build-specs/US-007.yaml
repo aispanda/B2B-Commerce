@@ -72,10 +72,10 @@ steps:
     expect: updated billing address appears in Address List
     maxAttempts: 2
   - id: S-04
-    do: Submit country code XX (non-ISO) on the Address Form as buyer_a
+    do: Submit country code XX that is not in ISO format on the Address Form as buyer_a
     tool: browser
     asUser: buyer_a
-    expect: address is not saved with non-ISO country value
+    expect: address is not saved with a country value that is not in ISO format
     maxAttempts: 2
 
 checks:
@@ -97,7 +97,7 @@ checks:
     expect: saved ContactPointAddress fields equal the edited values
   - acId: US-007-AC-03
     tool: cli
-    command: TODO                # count ContactPointAddress with non-ISO country XX for buyer_a
+    command: TODO                # count ContactPointAddress with country XX that is not in ISO format for buyer_a
     expect: 0 records store country XX
 
 acceptance:

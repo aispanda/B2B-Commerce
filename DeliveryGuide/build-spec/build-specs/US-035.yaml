@@ -93,7 +93,7 @@ checks:
 
 knownPitfalls:
   - The Shipment Tracking tracker can show up to 5 statuses.
-  - Carrier integration, tracking events and multi-carrier behavior require configuration and target-org verification.
+  - Carrier integration, tracking events and multiple carrier behavior require configuration and target org verification.
   - Fixture must supply ShipmentItem tracking fields and a storefront page hosting Shipment Tracking.
 
 openQuestions:

@@ -1,0 +1,94 @@
+# Build spec: view Inventory, Product and Search Intelligence dashboards. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-063
+capabilityIds: [CAP-059]
+title: View Inventory, Product and Search Intelligence dashboards
+status: DRAFT
+requires:                      # story-specific features from CAP-059 prerequisites
+  - Data 360 for B2B Commerce configured
+  - Intelligence Analytics dashboards installed
+  - Salesforce Omnichannel Inventory for Inventory Intelligence
+  - site engagement data sharing for Search Intelligence where required
+
+dependsOn: [US-061]            # Data 360 configured and Intelligence Analytics installed
+
+devDocs:
+  - {sourceId: SRC-147, use: Inventory, Product and Search Intelligence dashboard content, section: TODO}
+  - {sourceId: SRC-149, use: Omnichannel Inventory and Data 360 setup prerequisites, section: TODO}
+  - {sourceId: SRC-045, use: Data 360 development overview, section: TODO}
+
+components:
+  - id: C-01
+    type: Inventory Intelligence, Product Intelligence and Search Intelligence dashboards
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-147, SRC-149]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-063
+  reset: scripts/reset.py --story US-063
+  records:
+    - Data 360 for B2B Commerce configured and Intelligence Analytics dashboards installed
+    - Salesforce Omnichannel Inventory connected for Inventory Intelligence
+    - storefront engagement data shared with Data 360 for Search Intelligence
+  users:
+    - alias: admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create Inventory, Product and Search Intelligence fixture
+    tool: cli
+    command: scripts/fixture.py --story US-063
+    components: [C-01]
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open Inventory Intelligence Analytics Dashboard as admin
+    tool: browser
+    asUser: admin
+    components: [C-01]
+    expect: the dashboard shows inventory levels and orders across locations and location groups plus units sold
+    maxAttempts: 2
+  - id: S-03
+    do: Open Product Intelligence Analytics Dashboard as admin
+    tool: browser
+    asUser: admin
+    components: [C-01]
+    expect: the dashboard shows top selling categories across regions, low selling products, product searches and frequently bought together products
+    maxAttempts: 2
+  - id: S-04
+    do: Open Search Intelligence Analytics Dashboard for B2B Stores as admin
+    tool: browser
+    asUser: admin
+    components: [C-01]
+    expect: the dashboard shows search terms that return no results, click through rates and search trends over time
+    maxAttempts: 2
+
+checks:
+  - acId: US-063-AC-01
+    tool: browser
+    asUser: admin
+    expect: the dashboard shows inventory levels and orders across locations and location groups plus units sold
+  - acId: US-063-AC-02
+    tool: browser
+    asUser: admin
+    expect: the dashboard shows top selling categories across regions, low selling products, product searches and frequently bought together products
+  - acId: US-063-AC-03
+    tool: browser
+    asUser: admin
+    expect: the dashboard shows search terms that return no results, click through rates and search trends over time
+
+knownPitfalls:
+  - Inventory Intelligence uses Salesforce Omnichannel Inventory and is supported only on the home org.
+  - Search Intelligence requires storefront engagement data sharing and customer consent where applicable.
+  - Do not claim metric values until the target org dashboard confirms the content.
+
+openQuestions:
+  - Omnichannel Inventory availability on the home org.
+  - Storefront engagement data and consent configuration.
+  - Exact dashboard names and metric definitions in the target org.

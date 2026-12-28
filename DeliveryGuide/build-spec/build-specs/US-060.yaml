@@ -1,0 +1,77 @@
+# Build spec: review revenue, payments and finance dashboards. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-060
+capabilityIds: [CAP-056]
+title: Review revenue, payments and finance dashboards
+status: DRAFT
+requires:                      # story-specific features from CAP-056 prerequisites
+  - Commerce Analytics dashboards installed
+  - Finance persona access to the relevant reports
+
+dependsOn: [US-058]            # Commerce Analytics dashboards installed
+
+devDocs:
+  - {sourceId: SRC-145, use: Commerce Payments Dashboard and Commerce Finance Dashboard content, section: TODO}
+  - {sourceId: SRC-146, use: Commerce Analytics dashboard access and report viewer steps, section: TODO}
+
+components:
+  - id: C-01
+    type: Commerce Payments Dashboard and Commerce Finance Dashboard
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-145, SRC-146]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-060
+  reset: scripts/reset.py --story US-060
+  records:
+    - Commerce Analytics dashboards installed for the store
+    - Finance user access to Commerce Payments Dashboard and Commerce Finance Dashboard
+  users:
+    - alias: finance_user
+      persona: PER-FINANCE
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create finance dashboard fixture
+    tool: cli
+    command: scripts/fixture.py --story US-060
+    components: [C-01]
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open Commerce Payments dashboard as finance_user
+    tool: browser
+    asUser: finance_user
+    components: [C-01]
+    expect: the dashboard shows payment processing information for the store
+    maxAttempts: 2
+  - id: S-03
+    do: Open Commerce Finance Dashboard as finance_user
+    tool: browser
+    asUser: finance_user
+    components: [C-01]
+    expect: the Commerce Finance Dashboard shows the store's overall financial well being
+    maxAttempts: 2
+
+checks:
+  - acId: US-060-AC-01
+    tool: browser
+    asUser: finance_user
+    expect: the dashboard shows payment processing information for the store
+  - acId: US-060-AC-02
+    tool: browser
+    asUser: finance_user
+    expect: the Commerce Finance Dashboard shows the store's overall financial well being
+
+knownPitfalls:
+  - Finance dashboard metrics require target org finance data and access.
+  - Do not claim payment or revenue results until the target org dashboard confirms them.
+
+openQuestions:
+  - Finance user permissions and report visibility in the target org.
+  - Exact Commerce Payments and Commerce Finance report fields.

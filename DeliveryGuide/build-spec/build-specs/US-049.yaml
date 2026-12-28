@@ -14,7 +14,7 @@ dependsOn: [US-030, US-039]    # order summary and return-order fixtures
 
 devDocs:
   - {sourceId: SRC-035, use: Even Exchange and Exchange with RMA flow catalog entries, section: TODO}
-  - {sourceId: SRC-128, use: simple even exchange behavior, item limit and same-value pre-fulfillment constraint, section: TODO}
+  - {sourceId: SRC-128, use: simple even exchange behavior, item limit and same value before fulfillment constraint, section: TODO}
   - {sourceId: SRC-129, use: uneven post-fulfillment RMA exchange and funds after return closure, section: TODO}
 
 components:
@@ -37,7 +37,7 @@ testData:
   create: scripts/fixture.py --story US-049
   reset: scripts/reset.py --story US-049
   records:
-    - pre-fulfillment order summary with eligible item and same-value replacement product
+    - before fulfillment order summary with eligible item and same value replacement product
     - post-fulfillment order summary with two eligible items (P1 for the RMA exchange, P2 for the negative check) and uneven-value replacement products
     - order summary with more than five exchangeable items for the boundary check
   users:
@@ -47,13 +47,13 @@ testData:
 
 steps:
   - id: S-01
-    do: Create pre-fulfillment, post-fulfillment and multi-item order fixtures
+    do: Create before fulfillment, after fulfillment and multi-item order fixtures
     tool: cli
     command: scripts/fixture.py --story US-049
     expect: ids written to .run-state.json
     maxAttempts: 2
   - id: S-02
-    do: Submit an even exchange for the pre-fulfillment item as service_agent
+    do: Submit an even exchange for the before fulfillment item as service_agent
     tool: browser
     asUser: service_agent
     expect: original item canceled and replacement item added
@@ -100,9 +100,9 @@ checks:
     expect: only five items can be exchanged in one even exchange
 
 knownPitfalls:
-  - Even exchanges are same-value and pre-fulfillment only; RMA exchanges can be uneven and funds depend on return closure.
+  - Even exchanges are same value and before fulfillment only; RMA exchanges can be uneven and funds depend on return closure.
   - Exchange flows are Growth-licensed; fixture must ensure license/flow configuration.
-  - Buyer-facing LWR entry is out of scope; use the service flow in Salesforce UI.
+  - Buyer facing LWR entry is out of scope; use the service flow in Salesforce UI.
 
 openQuestions:
   - Sandbox Order Management exchange flow template names, license, order summary fixtures and replacement product values.

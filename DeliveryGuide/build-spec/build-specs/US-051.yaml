@@ -1,9 +1,9 @@
-# Build spec: post-order order item discount. No earlier run observed; all org values are TODO.
+# Build spec: discount on an order item after the order is placed. No earlier run observed; all org values are TODO.
 specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-051
 capabilityIds: [CAP-052]
-title: Apply a post-order discount to an order item
+title: Apply a discount to an order item after the order is placed
 status: DRAFT
 requires:                      # story-specific features from CAP-052 prerequisites
   - order summary with eligible items

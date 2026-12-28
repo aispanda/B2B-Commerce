@@ -22,8 +22,8 @@ window.DELIVERY_GUIDE_DATA = {
       "journeySteps": 103,
       "kpis": 16,
       "dashboards": 5,
-      "buildSpecs": 55,
-      "e2eScripts": 11
+      "buildSpecs": 61,
+      "e2eScripts": 12
     },
     "sourceFileNames": [
       "acceptance-criteria.csv",
@@ -2359,8 +2359,8 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a hospital buyer",
       "iWant": "to select a permitted product quantity",
       "soThat": "I can prepare a valid order",
-      "scope": "Native quantity-rule configuration on a simple product or variation. Shows minimum, maximum and increment and prevents adding an invalid quantity.",
-      "outOfScope": "Unit conversion, clinical limits, cross-order quota, custom/headless cart enforcement and pricing beyond the standard component.",
+      "scope": "Standard quantity rule setup on a simple product or variation. Shows minimum, maximum and increment and prevents adding an invalid quantity.",
+      "outOfScope": "Unit conversion, clinical limits, cross order quota, custom or headless cart enforcement and pricing beyond the standard cart component.",
       "route": "Configurable",
       "requirementSource": "DEC-004",
       "applicability": "Fictional example",
@@ -2400,7 +2400,7 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a hospital buyer",
       "iWant": "to review, update and remove cart lines",
       "soThat": "my cart contains the intended products and quantities",
-      "scope": "Standard cart component for an authorized buyer. Reviews cart lines and subtotal, applies a valid quantity change, removes a line and shows the empty-cart state when the last line is removed.",
+      "scope": "Standard cart component for an authorized buyer. Reviews cart lines and subtotal, applies a valid quantity change, removes a line and shows the empty cart state when the last line is removed.",
       "outOfScope": "Guest quick order, wishlist transfer, promotions and coupons, saved carts and pricing beyond the standard cart component.",
       "route": "Configurable",
       "requirementSource": "DEC-004",
@@ -2429,7 +2429,7 @@ window.DELIVERY_GUIDE_DATA = {
     },
     {
       "id": "US-003",
-      "title": "Submit a purchase-order checkout",
+      "title": "Submit a purchase order checkout",
       "stageId": "STG-CART",
       "capabilityIds": [
         "CAP-006"
@@ -2440,9 +2440,9 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "personaId": "PER-BUYER",
       "asA": "an authorized hospital buyer",
-      "iWant": "to submit an order with a purchase-order reference",
+      "iWant": "to submit an order with a purchase order reference",
       "soThat": "I can receive a confirmation reference for replenishment",
-      "scope": "Standard purchase-order component for one authorized buyer and account. Captures a purchase-order reference, shows recalculated charges, submits the order and displays a confirmation reference.",
+      "scope": "Standard purchase order component for one authorized buyer and account. Captures a purchase order reference, shows recalculated charges, submits the order and displays a confirmation reference.",
       "outOfScope": "Invoicing, credit approval, payment collection and gateway configuration; guest checkout; order changes after submission.",
       "route": "Configurable",
       "requirementSource": "DEC-004",
@@ -2450,7 +2450,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As an authorized hospital buyer, I want to submit an order with a purchase-order reference, so that I can receive a confirmation reference for replenishment.",
+      "userStory": "As an authorized hospital buyer, I want to submit an order with a purchase order reference, so that I can receive a confirmation reference for replenishment.",
       "acceptanceCriteriaIds": [
         "US-003-AC-01",
         "US-003-AC-02",
@@ -2473,7 +2473,7 @@ window.DELIVERY_GUIDE_DATA = {
     },
     {
       "id": "US-004",
-      "title": "Enable a business or person account as a buyer",
+      "title": "Enable a business or person account as a buyer account",
       "stageId": "STG-ACCESS",
       "capabilityIds": [
         "CAP-007"
@@ -2484,7 +2484,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to enable a business or person account as a buyer account",
       "soThat": "authorized contacts can access the store as buyer users",
       "scope": "Enable an existing business account or person account as a buyer account and create buyer users from its contacts.",
-      "outOfScope": "Disabling a buyer account and its removal of buyer group associations; target org role and permission verification; self-registration, login and identity provider setup.",
+      "outOfScope": "Disabling a buyer account and its removal of buyer group associations; target org role and permission verification; self registration, login and identity provider setup.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -2515,9 +2515,9 @@ window.DELIVERY_GUIDE_DATA = {
       "screenIds": [],
       "personaId": "PER-ADMIN",
       "asA": "a commerce administrator",
-      "iWant": "to associate an account-based buyer group with a store and assign buyer accounts to it",
+      "iWant": "to associate an account based buyer group with a store and assign buyer accounts to it",
       "soThat": "buyers in those accounts receive the store access, price books and entitlement policies tied to the group",
-      "scope": "Create an account-based buyer group, assign buyer accounts, and associate the buyer group with a store.",
+      "scope": "Create an account based buyer group, assign buyer accounts, and associate the buyer group with a store.",
       "outOfScope": "Product and price outcomes for buyers, which depend on store, market and entitlement configuration; disabling buyer accounts; price book and entitlement policy setup.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
@@ -2525,7 +2525,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a commerce administrator, I want to associate an account-based buyer group with a store and assign buyer accounts to it, so that buyers in those accounts receive the store access, price books and entitlement policies tied to the group.",
+      "userStory": "As a commerce administrator, I want to associate an account based buyer group with a store and assign buyer accounts to it, so that buyers in those accounts receive the store access, price books and entitlement policies tied to the group.",
       "acceptanceCriteriaIds": [
         "US-005-AC-01",
         "US-005-AC-02",
@@ -2670,8 +2670,8 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a hospital buyer",
       "iWant": "to create a buyer account from the Register page",
       "soThat": "I can sign in and access my buyer account",
-      "scope": "Self-registration from the Register page with the configured profile, permission set group, account record type and default buyer groups.",
-      "outOfScope": "Identity verification, password policy, SSO and identity-provider setup; default group assignment beyond 20; manual buyer group assignment.",
+      "scope": "Self registration from the Register page with the configured profile, permission set group, account record type and default buyer groups.",
+      "outOfScope": "Identity verification, password policy, SSO and identity provider setup; default group assignment beyond 20; manual buyer group assignment.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -2751,7 +2751,7 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a hospital buyer",
       "iWant": "to sign in and request a password reset from storefront pages",
       "soThat": "I can access and maintain my buyer account",
-      "scope": "Standard Experience Builder login and forgot-password pages.",
+      "scope": "Standard Experience Builder login and forgot password pages.",
       "outOfScope": "Change password: US-006 (CAP-011); password policy, SSO, MFA, identity-provider setup and redirect rules; login provider configuration; storefront page layout beyond the standard pages.",
       "route": "OOTB",
       "requirementSource": "DEC-006",
@@ -2822,7 +2822,7 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a commerce administrator",
       "iWant": "to organize products into catalogs and category hierarchies and assign them to the store",
       "soThat": "buyers can browse the assortment assigned to the store",
-      "scope": "Create product catalogs and categories, assign products to categories, and assign the catalog to the B2B LWR store.",
+      "scope": "Create product catalogs and categories, assign products to categories, and assign the catalog to the B2B Lightning Web Runtime (LWR) store.",
       "outOfScope": "Category depth limits, product count limits and entitlement filtering outcomes; storefront page design; custom objects.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
@@ -3009,7 +3009,7 @@ window.DELIVERY_GUIDE_DATA = {
     },
     {
       "id": "US-018",
-      "title": "Assign price books and resolve buyer prices",
+      "title": "Assign price books and determine buyer prices",
       "stageId": "STG-PRICING",
       "capabilityIds": [
         "CAP-019"
@@ -3017,17 +3017,17 @@ window.DELIVERY_GUIDE_DATA = {
       "screenIds": [],
       "personaId": "PER-ADMIN",
       "asA": "a commerce administrator",
-      "iWant": "to assign price books to stores and buyer groups and resolve the effective price for each buyer",
+      "iWant": "to assign price books to stores and buyer groups and determine the effective price for each buyer",
       "soThat": "buyers see the price book that applies to their account context",
-      "scope": "Assign price books to stores and buyer groups and resolve effective product prices from price book entries.",
-      "outOfScope": "Market-specific currency conversion; entitlement policy setup; live price verification outside the target org.",
+      "scope": "Assign price books to stores and buyer groups and determine effective product prices from price book entries.",
+      "outOfScope": "Market specific currency conversion; entitlement policy setup; live price verification outside the target org.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a commerce administrator, I want to assign price books to stores and buyer groups and resolve the effective price for each buyer, so that buyers see the price book that applies to their account context.",
+      "userStory": "As a commerce administrator, I want to assign price books to stores and buyer groups and determine the effective price for each buyer, so that buyers see the price book that applies to their account context.",
       "acceptanceCriteriaIds": [
         "US-018-AC-01",
         "US-018-AC-02",
@@ -3075,7 +3075,7 @@ window.DELIVERY_GUIDE_DATA = {
     },
     {
       "id": "US-020",
-      "title": "Apply contract-based buyer pricing",
+      "title": "Apply contract based buyer pricing",
       "stageId": "STG-PRICING",
       "capabilityIds": [
         "CAP-021"
@@ -3083,9 +3083,9 @@ window.DELIVERY_GUIDE_DATA = {
       "screenIds": [],
       "personaId": "PER-ADMIN",
       "asA": "a commerce administrator",
-      "iWant": "to apply contract-based and advanced pricing for contracted products and buyers",
+      "iWant": "to apply contract based and advanced pricing for contracted products and buyers",
       "soThat": "contracted buyers receive their negotiated prices",
-      "scope": "Configure contract-based pricing for contracted products and buyers using Commerce pricing entitlements and procedures.",
+      "scope": "Configure contract based pricing for contracted products and buyers using Commerce pricing entitlements and procedures.",
       "outOfScope": "Contract authoring and legal terms; pricing entitlement licensing; live effective price verification.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
@@ -3093,7 +3093,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a commerce administrator, I want to apply contract-based and advanced pricing for contracted products and buyers, so that contracted buyers receive their negotiated prices.",
+      "userStory": "As a commerce administrator, I want to apply contract based and advanced pricing for contracted products and buyers, so that contracted buyers receive their negotiated prices.",
       "acceptanceCriteriaIds": [
         "US-020-AC-01",
         "US-020-AC-02"
@@ -3246,7 +3246,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to review quote details, line items, notes and status",
       "soThat": "I can understand the quoted offer before responding",
       "scope": "Review quotes from the Quote List, Quote Details and Quote Summary Details pages.",
-      "outOfScope": "Seller-side quote management in Sales Cloud or Revenue Cloud; quote access and status visibility configuration; subscription quote behavior.",
+      "outOfScope": "Seller side quote management in Sales Cloud or Revenue Cloud; quote access and status visibility configuration; subscription quote behavior.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -3287,7 +3287,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to accept an approved quote, request renegotiation or decline the quote",
       "soThat": "I can act on the seller offer and continue to order approved items",
       "scope": "Accept an approved quote and copy quoted items to the cart at approved prices, or request renegotiation or decline the quote.",
-      "outOfScope": "Quotes that are not approved; subscription and advanced pricing behavior; seller-side acceptance terms.",
+      "outOfScope": "Quotes that are not approved; subscription and advanced pricing behavior; seller side acceptance terms.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -3364,7 +3364,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "personaId": "PER-BUYER",
       "asA": "a hospital buyer",
-      "iWant": "to enter SKUs or product lines on the Quick Order page and add multiple products to the cart",
+      "iWant": "to enter stock keeping unit (SKU) values or product lines on the Quick Order page and add multiple products to the cart",
       "soThat": "I can build a large order faster",
       "scope": "Enter SKUs or product lines on the Quick Order page and add multiple products to the cart.",
       "outOfScope": "Component availability and exact org setup; SKU entry behavior outside the configured Quick Order page; pricing and entitlement outcomes.",
@@ -3374,7 +3374,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a hospital buyer, I want to enter SKUs or product lines on the Quick Order page and add multiple products to the cart, so that I can build a large order faster.",
+      "userStory": "As a hospital buyer, I want to enter stock keeping unit (SKU) values or product lines on the Quick Order page and add multiple products to the cart, so that I can build a large order faster.",
       "acceptanceCriteriaIds": [
         "US-027-AC-01",
         "US-027-AC-02"
@@ -3404,7 +3404,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to save products or a cart as an order template and add it back to a cart",
       "soThat": "I can repeat common orders",
       "scope": "Save products or carts as order templates and add templates back to a cart from the Order Templates list and detail pages.",
-      "outOfScope": "Template data model and object implementation; store releases before Winter 27; target-org verification of template behavior.",
+      "outOfScope": "Template data model and object implementation; store releases before Winter 27; target org verification of template behavior.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -3475,7 +3475,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to maintain order, order summary and order product summary records after checkout",
       "soThat": "later order changes reflect the current order state",
       "scope": "Create and maintain order, order summary and order product summary records after checkout and reflect later order changes.",
-      "outOfScope": "Order Management installation, licensing and flow activation; synchronous summary availability; external system reconciliation.",
+      "outOfScope": "Order Management installation, licensing and flow activation; order summaries appearing immediately after the order is placed; external system reconciliation.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -3508,7 +3508,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to view previous orders, order details and product summaries, and start a new order from a previous one",
       "soThat": "I can track and review my purchases",
       "scope": "View previous orders, order details and product summaries from My Account order pages and start a new order from a previous order.",
-      "outOfScope": "Order visibility outside the buyer sharing and account-switching context; order data field configuration; order management internals.",
+      "outOfScope": "Order visibility outside the buyer sharing and account switching context; order data field configuration; internal order management processing.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -3589,7 +3589,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to route ordered products to inventory locations and create fulfillment work for assigned lines",
       "soThat": "each ordered line is assigned to a location for fulfillment",
       "scope": "Route ordered products to inventory locations and create fulfillment work for lines assigned to a location.",
-      "outOfScope": "Order Management and Omnichannel Inventory installation and licensing; routing algorithm tuning; target-org configuration verification.",
+      "outOfScope": "Order Management and Omnichannel Inventory installation and licensing; routing algorithm tuning; target org configuration verification.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -3721,7 +3721,7 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a customer service agent",
       "iWant": "to create return orders for delivered products, with optional fees",
       "soThat": "returned products and adjustments are tracked against the order",
-      "scope": "Create return orders after fulfillment through the Return Item or RMA flows, with optional return fees, and record received and rejected quantities when closing a managed RMA return.",
+      "scope": "Create return orders after fulfillment through the Return Item or return merchandise authorization (RMA) flows, with optional return fees, and record received and rejected quantities when closing a managed RMA return.",
       "outOfScope": "Return authorization policy; refund handoff and finance reconciliation; credit memo creation.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
@@ -3757,7 +3757,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to configure payment gateways and payment methods so buyers can choose a payment method at checkout",
       "soThat": "authorized buyers can pay using enabled methods",
       "scope": "Configure payment gateways and payment methods and expose enabled methods to buyers at checkout.",
-      "outOfScope": "Payment provider credentials and PCI compliance; provider-specific 3D Secure behavior; payment method availability without gateway configuration.",
+      "outOfScope": "Payment provider credentials and PCI compliance; provider specific 3D Secure behavior; payment method availability without gateway configuration.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -3815,7 +3815,7 @@ window.DELIVERY_GUIDE_DATA = {
     },
     {
       "id": "US-044",
-      "title": "Handle pending and failed asynchronous payments",
+      "title": "Handle pending and failed payments",
       "stageId": "STG-PAYMENTS",
       "capabilityIds": [
         "CAP-042"
@@ -3823,17 +3823,17 @@ window.DELIVERY_GUIDE_DATA = {
       "screenIds": [],
       "personaId": "PER-ADMIN",
       "asA": "a commerce administrator",
-      "iWant": "to handle pending payment processing states, asynchronous status polling and gateway errors during checkout",
+      "iWant": "to handle pending payment states, check payment status while a payment is pending, and record gateway errors during checkout",
       "soThat": "pending and failed payments are visible and recorded for operations",
-      "scope": "Handle pending payment processing states, asynchronous status polling and gateway errors during checkout.",
-      "outOfScope": "Operational monitoring and reconciliation procedures; orphaned payment cleanup; gateway provider behavior.",
+      "scope": "Handle pending payment states, check payment status while a payment is pending, and record gateway errors during checkout.",
+      "outOfScope": "Operational monitoring and reconciliation procedures; cleanup of payments left without an order; gateway provider behavior.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a commerce administrator, I want to handle pending payment processing states, asynchronous status polling and gateway errors during checkout, so that pending and failed payments are visible and recorded for operations.",
+      "userStory": "As a commerce administrator, I want to handle pending payment states, check payment status while a payment is pending, and record gateway errors during checkout, so that pending and failed payments are visible and recorded for operations.",
       "acceptanceCriteriaIds": [
         "US-044-AC-01",
         "US-044-AC-02"
@@ -3847,7 +3847,7 @@ window.DELIVERY_GUIDE_DATA = {
     },
     {
       "id": "US-045",
-      "title": "Create a case for a post-order buyer issue",
+      "title": "Create a case for a buyer issue after an order",
       "stageId": "STG-SERVICE",
       "capabilityIds": [
         "CAP-043"
@@ -3855,9 +3855,9 @@ window.DELIVERY_GUIDE_DATA = {
       "screenIds": [],
       "personaId": "PER-SERVICE",
       "asA": "a customer service agent",
-      "iWant": "to record buyer post-order issues in cases linked to the buyer account and contact",
+      "iWant": "to record buyer issues after an order in cases linked to the buyer account and contact",
       "soThat": "service can investigate and resolve the buyer issue",
-      "scope": "Record buyer post-order issues in cases linked to the buyer account and contact, and close solved cases with optional contact notification.",
+      "scope": "Record buyer issues after an order in cases linked to the buyer account and contact, and close solved cases with optional contact notification.",
       "outOfScope": "Service Cloud licensing and case process configuration; entitlement policy setup; buyer portal case experience.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
@@ -3865,7 +3865,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a customer service agent, I want to record buyer post-order issues in cases linked to the buyer account and contact, so that service can investigate and resolve the buyer issue.",
+      "userStory": "As a customer service agent, I want to record buyer issues after an order in cases linked to the buyer account and contact, so that service can investigate and resolve the buyer issue.",
       "acceptanceCriteriaIds": [
         "US-045-AC-01",
         "US-045-AC-02",
@@ -3890,7 +3890,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to associate purchased assets with warranty terms and service entitlements to determine support coverage",
       "soThat": "I can tell whether a buyer asset is covered for support",
       "scope": "Associate purchased assets with warranty terms and customer service entitlements to determine support coverage.",
-      "outOfScope": "Manufacturing Cloud Warranty Lifecycle Management licensing and enablement; Service Cloud entitlement configuration; supplier recovery and claims adjudication.",
+      "outOfScope": "Manufacturing Cloud Warranty Lifecycle Management licensing and enablement; Service Cloud entitlement configuration; supplier recovery and supplier claim decisions.",
       "route": "License-gated",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -3914,7 +3914,7 @@ window.DELIVERY_GUIDE_DATA = {
     },
     {
       "id": "US-047",
-      "title": "Track asynchronous order operations and process exceptions",
+      "title": "Track order operations that run in the background and record process exceptions",
       "stageId": "STG-OPERATIONS",
       "capabilityIds": [
         "CAP-045"
@@ -3922,17 +3922,17 @@ window.DELIVERY_GUIDE_DATA = {
       "screenIds": [],
       "personaId": "PER-ADMIN",
       "asA": "a commerce operations administrator",
-      "iWant": "to track asynchronous order and integration operations and record process exceptions for failed or stalled transactions",
+      "iWant": "to track order and integration operations that run in the background and record process exceptions for failed or stalled transactions",
       "soThat": "failed or stalled order processing can be investigated",
-      "scope": "Track asynchronous order and integration operations and record process exceptions for failed or stalled transactions.",
-      "outOfScope": "Alerting setup; integration-specific failure modes; automatic remediation beyond the Retrigger Place Order flow.",
+      "scope": "Track order and integration operations that run in the background and record process exceptions for failed or stalled transactions.",
+      "outOfScope": "Alerting setup; integration specific failure modes; automatic fixes beyond the Retrigger Place Order flow.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a commerce operations administrator, I want to track asynchronous order and integration operations and record process exceptions for failed or stalled transactions, so that failed or stalled order processing can be investigated.",
+      "userStory": "As a commerce operations administrator, I want to track order and integration operations that run in the background and record process exceptions for failed or stalled transactions, so that failed or stalled order processing can be investigated.",
       "acceptanceCriteriaIds": [
         "US-047-AC-01",
         "US-047-AC-02",
@@ -3959,7 +3959,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to create shipments and shipment items from fulfillment work and present shipment status to buyers",
       "soThat": "buyers can follow delivery progress",
       "scope": "Create shipments and shipment items from fulfillment work and present shipment status progress with the Shipment Tracking component.",
-      "outOfScope": "Carrier integration setup; multi-carrier behavior; live tracking events without target-org verification.",
+      "outOfScope": "Carrier integration setup; multiple carrier behavior; live tracking events without target org verification.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -4060,7 +4060,7 @@ window.DELIVERY_GUIDE_DATA = {
       "screenIds": [],
       "personaId": "PER-FINANCE",
       "asA": "a finance operations specialist",
-      "iWant": "to have credit memos generated for closed managed RMA returns and view their details and line items",
+      "iWant": "to have credit memos generated for closed managed return merchandise authorization (RMA) returns and view their details and line items",
       "soThat": "the credit and refund for returned items are recorded against the order",
       "scope": "Generate credit memos when a managed RMA return order closes and view credit memo details, amount available for allocation and line items.",
       "outOfScope": "External finance system refund reconciliation; payment application policy; finance policy for adjustments.",
@@ -4070,7 +4070,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a finance operations specialist, I want to have credit memos generated for closed managed RMA returns and view their details and line items, so that the credit and refund for returned items are recorded against the order.",
+      "userStory": "As a finance operations specialist, I want to have credit memos generated for closed managed return merchandise authorization (RMA) returns and view their details and line items, so that the credit and refund for returned items are recorded against the order.",
       "acceptanceCriteriaIds": [
         "US-041-AC-01",
         "US-041-AC-02",
@@ -4096,17 +4096,17 @@ window.DELIVERY_GUIDE_DATA = {
       "screenIds": [],
       "personaId": "PER-SERVICE",
       "asA": "a customer service agent",
-      "iWant": "to exchange an order item for a replacement before fulfillment or after fulfillment with an RMA return",
+      "iWant": "to exchange an order item for a replacement before fulfillment or after fulfillment with a return merchandise authorization (RMA) return",
       "soThat": "the buyer receives a replacement product with any price difference handled",
       "scope": "Exchange an order item through an even exchange before fulfillment or an RMA exchange after fulfillment.",
-      "outOfScope": "Exchange authorization policy; buyer-facing LWR entry; carrier logistics; finance reconciliation.",
+      "outOfScope": "Exchange authorization policy; buyer facing Lightning Web Runtime (LWR) entry; carrier logistics; finance reconciliation.",
       "route": "License-gated",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a customer service agent, I want to exchange an order item for a replacement before fulfillment or after fulfillment with an RMA return, so that the buyer receives a replacement product with any price difference handled.",
+      "userStory": "As a customer service agent, I want to exchange an order item for a replacement before fulfillment or after fulfillment with a return merchandise authorization (RMA) return, so that the buyer receives a replacement product with any price difference handled.",
       "acceptanceCriteriaIds": [
         "US-049-AC-01",
         "US-049-AC-02",
@@ -4133,7 +4133,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to create a reship fulfillment order for missing or lost order items at no additional cost",
       "soThat": "the buyer receives replacement items for the missing or lost shipment",
       "scope": "Create a reship fulfillment order for eligible missing or lost order items.",
-      "outOfScope": "Reship eligibility policy; buyer-facing LWR entry; carrier claim handling; finance reconciliation.",
+      "outOfScope": "Reship eligibility policy; buyer facing Lightning Web Runtime (LWR) entry; carrier claim handling; finance reconciliation.",
       "route": "License-gated",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -4154,7 +4154,7 @@ window.DELIVERY_GUIDE_DATA = {
     },
     {
       "id": "US-051",
-      "title": "Apply a post-order discount to an order item",
+      "title": "Apply a discount to an order item after the order is placed",
       "stageId": "STG-SERVICE",
       "capabilityIds": [
         "CAP-052"
@@ -4165,7 +4165,7 @@ window.DELIVERY_GUIDE_DATA = {
       "iWant": "to apply an amount or percentage discount to one or more eligible order items after checkout",
       "soThat": "the order summary reflects the adjusted amount owed",
       "scope": "Apply an amount or percentage discount to eligible order items through the Discount flow and record the resulting change orders and updated order summary totals.",
-      "outOfScope": "Buyer-initiated discounts; cart promotions; discount approval authority; external finance reconciliation.",
+      "outOfScope": "Buyer initiated discounts; cart promotions; who can approve discounts; external finance reconciliation.",
       "route": "License-gated",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -4194,17 +4194,17 @@ window.DELIVERY_GUIDE_DATA = {
       "screenIds": [],
       "personaId": "PER-SERVICE",
       "asA": "a customer service agent",
-      "iWant": "to place an order on behalf of a customer and generate a payment link for the amount owed",
-      "soThat": "the customer receives a link to pay for the assisted order",
-      "scope": "Create an order on behalf of a B2B customer with the Order on Behalf Of flow and generate a payment link for payment.",
-      "outOfScope": "Buyer self-service checkout; payment processor settlement; finance reconciliation; storefront LWR entry.",
+      "iWant": "to place an order on behalf of a buyer and generate a payment link for the amount owed",
+      "soThat": "the buyer receives a link to pay for the assisted order",
+      "scope": "Create an order on behalf of a B2B buyer with the Order on Behalf Of flow and generate a payment link for payment.",
+      "outOfScope": "Buyer self service checkout; payment processor settlement; finance reconciliation; storefront Lightning Web Runtime (LWR) entry.",
       "route": "License-gated",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a customer service agent, I want to place an order on behalf of a customer and generate a payment link for the amount owed, so that the customer receives a link to pay for the assisted order.",
+      "userStory": "As a customer service agent, I want to place an order on behalf of a buyer and generate a payment link for the amount owed, so that the buyer receives a link to pay for the assisted order.",
       "acceptanceCriteriaIds": [
         "US-052-AC-01",
         "US-052-AC-02",
@@ -4291,7 +4291,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "screenIds": [],
       "personaId": "PER-ADMIN",
-      "asA": "a commerce administrator acting as seller",
+      "asA": "a commerce administrator",
       "iWant": "to review a buyer quote and approve it",
       "soThat": "the buyer can see the approved status and proceed with the quoted items",
       "scope": "Review a buyer quote and its line items, update pricing or status as needed, and approve the quote so the buyer sees the approved status in the store.",
@@ -4302,7 +4302,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a commerce administrator acting as seller, I want to review a buyer quote and approve it, so that the buyer can see the approved status and proceed with the quoted items.",
+      "userStory": "As a commerce administrator, I want to review a buyer quote and approve it, so that the buyer can see the approved status and proceed with the quoted items.",
       "acceptanceCriteriaIds": [
         "US-055-AC-01",
         "US-055-AC-02"
@@ -4325,8 +4325,8 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a hospital buyer",
       "iWant": "to start a return for eligible items from my order history",
       "soThat": "I can return delivered products without contacting support",
-      "scope": "Start a self-service return for eligible items from the buyer order history; the store validates the return before a refund is issued.",
-      "outOfScope": "Return receipt and inspection; refund settlement; return label provider setup; buyer-facing LWR component design.",
+      "scope": "Start a self service return for eligible items from the buyer order history; the store validates the return before a refund is issued.",
+      "outOfScope": "Return receipt and inspection; refund settlement; return label provider setup; buyer facing Lightning Web Runtime (LWR) component design.",
       "route": "Extension",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
@@ -4355,7 +4355,7 @@ window.DELIVERY_GUIDE_DATA = {
       "personaId": "PER-ADMIN",
       "asA": "a commerce operations administrator",
       "iWant": "to install the Commerce Analytics dashboards and reports from Commerce Setup Assistant",
-      "soThat": "I can open the preconfigured dashboards from the store Insights menu and review store performance",
+      "soThat": "I can open the standard dashboards from the store Insights menu and review store performance",
       "scope": "Install Dashboards from Commerce Setup Assistant Additional Setup; refresh to check installation status; open Business Overview Dashboard from store Insights; select All time range and open a report in Report Viewer to customize it.",
       "outOfScope": "Custom analytics builds; CRM Analytics apps; Tableau; data model or report definitions not described on the cited pages.",
       "route": "Configurable",
@@ -4364,7 +4364,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a commerce operations administrator, I want to install the Commerce Analytics dashboards and reports from Commerce Setup Assistant, so that I can open the preconfigured dashboards from the store Insights menu and review store performance.",
+      "userStory": "As a commerce operations administrator, I want to install the Commerce Analytics dashboards and reports from Commerce Setup Assistant, so that I can open the standard dashboards from the store Insights menu and review store performance.",
       "acceptanceCriteriaIds": [
         "US-058-AC-01",
         "US-058-AC-02",
@@ -4387,7 +4387,7 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a commerce operations administrator",
       "iWant": "to use the standard Commerce Analytics business overview, order and promotion dashboards",
       "soThat": "I can monitor store metrics, order volume, fulfillment efficiency, returns, refunds and promotional effectiveness",
-      "scope": "Use the preconfigured Business Overview Dashboard for key store metrics and the Commerce Orders and Commerce Promotions dashboards for order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.",
+      "scope": "Use the standard Business Overview Dashboard for key store metrics and the Commerce Orders and Commerce Promotions dashboards for order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.",
       "outOfScope": "Custom analytics builds; CRM Analytics apps; Tableau; creating new reports beyond opening a preconfigured report in Report Viewer.",
       "route": "OOTB",
       "requirementSource": "DEC-004",
@@ -4416,8 +4416,8 @@ window.DELIVERY_GUIDE_DATA = {
       "personaId": "PER-FINANCE",
       "asA": "a finance operations analyst",
       "iWant": "to review the standard Commerce Analytics payments and finance dashboards",
-      "soThat": "I can monitor payment processing and overall financial well-being",
-      "scope": "Use the Commerce Analytics Commerce Payments and Commerce Finance dashboards to monitor payment processing, revenue and financial well-being.",
+      "soThat": "I can monitor payment processing and overall financial well being",
+      "scope": "Use the Commerce Analytics Commerce Payments and Commerce Finance dashboards to monitor payment processing, revenue and financial well being.",
       "outOfScope": "Custom finance reconciliation; external finance systems; custom analytics builds; Tableau or CRM Analytics apps.",
       "route": "OOTB",
       "requirementSource": "DEC-004",
@@ -4425,7 +4425,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a finance operations analyst, I want to review the standard Commerce Analytics payments and finance dashboards, so that I can monitor payment processing and overall financial well-being.",
+      "userStory": "As a finance operations analyst, I want to review the standard Commerce Analytics payments and finance dashboards, so that I can monitor payment processing and overall financial well being.",
       "acceptanceCriteriaIds": [
         "US-060-AC-01",
         "US-060-AC-02"
@@ -4478,16 +4478,16 @@ window.DELIVERY_GUIDE_DATA = {
       "personaId": "PER-ADMIN",
       "asA": "a commerce operations administrator",
       "iWant": "to view the Data 360 powered Advanced Insights Overview and Shopper Intelligence dashboards",
-      "soThat": "I can act on store performance insights and understand active, at-risk and churned customer behavior",
-      "scope": "Review trends, calculated insights, goals, recommended actions and key performance indicators by store in Advanced Insights Overview; review active, at-risk and churned customers and first-time and repeat purchase behavior in Shopper Intelligence.",
-      "outOfScope": "Custom calculated insights; editing dashboard configuration; customer-level personalization; custom analytics builds.",
+      "soThat": "I can act on store performance insights and understand active, at risk and churned customer behavior",
+      "scope": "Review trends, calculated insights, goals, recommended actions and key performance indicators by store in Advanced Insights Overview; review active, at risk and churned customers and first time and repeat purchase behavior in Shopper Intelligence.",
+      "outOfScope": "Custom calculated insights; editing dashboard configuration; customer level personalization; custom analytics builds.",
       "route": "License-gated",
       "requirementSource": "DEC-004",
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "status": "DRAFT",
-      "userStory": "As a commerce operations administrator, I want to view the Data 360 powered Advanced Insights Overview and Shopper Intelligence dashboards, so that I can act on store performance insights and understand active, at-risk and churned customer behavior.",
+      "userStory": "As a commerce operations administrator, I want to view the Data 360 powered Advanced Insights Overview and Shopper Intelligence dashboards, so that I can act on store performance insights and understand active, at risk and churned customer behavior.",
       "acceptanceCriteriaIds": [
         "US-062-AC-01",
         "US-062-AC-02"
@@ -4509,7 +4509,7 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a commerce operations administrator",
       "iWant": "to view the Data 360 powered Inventory, Product and Search Intelligence dashboards",
       "soThat": "I can review inventory health, product and category performance, product searches and storefront search behavior",
-      "scope": "Use Inventory Intelligence for inventory levels, orders and units sold across locations and location groups; Product Intelligence for top-selling categories and regions, low-selling products, product searches and products bought together; Search Intelligence for search terms with no results, click-through rates and search trends.",
+      "scope": "Use Inventory Intelligence for inventory levels, orders and units sold across locations and location groups; Product Intelligence for top selling categories and regions, low selling products, product searches and products bought together; Search Intelligence for search terms with no results, click through rates and search trends.",
       "outOfScope": "Configuring Omnichannel Inventory beyond the setup prerequisite; custom data streams; changing search ranking; custom analytics builds.",
       "route": "License-gated",
       "requirementSource": "DEC-004",
@@ -4548,7 +4548,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the rule display is enabled with minimum 5, maximum 50 and increment 5"
       ],
       "when": [
-        "selects a valid quantity"
+        "selects a quantity allowed by the rule"
       ],
       "then": [
         "minimum 5, maximum 50 and increment 5 are shown and the selected quantity is accepted"
@@ -4690,7 +4690,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "then": [
         "the line is removed",
-        "the empty-cart state appears"
+        "the empty cart state appears"
       ],
       "evidence": "Empty-cart state and cart line count of zero",
       "sourceIds": [
@@ -4712,12 +4712,12 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap006-03",
         "@opt-cap006-04"
       ],
-      "scenario": "Submit a purchase-order checkout",
+      "scenario": "Submit a purchase order checkout",
       "given": [
-        "an authorized buyer on an active account has a valid cart",
+        "an authorized buyer on an active account has a cart that passes validation",
         "delivery and tax are configured",
-        "a published purchase-order component is available",
-        "the buyer has entered a valid purchase-order reference and reviewed the recalculated charges"
+        "a published purchase order component is available",
+        "the buyer has entered a valid purchase order reference and reviewed the recalculated charges"
       ],
       "when": [
         "the buyer submits the order"
@@ -4742,10 +4742,10 @@ window.DELIVERY_GUIDE_DATA = {
         "@negative",
         "@opt-cap006-01"
       ],
-      "scenario": "Block a missing purchase-order reference",
+      "scenario": "Block a missing purchase order reference",
       "given": [
-        "an authorized buyer has a valid cart",
-        "the purchase-order reference is empty"
+        "an authorized buyer has a cart that passes validation",
+        "the purchase order reference is empty"
       ],
       "when": [
         "the buyer attempts to submit the order"
@@ -4772,7 +4772,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "Reconcile an uncertain submission before retry",
       "given": [
-        "the buyer has submitted a purchase-order checkout and the outcome is pending or failed"
+        "the buyer has submitted a purchase order checkout and the outcome is pending or failed"
       ],
       "when": [
         "the buyer attempts to retry the submission"
@@ -4802,7 +4802,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "Enable a business account as a buyer",
       "given": [
-        "a B2B LWR store exists",
+        "a B2B Lightning Web Runtime (LWR) store exists",
         "a business account exists",
         "a contact exists on the account",
         "the account currency is set"
@@ -4833,7 +4833,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "Enable a person account as a buyer",
       "given": [
-        "a B2B LWR store exists",
+        "a B2B Lightning Web Runtime (LWR) store exists",
         "a person account exists"
       ],
       "when": [
@@ -4916,9 +4916,9 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap008-01",
         "@opt-cap008-04"
       ],
-      "scenario": "Assign buyer accounts to an account-based buyer group",
+      "scenario": "Assign buyer accounts to an account based buyer group",
       "given": [
-        "an account-based buyer group exists",
+        "an account based buyer group exists",
         "buyer accounts exist",
         "an administrator has permission to manage buyer group members"
       ],
@@ -4949,7 +4949,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "Associate a buyer group with a store",
       "given": [
-        "an account-based buyer group exists",
+        "an account based buyer group exists",
         "a B2B store exists",
         "entitlement policies and price books exist for the buyer population"
       ],
@@ -5158,7 +5158,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap011-01",
         "@opt-cap011-06"
       ],
-      "scenario": "Reject a non-ISO country or state value",
+      "scenario": "Reject a country or state value that is not in ISO format",
       "given": [
         "an authenticated buyer is on the Address Form page"
       ],
@@ -5290,14 +5290,14 @@ window.DELIVERY_GUIDE_DATA = {
       "given": [
         "the store is published",
         "site membership is configured for the customer profile",
-        "self-registration is enabled with an account record type and optional permission set group"
+        "self registration is enabled with an account record type and optional permission set group"
       ],
       "when": [
         "the visitor submits the registration form with valid details"
       ],
       "then": [
         "a buyer account is created for the visitor",
-        "the Register page shows a success or verification-pending state"
+        "the Register page shows a success or verification pending state"
       ],
       "evidence": "Buyer account record and Register page confirmation state; display state from screen keyStates, not in excerpts",
       "sourceIds": [
@@ -5320,10 +5320,10 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "Assign the maximum default buyer groups",
       "given": [
-        "self-registration is configured with 20 default account-based buyer groups"
+        "self registration is configured with 20 default account based buyer groups"
       ],
       "when": [
-        "the visitor completes self-registration"
+        "the visitor completes self registration"
       ],
       "then": [
         "the new buyer account is assigned to the 20 default buyer groups"
@@ -5347,7 +5347,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "Reject an invalid registration form",
       "given": [
-        "the Register page is available with self-registration enabled"
+        "the Register page is available with self registration enabled"
       ],
       "when": [
         "the visitor submits the registration form with invalid or missing details"
@@ -5379,7 +5379,7 @@ window.DELIVERY_GUIDE_DATA = {
       "given": [
         "guest access is enabled",
         "entitlements and price books are assigned to the market",
-        "product field-level security allows guest search fields"
+        "product field level security allows guest search fields"
       ],
       "when": [
         "the guest shopper browses the store"
@@ -5404,7 +5404,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap010-01",
         "@opt-cap010-04"
       ],
-      "scenario": "Keep a guest cart after sign-in",
+      "scenario": "Keep a guest cart after sign in",
       "given": [
         "Preserve Guest Cart is enabled",
         "the guest has items in the cart"
@@ -5466,7 +5466,7 @@ window.DELIVERY_GUIDE_DATA = {
         "a registered buyer user exists"
       ],
       "when": [
-        "the buyer submits valid sign-in credentials"
+        "the buyer submits valid sign in credentials"
       ],
       "then": [
         "the buyer is signed in to the store"
@@ -5488,7 +5488,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap012-01",
         "@opt-cap012-02"
       ],
-      "scenario": "Submit a forgot-password request",
+      "scenario": "Submit a forgot password request",
       "given": [
         "the Forgot Password page is available"
       ],
@@ -5520,7 +5520,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the Login page is available"
       ],
       "when": [
-        "the buyer submits invalid sign-in credentials"
+        "the buyer submits invalid sign in credentials"
       ],
       "then": [
         "the Login page shows a validation error"
@@ -6414,7 +6414,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the buyer is authenticated"
       ],
       "when": [
-        "the buyer enters SKUs on the Quick Order page and adds the lines to the cart"
+        "the buyer enters stock keeping unit (SKU) values on the Quick Order page and adds the lines to the cart"
       ],
       "then": [
         "the matching products are added to the cart"
@@ -6436,7 +6436,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap048-01",
         "@opt-cap048-04"
       ],
-      "scenario": "Show Quick Order error state for an invalid SKU",
+      "scenario": "Show Quick Order error state for an invalid stock keeping unit (SKU)",
       "given": [
         "the Quick Order page is available"
       ],
@@ -7202,7 +7202,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@negative",
         "@opt-cap037-04"
       ],
-      "scenario": "No refund before an RMA return is closed",
+      "scenario": "No refund before a return merchandise authorization (RMA) return is closed",
       "given": [
         "an RMA return order exists and is not Closed"
       ],
@@ -7235,7 +7235,7 @@ window.DELIVERY_GUIDE_DATA = {
       "given": [
         "a payment provider account exists",
         "checkout page components are configured",
-        "Salesforce Payments or a third-party payment service setup exists"
+        "Salesforce Payments or a third party payment service setup exists"
       ],
       "when": [
         "the administrator selects Alternate Provider and a gateway in Settings, Checkout, Payments"
@@ -7372,7 +7372,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap042-02",
         "@opt-cap042-03"
       ],
-      "scenario": "Poll a pending payment status",
+      "scenario": "Check a pending payment status",
       "given": [
         "asynchronous checkout and payment processing are configured",
         "polling or event handling is configured"
@@ -7461,7 +7461,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "View case context for the buyer issue",
       "given": [
-        "a case exists for a buyer post-order issue"
+        "a case exists for a buyer issue after an order"
       ],
       "when": [
         "the service specialist opens the case"
@@ -7490,7 +7490,7 @@ window.DELIVERY_GUIDE_DATA = {
       "scenario": "Associate a purchased asset with a warranty term",
       "given": [
         "assets and warranty terms are configured",
-        "product-to-warranty links exist",
+        "product to warranty links exist",
         "a buyer asset exists"
       ],
       "when": [
@@ -7657,7 +7657,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "Assign a product catalog to the store",
       "given": [
-        "a B2B LWR store exists",
+        "a B2B Lightning Web Runtime (LWR) store exists",
         "product records exist",
         "a catalog with category hierarchy exists"
       ],
@@ -8065,7 +8065,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap015-13",
         "@opt-cap015-14"
       ],
-      "scenario": "Show no-results state for a search",
+      "scenario": "Show no results state for a search",
       "given": [
         "the Search Results page is available",
         "no products match the search term"
@@ -8074,7 +8074,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the buyer searches for that term"
       ],
       "then": [
-        "the Search Results page shows the no-results state"
+        "the Search Results page shows the no results state"
       ],
       "evidence": "No-results state on the Search Results page",
       "sourceIds": [
@@ -8093,7 +8093,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@negative",
         "@opt-cap018-01"
       ],
-      "scenario": "Bulk move all wishlist items is not supported in the LWR UI",
+      "scenario": "Bulk move all wishlist items is not supported in the Lightning Web Runtime (LWR) UI",
       "given": [
         "the buyer has wishlist items in the LWR storefront"
       ],
@@ -8251,10 +8251,10 @@ window.DELIVERY_GUIDE_DATA = {
         "@negative",
         "@opt-cap033-02"
       ],
-      "scenario": "Address validation fails without ship-to countries",
+      "scenario": "Address validation fails without ship to countries",
       "given": [
         "native shipping is set up",
-        "no ship-to countries are selected"
+        "no ship to countries are selected"
       ],
       "when": [
         "a buyer enters a delivery address at checkout"
@@ -8431,7 +8431,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the flow action runs for the fulfillment order"
       ],
       "then": [
-        "an invoice is created and the action returns the invoice ID"
+        "an invoice is created and the action returns the invoice record ID"
       ],
       "evidence": "Invoice record for the fulfillment order and returned invoice ID",
       "sourceIds": [
@@ -8593,7 +8593,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap039-02",
         "@opt-cap039-03"
       ],
-      "scenario": "Generate a credit memo when a managed RMA return closes",
+      "scenario": "Generate a credit memo when a managed return merchandise authorization (RMA) return closes",
       "given": [
         "a managed RMA return order is activated",
         "Order Management returns flows are configured"
@@ -8731,7 +8731,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap037-05",
         "@opt-cap037-07"
       ],
-      "scenario": "Record received and rejected items and close a managed RMA return",
+      "scenario": "Record received and rejected items and close a managed return merchandise authorization (RMA) return",
       "given": [
         "an activated managed RMA return order exists",
         "returned items are received"
@@ -8763,7 +8763,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "No credit memo before the return closes",
       "given": [
-        "a managed RMA return order is not closed"
+        "a managed return merchandise authorization (RMA) return order is not closed"
       ],
       "when": [
         "the return order is saved with items not yet returned"
@@ -8989,7 +8989,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "Process an even exchange before fulfillment",
       "given": [
-        "an order item is eligible for a same-value pre-fulfillment exchange",
+        "an order item is eligible for a same value exchange before fulfillment",
         "the Even Exchange flow is configured"
       ],
       "when": [
@@ -9016,7 +9016,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap050-01",
         "@opt-cap050-06"
       ],
-      "scenario": "Process an uneven exchange after fulfillment with an RMA return",
+      "scenario": "Process an uneven exchange after fulfillment with a return merchandise authorization (RMA) return",
       "given": [
         "an order item has been fulfilled",
         "the Exchanges with RMA flow is configured"
@@ -9054,7 +9054,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the service agent attempts an even exchange"
       ],
       "then": [
-        "the even exchange is not available and an exchange with an RMA return is required"
+        "the even exchange is not available and an exchange with a return merchandise authorization (RMA) return is required"
       ],
       "evidence": "Even Exchange unavailable; RMA exchange path required",
       "sourceIds": [
@@ -9269,10 +9269,10 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap053-03",
         "@opt-cap053-04"
       ],
-      "scenario": "Place an order on behalf of a B2B customer",
+      "scenario": "Place an order on behalf of a B2B buyer",
       "given": [
         "the Order on Behalf Of flow is configured",
-        "a customer account and buyer context exist"
+        "a buyer account and buyer context exist"
       ],
       "when": [
         "the service agent completes the Order on Behalf Of flow for the buyer"
@@ -9302,7 +9302,7 @@ window.DELIVERY_GUIDE_DATA = {
       "scenario": "Generate a payment link for the amount owed",
       "given": [
         "Payments is configured for payment links",
-        "an amount is owed by the customer"
+        "an amount is owed by the buyer"
       ],
       "when": [
         "the service agent runs the Generate Payment Link flow with a predefined amount"
@@ -9356,8 +9356,8 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "Select a buyer owner for a B2B assisted order",
       "given": [
-        "a B2B order is being placed on behalf of a customer",
-        "the customer has a related buyer account"
+        "a B2B order is being placed on behalf of a buyer",
+        "the buyer has a related buyer account"
       ],
       "when": [
         "the service agent places the B2B order"
@@ -9555,7 +9555,7 @@ window.DELIVERY_GUIDE_DATA = {
       "scenario": "Buyer starts a return from order history",
       "given": [
         "the buyer has a delivered order in order history",
-        "self-service returns are enabled"
+        "self service returns are enabled"
       ],
       "when": [
         "the buyer selects eligible items to return and submits the return request"
@@ -9582,7 +9582,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "scenario": "Store validates return before refund",
       "given": [
-        "a buyer-submitted return request exists"
+        "a buyer submitted return request exists"
       ],
       "when": [
         "the store validates the return"
@@ -9802,7 +9802,7 @@ window.DELIVERY_GUIDE_DATA = {
         "@opt-cap056-01",
         "@opt-cap056-03"
       ],
-      "scenario": "Review financial well-being in Commerce Finance dashboard",
+      "scenario": "Review financial well being in Commerce Finance dashboard",
       "given": [
         "the Commerce Finance Dashboard is available"
       ],
@@ -9948,7 +9948,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the administrator opens the Advanced Insights Overview dashboard"
       ],
       "then": [
-        "the dashboard shows trends, calculated insights tied to goals and recommended actions plus real-time visualizations of key performance indicators by store"
+        "the dashboard shows trends, calculated insights tied to goals and recommended actions plus real time visualizations of key performance indicators by store"
       ],
       "evidence": "Advanced Insights Overview dashboard",
       "sourceIds": [
@@ -9976,7 +9976,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the administrator opens the Shopper Intelligence Analytics Dashboard for B2B Stores"
       ],
       "then": [
-        "the dashboard shows behavior for active, at-risk and churned customers plus first-time and repeat purchase behavior"
+        "the dashboard shows behavior for active, at risk and churned customers plus first time and repeat purchase behavior"
       ],
       "evidence": "Shopper Intelligence Analytics Dashboard for B2B Stores",
       "sourceIds": [
@@ -10033,7 +10033,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the administrator opens the Product Intelligence Analytics Dashboard"
       ],
       "then": [
-        "the dashboard shows top-selling categories across regions, low-selling products, product searches and frequently bought together products"
+        "the dashboard shows top selling categories across regions, low selling products, product searches and frequently bought together products"
       ],
       "evidence": "Product Intelligence Analytics Dashboard",
       "sourceIds": [
@@ -10061,7 +10061,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the administrator opens the Search Intelligence Analytics Dashboard for B2B Stores"
       ],
       "then": [
-        "the dashboard shows search terms that return no results, click-through rates and search trends over time"
+        "the dashboard shows search terms that return no results, click through rates and search trends over time"
       ],
       "evidence": "Search Intelligence Analytics Dashboard for B2B Stores",
       "sourceIds": [
