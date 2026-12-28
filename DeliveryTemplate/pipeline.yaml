@@ -94,7 +94,7 @@ stages:
     rules:
       - Stages are the journey spine in order. Each stage has id, name, narrative and primaryPersonaIds.
       - Every stage's primaryPersonaIds lists every persona used by its stories once stories exist.
-      - Screens cover only the user facing surfaces in scope for the product. B2B example: external LWR storefront only; internal Salesforce pages are out of scope.
+      - "Screens cover only the user facing surfaces in scope for the product. B2B example: external LWR storefront only; internal Salesforce pages are out of scope."
       - Each screen has title, route, primary stage, personas, purpose, key states, related capabilities, data entities, sources and status.
     gate:
       - check_template.py PASS and stage ids are unique with narrative and primary personas that resolve at S4.
@@ -137,7 +137,7 @@ stages:
       - Empty states are Positive. Stay standard first; reuse standard features before custom.
       - Fictional company only, no real client names.
       - Stories must cover the product's standard reporting and analytics (dashboards, reports, setup of analytics apps), each backed by an official page, or a named gap.
-      - Plain language pass at end of S5: wording only, no change in meaning; exact product labels, buttons, flows, objects, fields and quoted text unchanged; abbreviations spelled out at first use in each story; proposals only, reviewer decides each edit; reviewer compares old and new word by word and checks every edit that changes a word, not only the reason label; build spec lines that quote changed text are synced in the same commit.
+      - "Plain language pass at end of S5: wording only, no change in meaning; exact product labels, buttons, flows, objects, fields and quoted text unchanged; abbreviations spelled out at first use in each story; proposals only, reviewer decides each edit; reviewer compares old and new word by word and checks every edit that changes a word, not only the reason label; build spec lines that quote changed text are synced in the same commit."
     gate:
       - check_template.py PASS and story ids are unique; stage, persona, capabilities, screens and requirementSource resolve.
       - Reviewer checks standard reporting and analytics coverage before S5 closes.
@@ -161,7 +161,7 @@ stages:
       - Negative, Permission, Failure and Boundary only where a cited excerpt supports one; otherwise record a named gap.
       - Empty states are Positive. AC sourceIds resolve to active sources in the story capability and screen source union.
       - No invented numbers, fields, URLs or behavior; verificationStatus stays NOT RUN until a sandbox run.
-      - Plain language pass at end of S6: wording only, no change in meaning; exact product labels, buttons, flows, objects, fields and quoted text unchanged; abbreviations spelled out at first use in each AC; proposals only, reviewer decides each edit; reviewer compares old and new word by word and checks every edit that changes a word, not only the reason label; build spec lines that quote changed text are synced in the same commit.
+      - "Plain language pass at end of S6: wording only, no change in meaning; exact product labels, buttons, flows, objects, fields and quoted text unchanged; abbreviations spelled out at first use in each AC; proposals only, reviewer decides each edit; reviewer compares old and new word by word and checks every edit that changes a word, not only the reason label; build spec lines that quote changed text are synced in the same commit."
     gate:
       - check_template.py PASS and every story has 2 to 5 ACs with at least one Positive.
       - Plain language pass proposals reviewed and decided by the reviewer.
@@ -210,7 +210,7 @@ stages:
       - Every stage has at least one KPI; every journey reaches a KPI through its steps; every story and capability reaches a KPI through its stage.
       - Each KPI has exactly one dashboard and every dashboard has at least one KPI; every dashboard has 2 to 4 reports, each named as a primary data-entities object (name:object).
       - Baseline and target are TODO for fictional data. evidenceStatus Candidate and verificationStatus NOT RUN.
-      - Where a KPI needs data Salesforce does not store, dataSource is External event: TODO and say so.
+      - "Where a KPI needs data Salesforce does not store, dataSource is External event: TODO and say so."
       - Sources are existing active sourceIds or new official source rows.
       - Each KPI answers at least one persona business question; each dashboard serves the personas whose questions its KPIs answer.
     gate:

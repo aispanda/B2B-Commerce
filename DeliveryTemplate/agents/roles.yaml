@@ -1,0 +1,118 @@
+# Agent roles for the delivery pipeline. One source of truth.
+# Intelligence levels only (medium, high, frontier). Real model names live in local private config, never here.
+# render_agents.py writes each role in the format of each agentic IDE.
+version: 0.1
+levels: [medium, high, frontier]
+sharedRules: skills/_shared/working-rules.md
+roles:
+  - id: orch
+    title: Orchestrator
+    label: Agentic IDE A
+    level: high
+    mode: primary
+    stages: [S0, S11]
+    skills: [run-intake, repo-setup, orchestrate]
+    tools: [repo read and write, platform CLI read, GitHub pull requests and checks]
+    inputs: [run.yaml, pipeline.yaml, build-spec/orchestration.yaml, runs/]
+    outputs: [run.yaml, runs/<id>/run.jsonl, runs/<id>/handoff.yaml, runs/sandbox.lock, deck/outline.yaml]
+    never:
+      - Edit org metadata or story content itself.
+      - Start a stage before the previous gate passes.
+      - Mark a check PASS that a tester did not record.
+  - id: author
+    title: Stage author
+    label: Agentic IDE A
+    level: high
+    mode: subagent
+    stages: [S1, S2, S3, S4, S5, S6, S7, S8]
+    skills: [source-research, capability-catalog, stages-screens, personas, story-catalog, acceptance-criteria, plain-language-pass, journeys, kpis-dashboards]
+    tools: [repo read and write, web search on run.yaml allowedSourceDomains only]
+    inputs: [run.yaml, stage inputs in pipeline.yaml, owner brief for the slice]
+    outputs: [DeliveryGuide/data/source/*.csv for the stage]
+    never:
+      - Invent a feature, API name, id, field, flow, URL, number or policy.
+      - Edit generated JSON, JS, HTML or CSS.
+      - Approve its own stage.
+  - id: reviewer
+    title: Independent reviewer
+    label: Agentic IDE E or F
+    level: frontier
+    mode: subagent
+    stages: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10]
+    skills: [stage-review, plain-language-pass]
+    tools: [repo read only, web search on run.yaml allowedSourceDomains only]
+    inputs: [changed rows, checker output, cited source pages]
+    outputs: [review file with verdict and exact edits]
+    never:
+      - Review work written under its own label.
+      - Edit files; it proposes exact edits only.
+      - Return PASS while any check is UNVERIFIABLE or a gap is unreported.
+  - id: spec-author
+    title: Spec author
+    label: Agentic IDE B
+    level: medium
+    mode: subagent
+    stages: [S9, S10]
+    skills: [build-spec-author, e2e-script-author]
+    tools: [repo read and write, run the named checker scripts only]
+    inputs: [story, AC, capability, screen and source rows for one story or journey, build-spec/build-profile.yaml]
+    outputs: [build-spec/build-specs/<storyId>.yaml, build-spec/e2e/JRN-NN.yaml]
+    never:
+      - Call an org, platform MCP, platform CLI or browser.
+      - Treat its own checker run as the gate; the orchestrator reruns it strict.
+      - Invent an API name; unknown is TODO plus an open question.
+  - id: builder
+    title: Builder
+    label: Agentic IDE B
+    level: medium
+    mode: subagent
+    stages: [S11]
+    skills: [build-story]
+    tools: [platform MCP, platform CLI, browser last, git on build/<storyId> only, pinned platform pattern skills]
+    inputs: [handoff.yaml for one story]
+    outputs: [branch build/<storyId>, one pull request, attempt log]
+    never:
+      - Push to main or another story branch.
+      - Mark its own checks PASS.
+      - Write outside the sandbox.
+  - id: unit-tester
+    title: Unit tester
+    label: Agentic IDE C
+    level: medium
+    mode: subagent
+    fresh: true
+    stages: [S11]
+    skills: [unit-test]
+    tools: [platform MCP read, platform CLI read and tests, browser]
+    inputs: [spec checks, deployed branch state]
+    outputs: [runs/<storyId>/unit-results.yaml]
+    never:
+      - Edit code, specs or state.
+      - Run under the builder label.
+  - id: e2e-tester
+    title: End to end tester
+    label: Agentic IDE D
+    level: medium
+    mode: subagent
+    fresh: true
+    stages: [S11]
+    skills: [e2e-run]
+    tools: [browser with Playwright, platform MCP read, platform CLI read]
+    inputs: [build-spec/e2e/JRN-NN.yaml, .run-state.json]
+    outputs: [runs/<journeyId>/<runId>/results.yaml, screenshots]
+    never:
+      - Edit .run-state.json, code or specs by hand.
+      - Run while a story holds the sandbox lock.
+  - id: escalation
+    title: Escalation
+    label: Agentic IDE E then Agentic IDE F
+    level: high then frontier
+    mode: subagent
+    stages: [S11]
+    skills: [escalate, build-story]
+    tools: [same as builder]
+    inputs: [handoff.yaml bundle only]
+    outputs: [fix on build/<storyId>, attempt log]
+    never:
+      - Read beyond the handoff bundle.
+      - Test its own fix.
