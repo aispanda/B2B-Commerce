@@ -1,0 +1,45 @@
+# Build profile v0.1. Shared by every build spec; the builder reads it once per run.
+# Platform facts come from profiles/<platform>.yaml, selected by run.yaml platformProfile.
+profile: profiles/<platform>.yaml   # set in run.yaml platformProfile
+profileVersion: 0.1
+target:
+  org: SANDBOX                 # alias only; credentials live outside the repo
+  storeType: userSurface from the platform profile
+  apiVersion: TODO             # set once from the sandbox
+  baseline: baseline/          # retrieved metadata every run starts from
+
+preflight:                     # runs once per session, before any story
+  - id: PF-01
+    tool: mcp
+    check: mcp.probe from the platform profile
+    onFail: use_cli
+  - id: PF-02
+    tool: cli
+    command: cli.limitsCheck from the platform profile
+    expect: exit 0
+    onFail: stop
+  # Per story feature checks live in each spec under `requires`.
+
+toolOrder: [mcp, cli, browser] # browser only for user checks or when no API path exists
+
+testData:
+  convention: scripts/fixture.py --story <storyId> and scripts/reset.py --story <storyId>
+  state: .run-state.json       # gitignored; holds created ids
+  rule: idempotent; isolated records per run; never reuse a record in use
+
+escalation:                    # agentic IDE labels and intelligence levels only; real models stay in local private config
+  maxAttempts: 3               # default per step; a spec may lower it
+  sameErrorTwice: escalate
+  ladder:
+    - {agentic_ide: Agentic IDE B, intelligence: medium}
+    - {agentic_ide: Agentic IDE E, intelligence: high}
+    - {agentic_ide: Agentic IDE F, intelligence: frontier}
+  handoff: [spec, cited excerpts, touched files, attempt log, exact errors]
+  verifierRule: UNIT_TESTER and E2E_TESTER label must differ from the builder label, including after escalation.
+
+outsideWrites: none            # no ClickUp or tracker writes during a build
+runLog: runs/<storyId>/run.jsonl
+checkStatusDefault: NOT RUN
+
+commonDevDocs: []              # fill per run from sources.csv
+commonPitfalls: []             # fill per run from earlier runs

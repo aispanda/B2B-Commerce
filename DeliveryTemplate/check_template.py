@@ -54,7 +54,7 @@ REPO_SETUP_FILES = [
     "repo-setup/.github/dependabot.yml",
     "repo-setup/tools/check_repo_files.py",
 ]
-RUN_KEYS = ["runId", "product", "release", "company", "sandbox", "sourceMode", "sourceSheets", "allowedSourceDomains", "status"]
+RUN_KEYS = ["runId", "product", "release", "company", "sandbox", "sourceMode", "sourceSheets", "allowedSourceDomains", "platformProfile", "status"]
 STAGE_IDS = [f"S{i}" for i in range(0, 12)]
 STAGE_KEYS = ["id", "name", "owner", "input", "output", "template", "rules", "gate"]
 REQUIRED_DOMAINS = [
@@ -147,6 +147,25 @@ def main() -> int:
     if (BASE / "repo-setup/CHECKLIST.md").is_file():
         checklist_text = (BASE / "repo-setup/CHECKLIST.md").read_text(encoding="utf-8")
         check("protect main" in checklist_text and "Scorecard" in checklist_text, "repo-setup/CHECKLIST.md lists branch ruleset and Scorecard expectation")
+    platform_files = [
+        "profiles/platform.template.yaml",
+        "profiles/salesforce.yaml",
+        "build-kit/build-profile.yaml",
+        "build-kit/orchestration.yaml",
+        "build-kit/ORCHESTRATION.md",
+    ]
+    for name in platform_files:
+        check((BASE / name).is_file(), f"platform file exists: {name}")
+    forbidden_platform_terms = ("Rajeev", "ABC Med", "55 specs")
+    scan_paths = sorted((BASE / "build-kit").rglob("*")) if (BASE / "build-kit").is_dir() else []
+    if (BASE / "profiles/platform.template.yaml").is_file():
+        scan_paths.append(BASE / "profiles/platform.template.yaml")
+    for path in scan_paths:
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        for term in forbidden_platform_terms:
+            check(term not in text, f"{path.relative_to(BASE)} does not contain {term}")
     template_dir = BASE / "templates"
     actual_csv = sorted(p.name for p in template_dir.glob("*.csv")) if template_dir.is_dir() else []
     check(actual_csv == sorted(EXPECTED_HEADERS), f"templates contain exactly {len(EXPECTED_HEADERS)} CSV files")
@@ -170,6 +189,31 @@ def main() -> int:
     if run.get("runId") == "TODO":
         for domain in REQUIRED_DOMAINS:
             check(domain in domain_list, f"run.yaml allowed domain present: {domain}")
+    platform_profile = run.get("platformProfile")
+    if "platformProfile" in run:
+        if not isinstance(platform_profile, str) or not platform_profile.strip():
+            failures.append("run.yaml platformProfile must be TODO or a file under profiles/")
+        elif platform_profile != "TODO":
+            profile_path = BASE / platform_profile
+            check(profile_path.is_file(), f"platformProfile file exists: {platform_profile}")
+            template_profile = BASE / "profiles/platform.template.yaml"
+            if profile_path.is_file() and template_profile.is_file():
+                def nested_keys(obj: object, prefix: str = "") -> set[str]:
+                    out: set[str] = set()
+                    if isinstance(obj, dict):
+                        for key, value in obj.items():
+                            path = f"{prefix}.{key}" if prefix else str(key)
+                            out.add(path)
+                            if isinstance(value, dict):
+                                out.update(nested_keys(value, path))
+                    return out
+                try:
+                    expected_keys = nested_keys(yaml.safe_load(template_profile.read_text(encoding="utf-8")) or {})
+                    actual_keys = nested_keys(yaml.safe_load(profile_path.read_text(encoding="utf-8")) or {})
+                    missing = sorted(expected_keys - actual_keys)
+                    check(not missing, f"platformProfile {platform_profile} carries every template key" + (f" (missing: {', '.join(missing)})" if missing else ""))
+                except Exception as exc:  # noqa: BLE001
+                    failures.append(f"platformProfile {platform_profile} parses: {exc}")
 
     # pipeline.yaml.
     pipe: dict = {}

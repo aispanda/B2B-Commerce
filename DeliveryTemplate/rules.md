@@ -8,7 +8,7 @@ One line per carried rule with its origin. Rules with no origin are not added.
 | Every capability, story, AC and source backed row cites at least one active official source in sourceIds; URLs live in sources.csv only, except data-entities sourceUrl on the allowlist. | `DeliveryGuide/validate_guide.py` sourceId and URL checks; `DeliveryGuide/README.md` Source of truth |
 | Negative, Permission, Failure and Boundary ACs only where a cited excerpt supports one; otherwise record a named gap. | `DeliveryGuide/validate_guide.py` acceptance criteria checks; `DeliveryGuide/README.md` Build specs |
 | Empty states are Positive ACs. | `DeliveryGuide/data/source/acceptance-criteria.csv` US-002-AC-04; template-1 T05 |
-| Stay standard: reuse standard Salesforce objects and features before custom; custom only if unavoidable, marked [OPEN] and (candidate). | `DeliveryGuide/AGENTS.md`; `DeliveryGuide/README.md` Source of truth |
+| Stay standard: reuse standard platform objects and features before custom; custom only if unavoidable, marked [OPEN] and (candidate). | `DeliveryGuide/AGENTS.md`; `DeliveryGuide/README.md` Source of truth |
 | Delete wrong stories; do not keep Deferred clutter. | template-1 T05 |
 | Targets are TODO when fictional; baseline and target stay TODO in the public build. | template-1 T05; KPI-1 brief |
 | Fictional company only; never a real client or legacy name. | `DeliveryGuide/data/source/decisions.csv` DEC-002; template-1 plan review P07 |

@@ -70,7 +70,7 @@ stages:
     rules:
       - Build capabilities only from recorded active official pages. Every capability row has at least one active sourceId.
       - Each capability records name, primaryStageId, route, whatItDoes, prerequisites, limits, relatedObjects, disposition, reason or decision, evidenceStatus Documented or Candidate and verificationStatus NOT RUN.
-      - Prefer standard Salesforce objects and features. Custom objects or fields only when unavoidable, marked [OPEN] and (candidate).
+      - Prefer standard platform objects and features (see standardFirst in the platform profile). Custom objects or fields only when unavoidable, marked [OPEN] and (candidate).
       - Data entities record name, apiName, classification, role, meaning, sourceIds and status; sourceUrl uses only official object reference pages.
       - Non in scope capabilities need a reason or decision. Do not invent product behavior without a source.
       - Capabilities must cover the product's standard reporting and analytics (dashboards, reports, setup of analytics apps), each backed by an official page, or a named gap.
@@ -94,7 +94,7 @@ stages:
     rules:
       - Stages are the journey spine in order. Each stage has id, name, narrative and primaryPersonaIds.
       - Every stage's primaryPersonaIds lists every persona used by its stories once stories exist.
-      - "Screens cover only the user facing surfaces in scope for the product. B2B example: external LWR storefront only; internal Salesforce pages are out of scope."
+      - "Screens cover only the user facing surfaces in scope for the product. Example: an external storefront only, with internal admin pages out of scope."
       - Each screen has title, route, primary stage, personas, purpose, key states, related capabilities, data entities, sources and status.
     gate:
       - check_template.py PASS and stage ids are unique with narrative and primary personas that resolve at S4.
@@ -210,7 +210,7 @@ stages:
       - Every stage has at least one KPI; every journey reaches a KPI through its steps; every story and capability reaches a KPI through its stage.
       - Each KPI has exactly one dashboard and every dashboard has at least one KPI; every dashboard has 2 to 4 reports, each named as a primary data-entities object (name:object).
       - Baseline and target are TODO for fictional data. evidenceStatus Candidate and verificationStatus NOT RUN.
-      - "Where a KPI needs data Salesforce does not store, dataSource is External event: TODO and say so."
+      - "Where a KPI needs data the platform does not store, dataSource is External event: TODO and say so."
       - Sources are existing active sourceIds or new official source rows.
       - Each KPI answers at least one persona business question; each dashboard serves the personas whose questions its KPIs answer.
     gate:
@@ -224,6 +224,7 @@ stages:
       - all DeliveryGuide/data/source CSVs
       - build-spec/build-profile.yaml
       - build-spec/build-spec.template.yaml
+      - profiles/<platform>.yaml
     output:
       - build-spec/build-specs/<storyId>.yaml
     template:
@@ -262,6 +263,7 @@ stages:
       - build-spec/build-specs/*.yaml
       - build-spec/e2e/JRN-NN.yaml
       - build-spec/build-profile.yaml
+      - profiles/<platform>.yaml
     output:
       - build-spec/orchestration.yaml
       - build-spec/ORCHESTRATION.md

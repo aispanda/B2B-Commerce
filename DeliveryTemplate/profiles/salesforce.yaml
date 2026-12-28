@@ -1,0 +1,32 @@
+# Salesforce platform profile. Values come only from the reference build profile and orchestration files; unstated values stay TODO.
+platform: Salesforce
+docsDomains:
+  - help.salesforce.com
+  - developer.salesforce.com
+  - trailhead.salesforce.com
+  - architect.salesforce.com
+mcp:
+  name: Salesforce MCP
+  probe: Headless 360 MCP discover, describe, one read only call
+cli:
+  name: sf CLI
+  loginCheck: TODO
+  limitsCheck: sf org list limits --target-org SANDBOX --json
+deploy:
+  validateCommand: sf project deploy validate
+  deployCommand: sf project deploy start
+  testCommand: "RunSpecifiedTests test level on validateCommand and deployCommand"
+  testScope: touched classes
+source:
+  format: Salesforce DX source
+  rootFolder: force-app/
+recordLink:
+  pattern: "<base>/lightning/r/<Object>/<Id>/view"
+  baseCommand: sf org display
+userSurface: TODO   # set per product run, for example B2B LWR store for B2B Commerce
+patternSkills:
+  repo: forcedotcom/sf-skills
+  installCommand: npx skills add forcedotcom/sf-skills
+  pinnedVersion: TODO
+  loadedBy: [builder, escalation]
+standardFirst: "Use standard Salesforce objects, features and APIs before custom objects or fields; custom only if unavoidable, marked [OPEN] and (candidate)."

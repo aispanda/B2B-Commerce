@@ -9,6 +9,7 @@ sandbox:
   licenses: []
   features: []
 sourceMode: official-docs-only
+platformProfile: TODO    # file under profiles/, for example profiles/salesforce.yaml
 # Used only when sourceMode is sheets. List sheet ids and tabs.
 sourceSheets: []
 allowedSourceDomains:

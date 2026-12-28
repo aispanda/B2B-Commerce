@@ -12,7 +12,7 @@ description: Use as the orchestrator in stage S11 to run build, unit test, end t
 - A review verdict counts only if its `reviewedCommit` equals the commit being gated.
 
 ## Handoff contract (`runs/<storyId>/handoff.yaml`)
-storyId, specPath, guideCommit (pinned), branch, deployedRevision, builderLabel, attempt, attemptLog, diff, errors (exact text), excerpts. Nothing else is sent to any role.
+storyId, state, gate, attemptNo, specPath, guideCommit (pinned), branch, deployedRevision, builderLabel, touchedFiles, diff, citedExcerpts, attemptLogPath, exactErrors, unitResultsPath, as listed in build-kit/orchestration.yaml handoff. Nothing else is sent to any role.
 
 ## Loop
 1. G0 and G1 once. Stop and ask the owner on any failure.

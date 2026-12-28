@@ -1,0 +1,29 @@
+# Platform profile template. Copy to profiles/<platform>.yaml and fill every TODO.
+platform: TODO                    # platform name
+docsDomains:                      # official documentation domains
+  - TODO
+mcp:                              # platform MCP access
+  name: TODO
+  probe: TODO
+cli:                              # platform CLI
+  name: TODO
+  loginCheck: TODO
+  limitsCheck: TODO
+deploy:                           # deploy and test commands
+  validateCommand: TODO
+  deployCommand: TODO
+  testCommand: TODO
+  testScope: TODO
+source:                           # source format and root folder
+  format: TODO
+  rootFolder: TODO
+recordLink:                       # record link pattern and base command
+  pattern: TODO
+  baseCommand: TODO
+userSurface: TODO                 # store type or app type
+patternSkills:                    # platform pattern skills
+  repo: TODO
+  installCommand: TODO
+  pinnedVersion: TODO
+  loadedBy: [builder, escalation]
+standardFirst: TODO               # one line: what standard means on this platform
