@@ -17,15 +17,7 @@
     <div class="top-actions">
       <div class="export-wrap">
         <button id="exportBtn" class="btn export-btn" type="button" aria-controls="exportMenu" aria-expanded="false"><span data-ui="export.button"></span> <span class="caret" aria-hidden="true" data-ui="export.caret"></span></button>
-        <div id="exportMenu" class="export-menu" hidden data-ui="export.menu.label" data-ui-attr="aria-label">
-          <button type="button" data-export="copy-json" data-ui="export.copyJson"></button>
-          <button type="button" data-export="view-json" data-ui="export.viewJson"></button>
-          <button type="button" data-export="download-json" data-ui="export.downloadJson"></button>
-          <button type="button" data-export="download-md" data-ui="export.downloadMd"></button>
-          <button type="button" data-export="download-csv" data-ui="export.downloadStoriesCsv"></button>
-          <button type="button" data-export="download-bundle" data-ui="export.downloadBundle"></button>
-          <a href="#/sources" class="menu-link" data-ui="export.sourcesLink"></a>
-        </div>
+        <div id="exportMenu" class="export-menu" hidden data-ui="export.menu.label" data-ui-attr="aria-label"></div>
       </div>
     </div>
   </header>
@@ -47,16 +39,15 @@
 
   <footer class="site-footer">
     <div data-ui="footer.disclaimer"></div>
-    <div class="footer-links"><a href="data/source/stages.csv" download data-ui="footer.csvSource"></a><span data-ui="site.separator"></span><a href="#/sources" data-ui="footer.sources"></a></div>
+    <div class="footer-links"><a href="https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryGuide/data/source/" target="_blank" rel="noopener" data-ui="footer.csvSource"></a><span data-ui="site.separator"></span><a href="#/sources" data-ui="footer.sources"></a></div>
   </footer>
 
-  <dialog id="jsonDialog" class="json-dialog">
-    <div class="dialog-head">
-      <h2 data-ui="dialog.json.title"></h2>
-      <button type="button" id="jsonClose" class="btn" data-ui="dialog.close"></button>
-    </div>
-    <pre id="jsonView" tabindex="0"></pre>
-  </dialog>
+
+  <div id="copyFallback" class="copy-fallback" role="group" aria-labelledby="copyFallbackLabel" hidden>
+    <label for="copyFallbackInput" id="copyFallbackLabel" data-ui="useAi.copyFallback"></label>
+    <input id="copyFallbackInput" type="text" readonly>
+    <button type="button" id="copyFallbackClose" class="btn" data-ui="dialog.close"></button>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

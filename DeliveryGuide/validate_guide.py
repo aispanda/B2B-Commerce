@@ -8,7 +8,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
-from export_delivery_guide import build_tokens_css
+from export_delivery_guide import build_llms, build_markdown, build_tokens_css
 
 BASE = Path(__file__).resolve().parent
 SRC = BASE / "data" / "source"
@@ -21,6 +21,9 @@ TOKENS_JSON = BASE / "design" / "tokens.json"
 TOKENS_CSS = BASE / "design" / "tokens.css"
 GUIDE_CSS = BASE / "guide.css"
 INDEX_HTML = BASE / "index.html"
+DELIVERY_MD = BASE / "delivery-guide.md"
+LLMS_TXT = BASE / "llms.txt"
+SCHEMA_MD = BASE / "data" / "SCHEMA.md"
 _FORBIDDEN_PARTS = (
     ("cl", "aude", " duet"), ("cl", "aude"), ("open", "code"), ("open", " code"),
     ("deep", "seek"), ("deep", " seek"), ("as", "tra"), ("open", "claw"),
@@ -476,23 +479,36 @@ def main():
             check(meta_counts.get("screens") == len(tables["screens"]), "generated JSON screen count matches")
             check(meta_counts.get("dataEntities") == len(tables["dataEntities"]), "generated JSON data entity count matches")
             check(not (gaps and meta_counts.get("gapCount") == 0), "generated JSON gap count honest")
+            if DELIVERY_MD.is_file():
+                check(DELIVERY_MD.read_text(encoding="utf-8") == build_markdown(payload), "delivery-guide.md matches a fresh export of the JSON")
+            else:
+                check(False, "delivery-guide.md exists")
+            if LLMS_TXT.is_file():
+                check(LLMS_TXT.read_text(encoding="utf-8") == build_llms(payload), "llms.txt matches a fresh export of the JSON and ui-copy")
+            else:
+                check(False, "llms.txt exists")
+            check(SCHEMA_MD.is_file(), "data/SCHEMA.md exists")
             print(f"Coverage: {covered}/{in_scope} in-scope capabilities covered; gaps={gaps}; stories={len(tables['stories'])}; ACs={len(tables['acceptanceCriteria'])}")
         except Exception as exc:
             check(False, f"generated JSON parses: {exc}")
 
     # Public hygiene: no assistant/model/private-repo names in public files
     bad = []
-    for path in sorted(BASE.rglob("*")):
-        if not path.is_file() or "__pycache__" in path.parts or "runs" in path.parts or path.name == "validate_guide.py":
+    scan_roots = [BASE, BASE.parent / "tools" / "page-gate"]
+    for root in scan_roots:
+        if not root.is_dir():
             continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            continue
-        low = text.lower()
-        for term in FORBIDDEN_NAMES:
-            if term in low:
-                bad.append(f"{path.relative_to(BASE)} contains {term!r}")
+        for path in sorted(root.rglob("*")):
+            if not path.is_file() or "__pycache__" in path.parts or "runs" in path.parts or "node_modules" in path.parts or "failures" in path.parts or path.name == "validate_guide.py":
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            low = text.lower()
+            for term in FORBIDDEN_NAMES:
+                if term in low:
+                    bad.append(f"{path.relative_to(BASE.parent)} contains {term!r}")
     for item in bad:
         failures.append("public hygiene: " + item)
     check(not bad, "public hygiene: no forbidden assistant, model or private-repo names under DeliveryGuide")

@@ -125,8 +125,16 @@
 
   function button(props) {
     const p = props || {};
-    const attrs = Object.assign({ class: "btn" + (p.className ? " " + p.className : ""), type: "button" }, p.attrs || {});
-    return "<button" + attrsToString(attrs) + ">" + esc(p.label || "") + "</button>";
+    const tag = p.href ? "a" : "button";
+    const attrs = Object.assign({ class: "btn" + (p.className ? " " + p.className : "") }, p.attrs || {});
+    if (p.href) {
+      attrs.href = p.href;
+      if (p.target) attrs.target = p.target;
+      if (p.rel) attrs.rel = p.rel;
+    } else {
+      attrs.type = "button";
+    }
+    return "<" + tag + attrsToString(attrs) + ">" + esc(p.label || "") + "</" + tag + ">";
   }
 
   window.UIC = { esc: esc, t: t, plural: plural, badge: badge, routeBadge: routeBadge, chip: chip, card: card, statTile: statTile, sectionHead: sectionHead, kv: kv, acCard: acCard, journeyStep: journeyStep, emptyState: emptyState, banner: banner, button: button };

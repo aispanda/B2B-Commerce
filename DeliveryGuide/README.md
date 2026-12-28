@@ -67,6 +67,21 @@ python3 validate_guide.py --gaps warn
 
 `--gaps warn` turns missing stories for in-scope capabilities into WARN lines instead of FAIL so a capability batch can be validated honestly; story batches and publish builds run strict (no `--gaps warn`).
 
+`--gaps warn` turns missing stories for in-scope capabilities into WARN lines instead of FAIL so a capability batch can be validated honestly; story batches and publish builds run strict (no `--gaps warn`).
+
+## Page gate
+
+After the validator and the spec and e2e checks, run the page gate from the repo root:
+
+```bash
+cd tools/page-gate
+npm ci
+npm run setup
+node check_pages.mjs ../../DeliveryGuide
+```
+
+A page change is not done until the gate passes. Exit 0 is PASS; exit 1 is FAIL with screenshots in `tools/page-gate/failures/`.
+
 For source lookup, prefer explicit `sourceIds`/`docRefs` on the capability or story. If starting from a stage/task, filter the source register:
 
 ```bash

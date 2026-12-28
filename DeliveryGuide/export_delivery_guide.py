@@ -10,6 +10,8 @@ BASE = Path(__file__).resolve().parent
 SRC = BASE / "data" / "source"
 OUT_JSON = BASE / "data" / "delivery-guide-data.json"
 OUT_JS = BASE / "data" / "delivery-guide-data.js"
+OUT_MD = BASE / "delivery-guide.md"
+OUT_LLMS = BASE / "llms.txt"
 TOKENS_JSON = BASE / "design" / "tokens.json"
 TOKENS_CSS = BASE / "design" / "tokens.css"
 INDEX_HTML = BASE / "index.html"
@@ -87,6 +89,147 @@ def write_noscript(ui):
         raise ValueError("index.html is missing ui:noscript markers")
     replacement = r"\1" + html.escape(ui.get("site.noscript", "")) + r"\2"
     INDEX_HTML.write_text(pattern.sub(replacement, text, count=1), encoding="utf-8")
+
+
+def build_markdown(payload):
+    meta = payload["meta"]
+    c = meta["counts"]
+    stages = {s["id"]: s for s in payload["stages"]}
+    stories = {s["id"]: s for s in payload["stories"]}
+    personas = {p["id"]: p for p in payload["personas"]}
+    capabilities = {p["id"]: p for p in payload["capabilities"]}
+    acs = payload["acceptanceCriteria"]
+    acs_by_story = {}
+    for ac in acs:
+        acs_by_story.setdefault(ac["storyId"], []).append(ac)
+
+    def gherkin_for_ac(ac):
+        tags = " ".join(["@" + ac["id"]] + [x for x in (ac.get("tags") or []) if x != "@" + ac["id"]])
+        lines = [tags, "Scenario: " + ac["scenario"]]
+        for prefix, key in (("  Given ", "given"), ("  When ", "when"), ("  Then ", "then")):
+            for i, item in enumerate(ac[key]):
+                lines.append((prefix if i == 0 else "  And ") + item)
+        lines.append("  # " + payload["ui"]["ac.evidence"] + " " + ac["evidence"] + "  " + payload["ui"]["ac.verification"] + " " + ac["verificationStatus"])
+        return "\n".join(lines)
+
+    def story_markdown(story):
+        persona = personas.get(story["personaId"])
+        caps = "; ".join(cid + " — " + (capabilities[cid]["name"] if cid in capabilities else "") for cid in story["capabilityIds"])
+        lines = [
+            "# " + story["id"] + " — " + story["title"],
+            "",
+            "- Stage: " + (stages[story["stageId"]]["name"] if story["stageId"] in stages else story["stageId"]),
+            "- Capabilities: " + caps,
+            "- Screens: " + ("; ".join(story.get("screenIds") or []) or "—"),
+            "- Persona: " + (persona["name"] if persona else story["personaId"]),
+            "- Route: " + story["route"],
+            "- Requirement source: " + story["requirementSource"],
+            "- Applicability: " + story["applicability"],
+            "- Evidence status: " + story["evidenceStatus"] + " · Verification: " + story["verificationStatus"],
+            "- Status: " + story["status"],
+            "",
+            "## User story",
+            story["userStory"],
+            "",
+            "## Scope",
+            story["scope"],
+            "",
+            "## Out of scope",
+            story["outOfScope"],
+            "",
+            "## Acceptance criteria",
+            ""
+        ]
+        for ac in acs_by_story.get(story["id"], []):
+            lines.append("### " + ac["id"] + " — " + ac["type"] + " — " + ac["scenario"])
+            lines.append("```gherkin")
+            lines.append(gherkin_for_ac(ac))
+            lines.append("```")
+            lines.append("")
+        return "\n".join(lines)
+
+    lines = [
+        "# " + meta["title"],
+        "",
+        "- Version: " + meta["version"] + " · Snapshot: " + meta["snapshotDate"],
+        "- " + meta["company"] + " · Release: " + meta["release"],
+        "- Counts: " + f"{c['stages']} stages, {c['capabilities']} capabilities, {c['stories']} stories, {c['acceptanceCriteria']} acceptance criteria, {c['sources']} sources",
+        "- Fictional illustrative example — synthetic data; not a real company, not approved requirements, not org-verified.",
+        "",
+        "## Stages",
+        ""
+    ]
+    for stage in payload["stages"]:
+        lines.append("### " + stage["id"] + " — " + stage["name"])
+        lines.append(stage["narrative"])
+        lines.append("")
+    lines.append("## Journeys")
+    lines.append("")
+    for journey in payload.get("journeys", []):
+        lines.append("### " + journey["id"] + " — " + journey["name"])
+        lines.append(journey["narrative"])
+        lines.append("")
+        steps = sorted([s for s in payload.get("journeySteps", []) if s["journeyId"] == journey["id"]], key=lambda x: int(x["stepNo"]))
+        for step in steps:
+            stage_name = stages[step["stageId"]]["name"] if step["stageId"] in stages else step["stageId"]
+            story_title = stories[step["storyId"]]["title"] if step["storyId"] in stories else step["storyId"]
+            persona_name = personas[step["personaId"]]["name"] if step["personaId"] in personas else step["personaId"]
+            lines.append("- Step " + str(step["stepNo"]) + ": " + stage_name + " · " + story_title + " (" + step["storyId"] + ") · " + step["acId"] + " · Actor " + persona_name + " · Handoff " + step["handoff"])
+        lines.append("")
+    lines.append("## Capabilities")
+    lines.append("")
+    for cap in payload["capabilities"]:
+        lines.append("### " + cap["id"] + " — " + cap["name"])
+        lines.append("- Stage: " + cap["primaryStageId"] + " · Route: " + cap["route"] + " · Disposition: " + cap["disposition"])
+        lines.append("- " + cap["whatItDoes"])
+        lines.append("- Prerequisites: " + cap["prerequisites"])
+        lines.append("- Limits: " + cap["limits"])
+        lines.append("")
+    lines.append("## Stories")
+    lines.append("")
+    for story in payload["stories"]:
+        lines.append(story_markdown(story))
+        lines.append("")
+        lines.append("---")
+        lines.append("")
+    lines.append("## Sources")
+    lines.append("")
+    for s in payload["sources"]:
+        lines.append("- " + s["id"] + " — " + s["title"] + " — " + s["url"] + " (last checked " + s["lastChecked"] + ")")
+    lines.append("")
+    lines.append("## Decisions")
+    lines.append("")
+    for d in payload["decisions"]:
+        lines.append("- " + d["id"] + " — " + d["statement"])
+    return "\n".join(lines)
+
+
+def build_llms(payload):
+    ui = payload["ui"]
+    base = ui["site.baseUrl"]
+    gh = ui["site.githubBase"]
+    tree = ui["site.githubTreeBase"]
+    lines = [
+        "# " + payload["meta"]["title"],
+        "> " + ui["llms.summary"],
+        "",
+        "## " + ui["llms.section.data"],
+        "- [" + ui["useAi.json"] + "](" + base + "data/delivery-guide-data.json): " + ui["llms.desc.json"],
+        "- [" + ui["useAi.markdown"] + "](" + base + "delivery-guide.md): " + ui["llms.desc.markdown"],
+        "- [" + ui["llms.schema"] + "](" + base + "data/SCHEMA.md): " + ui["llms.desc.schema"],
+        "",
+        "## " + ui["useAi.sourceCsv"]
+    ]
+    for name in payload["meta"].get("sourceFileNames", []):
+        lines.append("- [" + name + "](" + base + "data/source/" + name + ")")
+    lines += [
+        "",
+        "## " + ui["llms.section.build"],
+        "- [" + ui["llms.buildReadme"] + "](" + gh + "build-spec/README.md)",
+        "- [" + ui["useAi.buildSpecs"] + "](" + tree + "build-spec/build-specs/)",
+        "- [" + ui["useAi.e2eScripts"] + "](" + tree + "build-spec/e2e/)"
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def main():
@@ -244,8 +387,10 @@ def main():
     if TOKENS_JSON.is_file():
         tokens = json.loads(TOKENS_JSON.read_text(encoding="utf-8"))
         TOKENS_CSS.write_text(build_tokens_css(tokens), encoding="utf-8")
+    OUT_MD.write_text(build_markdown(payload), encoding="utf-8")
+    OUT_LLMS.write_text(build_llms(payload), encoding="utf-8")
     write_noscript(ui)
-    print(f"Wrote {OUT_JSON.name}, {OUT_JS.name} and {TOKENS_CSS.name}")
+    print(f"Wrote {OUT_JSON.name}, {OUT_JS.name}, {TOKENS_CSS.name}, {OUT_MD.name} and {OUT_LLMS.name}")
     print(json.dumps(payload["meta"]["counts"], ensure_ascii=False))
 
 

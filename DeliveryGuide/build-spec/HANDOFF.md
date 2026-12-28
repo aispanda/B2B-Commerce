@@ -62,6 +62,7 @@ Work one batch at a time. After each batch, stop and report.
 - Never write credentials, tokens, passwords, org IDs, real customer emails or private paths into specs or logs.
 - Keep each spec lean. No prose sections. Comments one line.
 - Review YAMLs from the independent reviewer stay out of the public repo; record review outcomes in `build-specs/REVIEW-LOG.md`.
+- Page gate: after the validator and the spec and e2e checks, run the page gate from the repo root (`cd tools/page-gate && npm ci && npm run setup && node check_pages.mjs ../../DeliveryGuide`); a page change is not done until the gate passes.
 
 ## Batch report (send to the owner)
 

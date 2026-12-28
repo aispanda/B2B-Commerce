@@ -18,33 +18,17 @@ back.overview,← Overview,back link
 back.stages,← All stages,back link
 back.stories,← All stories,back link
 back.journeys,← All journeys,back link
-export.button,Export & sources,export disclosure button
+export.button,Use with AI,export disclosure button
 export.caret,▾,decorative caret text
-export.menu.label,Export and sources,export disclosure label
-export.copyJson,Copy JSON,export menu item
-export.viewJson,View JSON,export menu item
-export.downloadJson,Download JSON,export menu item
-export.downloadMd,Download Markdown,export menu item
-export.downloadStoriesCsv,Download stories CSV,export menu item
-export.downloadBundle,Download CSV bundle,export menu item
-export.sourcesLink,Sources register →,export menu link
-export.file.json,delivery-guide-data.json,download filename
-export.file.md,delivery-guide.md,download filename
-export.file.storiesCsv,delivery-guide-stories.csv,download filename
-export.file.bundle,delivery-guide-csv-bundle.zip,download filename
-footer.disclaimer,"ABC Med · Delivery Guide · v{version} — Fictional illustrative example, synthetic data; not a real company, not approved requirements, not org-verified.",footer disclaimer
-footer.csvSource,CSV source,footer link
+export.menu.label,Use with AI,export disclosure label
+footer.disclaimer,"ABC Med · Delivery Guide · v{version} — Fictional ABC Med demo content, DRAFT, NOT RUN, no warranty. Not a real company, not approved requirements, not org-verified.",footer disclaimer
+footer.csvSource,Source CSVs,footer link
 footer.sources,Sources,footer link
-dialog.json.title,DeliveryGuide JSON,JSON dialog heading
-dialog.close,Close,JSON dialog button
+dialog.close,Close,copy link fallback close button
 toast.copied,{label} copied.,toast template
 toast.copyFailed,Copy failed.,toast message
-toast.downloaded,Downloaded {filename},toast template
-toast.bundleFailed,Could not fetch CSV sources: {name},bundle fetch error toast
-copy.label.json,JSON,copy toast label
 copy.label.gherkin,Gherkin for {id},copy toast label
 copy.label.markdown,Markdown for {id},copy toast label
-copy.label.journeyGherkin,Journey Gherkin for {id},copy toast label
 error.data,DeliveryGuide data failed to load.,fatal load message
 error.stage,Stage not found: {id},not-found message
 story.notFound,Story not found: {id},not-found message
@@ -104,13 +88,9 @@ unit.steps.other,{count} steps,badge plural
 journeys.eyebrow,End to end journeys,journey list eyebrow
 journeys.title,Journeys,journey list heading
 journeys.lead,"Each journey is one path through the buying lifecycle. Open a journey to see its steps, handoffs and linked journey script.",journey list lead
-journeys.copyGherkin,Copy journey as Gherkin,journey detail button
 journeys.handoff,Hands off: {handoff},journey step handoff line
-journeys.scriptLink,End to end script: {file},journey script link label
+journeys.scriptLink,Open e2e script: {file},journey script link label
 journeys.scriptPath,build-spec/e2e/{id}.yaml,journey script path shown in link
-journeys.gherkinFeature,Feature: {id} — {name},journey Gherkin export
-journeys.gherkinScenario,Scenario: {stepNo}. {scenario},journey Gherkin export
-journeys.gherkinContext,# Journey {id} · Step {stepNo} · {storyId} / {acId},journey Gherkin export comment
 journeys.persona,Persona: {persona},journey detail meta
 stories.eyebrow,Story catalogue,stories list eyebrow
 stories.title,Stories,stories list heading
@@ -218,3 +198,32 @@ coverage.ok.title,No capability gaps in this slice.,coverage banner title
 coverage.ok.text,"{covered} of {inScope} in-scope capabilities are mapped to at least one story; this is a coverage check, not org verification or acceptance.",coverage banner text
 coverage.gap.title,Gaps present — not complete.,coverage banner title
 coverage.gap.text,{gapCount} capability gap(s) require attention before coverage can be considered complete.,coverage banner text
+site.baseUrl,https://aispanda.github.io/B2B-Commerce/DeliveryGuide/,public site base for absolute links
+site.githubTreeBase,https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryGuide/,public repo tree base for folder links
+journeys.copyMarkdown,Copy journey Markdown,journey action button
+useAi.json,JSON,menu group title
+useAi.markdown,Markdown,menu group title
+useAi.llms,llms.txt,menu group title
+useAi.buildSpecs,Build specs,menu group title
+useAi.e2eScripts,E2E scripts,menu group title
+useAi.sourceCsv,Source CSVs,menu group title
+useAi.copyLink,Copy link,menu action
+useAi.open,Open,menu action
+useAi.download,Download,menu action
+useAi.copyFallback,Copy this link:,fallback selectable field label
+toast.linkCopied,{label} copied.,toast for copied URL
+copy.label.link,{label} link,toast label for menu link
+story.copyLink,Copy story link,story action
+story.openBuildSpec,Open build spec,story action
+story.copyBuildSpec,Copy build spec YAML,story action
+copy.label.storyLink,Story link for {id},copy toast label
+copy.label.journeyMarkdown,Journey Markdown for {id},copy toast label
+copy.label.buildSpec,Build spec for {id},copy toast label
+llms.summary,Fictional ABC Med worked example for the B2B Commerce Delivery Guide. All stories are DRAFT and verification is NOT RUN.,llms.txt summary line
+llms.schema,Schema,llms.txt link label
+llms.buildReadme,Build spec README,llms.txt link label
+llms.section.data,Data,llms.txt section heading
+llms.section.build,Build,llms.txt section heading
+llms.desc.json,"full guide data, read by the page",llms.txt link description
+llms.desc.markdown,same content for chat models,llms.txt link description
+llms.desc.schema,field list and links,llms.txt link description

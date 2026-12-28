@@ -1,0 +1,27 @@
+# ABC Med B2B Commerce Delivery Guide
+> Fictional ABC Med worked example for the B2B Commerce Delivery Guide. All stories are DRAFT and verification is NOT RUN.
+
+## Data
+- [JSON](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/delivery-guide-data.json): full guide data, read by the page
+- [Markdown](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/delivery-guide.md): same content for chat models
+- [Schema](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/SCHEMA.md): field list and links
+
+## Source CSVs
+- [acceptance-criteria.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/acceptance-criteria.csv)
+- [capabilities.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/capabilities.csv)
+- [data-entities.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/data-entities.csv)
+- [decisions.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/decisions.csv)
+- [external-screens.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/external-screens.csv)
+- [journey-steps.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/journey-steps.csv)
+- [journeys.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/journeys.csv)
+- [om-template-map.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/om-template-map.csv)
+- [personas.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/personas.csv)
+- [sources.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/sources.csv)
+- [stages.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/stages.csv)
+- [stories.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/stories.csv)
+- [ui-copy.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/ui-copy.csv)
+
+## Build
+- [Build spec README](https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/build-spec/README.md)
+- [Build specs](https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryGuide/build-spec/build-specs/)
+- [E2E scripts](https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryGuide/build-spec/e2e/)

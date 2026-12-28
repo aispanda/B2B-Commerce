@@ -8,9 +8,10 @@
   const toast = document.getElementById("toast");
   const exportBtn = document.getElementById("exportBtn");
   const exportMenu = document.getElementById("exportMenu");
-  const jsonDialog = document.getElementById("jsonDialog");
-  const jsonView = document.getElementById("jsonView");
-  const jsonClose = document.getElementById("jsonClose");
+  const copyFallback = document.getElementById("copyFallback");
+  const copyFallbackInput = document.getElementById("copyFallbackInput");
+  const copyFallbackClose = document.getElementById("copyFallbackClose");
+  let copyFallbackOpener = null;
 
   function t(key, vars) {
     const s = UI[key];
@@ -100,20 +101,27 @@
     return ["Feature: " + story.title, ""].concat(list.map(gherkinForAc)).join("\n\n");
   }
 
-  function journeyGherkin(journey) {
+  function journeyMarkdown(journey) {
     const steps = stepsByJourney[journey.id] || [];
-    const lines = [t("journeys.gherkinFeature", { id: journey.id, name: journey.name }), ""];
+    const lines = ["# " + journey.id + " — " + journey.name, "", journey.narrative, "", "## Steps", ""];
     steps.forEach((step) => {
+      const stage = stages[step.stageId];
+      const persona = personas[step.personaId];
+      const story = stories[step.storyId];
       const ac = acMap[step.acId];
-      if (!ac) return;
-      lines.push("  " + t("journeys.gherkinContext", { id: journey.id, stepNo: step.stepNo, storyId: step.storyId, acId: step.acId }));
-      lines.push("  " + t("journeys.gherkinScenario", { stepNo: step.stepNo, scenario: ac.scenario }));
-      ac.given.forEach((s, i) => lines.push((i === 0 ? "    Given " : "    And ") + s));
-      ac.when.forEach((s, i) => lines.push((i === 0 ? "    When " : "    And ") + s));
-      ac.then.forEach((s, i) => lines.push((i === 0 ? "    Then " : "    And ") + s));
+      lines.push("### Step " + step.stepNo + " — " + (stage ? stage.name : step.stageId) + " · " + (persona ? persona.name : step.personaId));
       lines.push("");
+      lines.push("- Story: " + step.storyId + " — " + (story ? story.title : step.storyId));
+      lines.push("- Acceptance criterion: " + step.acId + (ac ? " — " + ac.scenario : ""));
+      lines.push("- Handoff: " + step.handoff);
+      lines.push("");
+      if (ac) {
+        lines.push("```gherkin");
+        lines.push(gherkinForAc(ac));
+        lines.push("```", "");
+      }
     });
-    return lines.join("\n").trim() + "\n";
+    return lines.join("\n");
   }
 
   function storyMarkdown(story) {
@@ -170,6 +178,18 @@
       lines.push("### " + stage.id + " — " + stage.name);
       lines.push(stage.narrative, "");
     });
+    lines.push("## Journeys", "");
+    journeys.forEach((journey) => {
+      lines.push("### " + journey.id + " — " + journey.name);
+      lines.push(journey.narrative, "");
+      (stepsByJourney[journey.id] || []).forEach((step) => {
+        const stage = stages[step.stageId];
+        const story = stories[step.storyId];
+        const persona = personas[step.personaId];
+        lines.push("- Step " + step.stepNo + ": " + (stage ? stage.name : step.stageId) + " · " + (story ? story.title : step.storyId) + " (" + step.storyId + ") · " + step.acId + " · Actor " + (persona ? persona.name : step.personaId) + " · Handoff " + step.handoff);
+      });
+      lines.push("");
+    });
     lines.push("## Capabilities", "");
     DATA.capabilities.forEach((cap) => {
       lines.push("### " + cap.id + " — " + cap.name);
@@ -185,28 +205,6 @@
     lines.push("", "## Decisions", "");
     DATA.decisions.forEach((d) => lines.push("- " + d.id + " — " + d.statement));
     return lines.join("\n");
-  }
-
-  function csvEscape(value) {
-    const s = String(value == null ? "" : value);
-    return '"' + s.replace(/"/g, '""') + '"';
-  }
-
-  function buildStoriesCsv() {
-    const headers = ["storyId","title","stageId","capabilityIds","screenIds","personaId","userStory","scope","outOfScope","route","requirementSource","applicability","docRefs","evidenceStatus","verificationStatus","status","acId","acType","acTags","acSourceIds","scenario","given","when","then","evidence","acVerificationStatus"];
-    const rows = [headers.map(csvEscape).join(",")];
-    DATA.stories.forEach((story) => {
-      acsFor(story.id).forEach((ac) => {
-        rows.push([
-          story.id, story.title, story.stageId, story.capabilityIds.join(";"), (story.screenIds || []).join(";"), story.personaId,
-          story.userStory, story.scope, story.outOfScope, story.route, story.requirementSource,
-          story.applicability, story.docRefs.join(";"), story.evidenceStatus,
-          story.verificationStatus, story.status, ac.id, ac.type, ac.tags.join(" "), (ac.sourceIds || []).join(";"), ac.scenario,
-          ac.given.join(" | "), ac.when.join(" | "), ac.then.join(" | "), ac.evidence, ac.verificationStatus
-        ].map(csvEscape).join(","));
-      });
-    });
-    return rows.join("\n") + "\n";
   }
 
   let toastTimer = null;
@@ -237,69 +235,53 @@
     ta.remove();
   }
 
-  function download(filename, mime, content) {
-    const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    showToast(t("toast.downloaded", { filename: filename }));
+  function showCopyFallback(url) {
+    if (copyFallback.hidden) copyFallbackOpener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    copyFallbackInput.value = url;
+    copyFallback.hidden = false;
+    copyFallbackInput.focus();
+    copyFallbackInput.select();
   }
 
-  function crc32(bytes) {
-    let crc = 0xFFFFFFFF;
-    for (let i = 0; i < bytes.length; i++) {
-      crc ^= bytes[i];
-      for (let j = 0; j < 8; j++) crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
-    }
-    return (crc ^ 0xFFFFFFFF) >>> 0;
-  }
-  function u16(v) { return [v & 255, (v >>> 8) & 255]; }
-  function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
-  function zipStore(files) {
-    const enc = new TextEncoder();
-    const chunks = [], central = [];
-    let offset = 0;
-    const now = new Date();
-    const time = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
-    const date = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
-    Object.keys(files).forEach((name) => {
-      const nameBytes = enc.encode(name);
-      const data = enc.encode(files[name]);
-      const crc = crc32(data);
-      const local = [].concat(u32(0x04034b50), u16(20), u16(0), u16(0), u16(time), u16(date), u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length), u16(0));
-      chunks.push(new Uint8Array(local), nameBytes, data);
-      const centralHeader = [].concat(u32(0x02014b50), u16(20), u16(20), u16(0), u16(0), u16(time), u16(date), u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset));
-      central.push(new Uint8Array(centralHeader), nameBytes);
-      offset += local.length + nameBytes.length + data.length;
-    });
-    const centralStart = offset;
-    let centralSize = 0;
-    central.forEach((part) => { centralSize += part.length; });
-    const end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(Object.keys(files).length), u16(Object.keys(files).length), u32(centralSize), u32(centralStart), u16(0)));
-    const total = centralStart + centralSize + end.length;
-    const out = new Uint8Array(total);
-    let pos = 0;
-    chunks.concat(central, [end]).forEach((part) => { out.set(part, pos); pos += part.length; });
-    return out;
+  function closeCopyFallback() {
+    if (copyFallback.hidden) return;
+    copyFallback.hidden = true;
+    if (copyFallbackOpener && typeof copyFallbackOpener.focus === "function") copyFallbackOpener.focus();
+    copyFallbackOpener = null;
   }
 
-  async function downloadBundle() {
-    const names = (DATA.meta && DATA.meta.sourceFileNames) || [];
-    try {
-      const files = {};
-      await Promise.all(names.map(async (name) => {
-        const res = await fetch("data/source/" + encodeURIComponent(name), { cache: "no-store" });
-        if (!res.ok) throw new Error(name + " " + res.status);
-        files[name] = await res.text();
-      }));
-      download(t("export.file.bundle"), "application/zip", new Blob([zipStore(files)], { type: "application/zip" }));
-    } catch (err) {
-      showToast(t("toast.bundleFailed", { name: err && err.message ? err.message : "" }));
+  function copyLink(url, label) {
+    const done = () => showToast(t("toast.linkCopied", { label: label }));
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(done).catch(() => showCopyFallback(url));
+    } else {
+      showCopyFallback(url);
     }
+  }
+
+  function useLinks() {
+    const abs = (p) => new URL(p, location.href).href;
+    const tree = t("site.githubTreeBase");
+    return {
+      json: { href: abs("data/delivery-guide-data.json"), label: t("useAi.json"), actions: ["copy", "open", "download"] },
+      markdown: { href: abs("delivery-guide.md"), label: t("useAi.markdown"), actions: ["copy", "open", "download"] },
+      llms: { href: abs("llms.txt"), label: t("useAi.llms"), actions: ["copy", "open"] },
+      buildSpecs: { href: tree + "build-spec/build-specs/", label: t("useAi.buildSpecs"), actions: ["copy", "open"] },
+      e2eScripts: { href: tree + "build-spec/e2e/", label: t("useAi.e2eScripts"), actions: ["copy", "open"] },
+      sourceCsv: { href: tree + "data/source/", label: t("useAi.sourceCsv"), actions: ["copy", "open"] }
+    };
+  }
+
+  function renderUseMenu() {
+    const links = useLinks();
+    exportMenu.innerHTML = Object.keys(links).map((key) => {
+      const item = links[key];
+      const buttons = [];
+      if (item.actions.includes("copy")) buttons.push('<button type="button" class="menu-link" data-copy-link="' + esc(key) + '">' + esc(t("useAi.copyLink")) + "</button>");
+      if (item.actions.includes("open")) buttons.push('<a class="menu-link" href="' + esc(item.href) + '" target="_blank" rel="noopener">' + esc(t("useAi.open")) + "</a>");
+      if (item.actions.includes("download")) buttons.push('<a class="menu-link" href="' + esc(item.href) + '" download>' + esc(t("useAi.download")) + "</a>");
+      return '<div class="menu-group"><div class="menu-group-title">' + esc(item.label) + '</div><div class="menu-row">' + buttons.join("") + "</div></div>";
+    }).join("");
   }
 
   function journeyCard(journey) {
@@ -551,7 +533,7 @@
         <h1>${esc(story.title)}</h1>
         <p class="muted">${esc(story.userStory)}</p>
         <div class="story-meta">${routeBadge(story.route)}${badge(story.evidenceStatus)}${badge(story.verificationStatus, "badge-notrun")}</div>
-        <div class="story-actions">${button({ label: t("story.copyGherkin"), attrs: { "data-copy-gherkin": story.id } })}${button({ label: t("story.copyMarkdown"), attrs: { "data-copy-markdown": story.id } })}</div>
+        <div class="story-actions">${button({ label: t("story.copyGherkin"), attrs: { "data-copy-gherkin": story.id } })}${button({ label: t("story.copyMarkdown"), attrs: { "data-copy-markdown": story.id } })}${button({ label: t("story.copyLink"), attrs: { "data-copy-story-link": story.id } })}${button({ label: t("story.openBuildSpec"), href: t("site.githubBase") + "build-spec/build-specs/" + story.id + ".yaml", target: "_blank", rel: "noopener" })}${button({ label: t("story.copyBuildSpec"), attrs: { "data-copy-build-spec": story.id } })}</div>
       </div>
       <div class="detail-grid">
         <div>
@@ -566,6 +548,28 @@
       </div>`;
     view.querySelectorAll("[data-copy-gherkin]").forEach((btn) => btn.addEventListener("click", () => copyText(gherkinForStory(story), t("copy.label.gherkin", { id: story.id }))));
     view.querySelectorAll("[data-copy-markdown]").forEach((btn) => btn.addEventListener("click", () => copyText(storyMarkdown(story), t("copy.label.markdown", { id: story.id }))));
+    view.querySelectorAll("[data-copy-story-link]").forEach((btn) => btn.addEventListener("click", () => {
+      const url = new URL(location.pathname + "#/stories/" + story.id, location.origin).href;
+      copyLink(url, t("copy.label.storyLink", { id: story.id }));
+    }));
+    view.querySelectorAll("[data-copy-build-spec]").forEach((btn) => btn.addEventListener("click", async () => {
+      const url = "build-spec/build-specs/" + encodeURIComponent(story.id) + ".yaml";
+      const label = t("copy.label.buildSpec", { id: story.id });
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        try {
+          await navigator.clipboard.write([new window.ClipboardItem({ "text/plain": fetch(url, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); }) })]);
+          showToast(t("toast.copied", { label: label }));
+          return;
+        } catch (err) { /* fall back to fetch then copy */ }
+      }
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error(story.id + " " + res.status);
+        copyText(await res.text(), label);
+      } catch (err) {
+        showToast(t("toast.copyFailed"));
+      }
+    }));
     if (params && params.get("ac")) {
       const targetId = params.get("ac");
       requestAnimationFrame(() => {
@@ -606,11 +610,11 @@
         <h1>${esc(journey.name)}</h1>
         <p class="muted">${esc(journey.narrative)}</p>
         <div class="journey-meta">${badge(t("journeys.persona", { persona: persona ? persona.name : journey.personaId }))}${badge(UIC.plural("unit.steps", steps.length))}${badge(UIC.plural("unit.stories", (journey.storyIds || []).length))}</div>
-        <div class="journey-actions">${button({ label: t("journeys.copyGherkin"), attrs: { "data-copy-journey": journey.id } })}<a class="journey-script" href="${esc(scriptUrl)}" target="_blank" rel="noopener">${esc(t("journeys.scriptLink", { file: scriptFile }))}</a></div>
+        <div class="journey-actions">${button({ label: t("journeys.copyMarkdown"), attrs: { "data-copy-journey": journey.id } })}<a class="journey-script" href="${esc(scriptUrl)}" target="_blank" rel="noopener">${esc(t("journeys.scriptLink", { file: scriptFile }))}</a></div>
       </div>
       <ol class="journey-steps">${stepHtml}</ol>`;
     const btn = view.querySelector("[data-copy-journey]");
-    if (btn) btn.addEventListener("click", () => copyText(journeyGherkin(journey), t("copy.label.journeyGherkin", { id: journey.id })));
+    if (btn) btn.addEventListener("click", () => copyText(journeyMarkdown(journey), t("copy.label.journeyMarkdown", { id: journey.id })));
   }
 
   function renderCoverage() {
@@ -716,24 +720,26 @@
     if (!exportMenu.hidden && !exportMenu.contains(e.target) && e.target !== exportBtn) closeMenu();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !exportMenu.hidden) { closeMenu(); exportBtn.focus(); }
+    if (e.key !== "Escape") return;
+    if (!copyFallback.hidden) { e.preventDefault(); closeCopyFallback(); return; }
+    if (!exportMenu.hidden) { closeMenu(); exportBtn.focus(); }
   });
 
   exportMenu.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-export]");
-    if (!btn) return;
-    const action = btn.getAttribute("data-export");
-    closeMenu();
-    if (action === "copy-json") copyText(JSON.stringify(DATA, null, 2), t("copy.label.json"));
-    else if (action === "view-json") { jsonView.textContent = JSON.stringify(DATA, null, 2); if (jsonDialog.showModal) jsonDialog.showModal(); else jsonDialog.setAttribute("open", ""); }
-    else if (action === "download-json") download(t("export.file.json"), "application/json", JSON.stringify(DATA, null, 2) + "\n");
-    else if (action === "download-md") download(t("export.file.md"), "text/markdown", buildMarkdown());
-    else if (action === "download-csv") download(t("export.file.storiesCsv"), "text/csv", buildStoriesCsv());
-    else if (action === "download-bundle") downloadBundle();
+    const copyBtn = e.target.closest("[data-copy-link]");
+    if (copyBtn) {
+      e.preventDefault();
+      closeMenu();
+      const key = copyBtn.getAttribute("data-copy-link");
+      const item = useLinks()[key];
+      if (item) copyLink(item.href, t("copy.label.link", { label: item.label }));
+      return;
+    }
+    if (e.target.closest("a")) closeMenu();
   });
-  jsonClose.addEventListener("click", () => { if (jsonDialog.close) jsonDialog.close(); else jsonDialog.removeAttribute("open"); });
-  jsonDialog.addEventListener("click", (e) => { if (e.target === jsonDialog) { if (jsonDialog.close) jsonDialog.close(); else jsonDialog.removeAttribute("open"); } });
+  copyFallbackClose.addEventListener("click", closeCopyFallback);
 
+  renderUseMenu();
   window.addEventListener("hashchange", render);
   render();
 })();
