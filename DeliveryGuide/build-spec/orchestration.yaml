@@ -1,0 +1,285 @@
+# ORCHESTRATION-1: local agentic IDE build, unit test and end to end run plan.
+# Plan only. No live calls now. Sandbox facts stay TODO until the sandbox exists.
+planVersion: 0.1
+runId: ORCHESTRATION-1
+status: DRAFT_PLAN
+goal: >
+  Run the build, unit test and end to end test across local agentic IDEs with no human in the loop
+  once a sandbox exists. ORCH coordinates; BUILDER builds; independent testers verify.
+
+outputFiles:
+  - DeliveryGuide/build-spec/orchestration.yaml
+  - DeliveryGuide/build-spec/ORCHESTRATION.md
+
+rules:
+  - No live calls now; plan only.
+  - BUILDER never marks its own checks PASS.
+  - No tracker or outside writes during a run.
+  - Keep both plan files short and scannable.
+  - Mark anything not known about the sandbox as TODO.
+  - UNIT_TESTER and E2E_TESTER label must differ from the label that built the story, including after escalation.
+
+sourceOfTruth:
+  planningRepo: B2B-Commerce
+  planningAssets: [build specs, journey scripts, results template, this plan]
+  buildRepo:
+    name: TODO
+    url: TODO
+    holds: [force-app/, CI workflows, run logs]
+    rule: Built metadata lives in Git as Salesforce DX source. The sandbox is only a deploy target.
+  buildInputs:
+    pinnedFrom: B2B-Commerce commit recorded in every pull request and every results.yaml
+    paths: [build-spec/build-specs/*.yaml, build-spec/e2e/JRN-*.yaml, build-spec/build-profile.yaml]
+    rule: Build repo reads specs and journey scripts from the pinned commit. Plans, stories, specs and scripts stay in B2B-Commerce for now.
+
+inputs:
+  - build profile escalation rules (maxAttempts 3, same error twice escalates, ladder Agentic IDE B medium > Agentic IDE E high > Agentic IDE F frontier)
+  - build specs (steps, checks, testData, dependsOn)
+  - journey scripts, run_e2e.py, results.template.yaml
+  - dependsOn order across all 55 specs (topological; ties by storyId)
+  - HANDOFF.md as spec writing guide only, not build order
+
+tooling:
+  salesforce_mcp:
+    role: records and API
+    note: Owner provided Salesforce MCP.
+  sf_cli:
+    role: metadata deploy and retrieve, Apex tests, SOQL
+    auth: logged in to the sandbox
+  browser:
+    role: browser checks and Playwright screenshots
+    note: used only for user checks or when no API path exists.
+  github:
+    role: branches, pull requests, CI status, deploy on merge
+
+intelligenceLevels: [medium, high, frontier]
+
+agenticIDEs:
+  A: ORCH and DECK session
+  B: primary BUILDER session
+  C: UNIT_TESTER fresh session
+  D: E2E_TESTER fresh session
+  E: first escalation session
+  F: final escalation session
+
+roles:
+  ORCH:
+    agentic_ide: Agentic IDE A
+    intelligence: high
+    does: reads this plan, picks next READY story by dependsOn order across all 55 specs with ties by storyId, holds the sandbox lock, dispatches work, runs gates, logs state, escalates, merges green pull requests, writes deck outline after all journeys pass.
+    does_not: never edits org metadata itself; never marks checks PASS; never writes outside the sandbox or tracker.
+  BUILDER:
+    agentic_ide: Agentic IDE B
+    intelligence: medium
+    does: runs one story spec steps; Salesforce MCP then sf CLI then browser; pushes only to build/<storyId>; opens one pull request per story.
+    does_not: never marks its own checks PASS; never edits specs or journey scripts; never pushes to main.
+  UNIT_TESTER:
+    agentic_ide: Agentic IDE C
+    intelligence: medium
+    fresh_session: true
+    does: runs the story spec checks against the exact build and writes unit results.
+    does_not: cannot edit code, specs or state.
+  E2E_TESTER:
+    agentic_ide: Agentic IDE D
+    intelligence: medium
+    fresh_session: true
+    does: runs one journey script after all its stories are merged and deployed; captures passed step screenshots; records record links.
+    does_not: cannot edit code, specs or state by hand.
+  ESCALATION:
+    steps:
+      - {agentic_ide: Agentic IDE E, intelligence: high}
+      - {agentic_ide: Agentic IDE F, intelligence: frontier}
+    does: receives the handoff bundle only when the ladder says so; same permissions as BUILDER.
+  DECK:
+    agentic_ide: Agentic IDE A
+    intelligence: high
+    does: after all journeys pass, writes deck/outline.yaml from results.
+
+states:
+  READY: G0 passed and every dependsOn story is UNIT_PASS or E2E_PASS.
+  BUILDING: BUILDER is running the story steps on build/<storyId>.
+  BUILT: G2 passed; all build steps met expect; unit test not run yet.
+  UNIT_PASS: G3 passed by a tester label different from the BUILDER label.
+  UNIT_FAIL: G3 unit check or G5 journey check failed; exact error attached; returns to BUILDING.
+  E2E_PASS: every journey that contains the story passed its live run after deploy.
+  BLOCKED: stop condition hit or Agentic IDE F frontier escalation failed; owner decision required.
+
+transitions:
+  - "READY -> BUILDING: ORCH dispatches the next READY story in dependsOn order across all 55 specs, ties by storyId. HANDOFF.md is the spec writing guide, not a build order."
+  - "BUILDING -> BUILT: G2 all steps met expect."
+  - "BUILT -> UNIT_PASS: G3 checks passed by UNIT_TESTER."
+  - "BUILT -> UNIT_FAIL: G3 any check failed with exact error."
+  - "UNIT_FAIL -> BUILDING: ORCH returns the handoff bundle to BUILDER for a fix."
+  - "UNIT_PASS -> E2E_PASS: G4 all journeys containing the story pass live after merge and deploy."
+  - "E2E_PASS -> UNIT_FAIL: a later journey run fails on this story; exact error attached."
+  - "any -> BLOCKED: stop condition hit or Agentic IDE F frontier escalation failed."
+
+context:
+  rule: Give each role only the spec, cited excerpts and its own task.
+  perRole: [story spec, cited excerpts, own task, branch diff for fixes, exact errors from its gate]
+  neverSend: full repo, unrelated specs, credentials, tokens, private paths
+  escalationBundle: [spec, cited excerpts, touched files, attempt log, exact errors, branch diff, test results]
+
+handoff:
+  folder: runs/<storyId>/
+  files:
+    run.jsonl: append only event log with state changes, attempts, gate results, role label and exact error text.
+    handoff.yaml: latest bundle for BUILDER or ESCALATION (storyId, state, gate, attemptNo, specPath, specCommit, branch, touchedFiles, diff, citedExcerpts, attemptLogPath, exactErrors, unitResultsPath).
+    unit-results.yaml: UNIT_TESTER output with each check, expected, actual, PASS or FAIL, role label and fresh session marker.
+  rule: ORCH writes state and handoff; testers write only their result files.
+
+retryPolicy:
+  defaultStepAttempts: 3
+  sameErrorTwice: escalate from Agentic IDE B medium to Agentic IDE E high.
+  secondEscalation: move to Agentic IDE F frontier after second failed cycle or exhausted attempts.
+  finalEscalationFailure: set BLOCKED and stop; ask Rajeev.
+  gates:
+    G0: {attempts: 1, escalate: none, onFail: stop and report plan defect}
+    G1: {attempts: 1, escalate: none, onFail: stop and ask Rajeev (missing access or tool)}
+    G2: {attemptsPerStep: 3, escalate: same error twice then ladder, finalEscalationFail: BLOCKED}
+    G3: {fixCycles: 3, escalate: counts toward G2 ladder, onFail: UNIT_FAIL exact error to BUILDER}
+    G4: {dryRunAttempts: 1, liveFixCycles: 3, escalate: counts toward G2 ladder, onFail: stop after Agentic IDE F frontier}
+    G5: {resultsRequired: true, onFail: return exact error to BUILDER, fixCycles: 3}
+
+gates:
+  - id: G0
+    name: Plan checks
+    owner: ORCH
+    checks: [check_spec.py passes for specs in scope, check_e2e.py passes for journey scripts in scope]
+    onFail: stop; plan defect; no retry loop.
+  - id: G1
+    name: Preflight
+    owner: ORCH
+    checks:
+      - "PF-01: Salesforce MCP responds to a read only call."
+      - "PF-02: sf CLI org limits works for the sandbox login."
+    onFail: stop and ask Rajeev.
+  - id: G2
+    name: Build and pre merge deploy
+    owner: BUILDER or ESCALATION
+    steps:
+      - ORCH writes the story as holder in runs/sandbox.lock before any sandbox deploy.
+      - CI runs check_spec, sf project deploy validate (check only) and Apex tests for touched classes on the pull request.
+      - After CI validate passes, BUILDER deploys build/<storyId> to the sandbox with sf project deploy start and RunSpecifiedTests for touched classes.
+      - G3 runs against that deployed branch state.
+    checks: Every spec step met its expect on the exact branch build; deploy validate and Apex tests pass in CI.
+    onFail: UNIT_FAIL or BUILDING retry per retryPolicy.
+  - id: G3
+    name: Unit checks
+    owner: UNIT_TESTER, fresh session, label different from builder label including after escalation
+    runsAgainst: deployed build/<storyId> state in the sandbox
+    checks: Every check for every acceptance criterion in the story spec passes against that deployed branch state.
+    output: runs/<storyId>/unit-results.yaml
+    onFail: UNIT_FAIL with exact expected and actual error; return to BUILDER.
+  - id: G4
+    name: Journey run
+    owner: E2E_TESTER, fresh session, label different from builder label including after escalation
+    preconditions: No story holds the sandbox lock; every story in the journey is merged to main and deployed; every story state is UNIT_PASS or E2E_PASS.
+    steps:
+      - "Dry run once: python3 build-spec/run_e2e.py <script> --dry-run <data/source>; must exit 0 with 0 errors and 0 warnings."
+      - Live run in journey step order after every story is merged and deployed.
+    onFail: Unit fail state on failing story with exact error from results.yaml; return to BUILDER; no deck capture.
+  - id: G5
+    name: Results
+    owner: ORCH with E2E_TESTER
+    output: runs/<journeyId>/<runId>/results.yaml in results.template.yaml shape, plus evidence screenshots and record links.
+    onFail: Return exact error to BUILDER; retain failure screenshot for diagnosis only.
+
+sandboxLock:
+  file: runs/sandbox.lock
+  owner: ORCH
+  rule: One story at a time holds the sandbox from G2 deploy through G3 verdict.
+  acquire: ORCH writes storyId, branch, gate and timestamp to runs/sandbox.lock before G2 deploy.
+  holds: G2 deploy through G3 verdict.
+  release: ORCH clears runs/sandbox.lock after G3 verdict and any branch cleanup.
+  journeys: E2E_TESTER runs a journey only when no story holds the lock; ORCH does not dispatch a story deploy or test while a journey runs.
+  conflict: Wait; never deploy or test another story against the sandbox.
+
+journeyState:
+  file: .run-state.json
+  scope: One state file per journey run, gitignored, created by setup.create and reset by setup.reset or teardown.reset.
+  preRunReset: Before each live journey run, run that journey fixture reset so leftover data from a failed run cannot leak into the next one.
+  setupProvides: Runner seeds keys listed in setup.provides from fixture values.
+  stepRead: Before each step, runner loads .run-state.json and passes only keys listed in step.uses that came from setup.provides or an earlier step carries.
+  stepWrite: After a step passes, runner writes each key in step.carries to .run-state.json from the actual record or page result; never from agent text.
+  rule: E2E_TESTER never edits .run-state.json by hand; only the runner writes it.
+  failRule: A failed step does not write carries; the journey stops on first fail when stopOnFail is true.
+
+demo:
+  screenshots:
+    owner: E2E_TESTER
+    browser: Playwright, one fixed window size 1440x900
+    when: Only after a step passes.
+    path: runs/<journeyId>/<runId>/shots/<stepNo>-<acId>.png
+    evidence: List each screenshot path in results.yaml evidence for that step.
+    failedSteps: Keep own failure screenshot for diagnosis; never use in deck.
+    neverCapture: [setup pages, logins, tokens, real customer data]
+    data: demo data only.
+  recordLinks:
+    when: Each passed step.
+    results: Record ids created or used by the step (from carries and .run-state.json) with object name in results.yaml.
+    outline: "Each slide in deck/outline.yaml lists recordLinks [{label, object, id, url}]."
+    urlRecords: "<base>/lightning/r/<Object>/<Id>/view"
+    urlScreens: store page url for buyer screens.
+    base: Read from sf org display at run time; never hard coded or committed.
+    neverLink: [users, credentials, setup pages, payment details]
+    data: demo data only.
+    caveat: Viewers need a sandbox login with read access. Links break after a sandbox refresh.
+  deck:
+    when: After all journeys pass.
+    owner: DECK step in ORCH session
+    output: deck/outline.yaml
+    shape: "One slide per journey step in journey order: title from AC title, image path, one line caption, recordLinks."
+    note: No deck building now.
+
+github:
+  repo: Build repo named TODO.
+  sourceOfTruth: force-app, CI workflows and run logs only in build repo.
+  pinnedCommit: Build repo records the pinned B2B-Commerce commit in every pull request and results.yaml.
+  branchProtection:
+    main: "Protected: no direct pushes; pull request required; CI must pass."
+    ownerStep: Rajeev turns on branch protection for main in GitHub. Enforced in GitHub, not only written in this plan.
+    prerequisite: Required before first build.
+  ciSecrets:
+    ownerStep: Rajeev sets sandbox auth in GitHub secrets for the build repo.
+    rule: Never in the repo or plan.
+  branches:
+    pattern: build/<storyId>
+    rule: Short branch per story. BUILDER pushes only to its branch.
+  pullRequest:
+    owner: BUILDER
+    content: [spec id, attempt log link, results.yaml, pinned B2B-Commerce commit]
+    preMergeDeploy: After CI validate passes, BUILDER deploys build/<storyId> to the sandbox under sandboxLock and holds the lock through the UNIT_TESTER verdict.
+    requiredChecks: [check_spec, sf project deploy validate against sandbox (check only), Apex tests for touched classes, UNIT_TESTER verdict comment or status after the branch deploy]
+  merge:
+    owner: ORCH
+    rule: Merge only when all checks are green and the UNIT_TESTER label differs from the BUILDER label, including after escalation.
+  deploy:
+    trigger: On merge to main, CI deploys main to the sandbox; the sandbox then matches main again after the branch deploy.
+  e2e:
+    trigger: E2E_TESTER runs a journey only when no story holds the sandbox lock and every story in it is merged and deployed.
+  context:
+    rule: "Keep context small: spec, cited excerpts, branch diff. Local agentic IDEs do the loop; escalate only per ladder."
+
+stopAndAsk:
+  owner: Rajeev
+  conditions:
+    - Scope change.
+    - Missing access (Salesforce MCP, sf CLI, browser, GitHub, secrets).
+    - Any write outside the sandbox.
+    - Any acceptance criterion still failing after Agentic IDE F frontier escalation.
+    - Sandbox not available or branch protection missing.
+
+ownerPrerequisites:
+  - Create the sandbox and provide the alias, login and Salesforce MCP setup.
+  - Name the build repo.
+  - Turn on branch protection for main in the build repo.
+  - Set sandbox auth in build repo CI secrets.
+
+openItems:
+  - build repo name and URL.
+  - sandbox alias, API version and storefront base domain method via sf org display.
+  - "Live mode in run_e2e.py: run state read and write, screenshot capture, record links and results evidence."
+  - Sandbox fixture scripts and exact target org fields.
+
+todo: "Anything not known about the sandbox stays TODO. This is a plan only; no live calls now."
