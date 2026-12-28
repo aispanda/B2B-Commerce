@@ -80,6 +80,14 @@
     }).join("<br>");
   }
 
+  function dataTable(headers, rows) {
+    return '<div class="table-wrap"><table><thead><tr>' +
+      headers.map((h) => "<th>" + esc(h) + "</th>").join("") +
+      "</tr></thead><tbody>" +
+      rows.map((cells) => "<tr>" + cells.map((cell, i) => '<td data-label="' + esc(headers[i]) + '"><div class="cell-val">' + cell + "</div></td>").join("") + "</tr>").join("") +
+      "</tbody></table></div>";
+  }
+
   function decisionLink(id) {
     if (!id) return '<span class="muted">' + esc(t("trace.dash")) + "</span>";
     const d = decisions[id];
@@ -378,16 +386,31 @@
         '<p class="small"><strong>' + esc(t("stage.meta.stories")) + "</strong> " + cap.storyIds.map((sid) => chip(sid, "#/stories/" + encodeURIComponent(sid))).join(" ") + "</p>" +
         '<p class="small"><strong>' + esc(t("stage.meta.sources")) + "</strong> " + sourceLinks(cap.sourceIds) + "</p>"
     })).join("");
-    const screensTable = stageScreens.length ? '<div class="detail-section"><h2>' + esc(t("stage.screens.title")) + '</h2><p class="muted small">' + esc(t("stage.screens.note")) + '</p><div class="table-wrap"><table><thead><tr>' +
-      [t("table.screens.id"), t("table.screens.screen"), t("table.screens.purpose"), t("table.screens.states"), t("table.screens.capabilities"), t("table.screens.entities"), t("table.screens.sources")].map((h) => "<th>" + esc(h) + "</th>").join("") +
-      "</tr></thead><tbody>" + stageScreens.map((scr) => "<tr><td class=\"mono\">" + esc(scr.id) + "</td><td><strong>" + esc(scr.title) + '</strong><br><span class="muted mono">' + esc(scr.route) + "</span></td><td>" + esc(scr.purpose) + "</td><td>" +
-        (scr.keyStates || []).map((s) => badge(s)).join(" ") + "</td><td>" + (scr.relatedCapabilityIds || []).map((cid) => chip(cid)).join(" ") + "</td><td>" +
-        (scr.dataEntityIds || []).map((eid) => chip(eid, null, dataEntities[eid] ? dataEntities[eid].name : eid)).join(" ") + "</td><td>" + sourceLinks(scr.sourceIds) + "</td></tr>").join("") +
-      "</tbody></table></div></div>" : "";
-    const entitiesTable = stageEntities.length ? '<div class="detail-section"><h2>' + esc(t("stage.entities.title")) + '</h2><div class="table-wrap"><table><thead><tr>' +
-      [t("table.entities.id"), t("table.entities.object"), t("table.entities.role"), t("table.entities.meaning"), t("table.entities.example"), t("table.entities.source")].map((h) => "<th>" + esc(h) + "</th>").join("") +
-      "</tr></thead><tbody>" + stageEntities.map((ent) => "<tr><td class=\"mono\">" + esc(ent.id) + "</td><td><strong>" + esc(ent.name) + '</strong><br><span class="muted mono">' + esc(ent.apiName) + "</span>" + (ent.subcategory ? '<br><span class="muted small">' + esc(ent.subcategory) + "</span>" : "") + "</td><td>" + badge(ent.role) + '<br><span class="muted small">' + esc(ent.classification) + "</span></td><td>" + esc(ent.meaning) + "</td><td>" + esc(ent.example) + (ent.notes ? '<br><span class="muted small">' + esc(ent.notes) + "</span>" : "") + "</td><td>" + (ent.sourceUrl ? '<a class="source-link" href="' + esc(ent.sourceUrl) + '" target="_blank" rel="noopener">' + esc(t("sources.entityReference")) + "</a><br>" : "") + sourceLinks(ent.sourceIds) + "</td></tr>").join("") +
-      "</tbody></table></div></div>" : "";
+    const screensTable = stageScreens.length ? '<div class="detail-section"><h2>' + esc(t("stage.screens.title")) + '</h2><p class="muted small">' + esc(t("stage.screens.note")) + '</p>' +
+      dataTable(
+        [t("table.screens.id"), t("table.screens.screen"), t("table.screens.purpose"), t("table.screens.states"), t("table.screens.capabilities"), t("table.screens.entities"), t("table.screens.sources")],
+        stageScreens.map((scr) => [
+          '<span class="mono">' + esc(scr.id) + "</span>",
+          "<strong>" + esc(scr.title) + '</strong><br><span class="muted mono">' + esc(scr.route) + "</span>",
+          esc(scr.purpose),
+          (scr.keyStates || []).map((s) => badge(s)).join(" "),
+          (scr.relatedCapabilityIds || []).map((cid) => chip(cid)).join(" "),
+          (scr.dataEntityIds || []).map((eid) => chip(eid, null, dataEntities[eid] ? dataEntities[eid].name : eid)).join(" "),
+          sourceLinks(scr.sourceIds)
+        ])
+      ) + "</div>" : "";
+    const entitiesTable = stageEntities.length ? '<div class="detail-section"><h2>' + esc(t("stage.entities.title")) + "</h2>" +
+      dataTable(
+        [t("table.entities.id"), t("table.entities.object"), t("table.entities.role"), t("table.entities.meaning"), t("table.entities.example"), t("table.entities.source")],
+        stageEntities.map((ent) => [
+          '<span class="mono">' + esc(ent.id) + "</span>",
+          "<strong>" + esc(ent.name) + '</strong><br><span class="muted mono">' + esc(ent.apiName) + "</span>" + (ent.subcategory ? '<br><span class="muted small">' + esc(ent.subcategory) + "</span>" : ""),
+          badge(ent.role) + '<br><span class="muted small">' + esc(ent.classification) + "</span>",
+          esc(ent.meaning),
+          esc(ent.example) + (ent.notes ? '<br><span class="muted small">' + esc(ent.notes) + "</span>" : ""),
+          (ent.sourceUrl ? '<a class="source-link" href="' + esc(ent.sourceUrl) + '" target="_blank" rel="noopener">' + esc(t("sources.entityReference")) + "</a><br>" : "") + sourceLinks(ent.sourceIds)
+        ])
+      ) + "</div>" : "";
     const journeyLinks = stageJourneys.length ? '<div class="link-row">' + stageJourneys.map((item) => chip(t("trace.journeyStep", { journeyId: item.journey.id, stepNo: item.steps.join(", ") }), "#/journeys/" + encodeURIComponent(item.journey.id), item.journey.name)).join(" ") + "</div>" : '<p class="muted">' + esc(t("stage.journeys.none")) + "</p>";
     view.innerHTML = `
       <a class="back-link" href="#/stages">${esc(t("back.stages"))}</a>
@@ -634,35 +657,45 @@
         ${statTile({ num: c.stories, label: t("coverage.stat.stories") })}
         ${statTile({ num: c.acceptanceCriteria, label: t("coverage.stat.acs") })}
       </div>
-      <div class="table-wrap"><table><thead><tr>${[t("table.coverage.capability"), t("table.coverage.disposition"), t("table.coverage.stories"), t("table.coverage.decision"), t("table.coverage.gap")].map((h) => "<th>" + esc(h) + "</th>").join("")}</tr></thead><tbody>
-        ${DATA.coverage.map((row) => `<tr>
-          <td><strong>${esc(row.capabilityId)}</strong><br><span class="muted">${esc(row.name)}</span></td>
-          <td>${esc(row.disposition)}</td>
-          <td>${row.storyIds.map((sid) => chip(sid, "#/stories/" + encodeURIComponent(sid))).join(" ")}</td>
-          <td>${esc(row.decisionId || row.reason || t("trace.dash"))}</td>
-          <td>${row.gapFlag ? badge(t("coverage.gapYes"), "status-gap") + '<br><span class="muted small">' + esc((row.gapReasons || []).join("; ")) + "</span>" : badge(t("coverage.gapNo"), "status-ok")}</td>
-        </tr>`).join("")}
-      </tbody></table></div>`;
+      ${dataTable(
+        [t("table.coverage.capability"), t("table.coverage.disposition"), t("table.coverage.stories"), t("table.coverage.decision"), t("table.coverage.gap")],
+        DATA.coverage.map((row) => [
+          "<strong>" + esc(row.capabilityId) + '</strong><br><span class="muted">' + esc(row.name) + "</span>",
+          esc(row.disposition),
+          row.storyIds.map((sid) => chip(sid, "#/stories/" + encodeURIComponent(sid))).join(" "),
+          esc(row.decisionId || row.reason || t("trace.dash")),
+          row.gapFlag ? badge(t("coverage.gapYes"), "status-gap") + '<br><span class="muted small">' + esc((row.gapReasons || []).join("; ")) + "</span>" : badge(t("coverage.gapNo"), "status-ok")
+        ])
+      )}`;
   }
 
   function renderSources() {
     view.innerHTML = `
       <a class="back-link" href="#/overview">${esc(t("back.overview"))}</a>
       ${sectionHead({ eyebrow: t("sources.eyebrow"), title: t("sources.title"), lead: t("sources.lead") })}
-      <div class="table-wrap"><table><thead><tr>${[t("table.sources.id"), t("table.sources.source"), t("table.sources.version"), t("table.sources.supports"), t("table.sources.limits"), t("table.sources.tier")].map((h) => "<th>" + esc(h) + "</th>").join("")}</tr></thead><tbody>
-        ${DATA.sources.map((s) => `<tr>
-          <td class="mono">${esc(s.id)}</td>
-          <td><a class="source-link" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><br><span class="muted small">${esc(s.category || "")}</span></td>
-          <td>${esc(s.versionOrState)}<br><span class="muted">${esc(t("sources.checked", { date: s.lastChecked }))}</span></td>
-          <td>${esc(s.supports)}<br><span class="muted small">${esc(t("sources.use", { use: (s.useFor || []).join(", ") }))}<br>${esc(t("sources.topics", { topics: (s.topics || []).join(", ") }))}</span></td>
-          <td>${esc(s.limits)}</td>
-          <td>${esc(s.authorityTier)}<br><span class="muted">${esc(s.status)}</span></td>
-        </tr>`).join("")}
-      </tbody></table></div>
+      ${dataTable(
+        [t("table.sources.id"), t("table.sources.source"), t("table.sources.version"), t("table.sources.supports"), t("table.sources.limits"), t("table.sources.tier")],
+        DATA.sources.map((s) => [
+          '<span class="mono">' + esc(s.id) + "</span>",
+          '<a class="source-link" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a><br><span class="muted small">' + esc(s.category || "") + "</span>",
+          esc(s.versionOrState) + '<br><span class="muted">' + esc(t("sources.checked", { date: s.lastChecked })) + "</span>",
+          esc(s.supports) + '<br><span class="muted small">' + esc(t("sources.use", { use: (s.useFor || []).join(", ") })) + "<br>" + esc(t("sources.topics", { topics: (s.topics || []).join(", ") })) + "</span>",
+          esc(s.limits),
+          esc(s.authorityTier) + '<br><span class="muted">' + esc(s.status) + "</span>"
+        ])
+      )}
       ${sectionHead({ eyebrow: t("sources.decisions.eyebrow"), title: t("sources.decisions.title"), lead: t("sources.decisions.lead") })}
-      <div class="table-wrap"><table><thead><tr>${[t("table.decisions.id"), t("table.decisions.statement"), t("table.decisions.owner"), t("table.decisions.date"), t("table.decisions.status"), t("table.decisions.authority")].map((h) => "<th>" + esc(h) + "</th>").join("")}</tr></thead><tbody>
-        ${DATA.decisions.map((d) => `<tr><td class="mono">${esc(d.id)}</td><td>${esc(d.statement)}</td><td>${esc(d.owner)}</td><td>${esc(d.date)}</td><td>${esc(d.status)}</td><td>${esc(d.authority)}</td></tr>`).join("")}
-      </tbody></table></div>`;
+      ${dataTable(
+        [t("table.decisions.id"), t("table.decisions.statement"), t("table.decisions.owner"), t("table.decisions.date"), t("table.decisions.status"), t("table.decisions.authority")],
+        DATA.decisions.map((d) => [
+          '<span class="mono">' + esc(d.id) + "</span>",
+          esc(d.statement),
+          esc(d.owner),
+          esc(d.date),
+          esc(d.status),
+          esc(d.authority)
+        ])
+      )}`;
   }
 
   function parseRoute() {
@@ -691,6 +724,11 @@
     document.querySelectorAll(".tabs a").forEach((a) => {
       if (a.getAttribute("data-nav") === r.view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    const tabStrip = document.querySelector(".tabs");
+    const activeTab = tabStrip ? tabStrip.querySelector('a[aria-current="page"]') : null;
+    if (tabStrip && activeTab && tabStrip.scrollWidth > tabStrip.clientWidth) {
+      tabStrip.scrollLeft = Math.max(0, Math.min(activeTab.offsetLeft - (tabStrip.clientWidth - activeTab.offsetWidth) / 2, tabStrip.scrollWidth - tabStrip.clientWidth));
+    }
     if (r.view === "stages") renderStages(r.id, r.anchor);
     else if (r.view === "journeys") renderJourneys(r.id, r.anchor);
     else if (r.view === "stories") renderStories(r.id, r.params, r.anchor);

@@ -87,6 +87,15 @@ async function checkRoute(page, base, route, viewport, expected) {
         stats: q(".stat"), stageCards: q(".stage-card"), journeyCards: q(".journey-card"), journeySteps: q(".jstep"),
         storyCards: q(".story-card"), visibleStoryCards: vis(".story-card"), acCards: q(".ac-card"), traceCards: q(".trace-card"),
         capCards: q(".capability-card"), tableWraps: q(".table-wrap"), rows: q("tbody tr"), menuGroups: q(".menu-group"),
+        tableOverflows: [...document.querySelectorAll("#view .table-wrap")].filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => ({
+          first: (el.querySelector("th")?.textContent || "").trim(), sw: el.scrollWidth, cw: el.clientWidth
+        })),
+        activeNavVisible: (() => {
+          const tabs = document.querySelector(".tabs"); const active = tabs?.querySelector('a[aria-current="page"]');
+          if (!tabs || !active) return true;
+          const tr = tabs.getBoundingClientRect(), ar = active.getBoundingClientRect();
+          return ar.left >= tr.left - 1 && ar.right <= tr.right + 1;
+        })(),
         storyCount: (document.getElementById("storyCount")?.textContent || "").trim(),
         stagePath: q(".stage-path-item"), legend: q(".legend .badge")
       };
@@ -94,6 +103,8 @@ async function checkRoute(page, base, route, viewport, expected) {
     const fail = (msg) => issues.push(msg);
     if (info.sw > info.vw + 1) fail(`page overflow ${info.sw} > ${info.vw}`);
     if (info.offenders.length) fail("overflow elements: " + info.offenders.join(", "));
+    if (viewport.name === "mobile" && info.tableOverflows.length) fail("table horizontal overflow: " + info.tableOverflows.map((t) => `${t.first || "table"} ${t.sw}>${t.cw}`).join(", "));
+    if (viewport.name === "mobile" && !info.activeNavVisible) fail("active nav tab not visible in tabs strip");
     if (info.missingUi) fail("missing ui key rendered");
     if (!info.title || !info.h1) fail("missing title or heading");
     switch (route.name) {
