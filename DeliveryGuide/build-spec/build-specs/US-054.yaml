@@ -1,0 +1,83 @@
+# Build spec: pay by card at checkout. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-054
+capabilityIds: [CAP-041]
+title: Pay by card at checkout
+status: DRAFT
+requires:                      # story-specific features from CAP-041 prerequisites
+  - Checkout payment processing
+  - configured gateway
+  - Order Management payment flows
+
+dependsOn: [US-003, US-004, US-011, US-042]    # checkout, buyer and payment gateway setup
+
+devDocs:
+  - {sourceId: SRC-019, use: Commerce payment component options and card entry, section: TODO}
+  - {sourceId: SRC-023, use: checkout payment processing and tokenized payment submission, section: TODO}
+  - {sourceId: SRC-034, use: Order Management payment context and flows, section: TODO}
+
+components:
+  - id: C-01
+    type: Checkout card payment component and configured gateway
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-019, SRC-023]
+    observed: false
+  - id: C-02
+    type: Order Management payment flow
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-034]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-054
+  reset: scripts/reset.py --story US-054
+  records:
+    - buyer_a cart and checkout with configured card payment method and test gateway
+    - checkout payment processing and Order Management payment flow configured
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create buyer cart, card payment method and test gateway fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-054
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Submit card payment details at checkout as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: card payment is accepted for checkout
+    maxAttempts: 2
+
+checks:
+  - acId: US-054-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: card payment submitted at checkout is accepted and checkout shows payment accepted
+  - acId: US-054-AC-01
+    tool: cli
+    command: TODO                # query Payment/PaymentAuthorization for the checkout payment
+    expect: one accepted payment record exists for the order checkout
+  - acId: US-054-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: card payment option is shown at checkout payment step
+
+knownPitfalls:
+  - Use only a sandbox or test-mode payment gateway with test cards; never a live gateway.
+  - Capture timing, partial payments and provider behavior require configuration and target-org verification.
+  - Do not write gateway credentials or card data into specs or logs.
+
+openQuestions:
+  - Sandbox card gateway/test mode, stored card fixture and buyer permission sets.
+  - Exact Payment/PaymentAuthorization query fields and checkout payment component route.
+  - Expected payment status after checkout.

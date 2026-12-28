@@ -1,0 +1,106 @@
+# Build spec: payments, funds and refunds. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-043
+capabilityIds: [CAP-041]
+title: Accept payments and ensure funds and refunds
+status: DRAFT
+requires:                      # story-specific features from CAP-041 prerequisites
+  - Checkout payment processing
+  - configured gateway
+  - Order Management payment flows
+
+dependsOn: [US-003, US-030, US-040, US-041]    # checkout, order summary, invoice and credit memo fixtures
+
+devDocs:
+  - {sourceId: SRC-019, use: checkout payment component options, section: TODO}
+  - {sourceId: SRC-023, use: tokenized payment submission and cart-change invalidation behavior, section: TODO}
+  - {sourceId: SRC-034, use: Order Management payment objects and flows, section: TODO}
+  - {sourceId: SRC-136, use: Ensure Funds Async action inputs and behavior, section: TODO}
+  - {sourceId: SRC-137, use: Ensure Refunds Async action inputs and behavior, section: TODO}
+
+components:
+  - id: C-01
+    type: Checkout payment processing and configured gateway
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-019, SRC-023]
+    observed: false
+  - id: C-02
+    type: Ensure Funds Async and Ensure Refunds Async flow actions
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-034, SRC-136, SRC-137]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-043
+  reset: scripts/reset.py --story US-043
+  records:
+    - buyer_a cart and checkout payment processing with tokenized payment method
+    - second buyer_a cart for the invalidation check, with billing address and payment set but not submitted
+    - invoice for Ensure Funds Async; credit memo or excess-funds record for Ensure Refunds Async
+    - Order Management flow configured with both flow actions
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: finance_ops
+      persona: PER-FINANCE
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create payment, gateway, invoice, credit memo and flow fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-043
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Submit a tokenized payment at checkout as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: payment is accepted for the checkout
+    maxAttempts: 2
+  - id: S-03
+    do: On the second cart, change a line after payment is set, as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: payment invalidated and billing address cleared
+    maxAttempts: 2
+  - id: S-04
+    do: Run Ensure Funds Async action for invoice and Ensure Refunds Async for credit memo as finance_ops
+    tool: mcp
+    expect: funds applied to invoice and refund request sent to payment provider
+    maxAttempts: 2
+
+checks:
+  - acId: US-043-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: tokenized payment accepted for checkout
+  - acId: US-043-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: changing cart after payment invalidates payment and clears billing address
+  - acId: US-043-AC-04
+    tool: cli
+    command: TODO                # query invoice applied funds and background operation status
+    expect: funds applied to the invoice and background operation recorded
+  - acId: US-043-AC-05
+    tool: cli
+    command: TODO                # query refund request and background operation status
+    expect: refund request sent to payment provider and background operation recorded
+
+knownPitfalls:
+  - Payment capture timing, partial refunds and provider behavior require configuration and target-org verification.
+  - Ensure Funds Async and Ensure Refunds Async require the Order Management add-on and asynchronous job operation; poll operation status.
+  - Do not store gateway credentials in spec or run log.
+  - The payment gateway must be in sandbox or test mode with test cards only; stop and escalate if preflight finds a live gateway, because a charge or refund would be an outside write.
+
+openQuestions:
+  - Sandbox gateway credentials alias, tokenized payment fixture, invoice/credit memo fixtures and payment permission sets.
+  - Exact PaymentAuthorization/Payment/Refund query fields and background operation status fields.
+  - How fixture configures Ensure Funds/Refunds flow actions and expected invoice/refund values.

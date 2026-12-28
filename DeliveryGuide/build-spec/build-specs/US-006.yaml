@@ -1,0 +1,95 @@
+# Build spec: buyer profile and password. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-006
+capabilityIds: [CAP-011]
+title: View profile details and change password
+status: DRAFT
+requires:                      # story-specific features from CAP-011 prerequisites
+  - LWR store with My Account, Profile, Address List and Address Form pages
+  - buyer account and contact
+  - Contact Point Address records
+
+dependsOn: [US-004, US-011]    # enabled buyer and storefront login
+
+devDocs:
+  - {sourceId: SRC-004, use: Profile Details component and change password option, section: TODO}
+  - {sourceId: SRC-076, use: My Account theme layout and page topics, section: TODO}
+  - {sourceId: SRC-083, use: Experience Builder login and standard page configuration, section: TODO}
+
+components:
+  - id: C-01
+    type: Experience Builder My Account pages
+    apiName: TODO                # My Account, Profile and Change Password pages
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-076]
+    observed: false
+  - id: C-02
+    type: Profile Details component
+    apiName: TODO                # Profile page component with change password option
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-083]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-006
+  reset: scripts/reset.py --story US-006
+  records:
+    - buyer Account with enabled Contact and authenticated buyer user
+    - My Account, Profile and Change Password pages available in the store
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create buyer account, contact, user and storefront profile pages fixture
+    tool: cli
+    command: scripts/fixture.py --story US-006
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open the Profile page as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: buyer profile details are shown
+    maxAttempts: 2
+  - id: S-03
+    do: Submit a valid password change on the Change Password page
+    tool: browser
+    asUser: buyer_a
+    expect: Change Password page shows success state
+    maxAttempts: 2
+  - id: S-04
+    do: Submit new password "abc" which fails configured password validation
+    tool: browser
+    asUser: buyer_a
+    expect: validation feedback is shown and the password is not changed
+    maxAttempts: 2
+
+checks:
+  - acId: US-006-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: Profile page displays the buyer name, email, phone and other configured profile details
+  - acId: US-006-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: valid password change shows the Change Password success state
+  - acId: US-006-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: invalid password "abc" shows validation feedback and a fresh sign-in with the previous password succeeds
+
+knownPitfalls:
+  - Success and validation display states are inferred from screen keyStates, not excerpts; confirm them in the store.
+  - Password policy, SSO, MFA and identity provider setup are out of scope.
+  - Test passwords come only from the fixture state file; never write them in the spec, run log or chat.
+
+openQuestions:
+  - Sandbox store, buyer account/contact, buyer permission sets and profile details.
+  - Exact validation rule and message for the invalid password check.
+  - Whether the Change Password page is a separate login page or part of Profile Details in the target store.

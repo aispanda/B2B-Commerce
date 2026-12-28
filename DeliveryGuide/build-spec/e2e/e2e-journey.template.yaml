@@ -1,0 +1,39 @@
+# End to end journey script template v0.1. One file per journey: e2e/<journeyId>.yaml.
+# A journey script runs story checks in journey order. It never restates a check:
+# each step points to the acceptance criterion, and the checks live in build-specs/<storyId>.yaml.
+# Source of truth for order: data/source/journey-steps.csv. Validate with: python3 check_e2e.py e2e/<journeyId>.yaml
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-00              # from journeys.csv
+name: ""
+status: DRAFT                  # DRAFT | READY | PASSED | FAILED
+
+prerequisiteStories: []        # stories a step depends on that this journey does not build itself
+                               # (from the steps' dependsOn); built and VERIFIED before the run
+
+users:                         # every alias any step uses; each alias must exist in fromStory's testData.users
+  - alias: TODO
+    fromStory: US-000
+
+setup:                         # created by script, never by hand
+  create: scripts/fixture.py --journey JRN-00
+  reset: scripts/reset.py --journey JRN-00
+  state: .run-state.json       # carried values live here between steps
+  provides: []                 # state keys the fixture creates (for example an id input record); uses may name them
+
+run:
+  order: sequential
+  stopOnFail: true             # a failed step stops the journey; later steps are SKIPPED
+  buildBeforeCheck: true       # build the step's story if it is not BUILT yet
+
+steps:                         # same stepNo, storyId and acId as journey-steps.csv, in order
+  - stepNo: 1
+    storyId: US-000
+    acId: US-000-AC-01         # runs every check for this acId in the story spec
+    actor: TODO                # alias from users; must match the check's asUser when it has one
+    uses: []                   # only the state keys this step really needs, from earlier carries or setup.provides
+    carries: []                # only state keys a later step uses; final steps carry nothing
+    evidence: ""               # concrete artifact to save in runs/<journeyId>/: query on which object, or screenshot of which page
+
+teardown:
+  reset: scripts/reset.py --journey JRN-00

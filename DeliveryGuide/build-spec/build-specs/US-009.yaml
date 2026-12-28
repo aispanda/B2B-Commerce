@@ -1,0 +1,107 @@
+# Build spec: buyer self-registration. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-009
+capabilityIds: [CAP-009]
+title: Register as a buyer from the storefront
+status: DRAFT
+requires:                      # story-specific features from CAP-009 prerequisites
+  - Self-Registration component on the Register page
+  - site membership for customer profiles
+  - enabled self-registration with profile, optional permission set group, account record type and optional default buyer groups
+
+dependsOn: [US-011]            # login pages used after registration
+
+devDocs:
+  - {sourceId: SRC-030, use: self-registration setup, permitted profiles and default buyer groups, section: TODO}
+  - {sourceId: SRC-083, use: Experience Builder login and standard page types, section: TODO}
+  - {sourceId: SRC-004, use: Self-Registration component on a store page, section: TODO}
+
+components:
+  - id: C-01
+    type: LWR Self-Registration component
+    apiName: TODO                # on Register page
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-030, SRC-004]
+    observed: false
+  - id: C-02
+    type: BuyerGroup
+    apiName: TODO                # default account-based buyer groups
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-030]
+    observed: false
+  - id: C-03
+    type: Experience Cloud site membership
+    apiName: TODO                # customer profile site membership
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-030, SRC-083]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-009
+  reset: scripts/reset.py --story US-009
+  records:
+    - published store with Register page and Self-Registration component
+    - site membership configured for the customer profile
+    - self-registration enabled with account record type and optional permission set group
+    - 20 account-based buyer groups configured as default buyer groups
+  users:
+    - alias: visitor
+      persona: PER-BUYER
+      permissionSets: []        # unauthenticated storefront visitor
+
+steps:
+  - id: S-01
+    do: Create self-registration store configuration and 20 default buyer groups
+    tool: cli
+    command: scripts/fixture.py --story US-009
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Submit valid registration details as unauthenticated visitor
+    tool: browser
+    asUser: visitor
+    expect: buyer account created and Register page shows success or verification-pending state
+    maxAttempts: 2
+  - id: S-03
+    do: Submit registration form with missing required details as visitor
+    tool: browser
+    asUser: visitor
+    expect: Register page shows error state and no buyer account is created
+    maxAttempts: 2
+
+checks:
+  - acId: US-009-AC-01
+    tool: browser
+    asUser: visitor
+    expect: Register page shows success or verification-pending state after valid registration
+  - acId: US-009-AC-01
+    tool: cli
+    command: TODO                # query newly created buyer account and contact
+    expect: one new buyer account exists for the registered visitor
+  - acId: US-009-AC-02
+    tool: cli
+    command: TODO                # count default BuyerGroupMember records for the new buyer account
+    expect: new buyer account belongs to 20 default buyer groups
+  - acId: US-009-AC-03
+    tool: browser
+    asUser: visitor
+    expect: Register page shows error state for invalid or missing details
+  - acId: US-009-AC-03
+    tool: cli
+    command: TODO                # count buyer accounts before and after invalid registration
+    expect: buyer account count is unchanged and no new account is created
+
+knownPitfalls:
+  - Self-registration assigns up to 20 default buyer groups if configured; without a default group visitors are not added automatically.
+  - Registration confirmation state is inferred from screen keyStates; confirm it in the target store.
+  - Requires published store and site membership for customer profiles.
+
+openQuestions:
+  - Sandbox store, customer profile, account record type, permission set group and self-registration settings.
+  - Exact buyer account and BuyerGroupMember query fields for the new registration.
+  - Fixture command for creating 20 default buyer groups and verifying registration success.

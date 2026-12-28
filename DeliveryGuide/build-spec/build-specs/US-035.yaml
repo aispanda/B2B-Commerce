@@ -1,0 +1,102 @@
+# Build spec: shipments and shipment tracking. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-035
+capabilityIds: [CAP-032]
+title: Create shipments and present shipment status
+status: DRAFT
+requires:                      # story-specific features from CAP-032 prerequisites
+  - Fulfillment orders
+  - shipping carriers and delivery methods
+  - Shipment Tracking component or service integration
+
+dependsOn: [US-003, US-030, US-034]    # order summary, fulfillment work and buyer context
+
+devDocs:
+  - {sourceId: SRC-004, use: Shipment Tracking component tracker and status display, section: TODO}
+  - {sourceId: SRC-034, use: Order Management shipment objects and fulfillment relationships, section: TODO}
+  - {sourceId: SRC-036, use: Order Management objects and shipment context, section: TODO}
+  - {sourceId: SRC-119, use: Shipment object fields and fulfillment order relationship, section: TODO}
+  - {sourceId: SRC-120, use: ShipmentItem fields including tracking number and tracking URL, section: TODO}
+
+components:
+  - id: C-01
+    type: Shipment and ShipmentItem
+    apiName: TODO
+    action: create
+    tool: mcp
+    sourceIds: [SRC-034, SRC-119, SRC-120]
+    observed: false
+  - id: C-02
+    type: Shipment Tracking component
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004]
+    observed: false
+  - id: C-03
+    type: FulfillmentOrder and shipping carrier/delivery method
+    apiName: TODO
+    action: verify_exists
+    tool: cli
+    sourceIds: [SRC-034, SRC-036]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-035
+  reset: scripts/reset.py --story US-035
+  records:
+    - buyer_a with a fulfilled fulfillment order and shipment items ready for shipment creation; fulfillment order id written to .run-state.json as fulfilledFulfillmentOrderId
+    - configured shipping carrier and delivery method
+    - storefront page with Shipment Tracking component
+    - Shipment Tracking component configured with more than five statuses for the boundary check
+  users:
+    - alias: inventory_ops
+      persona: PER-INVENTORY
+      permissionSets: [TODO]
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create fulfillment order, shipment items, carrier and buyer fixture
+    tool: cli
+    command: scripts/fixture.py --story US-035
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Create a shipment for the fulfillment order as inventory_ops
+    tool: mcp
+    expect: Shipment and ShipmentItem records created and linked
+    maxAttempts: 2
+  - id: S-03
+    do: View the Shipment Tracking component as buyer_a with more than five configured statuses
+    tool: browser
+    asUser: buyer_a
+    expect: tracker shows status progress and exactly five statuses
+    maxAttempts: 2
+
+checks:
+  - acId: US-035-AC-01
+    tool: cli
+    command: TODO                # query Shipment and ShipmentItem for the fulfillment order
+    expect: Shipment and ShipmentItem records exist for the fulfilled order items
+  - acId: US-035-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: Shipment Tracking component shows shipment status progress
+  - acId: US-035-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: tracker shows five statuses when configured with more than five statuses
+
+knownPitfalls:
+  - The Shipment Tracking tracker can show up to 5 statuses.
+  - Carrier integration, tracking events and multi-carrier behavior require configuration and target-org verification.
+  - Fixture must supply ShipmentItem tracking fields and a storefront page hosting Shipment Tracking.
+
+openQuestions:
+  - Sandbox fulfillment order, shipment items, carrier/delivery method and storefront Shipment Tracking page.
+  - Exact Shipment, ShipmentItem and fulfillment-order query fields.
+  - How the fixture creates a shipment and configures more than five tracker statuses.

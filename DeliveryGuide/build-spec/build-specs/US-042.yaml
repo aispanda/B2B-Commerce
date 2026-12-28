@@ -1,0 +1,94 @@
+# Build spec: payment gateways and methods. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-042
+capabilityIds: [CAP-040]
+title: Configure payment gateways and methods at checkout
+status: DRAFT
+requires:                      # story-specific features from CAP-040 prerequisites
+  - Payment provider account and credentials
+  - checkout page components
+  - Salesforce Payments or third-party payment service setup
+
+dependsOn: [US-003, US-004, US-011]    # checkout, buyer and storefront fixtures
+
+devDocs:
+  - {sourceId: SRC-019, use: Commerce payment component options, section: TODO}
+  - {sourceId: SRC-023, use: checkout payment processing behavior, section: TODO}
+  - {sourceId: SRC-101, use: Salesforce Payments merchant account setup for B2B checkout, section: TODO}
+  - {sourceId: SRC-102, use: third-party payment service setup and Alternate Provider selection, section: TODO}
+
+components:
+  - id: C-01
+    type: Payment gateway configuration
+    apiName: TODO
+    action: update
+    tool: mcp
+    sourceIds: [SRC-101, SRC-102]
+    observed: false
+  - id: C-02
+    type: Checkout payment components and payment methods
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-019, SRC-023]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-042
+  reset: scripts/reset.py --story US-042
+  records:
+    - payment provider account and enabled payment method for checkout
+    - disabled payment method/provider for the negative check
+    - buyer_a cart and checkout page components
+  users:
+    - alias: commerce_admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create payment provider, enabled/disabled methods, buyer and checkout fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-042
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Select Alternate Provider and gateway in Settings, Checkout, Payments as commerce_admin
+    tool: mcp
+    expect: checkout uses selected gateway and enabled payment method record exists
+    maxAttempts: 2
+  - id: S-03
+    do: Reach payment step at checkout as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: enabled payment method is shown and disabled method is not shown
+    maxAttempts: 2
+
+checks:
+  - acId: US-042-AC-01
+    tool: cli
+    command: TODO                # query configured payment gateway and enabled payment method
+    expect: selected gateway is configured and enabled payment method record exists
+  - acId: US-042-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: enabled payment method is shown at checkout payment step
+  - acId: US-042-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: disabled payment method is not shown in checkout payment options
+
+knownPitfalls:
+  - Gateway availability, 3D Secure support and payment method behavior vary by provider; verify in target org.
+  - Never store provider credentials in the spec or logs; fixture references credentials outside repo.
+  - The payment gateway must be in sandbox or test mode with test cards only; stop and escalate if preflight finds a live gateway, because a charge or refund would be an outside write.
+  - Hiding a disabled payment method is inferred from provider setup docs; confirm in storefront.
+
+openQuestions:
+  - Sandbox payment provider account/credentials alias, gateway IDs and checkout payment component setup.
+  - Exact PaymentGateway/PaymentMethod/CardPaymentMethod query fields and settings path.
+  - Buyer and admin permission sets and how fixture enables/disables a payment method.

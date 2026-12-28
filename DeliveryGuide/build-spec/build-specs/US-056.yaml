@@ -1,0 +1,86 @@
+# Build spec: buyer self-service return from order history. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-056
+capabilityIds: [CAP-037]
+title: Buyer starts a return from order history
+status: DRAFT
+requires:                      # story-specific features from CAP-037 prerequisites
+  - Order Management returns flows
+  - return eligibility and return order configuration
+
+dependsOn: [US-003, US-039]    # delivered order and return order fixtures
+
+devDocs:
+  - {sourceId: SRC-035, use: Return Item and RMA Return Items flows, section: TODO}
+  - {sourceId: SRC-144, use: Order Self-Service order history, cancellations and return management, section: TODO}
+
+components:
+  - id: C-01
+    type: Order Self-Service buyer return entry
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-144]
+    observed: false
+  - id: C-02
+    type: Return and RMA return order workflow
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-035]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-056
+  reset: scripts/reset.py --story US-056
+  records:
+    - buyer_a delivered order visible in order history with one eligible item to return; written to .run-state.json as deliveredOrderId for the return journey
+    - self-service return entry enabled and store validation configured
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create delivered order, eligible item and self-service return fixture
+    tool: cli
+    command: scripts/fixture.py --story US-056
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open order history, select the eligible item and submit a return request as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: return request is created and awaits store validation
+    maxAttempts: 2
+  - id: S-03
+    do: Validate the submitted return as the store before refund processing
+    tool: mcp
+    expect: return validation recorded before refund
+    maxAttempts: 2
+
+checks:
+  - acId: US-056-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: buyer starts a return request from order history for the eligible item and sees it awaits store validation
+  - acId: US-056-AC-01
+    tool: cli
+    command: TODO                # query ReturnOrder/return request linked to the buyer order
+    expect: one return request exists for the selected eligible item
+  - acId: US-056-AC-02
+    tool: cli
+    command: TODO                # inspect return validation and refund state
+    expect: refund is not issued before store validation is recorded
+
+knownPitfalls:
+  - Order Self-Service is documented as an SFRA Order Management Self-Service plug-in; B2B LWR buyer return UI is not documented and needs a verified extension.
+  - Store validates the return before issuing a refund.
+  - Return receipt and inspection, refund settlement and label provider setup are out of scope.
+
+openQuestions:
+  - Sandbox return flow configuration, delivered order fixture, buyer portal entry and store validation step.
+  - Exact ReturnOrder/return request/refund query fields and permissions.
+  - Whether the target B2B store has a supported buyer return UI or requires a custom extension.

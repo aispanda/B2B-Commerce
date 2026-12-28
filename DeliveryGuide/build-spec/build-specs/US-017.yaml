@@ -1,0 +1,115 @@
+# Build spec: wishlists and My Lists. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-017
+capabilityIds: [CAP-018]
+title: Save products to a wishlist and manage lists
+status: DRAFT
+requires:                      # story-specific features from CAP-018 prerequisites
+  - Wishlist feature configuration
+  - List Badge and Wishlist components
+  - My Lists page
+  - authenticated buyer
+
+dependsOn: [US-004, US-011]    # enabled buyer and storefront login
+
+devDocs:
+  - {sourceId: SRC-018, use: Wishlist API behavior and LWR move-all limitation, section: TODO}
+  - {sourceId: SRC-004, use: List Badge, Wishlist and My Lists storefront components, section: TODO}
+  - {sourceId: SRC-075, use: standard Commerce pages in Experience Cloud site, section: TODO}
+
+components:
+  - id: C-01
+    type: LWR List Badge and Wishlist components
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-075]
+    observed: false
+  - id: C-02
+    type: My Lists page
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-075]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-017
+  reset: scripts/reset.py --story US-017
+  records:
+    - buyer Account with authenticated buyer and entitled priced product
+    - My Lists page with List Badge and Wishlist components
+    - one initial wishlist with a product for the removal check
+    - buyer_b with no saved wishlists for the empty My Lists check
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: buyer_b
+      persona: PER-BUYER
+      permissionSets: [TODO]   # same as buyer_a, created with no wishlists
+
+steps:
+  - id: S-01
+    do: Create buyer, product and wishlist page fixture
+    tool: cli
+    command: scripts/fixture.py --story US-017
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Save a product to a wishlist as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: product appears in the buyer wishlist
+    maxAttempts: 2
+  - id: S-03
+    do: Remove a product from the wishlist as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: product no longer appears in the wishlist
+    maxAttempts: 2
+  - id: S-04
+    do: Open My Lists as buyer_b, who has no saved wishlists
+    tool: browser
+    asUser: buyer_b
+    expect: My Lists page shows empty state
+    maxAttempts: 2
+  - id: S-05
+    do: Open a wishlist page as buyer_a and inspect available actions
+    tool: browser
+    asUser: buyer_a
+    expect: no move-all wishlist items to cart action is offered
+    maxAttempts: 2
+
+checks:
+  - acId: US-017-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: saved product appears in buyer wishlist
+  - acId: US-017-AC-01
+    tool: cli
+    command: TODO                # query Wishlist and wishlist item records for buyer_a
+    expect: wishlist record exists containing the saved product
+  - acId: US-017-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: removed product no longer appears in wishlist
+  - acId: US-017-AC-03
+    tool: browser
+    asUser: buyer_b
+    expect: My Lists page shows empty state when buyer has no saved wishlists
+  - acId: US-017-AC-04
+    tool: browser
+    asUser: buyer_a
+    expect: My Lists page offers no move-all wishlist items to cart action
+
+knownPitfalls:
+  - The LWR template does not support moving all wishlist items to a specific cart in the UI; the API can support a custom solution.
+  - Wishlist data model is not present in the captured DataModel snapshot; confirm objects and availability in the sandbox.
+  - Guest wishlists are out of scope; buyer_a must be authenticated.
+
+openQuestions:
+  - Sandbox store, buyer account, wishlist components and My Lists route.
+  - Exact wishlist object/API names and query fields for the CLI check.
+  - buyer_b permission sets; fixture must confirm buyer_b has zero Wishlist records.

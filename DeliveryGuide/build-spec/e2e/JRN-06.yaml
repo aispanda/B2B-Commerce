@@ -1,0 +1,116 @@
+# JRN-06 setup.provides guestCartBeforeOrder and guestCartItems: fixture seeds a guest cart before guest checkout, and seeds guest cart items after step 2 for the Preserve Guest Cart check in step 5.
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-06
+name: Guest to registered buyer
+status: DRAFT
+prerequisiteStories:
+- US-004
+- US-011
+users:
+- alias: guest
+  fromStory: US-010
+- alias: visitor
+  fromStory: US-009
+- alias: buyer_a
+  fromStory: US-011
+setup:
+  create: scripts/fixture.py --journey JRN-06
+  reset: scripts/reset.py --journey JRN-06
+  state: .run-state.json
+  provides:
+  - guestCartBeforeOrder
+  - guestCartItems
+run:
+  order: sequential
+  stopOnFail: true
+  buildBeforeCheck: true
+steps:
+- stepNo: 1
+  storyId: US-010
+  acId: US-010-AC-01
+  actor: guest
+  uses: []
+  carries:
+  - guestSession
+  evidence: guest storefront product listing screenshot
+- stepNo: 2
+  storyId: US-010
+  acId: US-010-AC-04
+  actor: guest
+  uses:
+  - guestSession
+  - guestCartBeforeOrder
+  carries: []
+  evidence: guest order confirmation page screenshot and Order query result
+- stepNo: 3
+  storyId: US-009
+  acId: US-009-AC-01
+  actor: visitor
+  uses: []
+  carries:
+  - newBuyerAccountId
+  evidence: Register page success or verification-pending screenshot and buyer Account query result
+- stepNo: 4
+  storyId: US-011
+  acId: US-011-AC-01
+  actor: buyer_a
+  uses:
+  - newBuyerAccountId
+  carries: []
+  evidence: signed-in profile menu screenshot
+- stepNo: 5
+  storyId: US-010
+  acId: US-010-AC-02
+  actor: buyer_a
+  uses:
+  - guestCartItems
+  carries: []
+  evidence: cart page after sign-in screenshot showing preserved guest items
+- stepNo: 6
+  storyId: US-006
+  acId: US-006-AC-01
+  actor: buyer_a
+  uses: []
+  carries: []
+  evidence: Profile page screenshot
+- stepNo: 7
+  storyId: US-006
+  acId: US-006-AC-02
+  actor: buyer_a
+  uses: []
+  carries: []
+  evidence: Change Password success screenshot
+- stepNo: 8
+  storyId: US-007
+  acId: US-007-AC-01
+  actor: buyer_a
+  uses: []
+  carries:
+  - savedAddressId
+  evidence: Address List screenshot and ContactPointAddress query result
+- stepNo: 9
+  storyId: US-007
+  acId: US-007-AC-02
+  actor: buyer_a
+  uses:
+  - savedAddressId
+  carries: []
+  evidence: edited address screenshot in Address List and ContactPointAddress query result
+- stepNo: 10
+  storyId: US-008
+  acId: US-008-AC-01
+  actor: buyer_a
+  uses:
+  - savedAddressId
+  carries: []
+  evidence: Address List empty state screenshot and ContactPointAddress query result
+- stepNo: 11
+  storyId: US-011
+  acId: US-011-AC-02
+  actor: buyer_a
+  uses: []
+  carries: []
+  evidence: Forgot Password submitted state screenshot
+teardown:
+  reset: scripts/reset.py --journey JRN-06

@@ -1,0 +1,134 @@
+# Build spec: guest browsing, guest checkout and guest cart preservation. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-010
+capabilityIds: [CAP-010]
+title: Shop and check out as a guest
+status: DRAFT
+requires:                      # story-specific features from CAP-010 prerequisites
+  - guest access enabled for the store
+  - guest buyer profile and buyer group entitlements
+  - product field-level security for searchable fields
+  - optional Preserve Guest Cart enabled
+
+dependsOn: [US-004, US-011]    # buyer account and storefront login for the sign-in check
+
+devDocs:
+  - {sourceId: SRC-084, use: guest access settings, guest buyer group entitlements, Preserve Guest Cart and field-level security, section: TODO}
+
+components:
+  - id: C-01
+    type: Store guest access settings
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-084]
+    observed: false
+  - id: C-02
+    type: Guest buyer profile and buyer group
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-084]
+    observed: false
+  - id: C-03
+    type: Field-level security on searchable product fields
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-084]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-010
+  reset: scripts/reset.py --story US-010
+  records:
+    - guest access enabled with guest buyer profile and buyer group entitlements and price books
+    - one product visible to the guest buyer profile
+    - Preserve Guest Cart enabled
+    - guest cart with one visible product seeded before step 2 and written to .run-state.json as guestCartBeforeOrder for the guest order check
+    - guest cart items seeded by the fixture after guest checkout and written to .run-state.json as guestCartItems for the Preserve Guest Cart sign-in check
+    - guest access disabled state fixture for the negative check
+  users:
+    - alias: guest
+      persona: PER-BUYER
+      permissionSets: []        # unauthenticated guest shopper
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create guest-enabled store configuration, product entitlement and buyer_a fixture
+    tool: cli
+    command: scripts/fixture.py --story US-010
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Browse the store as guest shopper
+    tool: browser
+    asUser: guest
+    expect: guest sees products allowed by guest buyer profile entitlements
+    maxAttempts: 2
+  - id: S-03
+    do: Add a product to the guest cart as guest
+    tool: browser
+    asUser: guest
+    expect: product appears in the guest cart
+    maxAttempts: 2
+  - id: S-04
+    do: Sign in as buyer_a in the same browser context
+    tool: browser
+    asUser: buyer_a
+    expect: guest cart items remain in the cart
+    maxAttempts: 2
+  - id: S-05
+    do: Disable guest access for the store fixture
+    tool: cli
+    command: scripts/fixture.py --story US-010 --disable-guest
+    expect: guest buyer groups unassigned from guest buyer profile
+    maxAttempts: 2
+  - id: S-06
+    do: Open the store as unauthenticated guest after guest access is disabled
+    tool: browser
+    asUser: guest
+    expect: guest browsing unavailable and no guest products visible
+    maxAttempts: 2
+  - id: S-07
+    do: Enter contact and delivery details and submit a guest order at checkout
+    tool: browser
+    asUser: guest
+    expect: guest order is created and the order confirmation page is shown
+    maxAttempts: 2
+
+checks:
+  - acId: US-010-AC-01
+    tool: browser
+    asUser: guest
+    expect: guest sees products allowed by guest buyer profile entitlements
+  - acId: US-010-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: guest cart items remain in the cart after sign-in with Preserve Guest Cart enabled
+  - acId: US-010-AC-03
+    tool: browser
+    asUser: guest
+    expect: guest browsing unavailable and no guest products visible when guest access is disabled
+  - acId: US-010-AC-03
+    tool: cli
+    command: TODO                # query guest buyer profile buyer group assignments after disable
+    expect: no buyer groups assigned to guest buyer profile
+  - acId: US-010-AC-04
+    tool: browser
+    asUser: guest
+    expect: guest order is created and the order confirmation page shows for the guest session
+
+knownPitfalls:
+  - Guest visibility and checkout depend on store, market, entitlement and field-security configuration.
+  - Preserve Guest Cart must be enabled before testing cart retention across sign-in.
+  - Guest access is not available for every store template or product.
+
+openQuestions:
+  - Sandbox store, guest buyer profile, guest buyer group, entitlements and product field-level security.
+  - Exact store setting fields for guest access and Preserve Guest Cart.
+  - Fixture command for disabling guest access and the product visible to guests.

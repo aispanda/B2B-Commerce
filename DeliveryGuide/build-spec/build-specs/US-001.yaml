@@ -1,0 +1,94 @@
+# Build spec: product quantity rule. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-001
+capabilityIds: [CAP-005]
+title: Choose a permitted product quantity
+status: DRAFT
+requires:                      # story-specific features from CAP-005 prerequisites
+  - B2B LWR store
+  - standard quantity and cart components
+  - purchase quantity rule enabled and assigned to the product
+
+dependsOn: [US-004]            # buyer enablement; product fixtures are created by this spec
+
+devDocs:
+  - {sourceId: SRC-001, use: purchase quantity rule minimum, maximum and increment behavior, section: TODO}
+  - {sourceId: SRC-004, use: product quantity selector and cart component presence, section: TODO}
+  - {sourceId: SRC-048, use: PurchaseQuantityRule object fields, section: TODO}
+  - {sourceId: SRC-014, use: WebCart and CartItem fields for quantity checks, section: TODO}
+
+components:
+  - id: C-01
+    type: Product2
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-001, SRC-048]
+    observed: false
+  - id: C-02
+    type: PurchaseQuantityRule
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-001, SRC-048]
+    observed: false
+  - id: C-03
+    type: LWR product and cart components
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-001
+  reset: scripts/reset.py --story US-001
+  records:
+    - one simple Product2 with price and one PurchaseQuantityRule minimum 5, maximum 50, increment 5
+    - buyer Account with entitlement to the product and an empty cart
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create product, quantity rule, buyer account, entitlement and cart fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-001
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open the product page as the buyer and add a valid quantity to the cart
+    tool: browser
+    asUser: buyer_a
+    expect: product page shows minimum 5, maximum 50 and increment 5; valid quantity is accepted in cart
+    maxAttempts: 2
+  - id: S-03
+    do: Set the cart line quantity to 7 (not a multiple of the increment 5)
+    tool: browser
+    asUser: buyer_a
+    expect: cart line does not keep the invalid quantity
+    maxAttempts: 2
+
+checks:
+  - acId: US-001-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: product page shows minimum 5, maximum 50 and increment 5; selected valid quantity appears as a cart line
+  - acId: US-001-AC-02
+    tool: cli
+    command: sf data query --query "SELECT Quantity FROM CartItem WHERE CartId='<cartId>' AND Product2Id='<productId>'" --json
+    expect: Quantity remains a permitted multiple of 5 between 5 and 50 after the invalid attempt
+
+knownPitfalls:
+  - Confirm the quantity rule is enabled for display on the product page; SRC-001 documents rule values, not the exact display property.
+  - PurchaseQuantityRule minimum and maximum must be multiples of the increment.
+
+openQuestions:
+  - Sandbox store, buyer permission sets, product/price book and cart fixture ids.
+  - Exact field names for PurchaseQuantityRule values and CartItem quantity used in the checks.
+  - Fixture command and which product page component exposes the quantity selector.

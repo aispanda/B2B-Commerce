@@ -1,0 +1,115 @@
+# Build spec: assisted ordering and payment link. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-052
+capabilityIds: [CAP-053]
+title: Place an assisted order and generate a payment link
+status: DRAFT
+requires:                      # story-specific features from CAP-053 prerequisites
+  - Order Management Growth or Connected Commerce license
+  - Order on Behalf Of flow configured
+  - customer account and buyer context
+  - Payments setup for payment links
+
+dependsOn: [US-004, US-005, US-040]    # buyer, buyer groups/store access and order/invoice fixtures
+
+devDocs:
+  - {sourceId: SRC-035, use: Order on Behalf Of flow catalog entry and Growth license context, section: TODO}
+  - {sourceId: SRC-132, use: Order on Behalf Of Overview and supported commerce implementations, section: TODO}
+  - {sourceId: SRC-133, use: Place an Order on Behalf of a Customer behavior, B2B buyer owner and unsupported features, section: TODO}
+  - {sourceId: SRC-134, use: Generate Payment Link flow and expiry settings, section: TODO}
+
+components:
+  - id: C-01
+    type: Order on Behalf Of flow
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-035, SRC-132]
+    observed: false
+  - id: C-02
+    type: Generate Payment Link flow and Payments setup
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-134]
+    observed: false
+  - id: C-03
+    type: Customer account, buyer account and product/payment fixtures
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-132, SRC-133]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-052
+  reset: scripts/reset.py --story US-052
+  records:
+    - customer business account with related buyer account and buyer owner for B2B assisted order
+    - products available to assisted order flow and amount owed for payment link
+    - Payments merchant/payment link configuration and chosen expiry setting
+  users:
+    - alias: service_agent
+      persona: PER-SERVICE
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create customer account, buyer context, products and Payments fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-052
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Complete the Order on Behalf Of flow for the B2B buyer as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: order created for the buyer with selected buyer owner
+    maxAttempts: 2
+  - id: S-03
+    do: Open Order on Behalf Of flow and inspect offered order features as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: multiple payment types and multiple delivery groups are not offered
+    maxAttempts: 2
+  - id: S-04
+    do: Run Generate Payment Link flow with predefined amount and expiry setting
+    tool: mcp
+    expect: payment link generated with chosen expiry setting
+    maxAttempts: 2
+
+checks:
+  - acId: US-052-AC-01
+    tool: browser
+    asUser: service_agent
+    expect: assisted order created on behalf of the buyer
+  - acId: US-052-AC-01
+    tool: cli
+    command: TODO                # query Order for the assisted customer/buyer
+    expect: Order exists for the customer on behalf of the selected buyer
+  - acId: US-052-AC-04
+    tool: cli
+    command: TODO                # query Order owner/buyer field for assisted B2B order
+    expect: selected buyer is the order owner
+  - acId: US-052-AC-02
+    tool: cli
+    command: TODO                # query generated PaymentLink and expiry setting
+    expect: PaymentLink exists for the amount owed with chosen expiry setting
+  - acId: US-052-AC-03
+    tool: browser
+    asUser: service_agent
+    expect: multiple payment types and multiple delivery groups are not offered in Order on Behalf Of flow
+
+knownPitfalls:
+  - B2B orders require verifying buyer identity and selecting a buyer owner.
+  - Multiple payment types and multiple delivery groups are unavailable in Order on Behalf Of flow.
+  - Payment link requires authorization and reconciliation design; merchant/payment link setup and expiry may depend on Payments.
+  - Order Management Growth or Connected Commerce license required; confirm in sandbox.
+  - The Payments merchant must be in test mode; never send the generated link to anyone outside the team.
+
+openQuestions:
+  - Sandbox Order Management Growth/Connected Commerce license, Order on Behalf Of flow, buyer owner and Payments merchant setup.
+  - Exact Order query fields for buyer owner, PaymentLink fields and expiry options.
+  - Fixture command for generated payment link and expected amount/expiry.

@@ -1,0 +1,93 @@
+# Build spec: invoices from fulfillment orders. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-040
+capabilityIds: [CAP-038]
+title: Generate invoices from fulfillment orders
+status: DRAFT
+requires:                      # story-specific features from CAP-038 prerequisites
+  - Order Management invoicing setup and order data
+  - invoice generation flow
+
+dependsOn: [US-003, US-030, US-034]    # order, summary and fulfillment order fixtures
+
+devDocs:
+  - {sourceId: SRC-121, use: Create an Invoice from Fulfillment Order flow action inputs and output, section: TODO}
+  - {sourceId: SRC-122, use: Invoice fields and fulfillment order association, section: TODO}
+  - {sourceId: SRC-123, use: InvoiceLine charge, tax and adjustment fields, section: TODO}
+  - {sourceId: SRC-034, use: Order Management invoice objects and fulfillment context, section: TODO}
+
+components:
+  - id: C-01
+    type: Create an Invoice from Fulfillment Order flow action
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-121, SRC-034]
+    observed: false
+  - id: C-02
+    type: Invoice and InvoiceLine
+    apiName: TODO
+    action: verify_exists
+    tool: cli
+    sourceIds: [SRC-122, SRC-123]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-040
+  reset: scripts/reset.py --story US-040
+  records:
+    - fulfillment order without an invoice and with product, service or fee amounts
+    - fulfillment order already having one invoice for the duplicate check
+  users:
+    - alias: finance_ops
+      persona: PER-FINANCE
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create fulfillment order fixtures with and without an existing invoice
+    tool: cli
+    command: scripts/fixture.py --story US-040
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Run the Create an Invoice from Fulfillment Order action for the uninvoiced fulfillment order
+    tool: mcp
+    expect: invoice created and invoice ID returned
+    maxAttempts: 2
+  - id: S-03
+    do: Open the invoice lines as finance_ops
+    tool: browser
+    asUser: finance_ops
+    expect: invoice lines show charge and tax amounts
+    maxAttempts: 2
+  - id: S-04
+    do: Run the Create an Invoice from Fulfillment Order action for the already invoiced fulfillment order
+    tool: mcp
+    expect: no additional invoice is created
+    maxAttempts: 2
+
+checks:
+  - acId: US-040-AC-01
+    tool: cli
+    command: TODO                # query Invoice for the fulfillment order and returned invoiceId
+    expect: one Invoice exists for the fulfillment order and matches returned invoiceId
+  - acId: US-040-AC-02
+    tool: browser
+    asUser: finance_ops
+    expect: invoice lines show each portion of the invoice amount with charge and tax amounts
+  - acId: US-040-AC-03
+    tool: cli
+    command: TODO                # count Invoice records for the already invoiced fulfillment order
+    expect: count remains one invoice; no duplicate invoice created
+
+knownPitfalls:
+  - Requires the Order Management add-on; action creates invoice only for fulfillment order without one.
+  - Invoicing in B2B Commerce may be external; tax details require target-org verification.
+  - Duplicate prevention is inferred from the action scope; confirm in sandbox.
+
+openQuestions:
+  - Sandbox Order Management add-on, fulfillment order fixtures, invoice amounts and finance_ops permission sets.
+  - Exact Invoice and InvoiceLine query fields and the flow action/API name.
+  - How fixture creates an existing invoice for the duplicate prevention check.

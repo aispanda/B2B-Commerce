@@ -1,0 +1,27 @@
+# Results of one journey run. Written by run_e2e.py to runs/<journeyId>/<runId>/results.yaml (gitignored).
+resultsVersion: 0.1
+journeyId: JRN-00
+runId: ""                      # UTC timestamp, e.g. 20261228T040000Z
+mode: dry-run                  # dry-run | live
+org: SANDBOX                   # alias only
+commit: ""                     # git sha of the scripts used
+startedAt: ""
+endedAt: ""
+result: NOT RUN                # PASS | FAIL | NOT RUN
+counts: {pass: 0, fail: 0, skipped: 0, notRun: 0}
+steps:
+  - stepNo: 1
+    storyId: US-000
+    acId: US-000-AC-01
+    actor: ""
+    status: NOT RUN            # PASS | FAIL | SKIPPED | NOT RUN
+    durationSec: null
+    checks:                    # copied from the story spec at run time, one per check
+      - tool: cli
+        asUser: null
+        command: ""
+        expect: ""
+        actual: null           # what the run saw; null in dry-run
+    carried: {}                # state keys written, with values in live mode
+    evidence: ""               # file path under the run folder
+    error: null                # exact error text on FAIL

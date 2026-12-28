@@ -1,0 +1,96 @@
+# Build spec: seller quote review and approval. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-055
+capabilityIds: [CAP-025]
+title: Seller reviews and approves a buyer quote
+status: DRAFT
+requires:                      # story-specific features from CAP-025 prerequisites
+  - Quote object page layouts and Notes related list
+  - Quote List, Quote Details and Quote Confirmation pages
+
+dependsOn: [US-023, US-024]    # quote request and buyer review fixtures
+
+devDocs:
+  - {sourceId: SRC-080, use: quote setup, Quote object status values and Notes related list, section: TODO}
+  - {sourceId: SRC-091, use: seller quote review, pricing changes and status updates, section: TODO}
+
+components:
+  - id: C-01
+    type: Quote object page layout and Status picklist
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-080]
+    observed: false
+  - id: C-02
+    type: Quotes app review workflow
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-091]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-055
+  reset: scripts/reset.py --story US-055
+  records:
+    - buyer_a submitted quote with line items and notes
+    - seller user with access to review quotes in Quotes app
+  users:
+    - alias: quote_seller
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create buyer quote with line items and seller user fixture
+    tool: cli
+    command: scripts/fixture.py --story US-055
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open the quote in the Quotes app as quote_seller and review its line items
+    tool: browser
+    asUser: quote_seller
+    expect: quote details and line items are shown
+    maxAttempts: 2
+  - id: S-03
+    do: Update the quote status to Approved as quote_seller
+    tool: browser
+    asUser: quote_seller
+    expect: quote status is Approved
+    maxAttempts: 2
+  - id: S-04
+    do: Open the quote as buyer_a to see the updated status in the store
+    tool: browser
+    asUser: buyer_a
+    expect: quote shows the approved status to the buyer
+    maxAttempts: 2
+
+checks:
+  - acId: US-055-AC-01
+    tool: cli
+    command: TODO                # query Quote status for the reviewed quote
+    expect: Quote status equals Approved
+  - acId: US-055-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: buyer sees the approved quote status in the store
+  - acId: US-055-AC-02
+    tool: browser
+    asUser: quote_seller
+    expect: quote details and line items are shown for seller review
+
+knownPitfalls:
+  - Seller-side quote management occurs in Sales Cloud or Revenue Cloud; confirm access and status visibility.
+  - Quote status picklist must include Approved for Request for Quote.
+  - Do not change quote pricing without checking the configured pricing procedure.
+
+openQuestions:
+  - Sandbox Quotes/Revenue Cloud setup, quote status picklist, seller permissions and fixture quote IDs.
+  - Exact Quote/QuoteLineItem query fields and Quotes app route.
+  - Whether the seller is represented by PER-ADMIN or needs a dedicated sales persona.

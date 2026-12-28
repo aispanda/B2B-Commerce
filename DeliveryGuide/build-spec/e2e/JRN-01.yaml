@@ -1,0 +1,119 @@
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-01
+name: Store setup
+status: DRAFT
+
+prerequisiteStories: [US-003, US-011]   # US-029, US-036 and US-042 depend on them; JRN-01 does not build them
+
+users:
+  - alias: commerce_admin
+    fromStory: US-004
+  - alias: buyer_a
+    fromStory: US-004
+
+setup:
+  create: scripts/fixture.py --journey JRN-01
+  reset: scripts/reset.py --journey JRN-01
+  state: .run-state.json
+
+run:
+  order: sequential
+  stopOnFail: true
+  buildBeforeCheck: true
+
+steps:
+  - stepNo: 1
+    storyId: US-004
+    acId: US-004-AC-01
+    actor: commerce_admin
+    uses: []
+    carries: [buyerAccountId]
+    evidence: BuyerAccount query result
+  - stepNo: 2
+    storyId: US-004
+    acId: US-004-AC-03
+    actor: commerce_admin
+    uses: [buyerAccountId]
+    carries: [buyerUserId]
+    evidence: customer user and permission set assignment query result
+  - stepNo: 3
+    storyId: US-005
+    acId: US-005-AC-01
+    actor: commerce_admin
+    uses: [buyerAccountId]
+    carries: [buyerGroupId]
+    evidence: BuyerGroupMember query result
+  - stepNo: 4
+    storyId: US-005
+    acId: US-005-AC-02
+    actor: commerce_admin
+    uses: [buyerGroupId]
+    carries: [storeId]
+    evidence: WebStoreBuyerGroup query result
+  - stepNo: 5
+    storyId: US-013
+    acId: US-013-AC-01
+    actor: commerce_admin
+    uses: [storeId]
+    carries: [catalogId]
+    evidence: WebStoreCatalog query result
+  - stepNo: 6
+    storyId: US-013
+    acId: US-013-AC-02
+    actor: commerce_admin
+    uses: [catalogId]
+    carries: [productIds]
+    evidence: ProductCategoryProduct query result
+  - stepNo: 7
+    storyId: US-018
+    acId: US-018-AC-01
+    actor: commerce_admin
+    uses: [buyerGroupId, productIds]
+    carries: [priceBookId]
+    evidence: price book and BuyerGroupPricebook query result
+  - stepNo: 8
+    storyId: US-019
+    acId: US-019-AC-01
+    actor: buyer_a
+    uses: [buyerUserId, priceBookId, productIds]
+    carries: []
+    evidence: tier price screenshot and query result
+  - stepNo: 9
+    storyId: US-020
+    acId: US-020-AC-01
+    actor: buyer_a
+    uses: [buyerUserId, buyerAccountId, productIds]
+    carries: []
+    evidence: contract price screenshot and query result
+  - stepNo: 10
+    storyId: US-021
+    acId: US-021-AC-01
+    actor: commerce_admin
+    uses: [storeId, buyerGroupId]
+    carries: []
+    evidence: Promotion query result
+  - stepNo: 11
+    storyId: US-029
+    acId: US-029-AC-01
+    actor: commerce_admin
+    uses: [storeId]
+    carries: []
+    evidence: shipping profile query result
+  - stepNo: 12
+    storyId: US-036
+    acId: US-036-AC-01
+    actor: buyer_a
+    uses: [buyerUserId, storeId, productIds]
+    carries: []
+    evidence: checkout tax screenshot and query result
+  - stepNo: 13
+    storyId: US-042
+    acId: US-042-AC-01
+    actor: commerce_admin
+    uses: [storeId]
+    carries: []
+    evidence: store payment gateway query result
+
+teardown:
+  reset: scripts/reset.py --journey JRN-01

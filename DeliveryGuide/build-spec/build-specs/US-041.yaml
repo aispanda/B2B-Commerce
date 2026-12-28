@@ -1,0 +1,101 @@
+# Build spec: credit memos for managed RMA returns. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-041
+capabilityIds: [CAP-039]
+title: Issue credit memos for managed returns and view credit details
+status: DRAFT
+requires:                      # story-specific features from CAP-039 prerequisites
+  - Order Management returns flows
+  - managed RMA return order
+  - generated invoice
+
+dependsOn: [US-039, US-040]    # RMA return and invoice fixtures
+
+devDocs:
+  - {sourceId: SRC-124, use: CreditMemo fields, balance and status values, section: TODO}
+  - {sourceId: SRC-125, use: view credit memo details and line items from return or order summary, section: TODO}
+  - {sourceId: SRC-126, use: managed RMA completion creates change order, credit memo and refund, section: TODO}
+  - {sourceId: SRC-127, use: close managed RMA return quantities and financial updates, section: TODO}
+  - {sourceId: SRC-035, use: RMA Create Credit Memo and Ensure Refunds flow launch on closed managed return, section: TODO}
+  - {sourceId: SRC-117, use: return fee and credit memo/refund flow context, section: TODO}
+
+components:
+  - id: C-01
+    type: RMA Create Credit Memo and Ensure Refunds flow
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-035, SRC-126]
+    observed: false
+  - id: C-02
+    type: CreditMemo and CreditMemoLine
+    apiName: TODO
+    action: verify_exists
+    tool: cli
+    sourceIds: [SRC-124, SRC-125]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-041
+  reset: scripts/reset.py --story US-041
+  records:
+    - activated managed RMA return order with invoice and items to receive and close
+    - open managed RMA return order not yet returned for the negative check
+  users:
+    - alias: finance_ops
+      persona: PER-FINANCE
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create closed and open managed RMA return fixtures with invoice
+    tool: cli
+    command: scripts/fixture.py --story US-041
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Close the activated managed RMA return order after receiving items
+    tool: mcp
+    expect: change order, credit memo and refund initiated
+    maxAttempts: 2
+  - id: S-03
+    do: Open the generated credit memo and its related lines as finance_ops
+    tool: browser
+    asUser: finance_ops
+    expect: credit memo details, balance and line items shown
+    maxAttempts: 2
+  - id: S-04
+    do: Save the open RMA return with items not yet returned
+    tool: mcp
+    expect: no credit memo or refund created for the open return
+    maxAttempts: 2
+
+checks:
+  - acId: US-041-AC-01
+    tool: cli
+    command: TODO                # query CreditMemo, ChangeOrder and refund for closed managed return
+    expect: credit memo and change order exist and refund initiated for the closed return
+  - acId: US-041-AC-02
+    tool: browser
+    asUser: finance_ops
+    expect: credit memo details and Related tab line items are shown
+  - acId: US-041-AC-03
+    tool: browser
+    asUser: finance_ops
+    expect: credit memo balance shows the amount available for allocation
+  - acId: US-041-AC-04
+    tool: cli
+    command: TODO                # count CreditMemo and refund records for the open RMA return
+    expect: zero credit memo and zero refund records for the open return
+
+knownPitfalls:
+  - Credit memo generation occurs when managed RMA return closes; RMA flow launches on StatusCategory Closed.
+  - The payment gateway must be in sandbox or test mode with test cards only; stop and escalate if preflight finds a live gateway, because a charge or refund would be an outside write.
+  - Credit memo generation and refund initiation depend on RMA configuration; payment application and external reconciliation require verification.
+  - Credit memo balance/allocation wording comes from capability text and field reference.
+
+openQuestions:
+  - Sandbox managed RMA return, invoice, close quantities and finance_ops permission sets.
+  - Exact CreditMemo/CreditMemoLine query fields and credit memo pages route.
+  - How fixture creates open and closed managed RMA returns and expected credit amount.

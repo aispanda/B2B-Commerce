@@ -1,0 +1,115 @@
+# Build spec: catalogs and categories. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-013
+capabilityIds: [CAP-014]
+title: Organize products in catalogs and assign them to the store
+status: DRAFT
+requires:                      # story-specific features from CAP-014 prerequisites
+  - B2B LWR store
+  - product records
+  - catalogs and categories
+  - store catalog assignment
+
+dependsOn: [US-004]            # enabled buyer; store and product fixtures are created by this spec
+
+devDocs:
+  - {sourceId: SRC-010, use: ProductCatalog and WebStoreCatalog data model, section: TODO}
+  - {sourceId: SRC-012, use: product, category and store catalog APIs, section: TODO}
+  - {sourceId: SRC-033, use: Product Workspace product and category management, section: TODO}
+  - {sourceId: SRC-004, use: storefront category and product list component behavior, section: TODO}
+
+components:
+  - id: C-01
+    type: ProductCatalog
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-010, SRC-012]
+    observed: false
+  - id: C-02
+    type: ProductCategory
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-010, SRC-012]
+    observed: false
+  - id: C-03
+    type: ProductCategoryProduct
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-012, SRC-033]
+    observed: false
+  - id: C-04
+    type: WebStoreCatalog
+    apiName: TODO
+    action: create
+    tool: mcp
+    sourceIds: [SRC-010, SRC-012]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-013
+  reset: scripts/reset.py --story US-013
+  records:
+    - one B2B LWR store with buyer access for buyer_a
+    - one catalog with category hierarchy and category product assignments
+    - one unassigned catalog with a product for the negative visibility check
+  users:
+    - alias: commerce_admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create store, products, catalogs and category hierarchy fixture
+    tool: cli
+    command: scripts/fixture.py --story US-013
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Assign the catalog to the B2B LWR store as commerce_admin
+    tool: mcp
+    expect: store catalog assignment exists for the catalog
+    maxAttempts: 2
+  - id: S-03
+    do: Assign catalog products to categories as commerce_admin
+    tool: mcp
+    expect: categories list the assigned products
+    maxAttempts: 2
+  - id: S-04
+    do: Browse the storefront category as buyer_a and check the unassigned catalog product is absent
+    tool: browser
+    asUser: buyer_a
+    expect: assigned products are shown and unassigned catalog product is not shown
+    maxAttempts: 2
+
+checks:
+  - acId: US-013-AC-01
+    tool: cli
+    command: TODO                # query store catalog assignment and category hierarchy
+    expect: WebStore catalog assignment exists and products are available under its categories
+  - acId: US-013-AC-02
+    tool: cli
+    command: TODO                # query ProductCategoryProduct for categories
+    expect: ProductCategoryProduct records exist for the assigned products
+  - acId: US-013-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: storefront category page excludes product from the unassigned catalog
+
+knownPitfalls:
+  - Entitlement filtering can hide assigned products from a buyer; distinguish catalog assignment from buyer visibility.
+  - Category depth and product count limits are out of scope; confirm target-org behavior if the fixture is large.
+
+openQuestions:
+  - Sandbox store, product records, catalog/category names and store catalog assignment API fields.
+  - Exact ProductCatalog, ProductCategory, ProductCategoryProduct, WebStoreCatalog query fields.
+  - Admin and buyer permission sets and fixture command.

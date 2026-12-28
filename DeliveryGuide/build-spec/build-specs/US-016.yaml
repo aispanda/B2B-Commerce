@@ -1,0 +1,119 @@
+# Build spec: bundles, sets and configurable products. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-016
+capabilityIds: [CAP-017]
+title: View a product bundle, set or configurable product
+status: DRAFT
+requires:                      # story-specific features from CAP-017 prerequisites
+  - product bundle or set configuration
+  - product models and attributes
+  - Product Detail page components
+
+dependsOn: [US-004, US-013, US-015]    # enabled buyer, catalog fixtures and Product Detail page
+
+devDocs:
+  - {sourceId: SRC-004, use: Product Bundle, Product Set and Product Detail components, section: TODO}
+  - {sourceId: SRC-103, use: bundle and set structure and add selected products behavior, section: TODO}
+  - {sourceId: SRC-104, use: configurable product attributes, dynamic price and unsupported component constraints, section: TODO}
+  - {sourceId: SRC-076, use: Product Detail page configuration in Experience Builder, section: TODO}
+
+components:
+  - id: C-01
+    type: Product Detail page components
+    apiName: TODO                # Product Bundle, Product Set and configurator components
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-076]
+    observed: false
+  - id: C-02
+    type: Product2 bundle and set data
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-103]
+    observed: false
+  - id: C-03
+    type: Configurable product model
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-104]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-016
+  reset: scripts/reset.py --story US-016
+  records:
+    - buyer Account with entitlement to bundle, set and configurable product
+    - one product bundle with parent and child products
+    - one product set with multiple related products
+    - one configurable product with dynamic attributes
+    - one configurable bundle with a subscription product for the negative check
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create bundle, set, configurable product and buyer fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-016
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open the bundled product Product Detail page as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: bundle shows parent and child products in expandable section
+    maxAttempts: 2
+  - id: S-03
+    do: Add selected products from the product set to cart as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: only selected products are added to cart
+    maxAttempts: 2
+  - id: S-04
+    do: Change dynamic attributes on the configurable product as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: total product price updates with selections
+    maxAttempts: 2
+  - id: S-05
+    do: Open the configurable bundle containing a subscription product as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: subscription product is not offered as configurable bundle component
+    maxAttempts: 2
+
+checks:
+  - acId: US-016-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: bundle page shows parent and child products in an expandable section
+  - acId: US-016-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: only selected products from the product set appear in cart
+  - acId: US-016-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: subscription product is not offered as a configurable bundle component
+  - acId: US-016-AC-04
+    tool: browser
+    asUser: buyer_a
+    expect: total price changes from the fixture base total to the fixture expected total for the chosen attributes (both read from .run-state.json)
+
+knownPitfalls:
+  - Configurable bundles work only with standard products; subscriptions, nested bundles, variation parents and product sets are not supported.
+  - Bundle and set display require the Child Components related list and product relationship types.
+  - Out-of-the-box product bundle support requires the Cart Calculate API enabled.
+  - Storefront display behavior for unsupported subscription component is inferred from setup constraint.
+
+openQuestions:
+  - Sandbox store, product bundle/set/configurable product fixtures and buyer entitlement.
+  - Exact Product Detail page components, dynamic attribute selections and price assertions.
+  - Whether the target store has Cart Calculate API and Revenue Cloud configurator configured.

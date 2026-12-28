@@ -1,0 +1,47 @@
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-09
+name: Subscription lifecycle
+status: DRAFT
+prerequisiteStories:
+- US-004
+- US-011
+users:
+- alias: buyer_a
+  fromStory: US-033
+setup:
+  create: scripts/fixture.py --journey JRN-09
+  reset: scripts/reset.py --journey JRN-09
+  state: .run-state.json
+  provides:
+  - subscriptionId
+run:
+  order: sequential
+  stopOnFail: true
+  buildBeforeCheck: true
+steps:
+- stepNo: 1
+  storyId: US-033
+  acId: US-033-AC-01
+  actor: buyer_a
+  uses: []
+  carries: []
+  evidence: Subscriptions page and Subscription Card screenshot
+- stepNo: 2
+  storyId: US-033
+  acId: US-033-AC-02
+  actor: buyer_a
+  uses:
+  - subscriptionId
+  carries: []
+  evidence: subscription history timeline screenshot showing the amendment
+- stepNo: 3
+  storyId: US-033
+  acId: US-033-AC-04
+  actor: buyer_a
+  uses:
+  - subscriptionId
+  carries: []
+  evidence: subscription history timeline screenshot showing the cancellation
+teardown:
+  reset: scripts/reset.py --journey JRN-09

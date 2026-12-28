@@ -1,0 +1,95 @@
+# Build spec: asynchronous payment status and gateway errors. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-044
+capabilityIds: [CAP-042]
+title: Handle pending and failed asynchronous payments
+status: DRAFT
+requires:                      # story-specific features from CAP-042 prerequisites
+  - Asynchronous checkout and payment processing
+  - polling or event handling
+  - gateway configuration
+
+dependsOn: [US-003, US-004, US-011]    # checkout, buyer and storefront fixtures
+
+devDocs:
+  - {sourceId: SRC-013, use: cart and checkout APIs including asynchronous place-order workflow and concurrency states, section: TODO}
+  - {sourceId: SRC-022, use: checkout processing status polling 202 and 200 behavior, section: TODO}
+  - {sourceId: SRC-023, use: payment processing and pending payment outcomes, section: TODO}
+
+components:
+  - id: C-01
+    type: Asynchronous checkout and payment processing
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-013, SRC-022, SRC-023]
+    observed: false
+  - id: C-02
+    type: Gateway error fixture and PaymentGatewayLog
+    apiName: TODO
+    action: verify_exists
+    tool: cli
+    sourceIds: [SRC-023]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-044
+  reset: scripts/reset.py --story US-044
+  records:
+    - buyer_a cart and checkout with configured asynchronous payment processing
+    - pending payment gateway fixture for status polling
+    - gateway-error fixture returning a payment error at checkout
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create pending-payment and gateway-error checkout fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-044
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Submit checkout with pending payment processing as buyer_a and poll status
+    tool: browser
+    asUser: buyer_a
+    expect: status returns pending/202 then complete/200
+    maxAttempts: 2
+  - id: S-03
+    do: Submit checkout with gateway error fixture as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: payment failure state recorded on checkout and error shown
+    maxAttempts: 2
+
+checks:
+  - acId: US-044-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: pending payment state shown and status polling returns 202 while processing then 200 when complete
+  - acId: US-044-AC-01
+    tool: cli
+    command: TODO                # inspect checkout polling status/response
+    expect: polling response is 202 during pending processing and 200 after completion
+  - acId: US-044-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: gateway error shows payment failure/error response on checkout
+  - acId: US-044-AC-02
+    tool: cli
+    command: TODO                # query PaymentGatewayLog and Payment failure state
+    expect: payment failure record exists for the checkout gateway error
+
+knownPitfalls:
+  - Pending, failed or orphaned payment outcomes require operational monitoring and reconciliation.
+  - Status polling returns 202 while processing and 200 when complete; do not treat pending as failure.
+  - Gateway error handling is only partly documented; fixture must simulate provider error.
+  - The payment gateway must be in sandbox or test mode with test cards only; stop and escalate if preflight finds a live gateway, because a charge or refund would be an outside write.
+
+openQuestions:
+  - Sandbox asynchronous checkout/payment configuration, gateway-error fixture, buyer permission sets and cart ids.
+  - Exact payment status/polling endpoints, Payment/PaymentGatewayLog query fields and error response.
+  - How fixture creates a pending payment state for reliable polling.

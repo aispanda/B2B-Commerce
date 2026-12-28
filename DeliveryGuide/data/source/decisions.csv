@@ -1,0 +1,8 @@
+id,statement,owner,date,status,authority
+DEC-001,Use Cart & checkout as the first thin-slice stage for the fictional ABC Med worked example.,Rajeev (BA + SA),2026-12-27,Accepted,Owner decision
+DEC-002,"The DeliveryGuide is a reusable industry reference asset. ABC Med rows are fictional illustrative examples with synthetic data, not approved customer requirements.",Rajeev (BA + SA),2026-12-27,Accepted,Owner decision
+DEC-003,Use Buyer access as the next DeliveryGuide capability slice for the reusable reference asset.,Rajeev (BA + SA),2026-12-27,Accepted,Owner decision
+DEC-004,Complete the reusable DeliveryGuide capability catalogue across all buying-journey stages using official Salesforce documentation.,Rajeev (BA + SA),2026-12-27,Accepted,Owner decision
+DEC-005,Use Buyer access as the second story slice for the fictional ABC Med worked example; stories are illustrative and unverified.,Rajeev (BA + SA),2026-12-27,Accepted,Owner decision
+DEC-006,Draft fictional ABC Med example stories for all remaining buying-journey stages; stories are illustrative and unverified.,Rajeev (BA + SA),2026-12-27,Accepted,Owner decision
+DEC-007,"Bound the buying-journey coverage: B2C Concierge bots and external finance reconciliation are out of scope; standard guest checkout is in scope; guest Order Lookup is out of scope (owner, 2026-12-28); the Order Management journey scenarios are a coverage checklist mapped to stories, gaps or out-of-scope rather than one story each.",Rajeev (BA + SA),2026-12-27,Accepted,Owner decision

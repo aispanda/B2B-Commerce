@@ -1,0 +1,102 @@
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-07
+name: Faster repeat ordering
+status: DRAFT
+prerequisiteStories:
+- US-001
+- US-002
+- US-004
+- US-011
+- US-013
+- US-015
+users:
+- alias: buyer_a
+  fromStory: US-017
+- alias: buyer_b
+  fromStory: US-026
+setup:
+  create: scripts/fixture.py --journey JRN-07
+  reset: scripts/reset.py --journey JRN-07
+  state: .run-state.json
+  provides: []
+run:
+  order: sequential
+  stopOnFail: true
+  buildBeforeCheck: true
+steps:
+- stepNo: 1
+  storyId: US-017
+  acId: US-017-AC-01
+  actor: buyer_a
+  uses: []
+  carries: []
+  evidence: Wishlist page screenshot and wishlist record query result
+- stepNo: 2
+  storyId: US-016
+  acId: US-016-AC-01
+  actor: buyer_a
+  uses: []
+  carries: []
+  evidence: Product Detail bundle expandable section screenshot
+- stepNo: 3
+  storyId: US-016
+  acId: US-016-AC-02
+  actor: buyer_a
+  uses: []
+  carries:
+  - cart
+  evidence: Cart page screenshot after adding selected product set items
+- stepNo: 4
+  storyId: US-027
+  acId: US-027-AC-01
+  actor: buyer_a
+  uses:
+  - cart
+  carries: []
+  evidence: Quick Order page screenshot and CartItem query result
+- stepNo: 5
+  storyId: US-026
+  acId: US-026-AC-01
+  actor: buyer_a
+  uses:
+  - cart
+  carries:
+  - savedCartId
+  evidence: Cart List page screenshot
+- stepNo: 6
+  storyId: US-026
+  acId: US-026-AC-02
+  actor: buyer_b
+  uses:
+  - savedCartId
+  carries: []
+  evidence: shared Cart Detail screenshot as buyer_b
+- stepNo: 7
+  storyId: US-028
+  acId: US-028-AC-01
+  actor: buyer_a
+  uses:
+  - cart
+  carries:
+  - orderTemplateId
+  evidence: Order Templates list page screenshot
+- stepNo: 8
+  storyId: US-028
+  acId: US-028-AC-02
+  actor: buyer_a
+  uses:
+  - orderTemplateId
+  carries:
+  - cartWithTemplateItems
+  evidence: Cart page screenshot with template products added
+- stepNo: 9
+  storyId: US-003
+  acId: US-003-AC-01
+  actor: buyer_a
+  uses:
+  - cartWithTemplateItems
+  carries: []
+  evidence: order confirmation page screenshot and Order query result
+teardown:
+  reset: scripts/reset.py --journey JRN-07

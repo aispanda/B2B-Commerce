@@ -1,0 +1,97 @@
+# Build spec: post-order order item discount. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-051
+capabilityIds: [CAP-052]
+title: Apply a post-order discount to an order item
+status: DRAFT
+requires:                      # story-specific features from CAP-052 prerequisites
+  - order summary with eligible items
+  - discount reason
+
+dependsOn: [US-030, US-034]    # order summary and fulfillment fixtures
+
+devDocs:
+  - {sourceId: SRC-035, use: Discount Flow catalog entry and Growth license context, section: TODO}
+  - {sourceId: SRC-131, use: Discount Items action, amount/percent behavior, eligibility and change order totals, section: TODO}
+
+components:
+  - id: C-01
+    type: Discount Flow
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-035, SRC-131]
+    observed: false
+  - id: C-02
+    type: OrderSummary and ChangeOrder
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-131]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-051
+  reset: scripts/reset.py --story US-051
+  records:
+    - order summary with eligible fulfilled and unfulfilled items and discount reason; written to .run-state.json as orderSummaryId for the service journey
+    - order summary with an item not eligible for discount for the negative check
+  users:
+    - alias: service_agent
+      persona: PER-SERVICE
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create eligible and ineligible order summary fixtures with discount reason
+    tool: cli
+    command: scripts/fixture.py --story US-051
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Enter an amount discount on an eligible item in Discount Items as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: entered amount applied as discount and totals updated
+    maxAttempts: 2
+  - id: S-03
+    do: Submit the discount and review resulting order summary totals as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: change order created and order summary totals updated
+    maxAttempts: 2
+  - id: S-04
+    do: Open Discount Items for order summary with an ineligible item as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: ineligible item not listed
+    maxAttempts: 2
+
+checks:
+  - acId: US-051-AC-01
+    tool: browser
+    asUser: service_agent
+    expect: selected amount discount appears on eligible order item and updated totals
+  - acId: US-051-AC-01
+    tool: cli
+    command: TODO                # query discounted item total and order summary totals
+    expect: discount amount matches fixture and updated totals match fixture expected totals
+  - acId: US-051-AC-02
+    tool: cli
+    command: TODO                # query ChangeOrder and updated OrderSummary
+    expect: ChangeOrder exists for discounted items and order summary totals updated
+  - acId: US-051-AC-03
+    tool: browser
+    asUser: service_agent
+    expect: ineligible item is not listed in Discount Items
+
+knownPitfalls:
+  - Discount creates change orders and updates order summary totals; it is a service-agent action, not a cart promotion.
+  - Discount Flow is Growth-licensed; confirm license and flow availability.
+  - Mixed fulfilled and unfulfilled items can create separate change orders; fixture expected values must state which items.
+
+openQuestions:
+  - Sandbox Order Management discount flow, order summary fixtures, discount reason and service agent permission sets.
+  - Exact OrderSummary/ChangeOrder/order item discount query fields and expected totals.
+  - How fixture marks an item ineligible for discount.

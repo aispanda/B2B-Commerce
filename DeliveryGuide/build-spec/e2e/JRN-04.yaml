@@ -1,0 +1,117 @@
+# JRN-04 setup.provides deliveredOrderId: fixture delivers an order for US-056 and US-039; US-035 is a prerequisite for fulfillment.
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-04
+name: Cancel, return and refund
+status: DRAFT
+prerequisiteStories:
+- US-003
+- US-030
+- US-034
+- US-035
+- US-039
+- US-040
+users:
+- alias: service_agent
+  fromStory: US-038
+- alias: finance_ops
+  fromStory: US-037
+- alias: buyer_a
+  fromStory: US-056
+setup:
+  create: scripts/fixture.py --journey JRN-04
+  reset: scripts/reset.py --journey JRN-04
+  state: .run-state.json
+  provides:
+  - deliveredOrderId
+run:
+  order: sequential
+  stopOnFail: true
+  buildBeforeCheck: true
+steps:
+- stepNo: 1
+  storyId: US-038
+  acId: US-038-AC-01
+  actor: service_agent
+  uses: []
+  carries:
+  - changeOrderId
+  evidence: canceled item screenshot and ChangeOrder query result
+- stepNo: 2
+  storyId: US-037
+  acId: US-037-AC-04
+  actor: finance_ops
+  uses:
+  - changeOrderId
+  carries: []
+  evidence: Record Tax Reversals flow run log and tax reversal request
+- stepNo: 3
+  storyId: US-056
+  acId: US-056-AC-01
+  actor: buyer_a
+  uses:
+  - deliveredOrderId
+  carries:
+  - returnRequestId
+  evidence: order history return request screenshot and return request query result
+- stepNo: 4
+  storyId: US-039
+  acId: US-039-AC-01
+  actor: service_agent
+  uses:
+  - deliveredOrderId
+  - returnRequestId
+  carries:
+  - returnOrderId
+  evidence: ReturnOrder query result
+- stepNo: 5
+  storyId: US-039
+  acId: US-039-AC-04
+  actor: service_agent
+  uses:
+  - returnOrderId
+  carries: []
+  evidence: return order receipt and closure screenshot and ReturnOrderLineItem quantity query result
+- stepNo: 6
+  storyId: US-041
+  acId: US-041-AC-01
+  actor: finance_ops
+  uses:
+  - returnOrderId
+  carries:
+  - creditMemoId
+  evidence: CreditMemo and ChangeOrder query result
+- stepNo: 7
+  storyId: US-041
+  acId: US-041-AC-02
+  actor: finance_ops
+  uses:
+  - creditMemoId
+  carries: []
+  evidence: Credit Memo Related tab screenshot and CreditMemoLineItem query result
+- stepNo: 8
+  storyId: US-043
+  acId: US-043-AC-05
+  actor: finance_ops
+  uses:
+  - creditMemoId
+  carries: []
+  evidence: refund request background operation log and payment provider request record
+- stepNo: 9
+  storyId: US-049
+  acId: US-049-AC-02
+  actor: service_agent
+  uses:
+  - deliveredOrderId
+  carries: []
+  evidence: Exchanges with RMA flow screenshot and exchange ReturnOrder query result
+- stepNo: 10
+  storyId: US-050
+  acId: US-050-AC-01
+  actor: service_agent
+  uses:
+  - deliveredOrderId
+  carries: []
+  evidence: Reship Order flow screenshot and reship FulfillmentOrder query result
+teardown:
+  reset: scripts/reset.py --journey JRN-04

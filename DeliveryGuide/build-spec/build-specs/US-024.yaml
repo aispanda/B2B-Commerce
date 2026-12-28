@@ -1,0 +1,108 @@
+# Build spec: review quotes and notes. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-024
+capabilityIds: [CAP-025]
+title: Review quote details, line items and notes
+status: DRAFT
+requires:                      # story-specific features from CAP-025 prerequisites
+  - Quote object page layouts and Notes related list
+  - Quote List, Quote Details and Quote Confirmation pages
+
+dependsOn: [US-004, US-011, US-023]    # buyer login and quote request fixtures
+
+devDocs:
+  - {sourceId: SRC-080, use: quote pages, Notes related list and status picklist setup, section: TODO}
+  - {sourceId: SRC-091, use: buyer quote visibility and seller-controlled status updates, section: TODO}
+  - {sourceId: SRC-004, use: LWR quote page components and empty states, section: TODO}
+
+components:
+  - id: C-01
+    type: Quote List and Quote Details pages
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-080, SRC-004]
+    observed: false
+  - id: C-02
+    type: Quote Summary Details page components
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-080]
+    observed: false
+  - id: C-03
+    type: Quote object page layout with Notes related list
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-080]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-024
+  reset: scripts/reset.py --story US-024
+  records:
+    - buyer_a with one quote containing line items, notes and status for review
+    - buyer_empty with no quotes for the empty Quote List check
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: buyer_empty
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create buyers, quote with line items, notes and statuses fixture
+    tool: cli
+    command: scripts/fixture.py --story US-024
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open Quote List as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: quotes and statuses are listed
+    maxAttempts: 2
+  - id: S-03
+    do: Open Quote Details and Quote Summary Details for the quote as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: details, line items, notes and status are shown without a status-edit action
+    maxAttempts: 2
+  - id: S-04
+    do: Open Quote List as buyer_empty
+    tool: browser
+    asUser: buyer_empty
+    expect: Quote List page shows empty state
+    maxAttempts: 2
+
+checks:
+  - acId: US-024-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: Quote List page lists quotes and their statuses
+  - acId: US-024-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: Quote Details page shows quote details, line items, notes and status
+  - acId: US-024-AC-03
+    tool: browser
+    asUser: buyer_empty
+    expect: Quote List page shows empty state
+  - acId: US-024-AC-04
+    tool: browser
+    asUser: buyer_a
+    expect: Quote Details page offers no action for buyer to change quote status
+
+knownPitfalls:
+  - Quote List page and empty state are inferred from the screen map; confirm the storefront pages in the sandbox.
+  - Seller-side quote management occurs in Sales Cloud or Revenue Cloud; buyer status editing is not expected.
+  - Access and status visibility must be configured for the buyer.
+
+openQuestions:
+  - Sandbox store, buyer accounts, quote records with notes and statuses, and quote page routes.
+  - Exact Quote/QuoteLineItem query fields and buyer permission sets.
+  - How the fixture creates quotes with notes and statuses for buyer_a.

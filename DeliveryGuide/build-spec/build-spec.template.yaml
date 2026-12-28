@@ -1,0 +1,58 @@
+# Build spec template v0.2. One file per story: build-specs/<storyId>.yaml. Shared rules live in build-profile.yaml.
+# Rule: every value is either sourced (sourceIds), observed in the target org (observed: true),
+# or marked TODO. The builder never invents a value marked TODO; it stops and logs a blocker.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-000                # from stories.csv
+capabilityIds: [CAP-000]
+title: ""
+status: DRAFT                  # DRAFT | READY | BUILT | VERIFIED
+requires:                      # story specific features, checked after profile preflight
+  - TODO feature from capability prerequisites
+
+dependsOn: []                  # other storyIds that must be BUILT first
+
+devDocs:                       # developer sources the builder must read before building
+  # sourceIds from sources.csv only; links resolve from there, never typed here.
+  # Cover: object reference, setup or config guide, API or metadata reference, tool setup.
+  - sourceId: SRC-000
+    use: TODO                  # what the builder takes from it (fields, setup steps, API call)
+    section: TODO              # page section or anchor; excerpt goes in excerpts/<storyId>.md
+
+components:                    # exact Salesforce pieces, by API name, in build order
+  - id: C-01
+    type: TODO                 # e.g. PermissionSet, Flow, Layout, BuyerGroup, ProductAttribute, ApexClass
+    apiName: TODO
+    action: create             # create | update | verify_exists
+    tool: cli                  # mcp | cli | browser (browser only if no API path; say why)
+    source: force-app/...      # metadata path, or a data plan id
+    sourceIds: []
+    observed: false
+
+testData:                      # created by script, never by hand
+  create: scripts/fixture.py   # idempotent; writes ids to .run-state.json (gitignored)
+  reset: scripts/reset.py      # returns the org to baseline for this story
+  records: []                  # object, count, key fields
+  users:                       # named test users; created or verified by script
+    - alias: TODO
+      persona: PER-BUYER
+      permissionSets: []
+
+steps:                         # ordered; one executor each
+  - id: S-01
+    do: ""
+    tool: cli
+    command: ""
+    components: [C-01]
+    expect: ""                 # machine checkable
+    maxAttempts: 3
+
+checks:                        # one or more per AC; a script decides pass or fail
+  - acId: US-000-AC-01
+    tool: cli                  # cli | mcp | browser
+    asUser: TODO               # alias from testData.users; required for browser checks
+    command: ""                # e.g. sf data query --query "..." --json
+    expect: ""                 # exact value, count or exit code
+
+knownPitfalls: []              # lessons from earlier attempts, one line each
+openQuestions: []              # anything TODO the builder must not guess

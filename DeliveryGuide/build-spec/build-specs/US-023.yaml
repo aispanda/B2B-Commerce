@@ -1,0 +1,115 @@
+# Build spec: request a quote. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-023
+capabilityIds: [CAP-024]
+title: Request a quote for products and quantities
+status: DRAFT
+requires:                      # story-specific features from CAP-024 prerequisites
+  - Quotes enabled in Quotes Settings
+  - Request Quote component on Cart page
+  - Request Quote for Product component on Product page
+
+dependsOn: [US-004, US-001, US-002]    # buyer enablement, product and cart fixtures
+
+devDocs:
+  - {sourceId: SRC-080, use: quote setup, Request Quote components and confirmation page, section: TODO}
+  - {sourceId: SRC-091, use: quote request flow from cart, target pricing and coupon exclusion, section: TODO}
+  - {sourceId: SRC-004, use: LWR cart, product and coupon components, section: TODO}
+  - {sourceId: SRC-014, use: WebCart and CartItem adjustment fields to confirm no coupon adjustment on quoted lines (AC-03), section: TODO}
+
+components:
+  - id: C-01
+    type: Quotes Settings
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-080]
+    observed: false
+  - id: C-02
+    type: LWR Request Quote component
+    apiName: TODO                # Request Quote on Cart page
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-080, SRC-091]
+    observed: false
+  - id: C-03
+    type: LWR Request Quote for Product component
+    apiName: TODO                # Request Quote for Product on Product page
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-080]
+    observed: false
+  - id: C-04
+    type: LWR Coupons component
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-023
+  reset: scripts/reset.py --story US-023
+  records:
+    - buyer Account with priced products for cart and product page
+    - cart with one product for the cart quote request
+    - one active coupon code for the quoted-items check
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create buyer account, products, cart and coupon fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-023
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Request a quote from the Product Detail page with quantity and target price
+    tool: browser
+    asUser: buyer_a
+    expect: quote request is created and Quote Confirmation page is shown
+    maxAttempts: 2
+  - id: S-03
+    do: Request a quote from the cart containing the product
+    tool: browser
+    asUser: buyer_a
+    expect: quote is created with the requested cart items
+    maxAttempts: 2
+  - id: S-04
+    do: Apply the coupon to a cart containing quoted items
+    tool: browser
+    asUser: buyer_a
+    expect: coupon is not applied to quoted items
+    maxAttempts: 2
+
+checks:
+  - acId: US-023-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: Quote Confirmation page is shown after product-page quote request with a created quote record
+  - acId: US-023-AC-01
+    tool: cli
+    command: TODO                # query Quote and QuoteLineItem for the product-page request
+    expect: one Quote record exists for the product-page request
+  - acId: US-023-AC-02
+    tool: cli
+    command: sf data query --query "SELECT Id FROM QuoteLineItem WHERE QuoteId='<quoteId>'" --json
+    expect: quote line item count equals the cart item count for the cart quote request
+  - acId: US-023-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: quoted cart lines show no coupon or promotion adjustment after coupon entry
+
+knownPitfalls:
+  - Quote submission fields and Quote Confirmation page states are not in excerpts; confirm in the sandbox.
+  - Promotions and coupons do not apply to carts containing quoted items.
+  - Quotes setup depends on Salesforce Quotes and Revenue Cloud configuration.
+
+openQuestions:
+  - Sandbox Quotes and Revenue Cloud setup, product prices, quote fields and buyer permission sets.
+  - Exact Quote Confirmation page route/component and quote line count field for checks.
+  - Fixture command and ids for quote, quote line items and active coupon.

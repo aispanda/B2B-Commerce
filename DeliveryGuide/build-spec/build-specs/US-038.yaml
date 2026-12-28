@@ -1,0 +1,99 @@
+# Build spec: cancel order items before shipment. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-038
+capabilityIds: [CAP-036]
+title: Cancel eligible order items before shipment
+status: DRAFT
+requires:                      # story-specific features from CAP-036 prerequisites
+  - Order Management cancel flows and eligibility rules
+  - fulfillment status
+
+dependsOn: [US-003, US-030, US-034]    # order, summary and fulfillment fixtures
+
+devDocs:
+  - {sourceId: SRC-035, use: Cancel Item Flow and cancel flow catalog entries, section: TODO}
+  - {sourceId: SRC-037, use: Cancel Item flow behavior and eligibility context, section: TODO}
+  - {sourceId: SRC-034, use: Order Management change order and order summary behavior, section: TODO}
+  - {sourceId: SRC-117, use: return and cancel fee process behavior, section: TODO}
+
+components:
+  - id: C-01
+    type: Cancel Item and Cancel All Eligible Items flows
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-035, SRC-037]
+    observed: false
+  - id: C-02
+    type: OrderSummary and change order objects
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-034, SRC-117]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-038
+  reset: scripts/reset.py --story US-038
+  records:
+    - order summary with unshipped eligible items including several items for Cancel All
+    - order summary with an allocated or fulfilled item for the negative check
+  users:
+    - alias: service_agent
+      persona: PER-SERVICE
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create eligible and allocated/fulfilled order summary fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-038
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Cancel one eligible item as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: item canceled and order summary totals updated
+    maxAttempts: 2
+  - id: S-03
+    do: Run Cancel All on order summary with several eligible items as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: all eligible items canceled
+    maxAttempts: 2
+  - id: S-04
+    do: Run Cancel Item flow for order summary with allocated or fulfilled item as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: allocated or fulfilled item not listed for cancellation
+    maxAttempts: 2
+
+checks:
+  - acId: US-038-AC-01
+    tool: cli
+    command: TODO                # query OrderItemSummaryChange and OrderSummary after cancel
+    expect: eligible item canceled, change order created and order summary totals updated
+  - acId: US-038-AC-01
+    tool: browser
+    asUser: service_agent
+    expect: canceled item status shown after cancel flow
+  - acId: US-038-AC-02
+    tool: browser
+    asUser: service_agent
+    expect: Cancel All cancels all eligible items
+  - acId: US-038-AC-03
+    tool: browser
+    asUser: service_agent
+    expect: allocated or fulfilled item is not listed in Cancel Item eligible items
+
+knownPitfalls:
+  - Eligibility, fees and fulfillment timing depend on configured Order Management flows; do not assume cancel is available for allocated or fulfilled items.
+  - Cancel fees policy is out of scope; fixture should not add fees.
+  - Cancel Item flow page and eligibility list must be accessible to service_agent.
+
+openQuestions:
+  - Sandbox Order Management license, cancel flows, order summary fixtures and service_agent permission sets.
+  - Exact OrderItemSummaryChange/OrderSummary query fields and flow route.
+  - How fixture creates allocated or fulfilled item states for the negative check.

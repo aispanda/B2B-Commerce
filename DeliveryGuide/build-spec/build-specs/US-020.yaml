@@ -1,0 +1,102 @@
+# Build spec: contract-based buyer pricing. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-020
+capabilityIds: [CAP-021]
+title: Apply contract-based buyer pricing
+status: DRAFT
+requires:                      # story-specific features from CAP-021 prerequisites
+  - Applicable Commerce pricing entitlements
+  - price books and pricing procedures
+  - contracted products and buyers
+
+dependsOn: [US-004, US-013]    # buyer and product fixtures
+
+devDocs:
+  - {sourceId: SRC-011, use: price book and price book entry pricing data model, section: TODO}
+  - {sourceId: SRC-094, use: contract pricing setup, contract price override and volume adjustments, section: TODO}
+  - {sourceId: SRC-027, use: buyer group and price book strategy context, section: TODO}
+
+components:
+  - id: C-01
+    type: Contract-based price book
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-011, SRC-094]
+    observed: false
+  - id: C-02
+    type: PricebookEntry
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-011, SRC-094]
+    observed: false
+  - id: C-03
+    type: Volume price adjustment
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-094, SRC-027]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-020
+  reset: scripts/reset.py --story US-020
+  records:
+    - contracted buyer Account and buyer entitling the contracted product
+    - contracted product with contract price book entry and standard price book entry
+    - volume adjustment configuration on top of the contract price
+  users:
+    - alias: commerce_admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create contracted buyer, contract price book, products and pricing procedure fixture
+    tool: cli
+    command: scripts/fixture.py --story US-020
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: View the contracted product price as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: contract price replaces the standard price book price on store pages
+    maxAttempts: 2
+  - id: S-03
+    do: Increase buyer_a quantity to meet the configured volume condition
+    tool: browser
+    asUser: buyer_a
+    expect: volume adjustment applies on top of the contract price
+    maxAttempts: 2
+
+checks:
+  - acId: US-020-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: displayed price equals the contract price book entry rather than the standard price book price
+  - acId: US-020-AC-01
+    tool: cli
+    command: TODO                # query contract price book entry and contracted buyer/product link
+    expect: contract price book entry exists with negotiated price for the contracted product
+  - acId: US-020-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: displayed price equals the fixture contract price minus the fixture volume adjustment, both read from .run-state.json
+
+knownPitfalls:
+  - Contract authoring and legal terms are out of scope; fixture must create the contract pricing records directly.
+  - Feature availability depends on Commerce pricing entitlements and pricing procedure configuration.
+  - Effective contract pricing is inferred from setup documentation; verify exact prices in the sandbox.
+
+openQuestions:
+  - Sandbox Commerce pricing entitlements, contracted buyer/product setup and pricing procedure.
+  - Exact contract price book, price book entry and volume adjustment object/field names for fixtures and checks.
+  - Admin/buyer permission sets and expected contract and volume-adjusted prices.

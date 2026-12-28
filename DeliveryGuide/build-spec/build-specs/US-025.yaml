@@ -1,0 +1,108 @@
+# Build spec: accept, renegotiate or decline quotes. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-025
+capabilityIds: [CAP-026]
+title: Accept, renegotiate or decline an approved quote
+status: DRAFT
+requires:                      # story-specific features from CAP-026 prerequisites
+  - Quote Summary Details page with Accept Quote and Buy, Copy Quote to Cart, and Renegotiate or Decline Quote components
+  - approved quote status
+
+dependsOn: [US-004, US-011, US-023, US-024]    # buyer, quote request and quote review fixtures
+
+devDocs:
+  - {sourceId: SRC-080, use: Quote Summary Details page components and status values, section: TODO}
+  - {sourceId: SRC-091, use: accept, renegotiate and decline quote behavior and cart pricing, section: TODO}
+
+components:
+  - id: C-01
+    type: Quote Summary Details page components
+    apiName: TODO                # Accept Quote & Buy, Copy Quote to Cart, Renegotiate or Decline Quote
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-080, SRC-091]
+    observed: false
+  - id: C-02
+    type: Quote status and approval state
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-080, SRC-091]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-025
+  reset: scripts/reset.py --story US-025
+  records:
+    - buyer_a with three approved quotes (Q1 to accept, Q2 to renegotiate, Q3 to decline) and one quote not approved
+    - approved quote has line items at approved prices and empty buyer cart
+    - Quote Summary Details page components configured
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create buyer, approved quote, unapproved quote and empty cart fixture
+    tool: cli
+    command: scripts/fixture.py --story US-025
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Accept approved quote Q1 from Quote Summary Details as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: quoted items are added to cart at approved prices
+    maxAttempts: 2
+  - id: S-03
+    do: Request renegotiation of approved quote Q2 with comments as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: quote is returned to seller with buyer comments
+    maxAttempts: 2
+  - id: S-04
+    do: Open the unapproved quote Quote Summary Details page as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: no Accept Quote & Buy action is offered
+    maxAttempts: 2
+  - id: S-05
+    do: Decline approved quote Q3 as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: Q3 is not accepted and the cart holds no Q3 items
+    maxAttempts: 2
+
+checks:
+  - acId: US-025-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: accepted quote adds quoted items to cart at approved prices
+  - acId: US-025-AC-01
+    tool: cli
+    command: TODO                # query CartItem prices for the accepted quote products
+    expect: cart line prices equal the quote approved prices
+  - acId: US-025-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: renegotiation request returns quote to seller with buyer comments
+  - acId: US-025-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: unapproved quote shows no Accept Quote & Buy action
+  - acId: US-025-AC-04
+    tool: browser
+    asUser: buyer_a
+    expect: declined quote Q3 is not accepted and the cart holds no Q3 items
+
+knownPitfalls:
+  - Acceptance converts quoted items at approved prices; subscription and pricing behavior require configuration and verification.
+  - Resulting quote status after renegotiation or decline depends on target-org status setup.
+  - Quote approvals are set by the seller side; fixture must set approved/unapproved states directly.
+
+openQuestions:
+  - Sandbox store, buyer account, approved/unapproved quote fixtures and Quote Summary Details route.
+  - Exact Quote, QuoteLineItem and WebCart/CartItem fields for status and approved price checks.
+  - Status values for renegotiation and decline in the target org.

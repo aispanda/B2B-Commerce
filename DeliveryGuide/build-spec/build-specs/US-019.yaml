@@ -1,0 +1,110 @@
+# Build spec: tiered price adjustments. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-019
+capabilityIds: [CAP-020]
+title: Apply tiered price adjustments
+status: DRAFT
+requires:                      # story-specific features from CAP-020 prerequisites
+  - Price book entries
+  - price adjustment schedules and tiers
+  - configured pricing procedure
+
+dependsOn: [US-004, US-013]    # buyer and product/price book fixtures
+
+devDocs:
+  - {sourceId: SRC-011, use: PriceAdjustmentSchedule, PriceAdjustmentTier and PricebookEntryAdjustment fields, section: TODO}
+  - {sourceId: SRC-093, use: tier setup, tier types and fractional quantity rounding behavior, section: TODO}
+
+components:
+  - id: C-01
+    type: PriceAdjustmentSchedule
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-011, SRC-093]
+    observed: false
+  - id: C-02
+    type: PriceAdjustmentTier
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-011, SRC-093]
+    observed: false
+  - id: C-03
+    type: PricebookEntryAdjustment
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-011, SRC-093]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-019
+  reset: scripts/reset.py --story US-019
+  records:
+    - buyer Account and priced Product2 with price book entries
+    - price adjustment schedule with quantity tiers including a lower tier and an override exact selling price tier
+  users:
+    - alias: commerce_admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create price book entries, price adjustment schedule and tiers fixture
+    tool: cli
+    command: scripts/fixture.py --story US-019
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Add product at a quantity reaching the configured quantity tier as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: tier price adjustment applies to the product price
+    maxAttempts: 2
+  - id: S-03
+    do: Enter a fractional quantity just below the next tier start as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: lower tier applies and fractional quantity remains in cart
+    maxAttempts: 2
+  - id: S-04
+    do: Enter a quantity reaching the override exact selling price tier as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: product price equals the override price
+    maxAttempts: 2
+
+checks:
+  - acId: US-019-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: displayed product price equals the fixture tier price in .run-state.json for the tested quantity
+  - acId: US-019-AC-01
+    tool: cli
+    command: TODO                # query PriceAdjustmentSchedule and tiers
+    expect: schedule and quantity tier records exist with expected adjustment values
+  - acId: US-019-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: fractional quantity below tier start shows lower tier price and remains in cart
+  - acId: US-019-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: display price equals the configured override exact selling price at the override tier
+
+knownPitfalls:
+  - Fractional quantities round down to the nearest whole number to determine the tier; the fractional quantity still appears in cart and checkout.
+  - Not all products may support tiers; confirm product eligibility and pricing procedure before testing.
+  - Effective price behavior is inferred from setup documentation; verify exact displayed values in the sandbox.
+
+openQuestions:
+  - Sandbox pricing procedure configuration, store, buyer account, product and price book entries.
+  - Exact PriceAdjustmentSchedule, PriceAdjustmentTier and PricebookEntryAdjustment field names and query values.
+  - Tier quantities, adjustment amounts and override price values for fixtures.

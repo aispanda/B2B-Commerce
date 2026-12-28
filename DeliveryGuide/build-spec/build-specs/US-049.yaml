@@ -1,0 +1,110 @@
+# Build spec: order item exchanges. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-049
+capabilityIds: [CAP-050]
+title: Exchange an order item before or after fulfillment
+status: DRAFT
+requires:                      # story-specific features from CAP-050 prerequisites
+  - Order Management with exchange flows configured
+  - exchange flow template configured
+  - eligible order items and replacement products
+
+dependsOn: [US-030, US-039]    # order summary and return-order fixtures
+
+devDocs:
+  - {sourceId: SRC-035, use: Even Exchange and Exchange with RMA flow catalog entries, section: TODO}
+  - {sourceId: SRC-128, use: simple even exchange behavior, item limit and same-value pre-fulfillment constraint, section: TODO}
+  - {sourceId: SRC-129, use: uneven post-fulfillment RMA exchange and funds after return closure, section: TODO}
+
+components:
+  - id: C-01
+    type: Even Exchange and Exchanges with RMA flows
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-035, SRC-128, SRC-129]
+    observed: false
+  - id: C-02
+    type: ReturnOrder and replacement Order
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-129]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-049
+  reset: scripts/reset.py --story US-049
+  records:
+    - pre-fulfillment order summary with eligible item and same-value replacement product
+    - post-fulfillment order summary with two eligible items (P1 for the RMA exchange, P2 for the negative check) and uneven-value replacement products
+    - order summary with more than five exchangeable items for the boundary check
+  users:
+    - alias: service_agent
+      persona: PER-SERVICE
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create pre-fulfillment, post-fulfillment and multi-item order fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-049
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Submit an even exchange for the pre-fulfillment item as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: original item canceled and replacement item added
+    maxAttempts: 2
+  - id: S-03
+    do: Place an uneven post-fulfillment exchange with RMA return for item P1 as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: return order created and replacement funds available after return closes
+    maxAttempts: 2
+  - id: S-04
+    do: Attempt an even exchange for fulfilled item P2 with a different-value replacement as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: even exchange unavailable and RMA exchange path required
+    maxAttempts: 2
+  - id: S-05
+    do: Attempt to exchange more than five items in one even exchange as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: limited to five items at one time
+    maxAttempts: 2
+
+checks:
+  - acId: US-049-AC-01
+    tool: browser
+    asUser: service_agent
+    expect: original items canceled and replacement items added after even exchange
+  - acId: US-049-AC-01
+    tool: cli
+    command: TODO                # query original and replacement order items after even exchange
+    expect: original item canceled and replacement item exists
+  - acId: US-049-AC-02
+    tool: browser
+    asUser: service_agent
+    expect: return order created and replacement funds become available after return closes
+  - acId: US-049-AC-03
+    tool: browser
+    asUser: service_agent
+    expect: even exchange unavailable after fulfillment/different value and RMA exchange path required
+  - acId: US-049-AC-04
+    tool: browser
+    asUser: service_agent
+    expect: only five items can be exchanged in one even exchange
+
+knownPitfalls:
+  - Even exchanges are same-value and pre-fulfillment only; RMA exchanges can be uneven and funds depend on return closure.
+  - Exchange flows are Growth-licensed; fixture must ensure license/flow configuration.
+  - Buyer-facing LWR entry is out of scope; use the service flow in Salesforce UI.
+
+openQuestions:
+  - Sandbox Order Management exchange flow template names, license, order summary fixtures and replacement product values.
+  - Exact ReturnOrder/ChangeOrder/Order query fields and service agent permission sets.
+  - How fixture creates the more-than-five-item exchange boundary state.

@@ -1,0 +1,41 @@
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-08
+name: Buy for a managed account
+status: DRAFT
+prerequisiteStories:
+- US-003
+- US-004
+- US-005
+- US-011
+users:
+- alias: buyer_manager
+  fromStory: US-012
+setup:
+  create: scripts/fixture.py --journey JRN-08
+  reset: scripts/reset.py --journey JRN-08
+  state: .run-state.json
+  provides: []
+run:
+  order: sequential
+  stopOnFail: true
+  buildBeforeCheck: true
+steps:
+- stepNo: 1
+  storyId: US-012
+  acId: US-012-AC-01
+  actor: buyer_manager
+  uses: []
+  carries:
+  - orderForManagedAccount
+  evidence: external account context screenshot and Order query result for the managed account
+- stepNo: 2
+  storyId: US-031
+  acId: US-031-AC-05
+  actor: buyer_manager
+  uses:
+  - orderForManagedAccount
+  carries: []
+  evidence: Order List page in the managed account context screenshot
+teardown:
+  reset: scripts/reset.py --journey JRN-08

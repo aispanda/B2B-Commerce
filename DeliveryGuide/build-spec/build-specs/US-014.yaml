@@ -1,0 +1,103 @@
+# Build spec: browse and search products. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-014
+capabilityIds: [CAP-015]
+title: Browse and search the product assortment
+status: DRAFT
+requires:                      # story-specific features from CAP-015 prerequisites
+  - Searchable product data
+  - category assignments
+  - Results and Search components
+  - search index settings
+
+dependsOn: [US-004, US-013]    # enabled buyer and catalog/category fixtures
+
+devDocs:
+  - {sourceId: SRC-012, use: product and category retrieval and buyer visibility, section: TODO}
+  - {sourceId: SRC-017, use: searchable attributes, facets and sort rules, section: TODO}
+  - {sourceId: SRC-004, use: Results, Search and product card components, section: TODO}
+  - {sourceId: SRC-076, use: Experience Builder product list and search page setup, section: TODO}
+
+components:
+  - id: C-01
+    type: LWR Search and Results components
+    apiName: TODO                # Search, Results, Filters and Sort Menu on storefront pages
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-076]
+    observed: false
+  - id: C-02
+    type: Commerce search settings
+    apiName: TODO                # searchable attributes, facetable attributes and sort rules
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-012, SRC-017]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-014
+  reset: scripts/reset.py --story US-014
+  records:
+    - buyer Account with enabled buyer and entitlement to the catalog products
+    - a category with assigned products and configured searchable product fields
+    - one searchable product matching filter and sort checks
+    - one search term with no matching products
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create category, products, search settings and buyer fixture
+    tool: cli
+    command: scripts/fixture.py --story US-014
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open a category page as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: category page lists assigned products with product cards
+    maxAttempts: 2
+  - id: S-03
+    do: Search with matching term, filters and sorting as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: matching products appear with filters, sorting and product cards
+    maxAttempts: 2
+  - id: S-04
+    do: Search for a term with no matching products as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: Search Results page shows no-results state
+    maxAttempts: 2
+
+checks:
+  - acId: US-014-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: category page shows assigned products with product cards
+  - acId: US-014-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: Search Results page shows matching products with configured filters, sorting and product cards
+  - acId: US-014-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: product cards display all 4 configured product fields
+  - acId: US-014-AC-04
+    tool: browser
+    asUser: buyer_a
+    expect: Search Results page shows the no-results state for an unmatched term
+
+knownPitfalls:
+  - The Results component supports up to 4 product fields.
+  - Search index, facets and field security require setup and verification; entitlement filtering can change visible results.
+  - Confirm configured search fields and exact facet/sort settings in the sandbox.
+
+openQuestions:
+  - Sandbox store, catalog/category fixtures, buyer permission sets and product entitlement.
+  - Exact search configuration fields, facet names, sort rules and the 4 configured product fields.
+  - Search term with no results and the storefront Search Results route.

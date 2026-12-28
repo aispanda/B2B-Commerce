@@ -1,0 +1,89 @@
+# Build spec: remove saved address. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-008
+capabilityIds: [CAP-011]
+title: Remove a saved address
+status: DRAFT
+requires:                      # story-specific features from CAP-011 prerequisites
+  - LWR store with My Account, Profile, Address List and Address Form pages
+  - buyer account and contact
+  - Contact Point Address records
+
+dependsOn: [US-004, US-011]    # enabled buyer and storefront login
+
+devDocs:
+  - {sourceId: SRC-004, use: Address List component and remove behavior, section: TODO}
+  - {sourceId: SRC-076, use: My Account address page layout, section: TODO}
+  - {sourceId: SRC-089, use: Contact Point Address records linked to buyer account, section: TODO}
+
+components:
+  - id: C-01
+    type: Address List page component
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-076]
+    observed: false
+  - id: C-02
+    type: ContactPointAddress
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-089]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-008
+  reset: scripts/reset.py --story US-008
+  records:
+    - buyer Account with enabled Contact and authenticated buyer user
+    - Address List page available in the store
+    - one saved shipping ContactPointAddress for the buyer account
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create buyer, address page and one saved address fixture
+    tool: cli
+    command: scripts/fixture.py --story US-008
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open the Address List as buyer_a, start delete confirmation and cancel it
+    tool: browser
+    asUser: buyer_a
+    expect: address remains listed after cancel
+    maxAttempts: 2
+  - id: S-03
+    do: Remove the saved address as buyer_a and confirm deletion
+    tool: browser
+    asUser: buyer_a
+    expect: address disappears and Address List shows empty state
+    maxAttempts: 2
+
+checks:
+  - acId: US-008-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: address removed from Address List and empty state shown
+  - acId: US-008-AC-01
+    tool: cli
+    command: TODO                # count ContactPointAddress for buyer_a after removal
+    expect: 0 ContactPointAddress records remain for the buyer account
+  - acId: US-008-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: saved address remains in Address List after canceling delete confirmation
+
+knownPitfalls:
+  - Delete confirmation display is inferred from screen keyStates, not excerpts; confirm in the target store.
+  - Adding and editing addresses is out of scope; keep the fixture to one saved address.
+
+openQuestions:
+  - Sandbox store, buyer account, Address List route and buyer permission sets.
+  - Exact ContactPointAddress query fields and whether delete is soft-delete or hard-delete.
+  - Fixture command and address record id.

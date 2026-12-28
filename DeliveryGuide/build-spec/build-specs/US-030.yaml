@@ -1,0 +1,84 @@
+# Build spec: order summaries after checkout. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-030
+capabilityIds: [CAP-027]
+title: Maintain order summaries after checkout
+status: DRAFT
+requires:                      # story-specific features from CAP-027 prerequisites
+  - Salesforce Order Management setup as applicable
+  - checkout order creation
+  - order summary routing and related flows
+
+dependsOn: [US-003]            # activated checkout order fixture
+
+devDocs:
+  - {sourceId: SRC-035, use: Create Order Summary Flow trigger and behavior, section: TODO}
+  - {sourceId: SRC-034, use: order and order summary objects and asynchronous order processing, section: TODO}
+  - {sourceId: SRC-036, use: Order Management objects used in summaries, section: TODO}
+  - {sourceId: SRC-138, use: summary objects and change objects behavior, section: TODO}
+
+components:
+  - id: C-01
+    type: Flow
+    apiName: TODO                # Create Order Summary Flow
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-035]
+    observed: false
+  - id: C-02
+    type: Order Management objects
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-034, SRC-036, SRC-138]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-030
+  reset: scripts/reset.py --story US-030
+  records:
+    - one completed checkout Order ready to activate
+    - activated Order id written to .run-state.json as activatedOrderId for the journey order summary checks
+    - one Order saved without activation for the negative check
+  users:
+    - alias: commerce_admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create the activated-order input and the unactivated-order fixture
+    tool: cli
+    command: scripts/fixture.py --story US-030
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Activate the first Order and wait for Create Order Summary Flow processing
+    tool: mcp
+    expect: an OrderSummary exists for the activated Order; poll every 15 seconds for up to 5 minutes
+    maxAttempts: 2
+  - id: S-03
+    do: Read summary records for the unactivated Order
+    tool: mcp
+    expect: no OrderSummary exists for the unactivated Order
+    maxAttempts: 2
+
+checks:
+  - acId: US-030-AC-01
+    tool: cli
+    command: TODO                # query OrderSummary by the activated Order link field
+    expect: 1 OrderSummary record exists for the activated Order
+  - acId: US-030-AC-02
+    tool: cli
+    command: TODO                # query OrderSummary by the unactivated Order link field
+    expect: 0 OrderSummary records exist for the unactivated Order
+
+knownPitfalls:
+  - Order summaries depend on asynchronous processing; poll or wait after Order activation.
+  - Do not create OrderSummary records manually; the flow creates them from an Order with StatusCode Activated.
+
+openQuestions:
+  - Sandbox API version, Order Management license and whether Create Order Summary Flow is installed and active.
+  - Exact flow API name, Order activation status code and OrderSummary link field for queries.
+  - Admin permission set and fixture behavior for creating activated and unactivated orders.

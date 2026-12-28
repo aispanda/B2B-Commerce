@@ -1,0 +1,115 @@
+# Build spec: saved addresses. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-007
+capabilityIds: [CAP-011]
+title: Add and edit saved billing and shipping addresses
+status: DRAFT
+requires:                      # story-specific features from CAP-011 prerequisites
+  - LWR store with My Account, Profile, Address List and Address Form pages
+  - buyer account and contact
+  - Contact Point Address records
+
+dependsOn: [US-004, US-011]    # enabled buyer and storefront login
+
+devDocs:
+  - {sourceId: SRC-004, use: Address List and Address Form component behavior, section: TODO}
+  - {sourceId: SRC-076, use: My Account address pages and layout, section: TODO}
+  - {sourceId: SRC-089, use: Contact Point Address fields, address type and ISO code rules, section: TODO}
+
+components:
+  - id: C-01
+    type: Address List page component
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-076]
+    observed: false
+  - id: C-02
+    type: Address Form page component
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-076]
+    observed: false
+  - id: C-03
+    type: ContactPointAddress
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-089]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-007
+  reset: scripts/reset.py --story US-007
+  records:
+    - buyer Account with enabled Contact and authenticated buyer user
+    - Address List and Address Form pages available in the store
+    - one saved billing ContactPointAddress for the edit check
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create accounts, users, address pages and address fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-007
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Add a shipping address on the Address Form as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: new address appears in Address List with type Shipping
+    maxAttempts: 2
+  - id: S-03
+    do: Edit the saved billing address as buyer_a and save
+    tool: browser
+    asUser: buyer_a
+    expect: updated billing address appears in Address List
+    maxAttempts: 2
+  - id: S-04
+    do: Submit country code XX (non-ISO) on the Address Form as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: address is not saved with non-ISO country value
+    maxAttempts: 2
+
+checks:
+  - acId: US-007-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: saved address appears in Address List with selected Billing or Shipping type
+  - acId: US-007-AC-01
+    tool: cli
+    command: TODO                # query ContactPointAddress by buyer account and AddressType
+    expect: ContactPointAddress record exists for the new address
+  - acId: US-007-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: updated address appears in Address List after saving edit
+  - acId: US-007-AC-02
+    tool: cli
+    command: TODO                # query updated ContactPointAddress fields
+    expect: saved ContactPointAddress fields equal the edited values
+  - acId: US-007-AC-03
+    tool: cli
+    command: TODO                # count ContactPointAddress with non-ISO country XX for buyer_a
+    expect: 0 records store country XX
+
+acceptance:
+  - acId: US-007-AC-04
+    mode: skip
+    reason: owner decision OQ-04, platform limit edge case
+
+knownPitfalls:
+  - Up to 2,000 contact point address records are allowed; additional records are dropped.
+  - LWR stores allow ISO codes only for Country and State or Province.
+
+openQuestions:
+  - Sandbox store, buyer accounts, address page routes and buyer permission sets.
+  - Exact ContactPointAddress fields for address type, country and state queries.
+  - Fixture command for saved addresses and Address Form validation.

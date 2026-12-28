@@ -1,0 +1,117 @@
+# Build spec: assets, warranties and entitlements. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-046
+capabilityIds: [CAP-044]
+title: Determine support coverage from assets, warranties and entitlements
+status: DRAFT
+requires:                      # story-specific features from CAP-044 prerequisites
+  - Assets and warranty terms configured
+  - service entitlement setup
+  - product-to-warranty links
+
+dependsOn: [US-003, US-045]    # order/asset and service case context
+
+devDocs:
+  - {sourceId: SRC-105, use: Asset object fields and account/product links, section: TODO}
+  - {sourceId: SRC-106, use: AssetWarranty fields linking asset to warranty term, section: TODO}
+  - {sourceId: SRC-108, use: Entitlement object fields and account/asset coverage, section: TODO}
+  - {sourceId: SRC-111, use: WarrantyTerm object fields, section: TODO}
+  - {sourceId: SRC-114, use: WarrantyTerm creation and Warranty Lifecycle Management permission context, section: TODO}
+  - {sourceId: SRC-112, use: Service entitlement setup, section: TODO}
+  - {sourceId: SRC-113, use: Warranty Lifecycle Management workflow, section: TODO}
+  - {sourceId: SRC-115, use: Asset service lifecycle in Manufacturing Cloud, section: TODO}
+  - {sourceId: SRC-109, use: Entitlement history and associated objects list, section: TODO}
+  - {sourceId: SRC-110, use: ProductWarrantyTerm product-to-warranty link fields, section: TODO}
+  - {sourceId: SRC-034, use: Order Management order and asset context, section: TODO}
+  - {sourceId: SRC-036, use: Order Management objects and Account/Contact context, section: TODO}
+
+components:
+  - id: C-01
+    type: Asset, AssetWarranty and WarrantyTerm
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-105, SRC-106, SRC-111, SRC-112]
+    observed: false
+  - id: C-02
+    type: Entitlement and ProductWarrantyTerm
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-108, SRC-110]
+    observed: false
+  - id: C-03
+    type: Warranty Lifecycle Management permission set
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-114]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-046
+  reset: scripts/reset.py --story US-046
+  records:
+    - buyer Account, purchased Asset, WarrantyTerm and ProductWarrantyTerm link
+    - Entitlement based on the asset for support coverage check
+    - unauthorized user without Warranty Lifecycle Management permission set
+  users:
+    - alias: service_agent
+      persona: PER-SERVICE
+      permissionSets: [TODO]
+    - alias: warranty_limited
+      persona: PER-SERVICE
+      permissionSets: []
+
+steps:
+  - id: S-01
+    do: Create buyer, asset, warranty term, product link and entitlement fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-046
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Associate the asset with the warranty term as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: AssetWarranty record links asset to warranty term
+    maxAttempts: 2
+  - id: S-03
+    do: Open the asset's entitlement as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: eligible support coverage is shown
+    maxAttempts: 2
+  - id: S-04
+    do: Attempt to create a warranty term as warranty_limited
+    tool: browser
+    asUser: warranty_limited
+    expect: warranty term is not created
+    maxAttempts: 2
+
+checks:
+  - acId: US-046-AC-01
+    tool: cli
+    command: TODO                # query AssetWarranty linking asset and warranty term
+    expect: AssetWarranty record exists for the asset and warranty term
+  - acId: US-046-AC-02
+    tool: cli
+    command: TODO                # query Entitlement for the asset/account
+    expect: Entitlement record exists showing eligible support coverage
+  - acId: US-046-AC-03
+    tool: cli
+    command: TODO                # count WarrantyTerm records created by warranty_limited
+    expect: 0 WarrantyTerm records created by unauthorized user
+
+knownPitfalls:
+  - Warranty Lifecycle Management is a Manufacturing Cloud feature needing separate licensing/enablement.
+  - Service entitlements require Service Cloud setup; object references do not prove configured rules.
+  - Unauthorized creation check requires a user without Warranty Lifecycle Management permission set.
+  - Support coverage determination depends on configured entitlement rules; verify with sandbox policy.
+
+openQuestions:
+  - Sandbox Asset, WarrantyTerm, ProductWarrantyTerm, Entitlement and Manufacturing Cloud/Service Cloud licensing setup.
+  - Exact AssetWarranty/Entitlement query fields, entity links and permission set names.
+  - How fixture creates asset and coverage rules for expected eligible support.

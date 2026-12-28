@@ -1,0 +1,99 @@
+# Build spec: reship missing or lost items. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-050
+capabilityIds: [CAP-051]
+title: Reship missing or lost order items
+status: DRAFT
+requires:                      # story-specific features from CAP-051 prerequisites
+  - fulfilled order summary with eligible items
+  - shipping address and fulfillment location
+
+dependsOn: [US-030, US-034]    # order summary and fulfillment/inventory fixtures
+
+devDocs:
+  - {sourceId: SRC-035, use: Reship Order Flow catalog entry and Growth license context, section: TODO}
+  - {sourceId: SRC-130, use: reship missing/lost items, eligibility, no-additional-cost shipping and reship fulfillment order, section: TODO}
+
+components:
+  - id: C-01
+    type: Reship Order flow
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-035, SRC-130]
+    observed: false
+  - id: C-02
+    type: Reship FulfillmentOrder
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-130]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-050
+  reset: scripts/reset.py --story US-050
+  records:
+    - fulfilled order summary with missing or lost eligible items and shipping address
+    - fulfillment location group and location for reshipment
+    - order item not eligible for reshipment for the negative check
+  users:
+    - alias: service_agent
+      persona: PER-SERVICE
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create fulfilled order summary, eligible items, ineligible item and location fixture
+    tool: cli
+    command: scripts/fixture.py --story US-050
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Complete the Reship Order flow for eligible items as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: reship fulfillment order created for selected items
+    maxAttempts: 2
+  - id: S-03
+    do: Fulfill the reship fulfillment order as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: items shipped at no additional cost to buyer
+    maxAttempts: 2
+  - id: S-04
+    do: Open Create Reship Order for order summary with an ineligible item as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: ineligible item not listed
+    maxAttempts: 2
+
+checks:
+  - acId: US-050-AC-01
+    tool: browser
+    asUser: service_agent
+    expect: Reship Order flow creates reship fulfillment order for selected items
+  - acId: US-050-AC-01
+    tool: cli
+    command: TODO                # query reship FulfillmentOrder for order summary
+    expect: one reship fulfillment order exists for selected items
+  - acId: US-050-AC-02
+    tool: cli
+    command: TODO                # inspect reship fulfillment order charges/totals
+    expect: no additional cost is charged for reshipped items
+  - acId: US-050-AC-03
+    tool: browser
+    asUser: service_agent
+    expect: ineligible item is not listed in Create Reship Order
+
+knownPitfalls:
+  - Only eligible items are listed for reshipment; fixture must create an ineligible item state.
+  - Reship Order Flow is Growth-licensed; confirm flow availability.
+  - Buyer-facing entry and LWR support require verification; use the service flow.
+  - No-additional-cost behavior and original-item recovery handling need target-org verification.
+
+openQuestions:
+  - Sandbox Order Management reship flow, fulfilled order summary, location group/location and shipping address.
+  - Exact FulfillmentOrder/OrderItem query fields and service agent permission sets.
+  - How fixture creates eligible/ineligible items and verifies no additional cost.

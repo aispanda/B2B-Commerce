@@ -1,0 +1,109 @@
+# Build spec: subscriptions in storefront. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-033
+capabilityIds: [CAP-030]
+title: View and manage subscription products and terms
+status: DRAFT
+requires:                      # story-specific features from CAP-030 prerequisites
+  - Subscription products configured
+  - Salesforce Pricing and Revenue Cloud setup as applicable
+  - Subscriptions page and Subscription Card component
+
+dependsOn: [US-004, US-011]    # enabled buyer and storefront login
+
+devDocs:
+  - {sourceId: SRC-080, use: Subscriptions page and Subscription Card component setup, section: TODO}
+  - {sourceId: SRC-100, use: subscription management, amendment, cancellation and history timeline, section: TODO}
+  - {sourceId: SRC-004, use: storefront subscription and empty state components, section: TODO}
+
+components:
+  - id: C-01
+    type: Subscriptions page and Subscription Card component
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-080, SRC-100, SRC-004]
+    observed: false
+  - id: C-02
+    type: Subscription product and history data
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-100]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-033
+  reset: scripts/reset.py --story US-033
+  records:
+    - buyer_a with one active subscription product and subscription terms including an amendment; subscription id written to .run-state.json as subscriptionId
+    - buyer_empty with no subscriptions for the empty page check
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: buyer_empty
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create buyers, subscription products, active subscription and amendment history fixture
+    tool: cli
+    command: scripts/fixture.py --story US-033
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open Subscriptions page as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: subscription products and terms are shown
+    maxAttempts: 2
+  - id: S-03
+    do: Open subscription history as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: history timeline shows the amendment
+    maxAttempts: 2
+  - id: S-04
+    do: Open Subscriptions page as buyer_empty
+    tool: browser
+    asUser: buyer_empty
+    expect: Subscriptions page shows empty state
+    maxAttempts: 2
+  - id: S-05
+    do: Cancel the active subscription from the subscriptions page as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: subscription history timeline shows the cancellation
+    maxAttempts: 2
+
+checks:
+  - acId: US-033-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: Subscriptions page and Subscription Card show subscription products and terms
+  - acId: US-033-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: subscription history timeline shows the amendment
+  - acId: US-033-AC-03
+    tool: browser
+    asUser: buyer_empty
+    expect: Subscriptions page shows empty state
+  - acId: US-033-AC-04
+    tool: browser
+    asUser: buyer_a
+    expect: subscription history timeline shows the cancellation after canceling active subscription
+
+knownPitfalls:
+  - Subscription data model is not in captured DataModel snapshot; confirm objects and licensing in target org.
+  - Republish the store after enabling subscription management.
+  - Availability and lifecycle depend on Salesforce Pricing/Revenue Cloud and target-org verification.
+
+openQuestions:
+  - Sandbox store, subscription product fixtures, amendment/cancellation fixture values and Subscriptions route.
+  - Exact subscription object/API names, history query fields and buyer permission sets.
+  - Whether target org has the required subscription management and Revenue Cloud setup.

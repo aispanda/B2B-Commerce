@@ -1,0 +1,104 @@
+# Build spec: post-order service cases. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-045
+capabilityIds: [CAP-043]
+title: Create a case for a post-order buyer issue
+status: DRAFT
+requires:                      # story-specific features from CAP-043 prerequisites
+  - Salesforce Service setup
+  - case assignment and buyer access
+  - order data available to service users
+
+dependsOn: [US-003, US-040]    # order and buyer context fixtures
+
+devDocs:
+  - {sourceId: SRC-107, use: Case object fields and account/contact links, section: TODO}
+  - {sourceId: SRC-112, use: Salesforce Service entitlements and case feature setup, section: TODO}
+  - {sourceId: SRC-143, use: Close Cases and Notify contact on case close behavior, section: TODO}
+  - {sourceId: SRC-034, use: Order Management order and service context, section: TODO}
+  - {sourceId: SRC-036, use: Order Management objects and Account/Contact context, section: TODO}
+
+components:
+  - id: C-01
+    type: Case and case assignment configuration
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-107, SRC-112]
+    observed: false
+  - id: C-02
+    type: Case close template and notification setting
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-143]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-045
+  reset: scripts/reset.py --story US-045
+  records:
+    - buyer Account with Contact and prior order for case linkage
+    - solved case with attached Contact and configured case close template for closure notification
+    - case in solved status written to .run-state.json as solvedCaseId for the close check
+    - service user with edit access to cases and order data
+  users:
+    - alias: service_agent
+      persona: PER-SERVICE
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create buyer/contact, prior order, solved case and close template fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-045
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Create a case for a damaged product as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: case linked to buyer account and contact
+    maxAttempts: 2
+  - id: S-03
+    do: Open the case detail and view buyer account/contact context as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: case shows buyer account and contact
+    maxAttempts: 2
+  - id: S-04
+    do: Close the solved case and select Notify contact on case close as service_agent
+    tool: browser
+    asUser: service_agent
+    expect: case closed and email sent to contact
+    maxAttempts: 2
+
+checks:
+  - acId: US-045-AC-01
+    tool: cli
+    command: TODO                # query Case with AccountId and ContactId for buyer
+    expect: Case record exists linked to buyer Account and Contact
+  - acId: US-045-AC-02
+    tool: browser
+    asUser: service_agent
+    expect: Case page shows buyer account and contact
+  - acId: US-045-AC-03
+    tool: browser
+    asUser: service_agent
+    expect: closed case shows Closed status and sent contact email confirmation
+  - acId: US-045-AC-03
+    tool: cli
+    command: TODO                # query Case status and sent email/notification log
+    expect: Case status is Closed and case close email exists for the contact
+
+knownPitfalls:
+  - Service entitlement and case features require Service Cloud configuration and licensing.
+  - Case process, assignment, permissions and close notification behavior require target-org verification.
+  - Close Case template and Notify contact on case close must be enabled by admin.
+  - The contact email must be a test inbox the team owns; check the email log, never a real customer address. Stop and escalate if preflight finds a non test address.
+
+openQuestions:
+  - Sandbox Service Cloud setup, buyer account/contact, case assignment rules and close template.
+  - Exact Case query fields, close notification log fields and service agent permission sets.
+  - Fixture command for solved case with attached contact.

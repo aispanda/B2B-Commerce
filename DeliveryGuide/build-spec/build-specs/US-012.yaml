@@ -1,0 +1,116 @@
+# Build spec: external account switching for buyer managers. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-012
+capabilityIds: [CAP-013]
+title: Switch to an external managed account and act on its behalf
+status: DRAFT
+requires:                      # story-specific features from CAP-013 prerequisites
+  - Buyer Manager permission set with system permissions or equivalent
+  - Customer Community Plus or higher license
+  - delegated external user administration for user management
+  - buyer and external accounts in buyer groups assigned to the same store
+  - Account Switcher profile menu item
+
+dependsOn: [US-004, US-005, US-011]    # buyer accounts, buyer groups/store access and storefront login
+
+devDocs:
+  - {sourceId: SRC-032, use: Buyer Manager permission set and Customer Community Plus license context, section: TODO}
+  - {sourceId: SRC-085, use: buyer and external accounts in buyer groups assigned to the same store, section: TODO}
+  - {sourceId: SRC-090, use: external managed account configuration, Buy For and Manage Users access, 200-account limit and Account Switcher, section: TODO}
+  - {sourceId: SRC-004, use: LWR Profile Menu component that hosts Account Switcher, section: TODO}
+
+components:
+  - id: C-01
+    type: PermissionSet
+    apiName: TODO                # Buyer Manager with system permissions
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-032, SRC-090]
+    observed: false
+  - id: C-02
+    type: LWR Profile Menu with Account Switcher
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-090]
+    observed: false
+  - id: C-03
+    type: External Managed Account
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-090]
+    observed: false
+  - id: C-04
+    type: Delegated external user administration
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-090]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-012
+  reset: scripts/reset.py --story US-012
+  records:
+    - buyer manager account with Buyer Manager user and external business account
+    - buyer account and external account in buyer groups assigned to the same store with products and pricing
+    - external managed account configured with Buy For access and without delegated external user administration for the permission check
+  users:
+    - alias: buyer_manager
+      persona: PER-BUYER
+      permissionSets: [TODO]     # Buyer Manager with system permissions, no delegated user administration
+    - alias: external_user
+      persona: PER-BUYER
+      permissionSets: [TODO]     # user on the external account
+
+steps:
+  - id: S-01
+    do: Create buyer manager, external account, buyer groups and store fixture
+    tool: cli
+    command: scripts/fixture.py --story US-012
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open Account Switcher as buyer_manager, switch to the external account and place an order
+    tool: browser
+    asUser: buyer_manager
+    expect: store context switches to external account and order reference is created for it
+    maxAttempts: 2
+  - id: S-03
+    do: Attempt to manage users for the external account as buyer_manager without delegated rights
+    tool: browser
+    asUser: buyer_manager
+    expect: user management denied and external account users unchanged
+    maxAttempts: 2
+
+checks:
+  - acId: US-012-AC-01
+    tool: browser
+    asUser: buyer_manager
+    expect: effective account switches to external account and an order reference is created for that account
+  - acId: US-012-AC-01
+    tool: cli
+    command: TODO                # query Order for the external account
+    expect: one Order record exists for the external account
+  - acId: US-012-AC-02
+    tool: browser
+    asUser: buyer_manager
+    expect: user management is denied and external account user list is unchanged
+
+acceptance:
+  - acId: US-012-AC-03
+    mode: skip
+    reason: owner decision OQ-04, platform limit edge case
+
+knownPitfalls:
+  - Account Switcher supports business accounts only; person accounts cannot be switched.
+  - Buyer Manager needs Customer Community Plus or higher and system permissions; user management needs delegated external user administration.
+  - External account sharing and permissions must be configured and verified.
+
+openQuestions:
+  - Sandbox store, buyer manager and external account fixtures, buyer groups and buyer permission sets.
+  - Exact API names for External Managed Account records and delegated user administration.
+  - Fixture command for buyer manager, external account and delegated user administration.

@@ -1,0 +1,96 @@
+# Build spec: tax records on orders, fulfillment and returns. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-037
+capabilityIds: [CAP-035]
+title: Record tax on orders, fulfillment and returns
+status: DRAFT
+requires:                      # story-specific features from CAP-035 prerequisites
+  - Order Management flows
+  - tax calculation results
+  - returns and fulfillment processing
+
+dependsOn: [US-003, US-030, US-034, US-039]    # order, summary, fulfillment and return fixtures
+
+devDocs:
+  - {sourceId: SRC-034, use: Order Management order and fulfillment tax objects, section: TODO}
+  - {sourceId: SRC-035, use: Order Management flow templates including tax flow actions, section: TODO}
+  - {sourceId: SRC-036, use: Order Management objects including order item tax fields, section: TODO}
+  - {sourceId: SRC-096, use: tax calculation service setup, section: TODO}
+  - {sourceId: SRC-135, use: Create Tax Transaction and Record Tax Reversals flow setup, section: TODO}
+
+components:
+  - id: C-01
+    type: Order and Fulfillment Order Item Tax records
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-034, SRC-036]
+    observed: false
+  - id: C-02
+    type: Create Tax Transaction and Record Tax Reversals flows
+    apiName: TODO
+    action: create
+    tool: mcp
+    sourceIds: [SRC-035, SRC-135]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-037
+  reset: scripts/reset.py --story US-037
+  records:
+    - order with tax calculation results and order lines for tax storage
+    - fulfillment processing fixture creating fulfillment order lines
+    - order summary and return/cancel fixture for tax transaction and tax reversal
+    - order events enabled and tax flows cloned/activated in fixture
+  users:
+    - alias: finance_ops
+      persona: PER-FINANCE
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create order, fulfillment lines, returns and tax flow fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-037
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Process the order and fulfillment lines
+    tool: mcp
+    expect: order tax amounts and fulfillment order item tax records exist
+    maxAttempts: 2
+  - id: S-03
+    do: Run Create Tax Transaction on order summary and Record Tax Reversals on returned/canceled item
+    tool: mcp
+    expect: tax transaction recorded and tax reversal sent to external tax system
+    maxAttempts: 2
+
+checks:
+  - acId: US-037-AC-01
+    tool: cli
+    command: TODO                # query order item tax line items/summary for the order
+    expect: tax amounts stored on order lines and order tax summary
+  - acId: US-037-AC-02
+    tool: cli
+    command: TODO                # query FulfillmentOrderItemTax for fulfillment order lines
+    expect: fulfillment order item tax records exist for the lines
+  - acId: US-037-AC-03
+    tool: cli
+    command: TODO                # query tax transaction output for the order summary
+    expect: tax transaction is recorded after order summary creation
+  - acId: US-037-AC-04
+    tool: cli
+    command: TODO                # inspect Record Tax Reversals run or external tax system request
+    expect: tax reversal sent to external tax system; external system result not verified
+
+knownPitfalls:
+  - Record Tax Reversals requires Enable Order Events on Order Settings.
+  - The tax service must be a sandbox or stub provider; stop and escalate if preflight finds a live tax provider, because the reversal would be an outside write.
+  - Create Tax Transaction and Record Tax Reversals flows must be cloned and activated.
+  - External tax provider behavior and tax reconciliation require verification; order line tax storage is inferred from excerpts.
+
+openQuestions:
+  - Sandbox Order Management flows, tax service, order/fulfillment/return fixtures and expected tax amounts.
+  - Exact OrderItemTaxLineItem, FulfillmentOrderItemTax and tax transaction query fields.
+  - How to verify the external tax reversal request without relying on unverified external output.

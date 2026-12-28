@@ -1,0 +1,96 @@
+# Build spec: async order operations and process exceptions. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-047
+capabilityIds: [CAP-045]
+title: Track asynchronous order operations and process exceptions
+status: DRAFT
+requires:                      # story-specific features from CAP-045 prerequisites
+  - Order Management asynchronous processing
+  - platform events and process exception queues
+  - monitoring and retry procedures
+
+dependsOn: [US-003, US-030]    # checkout order and async processing context
+
+devDocs:
+  - {sourceId: SRC-034, use: Order Management async processing and order context, section: TODO}
+  - {sourceId: SRC-099, use: PlaceOrderFailed exceptions and Retrigger Place Order flow, section: TODO}
+  - {sourceId: SRC-098, use: order failure management and reservation/coupon release, section: TODO}
+  - {sourceId: SRC-142, use: manual process exception creation and owner assignment, section: TODO}
+
+components:
+  - id: C-01
+    type: ProcessException and PlaceOrderFailed flow setup
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-099, SRC-142]
+    observed: false
+  - id: C-02
+    type: Retrigger Place Order flow
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-098, SRC-099]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-047
+  reset: scripts/reset.py --story US-047
+  records:
+    - failed asynchronous order F1 with PlaceOrderFailed process exception (kept failed for the release check)
+    - second failed asynchronous order F2 with PlaceOrderFailed process exception for the retrigger check; exception id written to .run-state.json as retriggerExceptionId
+    - order failure management enabled with reserved item and coupon redemption for release check
+    - processing issue not automatically identified for manual process exception check
+  users:
+    - alias: commerce_admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create failed order, PlaceOrderFailed exception and manual process exception fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-047
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Retrigger the failed order placement for F2 as commerce_admin
+    tool: browser
+    asUser: commerce_admin
+    expect: order placement runs again for the order
+    maxAttempts: 2
+  - id: S-03
+    do: Create a process exception for an unclassified issue and associate order summary as commerce_admin
+    tool: browser
+    asUser: commerce_admin
+    expect: process exception saved and assigned to creator or another owner
+    maxAttempts: 2
+
+checks:
+  - acId: US-047-AC-01
+    tool: cli
+    command: TODO                # query ProcessException type/record for failed order
+    expect: PlaceOrderFailed ProcessException exists for the failed order
+  - acId: US-047-AC-02
+    tool: browser
+    asUser: commerce_admin
+    expect: Retrigger Place Order action runs order placement again
+  - acId: US-047-AC-03
+    tool: cli
+    command: TODO                # query inventory reservation and coupon redemption after order failure
+    expect: reserved items and coupon redemptions released for failed order
+  - acId: US-047-AC-04
+    tool: cli
+    command: TODO                # query manually created ProcessException with order summary and owner
+    expect: ProcessException record exists with order summary and assigned owner
+
+knownPitfalls:
+  - Retry automation and alerting require setup and operational testing; failure modes vary by integration.
+  - Admin needs access to Process Exception object and Retrigger Place Order flow active.
+  - PlaceOrderFailed exception and reservation/coupon release require asynchronous order failure fixture; do not fake with synchronous order.
+
+openQuestions:
+  - Sandbox asynchronous order failure fixture, ProcessException access, Retrigger Place Order flow and failure management settings.
+  - Exact ProcessException query fields, exception type value and admin permission set.
+  - How fixture creates failed order with reserved inventory and coupon redemption.

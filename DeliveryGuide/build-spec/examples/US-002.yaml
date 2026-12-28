@@ -1,0 +1,84 @@
+# Worked example 2: cart lines. No earlier run exists; commands are proposed, not observed.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-002
+capabilityIds: [CAP-005]
+title: Review, update and remove cart lines
+status: DRAFT
+requires:                      # story specific features, checked after profile preflight
+  - B2B LWR store with standard cart page (SCR-001)
+
+dependsOn: []                              # store setup story, e.g. commerce-on-lightning plugin run
+
+devDocs:
+  - {sourceId: SRC-014, use: WebCart and CartItem fields for checks, section: TODO}
+  - {sourceId: SRC-013, use: cart API calls for fixture and checks, section: TODO}
+  - {sourceId: SRC-048, use: PurchaseQuantityRule fields, section: TODO}
+
+components:
+  - id: C-01
+    type: WebStore
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004]
+    observed: false
+  - id: C-02
+    type: BuyerGroup + Entitlement + Pricebook
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    observed: false
+  - id: C-03
+    type: Product2 + PricebookEntry
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-002
+  reset: scripts/reset.py --story US-002   # delete test carts and cart items only
+  records:
+    - Account A with one priced product at a valid quantity, no promotion
+    - Account B with its own cart line (for the permission check)
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: buyer_b
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create fixture accounts, buyers, product and carts
+    tool: cli
+    command: scripts/fixture.py --story US-002
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+
+checks:
+  - acId: US-002-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: product, quantity and product subtotal shown on cart page
+  - acId: US-002-AC-02
+    tool: cli
+    command: sf data query --query "SELECT Quantity, TotalPrice FROM CartItem WHERE Id='<id>'" --json
+    expect: quantity equals new value; TotalPrice recalculated
+  - acId: US-002-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: Account B cart line not visible; Account B CartItem unchanged (cli query)
+  - acId: US-002-AC-04
+    tool: cli
+    command: sf data query --query "SELECT COUNT() FROM CartItem WHERE CartId='<id>'" --json
+    expect: 0, and empty cart state shown in browser
+
+knownPitfalls:                             # from older cart stories
+  - A cart already in use broke earlier runs; always create an isolated cart per run.
+  - Second buyer and outside account control were never verified; create both by script.
+openQuestions:
+  - Store name and buyer permission sets in the sandbox.

@@ -1,0 +1,118 @@
+# Build spec: change events, change objects and Setup Audit Trail. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-048
+capabilityIds: [CAP-046]
+title: Audit order and setup changes with events and logs
+status: DRAFT
+requires:                      # story-specific features from CAP-046 prerequisites
+  - Change Data Capture and platform event subscriptions
+  - Order Management change objects
+  - Setup Audit Trail permissions
+
+dependsOn: [US-030, US-038, US-049]    # order summary, cancellation and exchange/change fixtures
+
+devDocs:
+  - {sourceId: SRC-139, use: Change Data Capture change events for OrderSummary, section: TODO}
+  - {sourceId: SRC-140, use: OrderSumStatusChangedEvent subscribers and fields, section: TODO}
+  - {sourceId: SRC-141, use: Setup Audit Trail access, fields and 180-day download, section: TODO}
+  - {sourceId: SRC-138, use: summary objects and change orders for substantive financial changes, section: TODO}
+  - {sourceId: SRC-034, use: Order Management order summary context, section: TODO}
+
+components:
+  - id: C-01
+    type: Change Data Capture change events for OrderSummary
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-139]
+    observed: false
+  - id: C-02
+    type: OrderSumStatusChangedEvent subscriber
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-140]
+    observed: false
+  - id: C-03
+    type: Setup Audit Trail permission and history access
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-141]
+    observed: false
+  - id: C-04
+    type: Order Summary change objects
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-138, SRC-034]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-048
+  reset: scripts/reset.py --story US-048
+  records:
+    - OrderSummary fixture with subscriber for change events and status change; written to .run-state.json as orderSummaryId
+    - OrderSummary with cancelable item for substantive financial change check
+    - admin user with View Setup and Configuration permission
+  users:
+    - alias: commerce_admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+    - alias: change_subscriber
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create OrderSummary, change subscriber and admin permission fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-048
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Create and update OrderSummary and trigger status change as commerce_admin
+    tool: mcp
+    expect: change event and OrderSumStatusChangedEvent delivered to subscriber
+    maxAttempts: 2
+  - id: S-03
+    do: Cancel an item on OrderSummary to create substantive financial change
+    tool: mcp
+    expect: change order records financial change and updates summary values
+    maxAttempts: 2
+  - id: S-04
+    do: Open View Setup Audit Trail as commerce_admin
+    tool: browser
+    asUser: commerce_admin
+    expect: recent setup changes show date, user, change details and download option
+    maxAttempts: 2
+
+checks:
+  - acId: US-048-AC-01
+    tool: cli
+    command: TODO                # inspect change event subscriber output for OrderSummary changes
+    expect: change event containing OrderSummary change data exists for subscriber
+  - acId: US-048-AC-02
+    tool: cli
+    command: TODO                # inspect subscriber output for OrderSumStatusChangedEvent
+    expect: OrderSumStatusChangedEvent includes previous and new status values
+  - acId: US-048-AC-03
+    tool: browser
+    asUser: commerce_admin
+    expect: Setup Audit Trail shows date, user and change details with 180-day download available
+  - acId: US-048-AC-04
+    tool: cli
+    command: TODO                # query change order and updated OrderSummary after cancel
+    expect: change order exists and OrderSummary values updated
+
+knownPitfalls:
+  - Change events are notifications, not business records; ensure a subscriber records them for checking.
+  - Setup Audit Trail covers setup changes only and retains setup entity records for 180 days.
+  - Only substantive financial changes create change orders; status-only changes do not.
+  - Event enablement and subscriber permissions require target-org verification.
+
+openQuestions:
+  - Sandbox Change Data Capture/platform event subscriptions, subscriber fixture and Setup Audit Trail admin user.
+  - Exact change event subscriber output fields and change order/OrderSummary query fields.
+  - How fixture records delivered events for automated checking.

@@ -1,0 +1,48 @@
+# Build profile v0.1. Shared by every build spec; the builder reads it once per run.
+# Specs hold only what is unique to their story and point here with `profile: build-profile.yaml`.
+profileVersion: 0.1
+target:
+  org: SANDBOX                 # alias only; credentials live outside the repo
+  storeType: B2B LWR
+  apiVersion: TODO             # set once from the sandbox
+  baseline: baseline/          # retrieved metadata every run starts from
+
+preflight:                     # runs once per session, before any story
+  - id: PF-01
+    tool: mcp
+    check: Headless 360 MCP discover, describe, one read only call
+    onFail: use_cli
+  - id: PF-02
+    tool: cli
+    command: sf org list limits --target-org SANDBOX --json
+    expect: exit 0
+    onFail: stop
+  # Per story feature checks live in each spec under `requires`.
+
+toolOrder: [mcp, cli, browser] # browser only for user checks or when no API path exists
+
+testData:
+  convention: scripts/fixture.py --story <storyId> and scripts/reset.py --story <storyId>
+  state: .run-state.json       # gitignored; holds created ids
+  rule: idempotent; isolated records per run; never reuse a record in use
+
+escalation:
+  maxAttempts: 3               # default per step; a spec may lower it
+  sameErrorTwice: escalate
+  ladder: [local_builder, secondary_builder, frontier]
+  handoff: [spec, cited excerpts, touched files, attempt log, exact errors]
+
+outsideWrites: none            # no ClickUp or tracker writes during a build
+runLog: runs/<storyId>/run.jsonl
+checkStatusDefault: NOT RUN
+
+commonDevDocs:                 # read once; specs list only story specific docs
+  - {sourceId: SRC-046, use: Headless 360 MCP setup and probe}
+  - {sourceId: SRC-002, use: B2B Commerce developer setup overview}
+  - {sourceId: SRC-010, use: B2B Commerce data model}
+
+commonPitfalls:                # lessons from the earlier build attempt
+  - MCP was unavailable in some executor contexts; switch to CLI without asking.
+  - OAuth refresh and missing sf binary stopped runs; preflight catches both.
+  - Shared carts and fixtures in use broke runs; always isolate per run.
+  - Intended test user was never confirmed; create or verify users by script.

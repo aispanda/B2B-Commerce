@@ -1,0 +1,101 @@
+# Build spec: price books and buyer price resolution. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-018
+capabilityIds: [CAP-019]
+title: Assign price books and resolve buyer prices
+status: DRAFT
+requires:                      # story-specific features from CAP-019 prerequisites
+  - Products with price book entries
+  - store and buyer-group price book assignments
+  - market and currency setup
+
+dependsOn: [US-004, US-005, US-013]    # buyer, buyer group/store access and catalog fixtures
+
+devDocs:
+  - {sourceId: SRC-010, use: buyer group, price book and store price book data relationships, section: TODO}
+  - {sourceId: SRC-011, use: Pricebook2, PricebookEntry, BuyerGroupPricebook and WebStorePricebook fields, section: TODO}
+  - {sourceId: SRC-027, use: buyer group price book assignment strategy, section: TODO}
+  - {sourceId: SRC-028, use: lowest price resolution across store price books and market setup, section: TODO}
+
+components:
+  - id: C-01
+    type: Pricebook2 and PricebookEntry
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-011]
+    observed: false
+  - id: C-02
+    type: BuyerGroupPricebook
+    apiName: TODO
+    action: create
+    tool: mcp
+    sourceIds: [SRC-011, SRC-027]
+    observed: false
+  - id: C-03
+    type: WebStorePricebook
+    apiName: TODO
+    action: create
+    tool: mcp
+    sourceIds: [SRC-010, SRC-011]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-018
+  reset: scripts/reset.py --story US-018
+  records:
+    - buyer Account in buyer group with market and currency setup
+    - product with price book entries in the buyer price book, store price book and unassigned price book
+    - one unassigned price book with a distinct lower price for the negative check
+  users:
+    - alias: commerce_admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create store, buyer group, products and price book entry fixture
+    tool: cli
+    command: scripts/fixture.py --story US-018
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Assign price books to the store and buyer group as commerce_admin
+    tool: mcp
+    expect: store and buyer group price book assignments exist
+    maxAttempts: 2
+  - id: S-03
+    do: View the product price as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: displayed price matches the lowest assigned store price book entry and ignores unassigned price book
+    maxAttempts: 2
+
+checks:
+  - acId: US-018-AC-01
+    tool: cli
+    command: TODO                # query BuyerGroupPricebook and WebStorePricebook assignments
+    expect: assigned price books exist for the store and buyer group
+  - acId: US-018-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: displayed price equals the fixture expectedPrice in .run-state.json, the lowest entry across the store's assigned price books
+  - acId: US-018-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: displayed price does not use the unassigned price book entry
+
+knownPitfalls:
+  - A product uses the lowest price across the store's price books and markets, except when a buyer group price book overrides it.
+  - Market and currency setup can change applicable price books; entitlement filtering and buyer group rules alone do not determine price.
+  - Unassigned price book exclusion is inferred; verify the exact price values before asserting.
+
+openQuestions:
+  - Sandbox store, buyer group, market/currency, price book names and entry prices.
+  - Exact Product2, PricebookEntry, BuyerGroupPricebook and WebStorePricebook query fields.
+  - Admin and buyer permission sets and fixture command.

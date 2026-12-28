@@ -1,0 +1,97 @@
+# Build spec: product detail and variation. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-015
+capabilityIds: [CAP-016]
+title: View product details and select a variation
+status: DRAFT
+requires:                      # story-specific features from CAP-016 prerequisites
+  - product records
+  - Product Detail page components
+  - product media and attachments
+  - variation attributes when used
+
+dependsOn: [US-004, US-013]    # enabled buyer and catalog/product fixtures
+
+devDocs:
+  - {sourceId: SRC-004, use: Product Detail page and variation selector components, section: TODO}
+  - {sourceId: SRC-012, use: product details, media links and variation product APIs, section: TODO}
+  - {sourceId: SRC-076, use: Product Detail page configuration in Experience Builder, section: TODO}
+
+components:
+  - id: C-01
+    type: Product Detail page components
+    apiName: TODO                # Product Detail Headings, Media Gallery, Pricing and Purchase Options
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-076]
+    observed: false
+  - id: C-02
+    type: Product2 variation data
+    apiName: TODO                # variation parent, attributes and variation products
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-012]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-015
+  reset: scripts/reset.py --story US-015
+  records:
+    - buyer Account with entitlement to the catalog product and variation
+    - one product with media, attachment and configured variation attributes and available variations
+    - one product that buyer_a is not entitled to view for the negative check
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create entitled buyer, product with media and variations, and unentitled product fixture
+    tool: cli
+    command: scripts/fixture.py --story US-015
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Open the entitled product Product Detail page as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: product details, media and price are shown
+    maxAttempts: 2
+  - id: S-03
+    do: Select an available variation on the Product Detail page as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: selected variation details are shown on the page
+    maxAttempts: 2
+  - id: S-04
+    do: Open the unentitled product Product Detail page as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: product is not returned to the buyer
+    maxAttempts: 2
+
+checks:
+  - acId: US-015-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: Product Detail page shows product details, media and price
+  - acId: US-015-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: selecting a variation shows the selected variation details
+  - acId: US-015-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: unentitled product is not returned when opening its Product Detail page
+
+knownPitfalls:
+  - Variation attributes and media must be configured on the product; SRC-012 documents variation products, not the exact storefront display.
+  - Product not entitled to buyer_a should remain hidden; verify entitlement setup before asserting the negative case.
+
+openQuestions:
+  - Sandbox store, product/media/variation fixtures and buyer entitlement configuration.
+  - Exact Product Detail page components, media fields and variation selector behavior.
+  - Buyer permission sets and unentitled product URL check.

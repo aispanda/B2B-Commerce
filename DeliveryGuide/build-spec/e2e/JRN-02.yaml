@@ -1,0 +1,215 @@
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-02
+name: Buy to pay
+status: DRAFT
+prerequisiteStories:
+- US-003
+- US-004
+- US-005
+- US-012
+- US-013
+- US-021
+- US-023
+- US-029
+- US-034
+- US-039
+- US-041
+users:
+- alias: buyer_a
+  fromStory: US-011
+- alias: commerce_admin
+  fromStory: US-030
+- alias: finance_ops
+  fromStory: US-037
+- alias: inventory_ops
+  fromStory: US-034
+setup:
+  create: scripts/fixture.py --journey JRN-02
+  reset: scripts/reset.py --journey JRN-02
+  state: .run-state.json
+  provides:
+  - activatedOrderId
+  - fulfilledFulfillmentOrderId
+run:
+  order: sequential
+  stopOnFail: true
+  buildBeforeCheck: true
+steps:
+- stepNo: 1
+  storyId: US-011
+  acId: US-011-AC-01
+  actor: buyer_a
+  uses: []
+  carries: []
+  evidence: signed-in profile menu screenshot
+- stepNo: 2
+  storyId: US-014
+  acId: US-014-AC-01
+  actor: buyer_a
+  uses: []
+  carries: []
+  evidence: category page product cards screenshot
+- stepNo: 3
+  storyId: US-015
+  acId: US-015-AC-01
+  actor: buyer_a
+  uses: []
+  carries:
+  - productDetail
+  evidence: Product Detail page screenshot
+- stepNo: 4
+  storyId: US-018
+  acId: US-018-AC-02
+  actor: buyer_a
+  uses:
+  - productDetail
+  carries: []
+  evidence: product price screenshot and PricebookEntry query result
+- stepNo: 5
+  storyId: US-001
+  acId: US-001-AC-01
+  actor: buyer_a
+  uses:
+  - productDetail
+  carries:
+  - cart
+  evidence: product page quantity rule screenshot and CartItem query result
+- stepNo: 6
+  storyId: US-002
+  acId: US-002-AC-01
+  actor: buyer_a
+  uses:
+  - cart
+  carries: []
+  evidence: Cart page screenshot and CartItem query result
+- stepNo: 7
+  storyId: US-022
+  acId: US-022-AC-01
+  actor: buyer_a
+  uses:
+  - cart
+  carries: []
+  evidence: Cart page coupon price adjustment screenshot
+- stepNo: 8
+  storyId: US-021
+  acId: US-021-AC-02
+  actor: buyer_a
+  uses:
+  - cart
+  carries: []
+  evidence: Cart page promotion discount screenshot
+- stepNo: 9
+  storyId: US-053
+  acId: US-053-AC-01
+  actor: buyer_a
+  uses:
+  - cart
+  carries:
+  - deliveryAddressAndMethod
+  evidence: checkout delivery address and method screenshot with delivery cost and updated total
+- stepNo: 10
+  storyId: US-036
+  acId: US-036-AC-02
+  actor: buyer_a
+  uses:
+  - cart
+  - deliveryAddressAndMethod
+  carries: []
+  evidence: checkout tax recalculation screenshot and cart tax query result
+- stepNo: 11
+  storyId: US-042
+  acId: US-042-AC-02
+  actor: buyer_a
+  uses:
+  - cart
+  carries: []
+  evidence: checkout payment step enabled payment method screenshot
+- stepNo: 12
+  storyId: US-003
+  acId: US-003-AC-01
+  actor: buyer_a
+  uses:
+  - cart
+  - deliveryAddressAndMethod
+  carries:
+  - orderNumber
+  evidence: order confirmation page screenshot and Order query result
+- stepNo: 13
+  storyId: US-030
+  acId: US-030-AC-01
+  actor: commerce_admin
+  uses:
+  - activatedOrderId
+  carries:
+  - orderSummaryId
+  evidence: OrderSummary query result
+- stepNo: 14
+  storyId: US-037
+  acId: US-037-AC-01
+  actor: finance_ops
+  uses:
+  - orderSummaryId
+  carries: []
+  evidence: order line tax and order tax summary query result
+- stepNo: 15
+  storyId: US-034
+  acId: US-034-AC-01
+  actor: inventory_ops
+  uses:
+  - orderSummaryId
+  carries:
+  - fulfillmentOrderId
+  evidence: FulfillmentOrder query result
+- stepNo: 16
+  storyId: US-035
+  acId: US-035-AC-01
+  actor: inventory_ops
+  uses:
+  - fulfilledFulfillmentOrderId
+  carries:
+  - shipmentId
+  evidence: Shipment and ShipmentItem query result
+- stepNo: 17
+  storyId: US-035
+  acId: US-035-AC-02
+  actor: buyer_a
+  uses:
+  - shipmentId
+  carries: []
+  evidence: Shipment Tracking component screenshot
+- stepNo: 18
+  storyId: US-040
+  acId: US-040-AC-01
+  actor: finance_ops
+  uses:
+  - fulfillmentOrderId
+  carries:
+  - invoiceId
+  evidence: Invoice query result
+- stepNo: 19
+  storyId: US-043
+  acId: US-043-AC-04
+  actor: finance_ops
+  uses:
+  - invoiceId
+  carries: []
+  evidence: Invoice funds applied query result and background operation log
+- stepNo: 20
+  storyId: US-031
+  acId: US-031-AC-02
+  actor: buyer_a
+  uses:
+  - orderNumber
+  carries: []
+  evidence: Order Details page screenshot
+- stepNo: 21
+  storyId: US-031
+  acId: US-031-AC-04
+  actor: buyer_a
+  uses:
+  - orderNumber
+  carries: []
+  evidence: Reorder cart screenshot and CartItem query result
+teardown:
+  reset: scripts/reset.py --journey JRN-02

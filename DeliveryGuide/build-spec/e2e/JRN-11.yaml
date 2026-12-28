@@ -1,0 +1,82 @@
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-11
+name: Buy with card
+status: DRAFT
+prerequisiteStories:
+- US-003
+- US-004
+- US-013
+- US-029
+- US-042
+users:
+- alias: buyer_a
+  fromStory: US-011
+- alias: commerce_admin
+  fromStory: US-030
+setup:
+  create: scripts/fixture.py --journey JRN-11
+  reset: scripts/reset.py --journey JRN-11
+  state: .run-state.json
+  provides:
+  - activatedOrderId
+  - cart
+run:
+  order: sequential
+  stopOnFail: true
+  buildBeforeCheck: true
+steps:
+- stepNo: 1
+  storyId: US-011
+  acId: US-011-AC-01
+  actor: buyer_a
+  uses: []
+  carries: []
+  evidence: signed-in profile menu screenshot
+- stepNo: 2
+  storyId: US-002
+  acId: US-002-AC-01
+  actor: buyer_a
+  uses:
+  - cart
+  carries: []
+  evidence: Cart page screenshot and CartItem query result
+- stepNo: 3
+  storyId: US-053
+  acId: US-053-AC-01
+  actor: buyer_a
+  uses:
+  - cart
+  carries:
+  - deliveryAddressAndMethod
+  evidence: checkout delivery address and method screenshot with updated total
+- stepNo: 4
+  storyId: US-054
+  acId: US-054-AC-02
+  actor: buyer_a
+  uses:
+  - cart
+  - deliveryAddressAndMethod
+  carries:
+  - cardPaymentOption
+  evidence: checkout card payment option screenshot
+- stepNo: 5
+  storyId: US-054
+  acId: US-054-AC-01
+  actor: buyer_a
+  uses:
+  - cardPaymentOption
+  - cart
+  - deliveryAddressAndMethod
+  carries: []
+  evidence: checkout payment accepted screenshot and payment record query result
+- stepNo: 6
+  storyId: US-030
+  acId: US-030-AC-01
+  actor: commerce_admin
+  uses:
+  - activatedOrderId
+  carries: []
+  evidence: OrderSummary query result
+teardown:
+  reset: scripts/reset.py --journey JRN-11

@@ -1,0 +1,110 @@
+# Build spec: enable buyer accounts. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-004
+capabilityIds: [CAP-007]
+title: Enable a business or person account as a buyer
+status: DRAFT
+requires:                      # story-specific features from CAP-007 prerequisites
+  - B2B LWR store
+  - buyer account record
+  - contact enabled as a customer user
+  - External Apps license or higher, profile and Buyer permission set
+  - person accounts enabled in the org (AC-02)
+
+dependsOn: []                  # store and baseline fixtures are assumed from build profile
+
+devDocs:
+  - {sourceId: SRC-085, use: enabling business or person accounts as buyer accounts and store access, section: TODO}
+  - {sourceId: SRC-086, use: enabling a business account and enabling contacts as customer users, section: TODO}
+  - {sourceId: SRC-032, use: Buyer permission set and External Apps license context, section: TODO}
+  - {sourceId: SRC-010, use: BuyerAccount object and its Account link field for AC-01 and AC-02 checks, section: TODO}
+
+components:
+  - id: C-01
+    type: WebStore
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-085]
+    observed: false
+  - id: C-02
+    type: PermissionSet
+    apiName: TODO                # Buyer permission set
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-032]
+    observed: false
+  - id: C-03
+    type: Profile
+    apiName: TODO                # customer profile used for enabled contacts
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-086]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-004
+  reset: scripts/reset.py --story US-004
+  records:
+    - business Account with one Contact and account currency set
+    - person Account for person-account enablement
+    - Contact customer user with External Apps license, configured profile and Buyer permission set
+    - second customer user without Buyer permission set for the permission check
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: buyer_no_ps
+      persona: PER-BUYER
+      permissionSets: []
+
+    - alias: commerce_admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create fixture accounts, contacts, store context and customer users
+    tool: cli
+    command: scripts/fixture.py --story US-004
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Enable the business account as a buyer, verify the person account and enable the contact as a customer user
+    tool: mcp
+    expect: BuyerAccount exists for both accounts and customer user exists for the enabled contact
+    maxAttempts: 2
+  - id: S-03
+    do: Attempt store access as the customer user without the Buyer permission set
+    tool: browser
+    asUser: buyer_no_ps
+    expect: store access is denied for buyer_no_ps
+    maxAttempts: 2
+
+checks:
+  - acId: US-004-AC-01
+    tool: cli
+    command: TODO                # query BuyerAccount by the business Account link field
+    expect: BuyerAccount record exists for the business Account
+  - acId: US-004-AC-02
+    tool: cli
+    command: TODO                # query BuyerAccount by the person Account link field
+    expect: BuyerAccount record exists for the person Account
+  - acId: US-004-AC-03
+    tool: cli
+    command: TODO                # query customer user and permission set assignment for the enabled Contact
+    expect: customer user exists for the enabled Contact with the selected license, profile and Buyer permission set
+  - acId: US-004-AC-04
+    tool: browser
+    asUser: buyer_no_ps
+    expect: store access is denied for the customer user without the Buyer permission set
+
+knownPitfalls:
+  - Confirm whether person accounts are enabled in the sandbox before the person-account check.
+  - Confirm the Buyer permission set and profile are assigned before testing the negative permission case.
+
+openQuestions:
+  - Sandbox store name, business account, person account availability and account currency.
+  - Exact API names for the BuyerAccount lookup fields, Buyer permission set and profile.
+  - Fixture command and second-user setup for buyer_a and buyer_no_ps.

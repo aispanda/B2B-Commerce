@@ -1,0 +1,119 @@
+# Build spec: create promotions and apply cart discounts. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-021
+capabilityIds: [CAP-022]
+title: Create promotions and apply eligible cart discounts
+status: DRAFT
+requires:                      # story-specific features from CAP-022 prerequisites
+  - Promotion segments and rules
+  - products or categories to target
+  - store and buyer group assignments
+
+dependsOn: [US-004, US-005, US-013]    # buyers, buyer groups/store access and catalog targets
+
+devDocs:
+  - {sourceId: SRC-029, use: guided promotion creation, audience selection, activation and targets, section: TODO}
+  - {sourceId: SRC-004, use: storefront applied promotions and cart components, section: TODO}
+  - {sourceId: SRC-003, use: checkout calculator order for promotions and cart price, section: TODO}
+
+components:
+  - id: C-01
+    type: Promotion
+    apiName: TODO
+    action: create
+    tool: mcp
+    sourceIds: [SRC-029]
+    observed: false
+  - id: C-02
+    type: PromotionSegment and PromotionTarget
+    apiName: TODO
+    action: create
+    tool: mcp
+    sourceIds: [SRC-029]
+    observed: false
+  - id: C-03
+    type: PromotionTier and PromotionQualifier
+    apiName: TODO
+    action: create
+    tool: mcp
+    sourceIds: [SRC-029]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-021
+  reset: scripts/reset.py --story US-021
+  records:
+    - eligible buyer_a in the targeted buyer group and ineligible buyer_b outside the targeted buyer group
+    - targeted product and category in the store catalog
+    - one active promotion with audience and target for the eligible buyer
+    - one inactive promotion targeting a second product that no active promotion targets
+  users:
+    - alias: commerce_admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: buyer_b
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create buyer groups, products, categories and promotion fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-021
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Create an active promotion with buyer group audience and product/category target as commerce_admin
+    tool: mcp
+    expect: promotion saved with audience, target and Active selected
+    maxAttempts: 2
+  - id: S-03
+    do: Add targeted product to cart as eligible buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: eligible promotion discount appears on the cart price
+    maxAttempts: 2
+  - id: S-04
+    do: Add targeted product to cart as ineligible buyer_b
+    tool: browser
+    asUser: buyer_b
+    expect: promotion is not applied to the cart
+    maxAttempts: 2
+  - id: S-05
+    do: Add the second product, targeted only by the inactive promotion, to an empty cart as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: inactive promotion is not applied to the cart
+    maxAttempts: 2
+
+checks:
+  - acId: US-021-AC-01
+    tool: cli
+    command: TODO                # query Promotion with segment, target and Active field
+    expect: promotion record exists with buyer group audience and product/category target
+  - acId: US-021-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: cart shows the eligible promotion discount applied to the targeted product
+  - acId: US-021-AC-03
+    tool: browser
+    asUser: buyer_b
+    expect: cart shows no applied promotion for the ineligible buyer
+  - acId: US-021-AC-04
+    tool: browser
+    asUser: buyer_a
+    expect: cart shows no applied promotion when the promotion is saved inactive
+
+knownPitfalls:
+  - An inactive promotion is not available in the store until activated.
+  - Promotion eligibility and stacking require configuration and testing; results depend on store, buyer group and cart context.
+  - Buyer group eligibility for the negative check is inferred from promotion audience rules; confirm in the storefront.
+
+openQuestions:
+  - Sandbox store, buyer groups, segments, promotion templates and target products/categories.
+  - Exact Promotion, PromotionSegment, PromotionTarget, PromotionTier and PromotionQualifier query fields.
+  - Fixture values for discount amount/percentage and active/inactive promotion setup.

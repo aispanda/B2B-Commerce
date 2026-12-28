@@ -1,0 +1,94 @@
+# JRN-10 setup.provides orderSummaryId: fixture creates OrderSummary records for the US-048 change event, status change and change order checks.
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-10
+name: Order exceptions and audit
+status: DRAFT
+prerequisiteStories:
+- US-003
+- US-004
+- US-011
+- US-030
+- US-038
+- US-049
+users:
+- alias: buyer_a
+  fromStory: US-044
+- alias: commerce_admin
+  fromStory: US-047
+setup:
+  create: scripts/fixture.py --journey JRN-10
+  reset: scripts/reset.py --journey JRN-10
+  state: .run-state.json
+  provides:
+  - orderSummaryId
+  - retriggerExceptionId
+run:
+  order: sequential
+  stopOnFail: true
+  buildBeforeCheck: true
+steps:
+- stepNo: 1
+  storyId: US-044
+  acId: US-044-AC-01
+  actor: buyer_a
+  uses: []
+  carries: []
+  evidence: checkout pending payment status screenshot and polling response log
+- stepNo: 2
+  storyId: US-044
+  acId: US-044-AC-02
+  actor: buyer_a
+  uses: []
+  carries: []
+  evidence: checkout gateway error screenshot and payment failure record query result
+- stepNo: 3
+  storyId: US-047
+  acId: US-047-AC-01
+  actor: commerce_admin
+  uses: []
+  carries:
+  - processExceptionId
+  evidence: ProcessException query result for PlaceOrderFailed
+- stepNo: 4
+  storyId: US-047
+  acId: US-047-AC-03
+  actor: commerce_admin
+  uses:
+  - processExceptionId
+  carries: []
+  evidence: reserved item and coupon redemption release query result for the failed order
+- stepNo: 5
+  storyId: US-047
+  acId: US-047-AC-02
+  actor: commerce_admin
+  uses:
+  - retriggerExceptionId
+  carries: []
+  evidence: Retrigger Place Order action screenshot and Order placement query result
+- stepNo: 6
+  storyId: US-048
+  acId: US-048-AC-01
+  actor: commerce_admin
+  uses:
+  - orderSummaryId
+  carries: []
+  evidence: OrderSummary change event query result for the subscriber
+- stepNo: 7
+  storyId: US-048
+  acId: US-048-AC-02
+  actor: commerce_admin
+  uses:
+  - orderSummaryId
+  carries: []
+  evidence: OrderSumStatusChangedEvent query result with previous and new status
+- stepNo: 8
+  storyId: US-048
+  acId: US-048-AC-04
+  actor: commerce_admin
+  uses:
+  - orderSummaryId
+  carries: []
+  evidence: ChangeOrder query result and updated OrderSummary values
+teardown:
+  reset: scripts/reset.py --journey JRN-10

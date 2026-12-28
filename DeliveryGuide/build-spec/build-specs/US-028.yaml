@@ -1,0 +1,112 @@
+# Build spec: order templates. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-028
+capabilityIds: [CAP-049]
+title: Save and reuse order templates
+status: DRAFT
+requires:                      # story-specific features from CAP-049 prerequisites
+  - Order templates configured for the store
+  - Product Detail Purchase Options and Cart Detail settings
+  - Order Template list and detail pages
+
+dependsOn: [US-004, US-011, US-013]    # buyer login and product/cart fixtures
+
+devDocs:
+  - {sourceId: SRC-004, use: Order Template list and detail page components, section: TODO}
+  - {sourceId: SRC-081, use: save products or carts as order templates and add templates back to cart, section: TODO}
+
+components:
+  - id: C-01
+    type: Order Templates list and detail pages
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-081]
+    observed: false
+  - id: C-02
+    type: Product Detail Purchase Options and Cart Detail settings
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-081]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-028
+  reset: scripts/reset.py --story US-028
+  records:
+    - buyer_a with one priced product in cart for saving as an order template
+    - buyer_empty with no order templates for the empty-list check
+    - authenticated buyer_a cart and Product Detail/Cart Detail pages configured
+    - guest session without authentication for the negative check
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: buyer_empty
+      persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: guest
+      persona: none            # unauthenticated session; fixture creates no user
+      permissionSets: []
+
+steps:
+  - id: S-01
+    do: Create buyer, priced product, cart and order template page fixtures
+    tool: cli
+    command: scripts/fixture.py --story US-028
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Save the cart as an order template from Cart Detail as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: order template appears on Order Templates list page
+    maxAttempts: 2
+  - id: S-03
+    do: Add the saved order template back to cart as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: template products are added to cart
+    maxAttempts: 2
+  - id: S-04
+    do: Open Order Templates list as buyer_empty
+    tool: browser
+    asUser: buyer_empty
+    expect: Order Templates list shows empty state
+    maxAttempts: 2
+  - id: S-05
+    do: Open Order Templates list as guest
+    tool: browser
+    asUser: guest
+    expect: order templates are not available to the guest
+    maxAttempts: 2
+
+checks:
+  - acId: US-028-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: saved order template appears on Order Templates list page
+  - acId: US-028-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: adding order template to cart adds its template products to cart
+  - acId: US-028-AC-03
+    tool: browser
+    asUser: buyer_empty
+    expect: Order Templates list page shows empty state
+  - acId: US-028-AC-04
+    tool: browser
+    asUser: guest
+    expect: order templates are unavailable to the guest shopper
+
+knownPitfalls:
+  - Behavior depends on Winter 27 or later store setup; template data model is absent from DataModel snapshot.
+  - For older stores, Product Detail Purchase Options switches from Add to List to Add to Order Templates and Cart page uses Cart Detail.
+  - Saved products keep configurations; guest restriction is inferred from buyer wording.
+
+openQuestions:
+  - Sandbox store release, order templates enablement, Order Templates list/detail routes and buyer permission sets.
+  - Exact order template object/API names and query fields; whether store is Winter 27 or later.
+  - Fixture command for saving cart/template and adding template back to cart.

@@ -1,0 +1,119 @@
+# Build spec: saved carts and sharing. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-026
+capabilityIds: [CAP-047]
+title: Create and share saved carts
+status: DRAFT
+requires:                      # story-specific features from CAP-047 prerequisites
+  - Advanced cart management enabled for the store
+  - Cart List and Cart Detail pages
+  - authenticated buyers
+
+dependsOn: [US-004, US-011]    # enabled buyers and storefront login
+
+devDocs:
+  - {sourceId: SRC-004, use: Cart List, Cart Detail and saved cart components, section: TODO}
+  - {sourceId: SRC-077, use: saved cart creation, collaboration access levels, guest restriction and 100-cart limit, section: TODO}
+
+components:
+  - id: C-01
+    type: Advanced cart management setting
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-077]
+    observed: false
+  - id: C-02
+    type: Cart List and Cart Detail pages
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-077]
+    observed: false
+  - id: C-03
+    type: Cart collaborator sharing
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-077]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-026
+  reset: scripts/reset.py --story US-026
+  records:
+    - authenticated buyer_a with saved cart creation and sharing enabled
+    - buyer_b as collaborator in the same account for the shared-cart check
+    - guest session for the unauthenticated saved-cart check
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: buyer_b
+      persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: guest
+      persona: none            # unauthenticated session; fixture creates no user
+      permissionSets: []
+
+steps:
+  - id: S-01
+    do: Create saved-cart fixtures and buyer collaborators
+    tool: cli
+    command: scripts/fixture.py --story US-026
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Save a cart from Cart Detail as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: saved cart appears on Cart List page
+    maxAttempts: 2
+  - id: S-03
+    do: Share a saved cart with buyer_b with View access as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: buyer_b can see shared cart with View access
+    maxAttempts: 2
+  - id: S-04
+    do: Open the shared cart as buyer_b
+    tool: browser
+    asUser: buyer_b
+    expect: shared cart and granted access level are shown
+    maxAttempts: 2
+  - id: S-06
+    do: Attempt saved cart actions as guest
+    tool: browser
+    asUser: guest
+    expect: saved cart actions are unavailable
+    maxAttempts: 2
+
+checks:
+  - acId: US-026-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: saved cart appears on Cart List page
+  - acId: US-026-AC-02
+    tool: browser
+    asUser: buyer_b
+    expect: collaborator sees shared cart with granted View, Edit or Checkout access
+  - acId: US-026-AC-04
+    tool: browser
+    asUser: guest
+    expect: saved cart actions are unavailable to the guest shopper
+
+acceptance:
+  - acId: US-026-AC-03
+    mode: skip
+    reason: owner decision OQ-04, platform limit edge case
+
+knownPitfalls:
+  - Authenticated buyers can create up to 100 saved carts; guest shoppers cannot use saved carts.
+  - Some configurable products and currency or locale constraints apply to saved carts.
+  - Collaboration access levels View, Edit and Checkout come from advanced cart sharing; confirm against the target store.
+
+openQuestions:
+  - Sandbox store, advanced cart management enablement, buyer accounts and collaborator setup.
+  - Exact saved cart object/query fields and permission sets for buyer_a and buyer_b.
+  - Fixture command for saved carts and the guest saved-cart UI route.

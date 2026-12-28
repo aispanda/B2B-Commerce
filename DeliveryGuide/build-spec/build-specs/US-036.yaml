@@ -1,0 +1,102 @@
+# Build spec: estimated tax in cart/checkout. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-036
+capabilityIds: [CAP-034]
+title: Calculate estimated tax in cart and checkout
+status: DRAFT
+requires:                      # story-specific features from CAP-034 prerequisites
+  - Products assigned tax policies
+  - tax engine or tax service configuration
+  - checkout calculators
+
+dependsOn: [US-003, US-004, US-013]    # checkout, buyer and product fixtures
+
+devDocs:
+  - {sourceId: SRC-003, use: checkout calculator sequence for tax, section: TODO}
+  - {sourceId: SRC-021, use: pricing, promotions, inventory, shipping and tax calculator behavior, section: TODO}
+  - {sourceId: SRC-096, use: tax calculation service setup, section: TODO}
+  - {sourceId: SRC-116, use: Commerce Tax APIs, section: TODO}
+  - {sourceId: SRC-022, use: checkout processing status polling and calculator failure, section: TODO}
+
+components:
+  - id: C-01
+    type: Tax engine or tax service configuration
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-096, SRC-116]
+    observed: false
+  - id: C-02
+    type: Product tax policy assignment and checkout calculators
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-003, SRC-021]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-036
+  reset: scripts/reset.py --story US-036
+  records:
+    - buyer_a cart with product assigned a tax policy and configured tax service
+    - delivery address and shipping method for tax recalculation
+    - second buyer_a cart with a product whose tax policy maps to a stub that returns no tax result
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create store, product tax policy, calculators, buyer cart and failure fixture
+    tool: cli
+    command: scripts/fixture.py --story US-036
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Enter delivery address at checkout as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: tax calculator runs and tax is shown for cart lines
+    maxAttempts: 2
+  - id: S-03
+    do: Select a shipping method at checkout as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: tax is recalculated
+    maxAttempts: 2
+  - id: S-04
+    do: Continue checkout with tax failure fixture as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: checkout status returns a calculator failure
+    maxAttempts: 2
+
+checks:
+  - acId: US-036-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: cart and checkout show tax for cart lines after delivery address entry
+  - acId: US-036-AC-01
+    tool: cli
+    command: TODO                # query CartTax calculation result
+    expect: cart tax estimate exists for the cart lines
+  - acId: US-036-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: tax displayed is recalculated after selecting a shipping method
+  - acId: US-036-AC-03
+    tool: browser
+    asUser: buyer_a
+    expect: checkout shows calculator failure/validation state when tax service returns no result
+
+knownPitfalls:
+  - Tax amounts are estimates until order; external tax provider behavior and jurisdiction rules require configuration and verification.
+  - Poll checkout status after calculator requests; 202 Accepted can precede final 200 OK.
+  - Tax failure uses the second cart and its stub tax policy only; never switch the store tax service off. Confirm checkout validation state in sandbox.
+
+openQuestions:
+  - Sandbox store, tax engine/tax service setup, product tax policies/rates and checkout calculators.
+  - Exact CartTax/checkout status query fields and expected tax values.
+  - Fixture command for calculator failure and buyer permission sets.

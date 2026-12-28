@@ -1,0 +1,87 @@
+# Build spec: Quick Order page. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-027
+capabilityIds: [CAP-048]
+title: Add multiple products with Quick Order
+status: DRAFT
+requires:                      # story-specific features from CAP-048 prerequisites
+  - Quick Order page and Quick Order component configured in Experience Builder
+
+dependsOn: [US-004, US-011, US-013]    # buyer login and product catalog fixtures
+
+devDocs:
+  - {sourceId: SRC-004, use: Quick Order component and SKU entry behavior, section: TODO}
+  - {sourceId: SRC-075, use: standard Commerce pages added to the Experience Cloud site, section: TODO}
+
+components:
+  - id: C-01
+    type: Quick Order page
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-075]
+    observed: false
+  - id: C-02
+    type: Quick Order component
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-027
+  reset: scripts/reset.py --story US-027
+  records:
+    - authenticated buyer_a with two priced products having known SKUs
+    - Quick Order page and component configured in the store
+    - one invalid SKU value for the error check
+  users:
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create buyer, SKU products and Quick Order page fixture
+    tool: cli
+    command: scripts/fixture.py --story US-027
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Enter two valid SKUs on the Quick Order page and add the lines to cart as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: matching products are added to cart
+    maxAttempts: 2
+  - id: S-03
+    do: Submit an invalid SKU line on the Quick Order page as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: error state shown and unresolved line not added to cart
+    maxAttempts: 2
+
+checks:
+  - acId: US-027-AC-01
+    tool: browser
+    asUser: buyer_a
+    expect: matching products for entered SKUs appear in cart
+  - acId: US-027-AC-01
+    tool: cli
+    command: TODO                # query CartItem for the buyer cart and valid SKU products
+    expect: cart line count equals the number of valid SKU lines added
+  - acId: US-027-AC-02
+    tool: browser
+    asUser: buyer_a
+    expect: Quick Order shows error state for unresolved SKU and cart excludes that line
+
+knownPitfalls:
+  - Quick Order component availability and SKU entry behavior depend on store configuration; confirm the page exists.
+  - Error state is inferred from screen keyStates, not excerpts.
+  - Ensure valid SKUs are unique and bound to buyer-visible products.
+
+openQuestions:
+  - Sandbox store, Quick Order page route, product SKUs and buyer permission sets.
+  - Exact Quick Order component name and invalid SKU error text/state.
+  - Fixture command and cart line query fields.

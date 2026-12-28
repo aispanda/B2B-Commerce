@@ -1,0 +1,112 @@
+# Worked example 1: managed RMA returns. Based on an earlier sandbox run.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-039
+capabilityIds: [CAP-037]
+title: Create and manage return orders for delivered products
+status: DRAFT
+requires:                      # story specific features, checked after profile preflight
+  - Order Management
+  - Payments
+  - scheduled path with workflow user
+  - API version confirmed in the sandbox
+  - python3 run.py preflight --org SANDBOX exits 0
+
+dependsOn: []
+
+devDocs:
+  - {sourceId: SRC-034, use: Order Management objects and APIs for returns, section: TODO}
+  - {sourceId: SRC-035, use: RMA flow names and what each does, section: Returns flows}
+  - {sourceId: SRC-126, use: managed vs unmanaged RMA behavior, section: TODO}
+  - {sourceId: SRC-127, use: close step and quantity fields, section: TODO}
+  - {sourceId: SRC-117, use: return fee setup, section: TODO}
+
+components:
+  - id: C-01
+    type: Flow
+    apiName: RMA Return Items              # standard template; use target org template if missing
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-035]
+    observed: true                         # observed in earlier sandbox run
+  - id: C-02
+    type: Flow
+    apiName: RMA Create Credit Memo and Ensure Refunds
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-035]
+    observed: true
+  - id: C-03
+    type: QuickAction
+    apiName: RMA Return Items on Order Summary Actions & Recommendations
+    action: verify_exists
+    tool: mcp
+    observed: true
+  - id: C-04
+    type: Layout
+    apiName: Return Order, Return Order Line Item, Order Payment Summary, Credit Memo, Invoice
+    action: update
+    tool: cli
+    source: demo-kit/layouts.json          # merged with merge-layouts.py; deploy changed layouts only
+    observed: true
+
+testData:
+  create: python3 run.py fixture --org SANDBOX --isolated --entry TODO --delivery TODO --location TODO
+  reset: TODO                              # no reset existed; write one before autonomous runs
+  records:
+    - one active dummy PricebookEntry (id supplied)
+    - one test only OrderDeliveryMethod (id supplied)
+    - one test only Warehouse Location (id supplied)
+    - fixture creates 2 units at 12.50, fulfills 1, invoices it, applies simulated payment
+  users:
+    - alias: care_agent
+      persona: PER-SERVICE
+      permissionSets: [TODO]               # intended user never verified
+
+steps:
+  - id: S-01
+    do: Retrieve, merge and deploy layouts
+    tool: cli
+    command: sf project retrieve start --metadata 'Layout:...' --target-org SANDBOX; python3 merge-layouts.py IN OUT; sf project deploy start
+    components: [C-04]
+    expect: deploy succeeded, existing fields kept
+    maxAttempts: 2
+  - id: S-02
+    do: Create isolated fixture
+    tool: cli
+    command: python3 run.py fixture ...
+    expect: Lightning order path returned; .rma-state.json written
+    maxAttempts: 1                         # fixture expects a fresh simulator name; inspect state before rerun
+  - id: S-03
+    do: Return one unit through RMA Return Items, receive and close
+    tool: browser
+    asUser: care_agent
+    expect: one Return Order; expected 1, received 1, rejected 0
+    maxAttempts: 2
+
+checks:
+  - acId: US-039-AC-01
+    tool: cli
+    command: sf data query --query "SELECT Id FROM ReturnOrder WHERE ..." --json
+    expect: 1 record
+  - acId: US-039-AC-04
+    tool: cli
+    command: python3 run.py verify --org SANDBOX
+    expect: exit 0 (exit 2 pending_or_missing_refund = check scheduled path or process exception)
+  - acId: US-039-AC-02
+    tool: cli
+    command: TODO
+    expect: one ReturnOrderLineItem of type Fee
+  - acId: US-039-AC-03
+    tool: cli
+    command: TODO
+    expect: no refund while RMA not Closed
+
+knownPitfalls:                             # from earlier notes
+  - Missing invoice payment application leaves a posted credit memo with no refund.
+  - Payment summary without a payment method gives paymentMethodId_nullOrEmpty.
+  - Fulfillment line must be Type Order Product.
+  - Refund runs on the scheduled path; verify waits for it, it is not instant.
+openQuestions:
+  - Which permission sets does the intended service agent need?
+  - Reset script for returns fixtures.

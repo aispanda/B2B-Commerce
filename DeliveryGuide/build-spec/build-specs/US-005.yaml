@@ -1,0 +1,120 @@
+# Build spec: buyer group store access. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-005
+capabilityIds: [CAP-008]
+title: Associate a buyer group with a store and assign accounts
+status: DRAFT
+requires:                      # story-specific features from CAP-008 prerequisites
+  - B2B store
+  - account-based buyer groups
+  - store association
+  - entitlement policies and price books matching the buyer population
+
+dependsOn: [US-004]            # buyer accounts must exist before group assignment
+
+devDocs:
+  - {sourceId: SRC-087, use: create account-based buyer groups and assign buyer accounts as members, section: TODO}
+  - {sourceId: SRC-088, use: associate a buyer group with a store and understand default buyer group, section: TODO}
+  - {sourceId: SRC-085, use: buyer account, buyer group and store access context, section: TODO}
+
+components:
+  - id: C-01
+    type: BuyerGroup
+    apiName: TODO                # account-based buyer group
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-087]
+    observed: false
+  - id: C-02
+    type: BuyerGroupMember
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-087]
+    observed: false
+  - id: C-03
+    type: WebStoreBuyerGroup
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-088]
+    observed: false
+  - id: C-04
+    type: PermissionSet
+    apiName: TODO                # editor user without Modify All Data on Buyer Group
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-087]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-005
+  reset: scripts/reset.py --story US-005
+  records:
+    - one B2B store with entitlement policies and price books for the buyer population
+    - two buyer accounts for buyer group membership
+    - one account-based buyer group
+  users:
+    - alias: commerce_admin
+      persona: PER-ADMIN
+      permissionSets: [TODO]
+    - alias: buyer_group_editor
+      persona: PER-ADMIN
+      permissionSets: [TODO]     # edits buyer group but lacks Modify All Data on Buyer Group
+
+steps:
+  - id: S-01
+    do: Create store context, buyer accounts, buyer group and users
+    tool: cli
+    command: scripts/fixture.py --story US-005
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Assign both buyer accounts to the account-based buyer group as commerce_admin
+    tool: mcp
+    asUser: commerce_admin
+    expect: both buyer accounts appear as buyer group members
+    maxAttempts: 2
+  - id: S-03
+    do: Associate the buyer group with the B2B store as commerce_admin
+    tool: mcp
+    asUser: commerce_admin
+    expect: store is associated with the buyer group
+    maxAttempts: 2
+  - id: S-04
+    do: Attempt to unassign an account added by commerce_admin as buyer_group_editor
+    tool: browser
+    asUser: buyer_group_editor
+    expect: unassignment is denied and the account remains a buyer group member
+    maxAttempts: 2
+
+checks:
+  - acId: US-005-AC-01
+    tool: cli
+    command: TODO                # query BuyerGroupMember by buyer group and buyer account
+    expect: BuyerGroupMember records exist for both assigned buyer accounts
+  - acId: US-005-AC-02
+    tool: cli
+    command: TODO                # query store-buyer group association
+    expect: association record exists linking the B2B store and the buyer group
+  - acId: US-005-AC-03
+    tool: browser
+    asUser: buyer_group_editor
+    expect: unassignment denied and the account remains a buyer group member
+  - acId: US-005-AC-03
+    tool: cli
+    command: TODO                # count BuyerGroupMember for the account added by commerce_admin
+    expect: membership count is unchanged after the denied unassignment
+
+knownPitfalls:
+  - Unassigning an account added by another user requires Modify All Data on Buyer Group.
+  - Price book and entitlement outcomes are out of scope; do not assert buyer-visible pricing here.
+
+openQuestions:
+  - Sandbox store name, buyer accounts, buyer group, entitlement policies and price books.
+  - Exact API names for BuyerGroupMember and store association fields and permission sets.
+  - Fixture command and ids for commerce_admin and buyer_group_editor.

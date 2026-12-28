@@ -1,0 +1,93 @@
+# JRN-05 setup.provides orderSummaryId and solvedCaseId: fixture creates an eligible order summary for the case account for US-051 and a case in solved status for the close check.
+e2eVersion: 0.1
+profile: build-profile.yaml
+journeyId: JRN-05
+name: Service
+status: DRAFT
+prerequisiteStories:
+- US-003
+- US-004
+- US-005
+- US-030
+- US-034
+- US-040
+users:
+- alias: service_agent
+  fromStory: US-045
+setup:
+  create: scripts/fixture.py --journey JRN-05
+  reset: scripts/reset.py --journey JRN-05
+  state: .run-state.json
+  provides:
+  - orderSummaryId
+  - solvedCaseId
+run:
+  order: sequential
+  stopOnFail: true
+  buildBeforeCheck: true
+steps:
+- stepNo: 1
+  storyId: US-045
+  acId: US-045-AC-01
+  actor: service_agent
+  uses: []
+  carries: []
+  evidence: Case query result
+- stepNo: 2
+  storyId: US-046
+  acId: US-046-AC-01
+  actor: service_agent
+  uses: []
+  carries:
+  - assetWarrantyId
+  evidence: AssetWarranty query result
+- stepNo: 3
+  storyId: US-046
+  acId: US-046-AC-02
+  actor: service_agent
+  uses:
+  - assetWarrantyId
+  carries: []
+  evidence: Entitlement query result and support coverage screenshot
+- stepNo: 4
+  storyId: US-051
+  acId: US-051-AC-01
+  actor: service_agent
+  uses:
+  - orderSummaryId
+  carries: []
+  evidence: order item discount screenshot and OrderSummary totals query result
+- stepNo: 5
+  storyId: US-051
+  acId: US-051-AC-02
+  actor: service_agent
+  uses:
+  - orderSummaryId
+  carries: []
+  evidence: ChangeOrder query result
+- stepNo: 6
+  storyId: US-052
+  acId: US-052-AC-01
+  actor: service_agent
+  uses: []
+  carries:
+  - assistedOrderId
+  evidence: Order on Behalf Of screenshot and assisted Order query result
+- stepNo: 7
+  storyId: US-052
+  acId: US-052-AC-02
+  actor: service_agent
+  uses:
+  - assistedOrderId
+  carries: []
+  evidence: PaymentLink query result
+- stepNo: 8
+  storyId: US-045
+  acId: US-045-AC-03
+  actor: service_agent
+  uses:
+  - solvedCaseId
+  carries: []
+  evidence: closed Case screenshot and Case query result
+teardown:
+  reset: scripts/reset.py --journey JRN-05

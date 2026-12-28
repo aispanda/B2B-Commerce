@@ -1,0 +1,92 @@
+# Build spec: fulfillment routing and inventory work. No earlier run observed; all org values are TODO.
+specVersion: 0.2
+profile: build-profile.yaml
+storyId: US-034
+capabilityIds: [CAP-031]
+title: Route ordered products to inventory and create fulfillment work
+status: DRAFT
+requires:                      # story-specific features from CAP-031 prerequisites
+  - Order Management and inventory configuration as applicable
+  - locations and location groups
+  - routing and fulfillment flows
+
+dependsOn: [US-003, US-030]    # checkout order and order summary fixtures
+
+devDocs:
+  - {sourceId: SRC-034, use: Order Management objects and fulfillment order APIs/flow core actions, section: TODO}
+  - {sourceId: SRC-035, use: Order Management flow templates and fulfillment roles, section: TODO}
+  - {sourceId: SRC-036, use: Order Management objects including FulfillmentOrder, section: TODO}
+  - {sourceId: SRC-118, use: Order Management implementation and order data setup, section: TODO}
+
+components:
+  - id: C-01
+    type: Order Management routing and fulfillment flows
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-034, SRC-035]
+    observed: false
+  - id: C-02
+    type: FulfillmentOrder and FulfillmentOrderLineItem
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-034, SRC-036]
+    observed: false
+  - id: C-03
+    type: Location inventory and InventoryItemReservation
+    apiName: TODO
+    action: create
+    tool: cli
+    source: data plan in scripts/fixture.py
+    sourceIds: [SRC-034, SRC-118]
+    observed: false
+
+testData:
+  create: scripts/fixture.py --story US-034
+  reset: scripts/reset.py --story US-034
+  records:
+    - order summary with one ordered line and available inventory at a location
+    - fulfillment location and delivery method for routing
+    - routing and fulfillment flow configuration
+  users:
+    - alias: inventory_ops
+      persona: PER-INVENTORY
+      permissionSets: [TODO]
+
+steps:
+  - id: S-01
+    do: Create order summary, location, inventory and delivery method fixture
+    tool: cli
+    command: scripts/fixture.py --story US-034
+    expect: ids written to .run-state.json
+    maxAttempts: 2
+  - id: S-02
+    do: Route the ordered line to the inventory location
+    tool: mcp
+    expect: fulfillment order created for the location and delivery method
+    maxAttempts: 2
+  - id: S-03
+    do: Open fulfillment work for the ordered line as inventory_ops
+    tool: mcp
+    expect: fulfillment work shows assigned inventory location and line
+    maxAttempts: 2
+
+checks:
+  - acId: US-034-AC-01
+    tool: cli
+    command: TODO                # query FulfillmentOrder and FulfillmentOrderLineItem for the order summary
+    expect: FulfillmentOrder exists for the location and delivery method with the ordered line
+  - acId: US-034-AC-02
+    tool: mcp
+    expect: fulfillment work shows the assigned inventory location and ordered line
+
+knownPitfalls:
+  - Inventory and routing flows depend on Order Management and Omnichannel Inventory configuration; do not assume they are installed.
+  - Routing algorithm tuning is out of scope; verify routing result against fixture location and inventory.
+  - FulfillmentOrderLineItems and related records are created by OM APIs or flow core actions.
+
+openQuestions:
+  - Sandbox Order Management/Omnichannel Inventory licensing, location, delivery method and inventory fixture values.
+  - Exact Flow/API/metadata names and FulfillmentOrder/FulfillmentOrderLineItem query fields.
+  - Inventory operations permission set and fixture command.
