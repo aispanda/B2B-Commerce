@@ -18,3 +18,26 @@ One line per carried rule with its origin. Rules with no origin are not added.
 | Builder never marks its own checks PASS; tester label differs from builder; sandbox lock, pre run reset and escalation ladder apply. | `DeliveryGuide/build-spec/ORCHESTRATION.md` Gates, sandbox lock, handoff |
 | No credentials, tokens, org IDs, emails, private paths, assistant or model names; role labels A to F only. | `DeliveryGuide/build-spec/HANDOFF.md` Hard rules; `DeliveryGuide/build-spec/ORCHESTRATION.md` roles |
 | No invented API names, ids, flows, fields or URLs; unknown is TODO plus an open question. | `DeliveryGuide/build-spec/HANDOFF.md` Hard rules |
+| Every dashboard has 2 to 4 reports, each named as a primary data-entities object (`name:object`); every KPI has one dashboard and every dashboard lists its KPIs. | `DeliveryGuide/validate_guide.py` KPI checks; KPI-1 (`8d876c5`) |
+| Every stage has at least one KPI; every journey reaches a KPI through its steps; every story and capability reaches a KPI through its stage. | `DeliveryGuide/validate_guide.py` KPI checks; KPI-1 (`8d876c5`) |
+| Baseline and target are TODO for fictional data; KPI evidenceStatus is Candidate and verificationStatus is NOT RUN. | `DeliveryGuide/validate_guide.py` KPI checks; KPI-1 (`8d876c5`) |
+| Capabilities and stories cover the product's standard reporting and analytics (dashboards, reports, setup of analytics apps), each backed by an official page, or a named gap; the reviewer checks this before S5 closes. | ANALYTICS-1 (`be38c3b`); owner review |
+| Deleted IDs are never reused; keep a deleted ID list in decisions or a comment row. | ANALYTICS-1 A01 |
+| Open decision owners are `Owner (TBC)`. | KPI-1 part 2 (`d24fea6`); `DeliveryGuide/validate_guide.py` placeholder check |
+| Every stage's primaryPersonaIds lists every persona used by its stories. | `DeliveryGuide/validate_guide.py` stage and story persona checks; KPI-1 part 2 (`d24fea6`) |
+| Personas have goals and challenges. | KPI-1 part 2 (`d24fea6`) |
+| Journeys have demoScenario that only describes actions an existing story or AC in that journey covers. | KPI-1 part 2 (`d24fea6`) |
+| Public repo text (README, SECURITY.md, docs) does not mention team size or that the work is done by one person. | owner decision Dec 28 |
+
+## Plain language pass
+
+Run at the end of S5 and S6, before the stage gate.
+
+- Wording only; no change in meaning. Any edit that changes meaning is a question for the reviewer, not an applied edit.
+- Exact product labels, buttons, flows, objects, fields and quoted text stay unchanged.
+- Abbreviations are spelled out at first use in each story or acceptance criterion.
+- Proposals only; the reviewer decides each edit.
+- The reviewer compares old and new word by word and checks every edit that changes a word, not only the reason label.
+- Build spec lines that quote changed text are synced in the same commit.
+
+Origin: STORY-PLAIN-LANGUAGE-1 (`438c05c`), including corrections C01 to C04.

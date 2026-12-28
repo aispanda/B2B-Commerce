@@ -2,6 +2,36 @@
 version: 0.1
 runId: TEMPLATE-1
 stages:
+  - id: S0
+    name: repo setup
+    owner: Agentic IDE A, high
+    input:
+      - DeliveryTemplate/repo-setup/
+      - run.yaml
+    output:
+      - LICENSE
+      - LICENSE-CODE
+      - SECURITY.md
+      - .github/workflows/security-scan.yml
+      - .github/dependabot.yml
+      - tools/check_repo_files.py
+      - repo-setup/CHECKLIST.md confirmed by the owner
+    template:
+      - repo-setup/LICENSE
+      - repo-setup/LICENSE-CODE
+      - repo-setup/SECURITY.md
+      - repo-setup/.github/workflows/security-scan.yml
+      - repo-setup/.github/dependabot.yml
+      - repo-setup/tools/check_repo_files.py
+      - repo-setup/README.md
+    rules:
+      - Copy the repo-setup files to the new repository root before S1; replace the TODO holder in LICENSE-CODE and <repo-name> in the README Disclaimer snippet, and update the SECURITY.md advisory link to the new repository.
+      - Add the README Disclaimer snippet to the root README and keep public repo text free of team size or one person wording.
+      - Run python3 tools/check_repo_files.py.
+      - Owner enables and confirms every GitHub setting in repo-setup/CHECKLIST.md.
+    gate:
+      - check_repo_files.py PASS.
+      - repo-setup/CHECKLIST.md confirmed by the owner.
   - id: S1
     name: sources
     owner: Agentic IDE A, high
@@ -43,6 +73,7 @@ stages:
       - Prefer standard Salesforce objects and features. Custom objects or fields only when unavoidable, marked [OPEN] and (candidate).
       - Data entities record name, apiName, classification, role, meaning, sourceIds and status; sourceUrl uses only official object reference pages.
       - Non in scope capabilities need a reason or decision. Do not invent product behavior without a source.
+      - Capabilities must cover the product's standard reporting and analytics (dashboards, reports, setup of analytics apps), each backed by an official page, or a named gap.
     gate:
       - check_template.py PASS and every capability has primary stage, route, disposition, at least one active sourceId, evidenceStatus Documented or Candidate and verificationStatus NOT RUN.
       - Every data entity has classification, role, meaning, sourceIds and status.
@@ -62,6 +93,7 @@ stages:
       - templates/external-screens.csv
     rules:
       - Stages are the journey spine in order. Each stage has id, name, narrative and primaryPersonaIds.
+      - Every stage's primaryPersonaIds lists every persona used by its stories once stories exist.
       - Screens cover only the user facing surfaces in scope for the product. B2B example: external LWR storefront only; internal Salesforce pages are out of scope.
       - Each screen has title, route, primary stage, personas, purpose, key states, related capabilities, data entities, sources and status.
     gate:
@@ -79,7 +111,7 @@ stages:
     template:
       - templates/personas.csv
     rules:
-      - One row per persona with id, name and role. Role states what the persona does in the process.
+      - One row per persona with id, name, role, goals and challenges. Role states what the persona does in the process.
       - Every primary persona named by a stage or screen resolves to a persona row.
     gate:
       - check_template.py PASS and persona ids are unique with name and role.
@@ -104,8 +136,11 @@ stages:
       - Each story has stage, persona, capabilityIds, screenIds, asA, iWant, soThat, scope, outOfScope, route and an Accepted requirementSource decision.
       - Empty states are Positive. Stay standard first; reuse standard features before custom.
       - Fictional company only, no real client names.
+      - Stories must cover the product's standard reporting and analytics (dashboards, reports, setup of analytics apps), each backed by an official page, or a named gap.
+      - Plain language pass at end of S5: wording only, no change in meaning; exact product labels, buttons, flows, objects, fields and quoted text unchanged; abbreviations spelled out at first use in each story; proposals only, reviewer decides each edit; reviewer compares old and new word by word and checks every edit that changes a word, not only the reason label; build spec lines that quote changed text are synced in the same commit.
     gate:
       - check_template.py PASS and story ids are unique; stage, persona, capabilities, screens and requirementSource resolve.
+      - Reviewer checks standard reporting and analytics coverage before S5 closes.
       - Every requirementSource decision is Accepted.
       - Every in scope capability has at least one story; every story has 2 to 5 acceptance criteria at S6 with at least one Positive.
       - Duet review.
@@ -126,8 +161,10 @@ stages:
       - Negative, Permission, Failure and Boundary only where a cited excerpt supports one; otherwise record a named gap.
       - Empty states are Positive. AC sourceIds resolve to active sources in the story capability and screen source union.
       - No invented numbers, fields, URLs or behavior; verificationStatus stays NOT RUN until a sandbox run.
+      - Plain language pass at end of S6: wording only, no change in meaning; exact product labels, buttons, flows, objects, fields and quoted text unchanged; abbreviations spelled out at first use in each AC; proposals only, reviewer decides each edit; reviewer compares old and new word by word and checks every edit that changes a word, not only the reason label; build spec lines that quote changed text are synced in the same commit.
     gate:
       - check_template.py PASS and every story has 2 to 5 ACs with at least one Positive.
+      - Plain language pass proposals reviewed and decided by the reviewer.
       - Types, tags and fields are valid; sourceIds resolve and are active; Positive covers empty states.
       - Negative, Permission, Failure and Boundary are supported by a cited excerpt or recorded as a named gap.
       - Duet review.
@@ -146,7 +183,7 @@ stages:
       - templates/journeys.csv
       - templates/journey-steps.csv
     rules:
-      - Journeys are the process flow. Each journey has id, name, personaId, narrative and storyIds in step order.
+      - Journeys are the process flow. Each journey has id, name, personaId, narrative, storyIds in step order and demoScenario that only describes actions an existing story or AC in that journey covers.
       - Each step has journeyId, stepNo, stageId, storyId, acId, personaId and handoff naming the record passed to the next step.
       - Each step uses one Positive or Boundary AC that belongs to its story. Every active story maps to at least one step.
     gate:
@@ -170,9 +207,9 @@ stages:
       - templates/kpis.csv
       - templates/dashboards.csv
     rules:
-      - Simple KPIs cover every journey step, story and capability. Each KPI has exactly one dashboard and every dashboard has at least one KPI.
+      - Every stage has at least one KPI; every journey reaches a KPI through its steps; every story and capability reaches a KPI through its stage.
+      - Each KPI has exactly one dashboard and every dashboard has at least one KPI; every dashboard has 2 to 4 reports, each named as a primary data-entities object (name:object).
       - Baseline and target are TODO for fictional data. evidenceStatus Candidate and verificationStatus NOT RUN.
-      - Reports list 2 to 4 items per dashboard as name and primary Salesforce object already in data-entities.csv.
       - Where a KPI needs data Salesforce does not store, dataSource is External event: TODO and say so.
       - Sources are existing active sourceIds or new official source rows.
     gate:

@@ -42,8 +42,18 @@ REQUIRED_FILES = [
     "sources-step.md",
     "check_template.py",
 ]
+REPO_SETUP_FILES = [
+    "repo-setup/LICENSE",
+    "repo-setup/LICENSE-CODE",
+    "repo-setup/SECURITY.md",
+    "repo-setup/README.md",
+    "repo-setup/CHECKLIST.md",
+    "repo-setup/.github/workflows/security-scan.yml",
+    "repo-setup/.github/dependabot.yml",
+    "repo-setup/tools/check_repo_files.py",
+]
 RUN_KEYS = ["runId", "product", "release", "company", "sandbox", "sourceMode", "sourceSheets", "allowedSourceDomains", "status"]
-STAGE_IDS = [f"S{i}" for i in range(1, 12)]
+STAGE_IDS = [f"S{i}" for i in range(0, 12)]
 STAGE_KEYS = ["id", "name", "owner", "input", "output", "template", "rules", "gate"]
 REQUIRED_DOMAINS = [
     "help.salesforce.com",
@@ -113,6 +123,17 @@ def main() -> int:
     # Files and templates.
     for name in REQUIRED_FILES:
         check((BASE / name).is_file(), f"required file exists: {name}")
+    for name in REPO_SETUP_FILES:
+        check((BASE / name).is_file(), f"repo setup file exists: {name}")
+    if (BASE / "repo-setup/LICENSE-CODE").is_file():
+        code_license = (BASE / "repo-setup/LICENSE-CODE").read_text(encoding="utf-8")
+        check("TODO" in code_license and "Copyright (c) 2026 TODO" in code_license, "repo-setup/LICENSE-CODE holder is TODO")
+    if (BASE / "repo-setup/README.md").is_file():
+        setup_readme = (BASE / "repo-setup/README.md").read_text(encoding="utf-8")
+        check("Disclaimer" in setup_readme and "<repo-name>" in setup_readme, "repo-setup/README.md has Disclaimer snippet with <repo-name> placeholder")
+    if (BASE / "repo-setup/CHECKLIST.md").is_file():
+        checklist_text = (BASE / "repo-setup/CHECKLIST.md").read_text(encoding="utf-8")
+        check("protect main" in checklist_text and "Scorecard" in checklist_text, "repo-setup/CHECKLIST.md lists branch ruleset and Scorecard expectation")
     template_dir = BASE / "templates"
     actual_csv = sorted(p.name for p in template_dir.glob("*.csv")) if template_dir.is_dir() else []
     check(actual_csv == sorted(EXPECTED_HEADERS), f"templates contain exactly {len(EXPECTED_HEADERS)} CSV files")
@@ -146,7 +167,7 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001
         failures.append(f"pipeline.yaml parses: {exc}")
     stages = pipe.get("stages") if isinstance(pipe.get("stages"), list) else []
-    check([s.get("id") for s in stages if isinstance(s, dict)] == STAGE_IDS, "pipeline stages are S1 to S11 in order")
+    check([s.get("id") for s in stages if isinstance(s, dict)] == STAGE_IDS, "pipeline stages are S0 to S11 in order")
     for stage in stages:
         if not isinstance(stage, dict):
             failures.append("pipeline stage is a mapping")
@@ -158,7 +179,7 @@ def main() -> int:
             check(ok, f"{sid} has {key}")
         templates = stage.get("template") if isinstance(stage.get("template"), list) else []
         for rel in templates:
-            if str(rel).startswith("templates/"):
+            if str(rel).startswith(("templates/", "repo-setup/")):
                 path = BASE / rel
             elif reference is not None:
                 path = reference / rel
@@ -199,6 +220,86 @@ def main() -> int:
         else:
             check(len(data_rows) >= 1, f"{name} has at least one data row")
             check(not any(marked_example), f"{name} EXAMPLE rows replaced after run start")
+
+    # Template row rules that can be checked without a product dataset.
+    def template_rows(name: str) -> list[dict]:
+        with (template_dir / name).open(encoding="utf-8", newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    def split_semicolon(value: str) -> list[str]:
+        return [x.strip() for x in (value or "").split(";") if x.strip()]
+
+    # IDs stay unique in each template table (deleted IDs are never reused in a live run).
+    for name in EXPECTED_HEADERS:
+        rows = template_rows(name)
+        if name == "journey-steps.csv":
+            keys = [(r.get("journeyId"), r.get("stepNo")) for r in rows]
+        elif name == "ui-copy.csv":
+            keys = [r.get("key") for r in rows]
+        else:
+            keys = [r.get("id") for r in rows]
+        check(len(keys) == len(set(keys)), f"{name} template ids unique")
+
+    stage_rows = template_rows("stages.csv")
+    persona_rows = template_rows("personas.csv")
+    journey_rows = template_rows("journeys.csv")
+    decision_rows = template_rows("decisions.csv")
+    kpi_rows = template_rows("kpis.csv")
+    dashboard_rows = template_rows("dashboards.csv")
+    entity_rows = template_rows("data-entities.csv")
+
+    check(all(bool(split_semicolon(r.get("primaryPersonaIds"))) for r in stage_rows), "stages template EXAMPLE row has primaryPersonaIds")
+    check(all((r.get("goals") or "").strip() and (r.get("challenges") or "").strip() for r in persona_rows), "personas template EXAMPLE row has goals and challenges")
+    check(all((r.get("demoScenario") or "").strip() for r in journey_rows), "journeys template EXAMPLE row has demoScenario")
+    open_decisions = [r for r in decision_rows if (r.get("status") or "").strip().lower() in ("open", "pending", "proposed")]
+    check(all((r.get("owner") or "").strip() == "Owner (TBC)" for r in open_decisions), "open decisions template rows use owner Owner (TBC)")
+    check(not any("TBD" in " ".join(r.values()) for r in decision_rows), "decisions template has no TBD placeholder")
+
+    template_stage_ids = {r.get("id") for r in stage_rows}
+    template_kpi_ids = {r.get("id") for r in kpi_rows}
+    template_dash_ids = {r.get("id") for r in dashboard_rows}
+    template_api_names = {r.get("apiName") for r in entity_rows if r.get("apiName")}
+    for k in kpi_rows:
+        kid = k.get("id")
+        check(k.get("baseline") == "TODO" and k.get("target") == "TODO", f"kpis template {kid} baseline and target are TODO")
+        stage_ids = split_semicolon(k.get("stageIds"))
+        check(bool(stage_ids), f"kpis template {kid} has stageIds")
+        for sid in stage_ids:
+            check(sid in template_stage_ids, f"kpis template {kid} stageId resolves in stages template: {sid}")
+        did = k.get("dashboardId")
+        check(did in template_dash_ids, f"kpis template {kid} dashboardId resolves in dashboards template: {did}")
+        if did in template_dash_ids:
+            dash = next(r for r in dashboard_rows if r.get("id") == did)
+            check(kid in split_semicolon(dash.get("kpiIds")), f"kpis template {kid} listed in dashboard kpiIds")
+    for d in dashboard_rows:
+        did = d.get("id")
+        reports = split_semicolon(d.get("reports"))
+        check(2 <= len(reports) <= 4, f"dashboards template {did} has 2 to 4 reports")
+        for report in reports:
+            parts = report.split(":", 1)
+            ok = len(parts) == 2 and bool(parts[0].strip()) and bool(parts[1].strip())
+            check(ok, f"dashboards template {did} report has name and object: {report}")
+            if ok:
+                check(parts[1].strip() in template_api_names, f"dashboards template {did} report object exists in data-entities template: {parts[1].strip()}")
+        for kid in split_semicolon(d.get("kpiIds")):
+            check(kid in template_kpi_ids, f"dashboards template {did} KPI resolves in kpis template: {kid}")
+    for s in stage_rows:
+        check(any(s.get("id") in split_semicolon(k.get("stageIds")) for k in kpi_rows), f"stages template {s.get('id')} has a KPI")
+    check(any(r.get("status") == "Accepted" for r in decision_rows), "decisions template has an Accepted example decision")
+
+    # Final rule markers in template text.
+    for name in ("README.md", "rules.md", "pipeline.yaml", "templates/kpis.csv", "templates/dashboards.csv"):
+        text = (BASE / name).read_text(encoding="utf-8").lower()
+        check("provisional" not in text, f"{name} has no provisional marker")
+    rules_text = (BASE / "rules.md").read_text(encoding="utf-8").lower()
+    check("plain language pass" in rules_text, "rules.md has a plain language pass section")
+    check("reporting and analytics" in rules_text, "rules.md has reporting and analytics coverage rule")
+    check("deleted ids are never reused" in rules_text, "rules.md has deleted ID rule")
+    check("owner (tbc)" in rules_text, "rules.md has open decision owner rule")
+    check("demoscenario" in rules_text, "rules.md has demoScenario rule")
+    check("team size" in rules_text, "rules.md has public content rule")
+    checklist_text = (BASE / "repo-setup/CHECKLIST.md").read_text(encoding="utf-8").lower()
+    check("scorecard" in checklist_text and "fuzzing" in checklist_text, "repo-setup/CHECKLIST.md has Scorecard expectation note")
 
     # Forbidden names and hygiene on this folder.
     scanned = 0

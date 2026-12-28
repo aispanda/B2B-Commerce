@@ -1,2 +1,2 @@
 id,name,successFactor,measures,formula,guardrail,dataSource,stageIds,dashboardId,sourceIds,baseline,target,evidenceStatus,verificationStatus
-EXAMPLE-KPI-001,Repeat order speed,Reduce replenishment effort,TODO,TODO,TODO,TODO,STG-ORDERCAPTURE,EXAMPLE-DB-BUYER,TODO,TODO,TODO,Candidate,NOT RUN
+EXAMPLE-KPI-001,Repeat order speed,Reduce replenishment effort,TODO,TODO,TODO,TODO,EXAMPLE-STG-ACCESS,EXAMPLE-DB-BUYER,TODO,TODO,TODO,Candidate,NOT RUN
