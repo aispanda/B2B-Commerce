@@ -39,6 +39,8 @@ Edit the CSV files in `data/source/` only:
 | `sources.csv` | curated source register: `id, title, url, versionOrState, lastChecked, supports, limits, category, useFor, topics, authorityTier, status` |
 | `journeys.csv` | end to end journeys (process flow and scenarios): `id, name, personaId, narrative, storyIds` (storyIds in step order) |
 | `journey-steps.csv` | ordered journey steps: `journeyId, stepNo, stageId, storyId, acId, personaId, handoff`. Each step is one Positive or Boundary AC; `handoff` names the record passed to the next step. A per stage flow is a filter on `stageId` |
+| `kpis.csv` | KPIs grouped by dashboard: `id, name, successFactor, measures, formula, guardrail, dataSource, stageIds, dashboardId, sourceIds, baseline, target, evidenceStatus, verificationStatus`. Baselines and targets are `TODO`; verification is `NOT RUN`. |
+| `dashboards.csv` | KPI dashboards: `id, name, audience, purpose, kpiIds, reports, sourceIds`; reports name a primary Salesforce object from `data-entities.csv`. |
 | `om-template-map.csv` | coverage map for the owner's 35 Order Management flow templates: `templateId, name, disposition, capabilityId, storyIds, decisionId, sourceIds, reason` |
 | `ui-copy.csv` | page copy and labels: `key, text, notes`; placeholders use `{name}`. The exporter fails on duplicate keys or empty text. |
 

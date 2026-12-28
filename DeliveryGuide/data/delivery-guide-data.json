@@ -20,17 +20,21 @@
       "gapCount": 0,
       "journeys": 12,
       "journeySteps": 103,
+      "kpis": 16,
+      "dashboards": 5,
       "buildSpecs": 55,
       "e2eScripts": 11
     },
     "sourceFileNames": [
       "acceptance-criteria.csv",
       "capabilities.csv",
+      "dashboards.csv",
       "data-entities.csv",
       "decisions.csv",
       "external-screens.csv",
       "journey-steps.csv",
       "journeys.csv",
+      "kpis.csv",
       "om-template-map.csv",
       "personas.csv",
       "sources.csv",
@@ -17919,6 +17923,924 @@
       "status": "active"
     }
   ],
+  "kpis": [
+    {
+      "id": "KPI-001",
+      "name": "Repeat order speed",
+      "successFactor": "Reduce replenishment effort",
+      "measures": "Elapsed minutes from choosing to reorder to authoritative order confirmation for ABC Med buyers reordering hospital and clinic supplies; failed and abandoned attempts are reported separately.",
+      "formula": "Median minutes between the buyer reorder start event and the authoritative OrderSummary confirmed order timestamp among successful permitted repeat-order sessions; report abandoned, failed and pending sessions separately with their share of all reorder attempts.",
+      "guardrail": "Do not claim speed improvement from successful orders only; show failed and abandoned attempts, enforce current account entitlement and pricing, and never infer clinical substitutions.",
+      "dataSource": "External event: TODO (buyer reorder start time); OrderSummary confirmed order timestamp",
+      "stageIds": [
+        "STG-ORDERCAPTURE"
+      ],
+      "dashboardId": "DB-BUYER",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-032",
+        "SRC-034",
+        "SRC-045",
+        "SRC-076"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Buyer experience",
+      "journeyIds": [
+        "JRN-02",
+        "JRN-03",
+        "JRN-08",
+        "JRN-09",
+        "JRN-11"
+      ],
+      "storyIds": [
+        "US-030",
+        "US-031",
+        "US-033"
+      ],
+      "capabilityIds": [
+        "CAP-027",
+        "CAP-028",
+        "CAP-030"
+      ]
+    },
+    {
+      "id": "KPI-002",
+      "name": "Buyer self service",
+      "successFactor": "Increase self service ordering",
+      "measures": "Share of confirmed orders eligible for direct portal buying that hospital and clinic buyers place themselves rather than through staff re-entry.",
+      "formula": "Confirmed buyer-initiated portal orders divided by all confirmed orders eligible for buyer-driven portal ordering, multiplied by 100; include eligible assisted, phone and email orders in the denominator; report EDI-only or contract-mandated EDI flows separately.",
+      "guardrail": "Do not inflate adoption by restricting assistance, hiding difficult orders or counting automated EDI processing as a portal failure.",
+      "dataSource": "External event: TODO (assisted, phone and email order channel); OrderSummary and WebCart records",
+      "stageIds": [
+        "STG-ORDERCAPTURE",
+        "STG-CART"
+      ],
+      "dashboardId": "DB-BUYER",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-032",
+        "SRC-034",
+        "SRC-045",
+        "SRC-076",
+        "SRC-081"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Buyer experience",
+      "journeyIds": [
+        "JRN-01",
+        "JRN-02",
+        "JRN-03",
+        "JRN-07",
+        "JRN-08",
+        "JRN-09",
+        "JRN-11"
+      ],
+      "storyIds": [
+        "US-001",
+        "US-002",
+        "US-003",
+        "US-026",
+        "US-027",
+        "US-028",
+        "US-029",
+        "US-030",
+        "US-031",
+        "US-033",
+        "US-053"
+      ],
+      "capabilityIds": [
+        "CAP-005",
+        "CAP-006",
+        "CAP-027",
+        "CAP-028",
+        "CAP-030",
+        "CAP-033",
+        "CAP-047",
+        "CAP-048",
+        "CAP-049"
+      ]
+    },
+    {
+      "id": "KPI-003",
+      "name": "Buyer activation time",
+      "successFactor": "Enable productive buyer access",
+      "measures": "Business hours from a completed approved buyer access request to first successful login in the correct buyer organization.",
+      "formula": "Median business hours from approved buyer-access request to first successful login in the authorized buyer organization; report pending and incomplete requests and withheld approvals as separate cohorts.",
+      "guardrail": "Do not bypass identity verification, compliance or organization permissions to shorten the measure.",
+      "dataSource": "External event: TODO (approved buyer access request timestamp); BuyerAccount; BuyerGroupMember; login history",
+      "stageIds": [
+        "STG-ACCESS"
+      ],
+      "dashboardId": "DB-COMMERCIAL",
+      "sourceIds": [
+        "SRC-030",
+        "SRC-032",
+        "SRC-083",
+        "SRC-085",
+        "SRC-090"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Commercial",
+      "journeyIds": [
+        "JRN-01",
+        "JRN-02",
+        "JRN-06",
+        "JRN-08",
+        "JRN-11"
+      ],
+      "storyIds": [
+        "US-004",
+        "US-005",
+        "US-006",
+        "US-007",
+        "US-008",
+        "US-009",
+        "US-010",
+        "US-011",
+        "US-012"
+      ],
+      "capabilityIds": [
+        "CAP-007",
+        "CAP-008",
+        "CAP-009",
+        "CAP-010",
+        "CAP-011",
+        "CAP-012",
+        "CAP-013"
+      ]
+    },
+    {
+      "id": "KPI-004",
+      "name": "Product findability",
+      "successFactor": "Buyers find entitled products",
+      "measures": "Share of eligible buyer search sessions that lead to a permitted product detail view or eligible add-to-cart.",
+      "formula": "Eligible buyer-scoped search sessions resulting in a permitted product detail view or eligible add-to-cart divided by all in-scope buyer-scoped search sessions multiplied by 100; keep zero-result sessions in the denominator and report restricted searches separately.",
+      "guardrail": "No cross-account products, prices or facet counts; opening a product page is not an order.",
+      "dataSource": "External event: TODO (buyer search sessions and zero-result queries); Product2; CommerceEntitlementProduct",
+      "stageIds": [
+        "STG-CATALOG"
+      ],
+      "dashboardId": "DB-BUYER",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-012",
+        "SRC-017",
+        "SRC-045",
+        "SRC-076"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Buyer experience",
+      "journeyIds": [
+        "JRN-01",
+        "JRN-02",
+        "JRN-07"
+      ],
+      "storyIds": [
+        "US-013",
+        "US-014",
+        "US-015",
+        "US-016",
+        "US-017"
+      ],
+      "capabilityIds": [
+        "CAP-014",
+        "CAP-015",
+        "CAP-016",
+        "CAP-017",
+        "CAP-018"
+      ]
+    },
+    {
+      "id": "KPI-005",
+      "name": "Catalog readiness",
+      "successFactor": "Improve product data quality",
+      "measures": "Share of in-scope catalog candidates passing required identifier, attribute, pack and publication checks before release.",
+      "formula": "In-scope B2B SKU candidates passing all mandatory data, master identifier, duplicate, pack/UOM and channel publication checks divided by all in-scope SKUs proposed for the release multiplied by 100; keep failed and withheld candidates in the denominator.",
+      "guardrail": "Do not exclude failed candidates to improve the pass rate; required quality and regulatory attributes cannot be omitted.",
+      "dataSource": "Product2; catalog validation records and rule version TODO",
+      "stageIds": [
+        "STG-CATALOG"
+      ],
+      "dashboardId": "DB-TRUST",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-010",
+        "SRC-012",
+        "SRC-033"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Trust and admin",
+      "journeyIds": [
+        "JRN-01",
+        "JRN-02",
+        "JRN-07"
+      ],
+      "storyIds": [
+        "US-013",
+        "US-014",
+        "US-015",
+        "US-016",
+        "US-017"
+      ],
+      "capabilityIds": [
+        "CAP-014",
+        "CAP-015",
+        "CAP-016",
+        "CAP-017",
+        "CAP-018"
+      ]
+    },
+    {
+      "id": "KPI-006",
+      "name": "Contract price and discount accuracy",
+      "successFactor": "Protect buyer specific pricing and discounts",
+      "measures": "Share of evaluated buyer, SKU, currency and effective-date price decisions that match approved contract terms.",
+      "formula": "Validated buyer, SKU, currency and effective-date price decisions matching authoritative contract terms divided by all evaluated price decisions multiplied by 100; report sampled actual decisions and negative authorization tests separately.",
+      "guardrail": "A confirmed cross-account price disclosure blocks release regardless of the overall percentage; no expired or unapproved contract prices.",
+      "dataSource": "PricebookEntry; BuyerGroupPricebook; CommerceEntitlementPolicy; WebCart price adjustments; contract terms records",
+      "stageIds": [
+        "STG-PRICING",
+        "STG-PROMOTIONS"
+      ],
+      "dashboardId": "DB-COMMERCIAL",
+      "sourceIds": [
+        "SRC-010",
+        "SRC-011",
+        "SRC-027",
+        "SRC-028",
+        "SRC-029",
+        "SRC-094"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Commercial",
+      "journeyIds": [
+        "JRN-01",
+        "JRN-02"
+      ],
+      "storyIds": [
+        "US-018",
+        "US-019",
+        "US-020",
+        "US-021",
+        "US-022"
+      ],
+      "capabilityIds": [
+        "CAP-019",
+        "CAP-020",
+        "CAP-021",
+        "CAP-022",
+        "CAP-023"
+      ]
+    },
+    {
+      "id": "KPI-007",
+      "name": "Cart progression",
+      "successFactor": "Improve cart completion",
+      "measures": "Share of eligible reviewed carts that proceed to a valid checkout attempt without avoidable validation failure.",
+      "formula": "Eligible buyer carts entering cart review that proceed to valid checkout within the agreed window divided by all eligible reviewed carts multiplied by 100; distinguish quote-only carts, bulk imports, errors and abandonments.",
+      "guardrail": "Checkout initiation is not a completed order or settled payment; do not suppress failed carts or change cohorts to improve conversion.",
+      "dataSource": "WebCart; CartItem; CartCheckoutSession; CartValidationOutput",
+      "stageIds": [
+        "STG-CART"
+      ],
+      "dashboardId": "DB-BUYER",
+      "sourceIds": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-004",
+        "SRC-077"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Buyer experience",
+      "journeyIds": [
+        "JRN-01",
+        "JRN-02",
+        "JRN-03",
+        "JRN-07",
+        "JRN-11"
+      ],
+      "storyIds": [
+        "US-001",
+        "US-002",
+        "US-003",
+        "US-026",
+        "US-027",
+        "US-028",
+        "US-029",
+        "US-053"
+      ],
+      "capabilityIds": [
+        "CAP-005",
+        "CAP-006",
+        "CAP-033",
+        "CAP-047",
+        "CAP-048",
+        "CAP-049"
+      ]
+    },
+    {
+      "id": "KPI-008",
+      "name": "Checkout reliability",
+      "successFactor": "Exactly one order per submission",
+      "measures": "Share of eligible checkout submissions that create exactly one authoritative accepted order within the service window.",
+      "formula": "Unique authorized checkout intents resulting in exactly one authoritative accepted OrderSummary within the approved service window divided by all eligible submitted checkout intents multiplied by 100; report pending and timeout intents and duplicate-order incidents separately.",
+      "guardrail": "No false success message or duplicate order; reconcile the existing intent before retrying.",
+      "dataSource": "WebCart; CartCheckoutSession; OrderSummary; external idempotency key TODO",
+      "stageIds": [
+        "STG-CART",
+        "STG-ORDERCAPTURE"
+      ],
+      "dashboardId": "DB-BUYER",
+      "sourceIds": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-013",
+        "SRC-022",
+        "SRC-023",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Buyer experience",
+      "journeyIds": [
+        "JRN-01",
+        "JRN-02",
+        "JRN-03",
+        "JRN-07",
+        "JRN-08",
+        "JRN-09",
+        "JRN-11"
+      ],
+      "storyIds": [
+        "US-001",
+        "US-002",
+        "US-003",
+        "US-026",
+        "US-027",
+        "US-028",
+        "US-029",
+        "US-030",
+        "US-031",
+        "US-033",
+        "US-053"
+      ],
+      "capabilityIds": [
+        "CAP-005",
+        "CAP-006",
+        "CAP-027",
+        "CAP-028",
+        "CAP-030",
+        "CAP-033",
+        "CAP-047",
+        "CAP-048",
+        "CAP-049"
+      ]
+    },
+    {
+      "id": "KPI-009",
+      "name": "Quote responsiveness",
+      "successFactor": "Accelerate quote decisions",
+      "measures": "Business hours from a complete authorized RFQ submission to the first substantive quote, counteroffer or commercial decision.",
+      "formula": "Median business hours from complete authorized RFQ submission to the first substantive authoritative quote, counteroffer or commercial decision for requests receiving a response; separately report unanswered, rejected and expired RFQs.",
+      "guardrail": "A receipt confirmation is not a usable quote, and a quote is not an accepted order; do not omit RFQs awaiting response.",
+      "dataSource": "External event: TODO (RFQ submission and substantive response timestamps); Quote and QuoteLineItem records",
+      "stageIds": [
+        "STG-QUOTES"
+      ],
+      "dashboardId": "DB-COMMERCIAL",
+      "sourceIds": [
+        "SRC-080",
+        "SRC-091"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Commercial",
+      "journeyIds": [
+        "JRN-03"
+      ],
+      "storyIds": [
+        "US-023",
+        "US-024",
+        "US-025",
+        "US-055"
+      ],
+      "capabilityIds": [
+        "CAP-024",
+        "CAP-025",
+        "CAP-026"
+      ]
+    },
+    {
+      "id": "KPI-010",
+      "name": "Delivery on time in full",
+      "successFactor": "Improve fulfillment reliability",
+      "measures": "Share of accepted order lines delivered in full by the initial buyer-accepted committed date.",
+      "formula": "Accepted B2B order lines delivered in full by the initial buyer-accepted committed date divided by all accepted order lines with an initial commitment due in the period multiplied by 100; report partial deliveries and revised commitments separately.",
+      "guardrail": "Do not reset the original promise date to improve the metric; preserve initial and revised commitments and actual receipt evidence.",
+      "dataSource": "External event: TODO (delivery receipt from ERP); FulfillmentOrder; FulfillmentOrderLineItem; Shipment",
+      "stageIds": [
+        "STG-FULFILLMENT"
+      ],
+      "dashboardId": "DB-OPS",
+      "sourceIds": [
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-118",
+        "SRC-119",
+        "SRC-120"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Operations and service",
+      "journeyIds": [
+        "JRN-02"
+      ],
+      "storyIds": [
+        "US-034",
+        "US-035"
+      ],
+      "capabilityIds": [
+        "CAP-031",
+        "CAP-032"
+      ]
+    },
+    {
+      "id": "KPI-011",
+      "name": "Order status transparency",
+      "successFactor": "Current, trustworthy order status",
+      "measures": "Share of active buyer orders with authoritative current status within the agreed freshness threshold.",
+      "formula": "In-scope active buyer-authorized orders with authoritative order or line status within the approved freshness threshold divided by all in-scope active buyer-authorized orders due for status evaluation multiplied by 100; count missing and stale statuses as failures.",
+      "guardrail": "Never invent shipped status, carrier events or ETA; never show another account orders or silently exclude stale records.",
+      "dataSource": "External event: TODO (carrier status event); OrderSummary; FulfillmentOrder; Shipment",
+      "stageIds": [
+        "STG-FULFILLMENT",
+        "STG-ORDERCAPTURE"
+      ],
+      "dashboardId": "DB-OPS",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-032",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-076",
+        "SRC-119",
+        "SRC-120"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Operations and service",
+      "journeyIds": [
+        "JRN-02",
+        "JRN-03",
+        "JRN-08",
+        "JRN-09",
+        "JRN-11"
+      ],
+      "storyIds": [
+        "US-030",
+        "US-031",
+        "US-033",
+        "US-034",
+        "US-035"
+      ],
+      "capabilityIds": [
+        "CAP-027",
+        "CAP-028",
+        "CAP-030",
+        "CAP-031",
+        "CAP-032"
+      ]
+    },
+    {
+      "id": "KPI-012",
+      "name": "Service and return timeliness",
+      "successFactor": "Resolve returns and service on time",
+      "measures": "Share of eligible hospital and clinic service or return cases genuinely resolved by their case-type deadline.",
+      "formula": "Eligible non-quality service and return cases genuinely resolved by the agreed case-type deadline divided by all eligible cases with a resolution deadline in the period multiplied by 100; report overdue open cases, reopenings and quality escalations separately.",
+      "guardrail": "Do not close unresolved cases to improve the result; route product-quality complaints to the specialist process.",
+      "dataSource": "ReturnOrder; ReturnOrderLineItem; Case; case status and escalation timestamps",
+      "stageIds": [
+        "STG-RETURNS",
+        "STG-SERVICE"
+      ],
+      "dashboardId": "DB-OPS",
+      "sourceIds": [
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-107",
+        "SRC-112",
+        "SRC-117",
+        "SRC-126",
+        "SRC-127",
+        "SRC-128",
+        "SRC-129",
+        "SRC-130",
+        "SRC-143",
+        "SRC-144"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Operations and service",
+      "journeyIds": [
+        "JRN-04",
+        "JRN-05"
+      ],
+      "storyIds": [
+        "US-038",
+        "US-039",
+        "US-045",
+        "US-046",
+        "US-049",
+        "US-050",
+        "US-051",
+        "US-052",
+        "US-056"
+      ],
+      "capabilityIds": [
+        "CAP-036",
+        "CAP-037",
+        "CAP-043",
+        "CAP-044",
+        "CAP-050",
+        "CAP-051",
+        "CAP-052",
+        "CAP-053"
+      ]
+    },
+    {
+      "id": "KPI-013",
+      "name": "Product quality escalation",
+      "successFactor": "Route quality concerns promptly",
+      "measures": "Share of identified product-quality and safety concerns routed to and acknowledged by the authorized quality owner within the triage interval.",
+      "formula": "Identified potentially reportable or product-quality complaints routed to and acknowledged by the authorized quality owner within the approved triage interval divided by all identified applicable complaints in the period multiplied by 100.",
+      "guardrail": "No automatic clinical or quality classification or case closure; track delayed, unacknowledged and misrouted complaints.",
+      "dataSource": "Case; External event: TODO (quality owner acknowledgement timestamp)",
+      "stageIds": [
+        "STG-SERVICE"
+      ],
+      "dashboardId": "DB-OPS",
+      "sourceIds": [
+        "SRC-034",
+        "SRC-036",
+        "SRC-107",
+        "SRC-112",
+        "SRC-143"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Operations and service",
+      "journeyIds": [
+        "JRN-05"
+      ],
+      "storyIds": [
+        "US-045",
+        "US-046",
+        "US-051",
+        "US-052"
+      ],
+      "capabilityIds": [
+        "CAP-043",
+        "CAP-044",
+        "CAP-052",
+        "CAP-053"
+      ]
+    },
+    {
+      "id": "KPI-014",
+      "name": "Billing, tax and payment exceptions",
+      "successFactor": "Reconcile tax, invoices, credits and payments",
+      "measures": "Share of order-linked invoice, credit and payment events with unresolved amount, currency, state or duplicate mismatch after the reconciliation window.",
+      "formula": "Order-linked invoice, credit and payment events with an unresolved amount, currency, state or duplicate mismatch after the approved reconciliation window divided by all such events due for reconciliation multiplied by 100; lower is better.",
+      "guardrail": "Do not remove disputes from the count, treat an authorization as settlement, or permit unapproved refunds or credits.",
+      "dataSource": "Invoice; CreditMemo; Payment; OrderPaymentSummary; PaymentGatewayLog; External event: TODO (gateway settlement webhook)",
+      "stageIds": [
+        "STG-TAX",
+        "STG-INVOICES",
+        "STG-PAYMENTS"
+      ],
+      "dashboardId": "DB-FINANCE",
+      "sourceIds": [
+        "SRC-013",
+        "SRC-019",
+        "SRC-021",
+        "SRC-022",
+        "SRC-023",
+        "SRC-034",
+        "SRC-035",
+        "SRC-036",
+        "SRC-038",
+        "SRC-096",
+        "SRC-101",
+        "SRC-102",
+        "SRC-116",
+        "SRC-117",
+        "SRC-121",
+        "SRC-122",
+        "SRC-123",
+        "SRC-124",
+        "SRC-125",
+        "SRC-126",
+        "SRC-127",
+        "SRC-136",
+        "SRC-137"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Finance",
+      "journeyIds": [
+        "JRN-01",
+        "JRN-02",
+        "JRN-04",
+        "JRN-10",
+        "JRN-11"
+      ],
+      "storyIds": [
+        "US-036",
+        "US-037",
+        "US-040",
+        "US-041",
+        "US-042",
+        "US-043",
+        "US-044",
+        "US-054"
+      ],
+      "capabilityIds": [
+        "CAP-034",
+        "CAP-035",
+        "CAP-038",
+        "CAP-039",
+        "CAP-040",
+        "CAP-041",
+        "CAP-042"
+      ]
+    },
+    {
+      "id": "KPI-015",
+      "name": "Buyer data protection",
+      "successFactor": "Block unauthorized access",
+      "measures": "Share of required negative cross-buyer access tests that correctly deny product, price, cart, order or agent-tool access.",
+      "formula": "Required executed negative cross-buyer access tests that correctly deny access divided by all required negative test cases multiplied by 100; report unexecuted tests as not demonstrated and any actual leakage as a critical incident.",
+      "guardrail": "A single confirmed unauthorized disclosure or mutation blocks release even when the pass rate is high; do not reduce required coverage.",
+      "dataSource": "Security test results; BuyerAccountShare; BuyerGroupShare; Setup Audit Trail; access logs TODO",
+      "stageIds": [
+        "STG-ACCESS",
+        "STG-OPERATIONS"
+      ],
+      "dashboardId": "DB-TRUST",
+      "sourceIds": [
+        "SRC-026",
+        "SRC-027",
+        "SRC-032",
+        "SRC-034",
+        "SRC-045",
+        "SRC-085",
+        "SRC-086",
+        "SRC-087",
+        "SRC-088",
+        "SRC-090",
+        "SRC-098",
+        "SRC-099",
+        "SRC-138",
+        "SRC-139",
+        "SRC-140",
+        "SRC-141",
+        "SRC-142"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Trust and admin",
+      "journeyIds": [
+        "JRN-01",
+        "JRN-02",
+        "JRN-06",
+        "JRN-08",
+        "JRN-10",
+        "JRN-11",
+        "JRN-12"
+      ],
+      "storyIds": [
+        "US-004",
+        "US-005",
+        "US-006",
+        "US-007",
+        "US-008",
+        "US-009",
+        "US-010",
+        "US-011",
+        "US-012",
+        "US-047",
+        "US-048",
+        "US-058",
+        "US-059",
+        "US-060",
+        "US-061",
+        "US-062",
+        "US-063"
+      ],
+      "capabilityIds": [
+        "CAP-007",
+        "CAP-008",
+        "CAP-009",
+        "CAP-010",
+        "CAP-011",
+        "CAP-012",
+        "CAP-013",
+        "CAP-045",
+        "CAP-046",
+        "CAP-054",
+        "CAP-055",
+        "CAP-056",
+        "CAP-057",
+        "CAP-058",
+        "CAP-059"
+      ]
+    },
+    {
+      "id": "KPI-016",
+      "name": "Measurement trust",
+      "successFactor": "KPIs backed by verifiable evidence",
+      "measures": "Share of required KPI observations with a valid authoritative source, identifiers, population, timestamps, freshness and reproducible calculation.",
+      "formula": "Required KPI observations with a valid authoritative source, joins, population, timestamps, freshness and reproducible calculation divided by all KPI observations due for the period multiplied by 100; count untraceable observations as incomplete.",
+      "guardrail": "Never turn missing events into zero values or synthetic demo results into production claims; baselines and targets remain TODO until approved.",
+      "dataSource": "OrderSummary; OrderSummaryChangeEvent; Commerce analytics report snapshots; KPI metric definitions TODO",
+      "stageIds": [
+        "STG-OPERATIONS"
+      ],
+      "dashboardId": "DB-TRUST",
+      "sourceIds": [
+        "SRC-034",
+        "SRC-045",
+        "SRC-138",
+        "SRC-139",
+        "SRC-140",
+        "SRC-141",
+        "SRC-145",
+        "SRC-146",
+        "SRC-147",
+        "SRC-148",
+        "SRC-149"
+      ],
+      "baseline": "TODO",
+      "target": "TODO",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "dashboardName": "Trust and admin",
+      "journeyIds": [
+        "JRN-10",
+        "JRN-12"
+      ],
+      "storyIds": [
+        "US-047",
+        "US-048",
+        "US-058",
+        "US-059",
+        "US-060",
+        "US-061",
+        "US-062",
+        "US-063"
+      ],
+      "capabilityIds": [
+        "CAP-045",
+        "CAP-046",
+        "CAP-054",
+        "CAP-055",
+        "CAP-056",
+        "CAP-057",
+        "CAP-058",
+        "CAP-059"
+      ]
+    }
+  ],
+  "dashboards": [
+    {
+      "id": "DB-BUYER",
+      "name": "Buyer experience",
+      "audience": "Ecommerce lead",
+      "purpose": "Track repeat ordering, buyer self-service, product findability, cart progression and checkout reliability for hospital and clinic buyers.",
+      "kpiIds": [
+        "KPI-001",
+        "KPI-002",
+        "KPI-004",
+        "KPI-007",
+        "KPI-008"
+      ],
+      "reports": "Orders by source: OrderSummary; Cart progression by stage: WebCart; Checkout reliability by session: CartCheckoutSession; Product catalog views: Product2",
+      "sourceIds": [
+        "SRC-145",
+        "SRC-146",
+        "SRC-147"
+      ]
+    },
+    {
+      "id": "DB-COMMERCIAL",
+      "name": "Commercial",
+      "audience": "Sales operations",
+      "purpose": "Track buyer activation, contract price and discount accuracy, and quote responsiveness for commercial teams.",
+      "kpiIds": [
+        "KPI-003",
+        "KPI-006",
+        "KPI-009"
+      ],
+      "reports": "Buyer activation by account: BuyerAccount; Contract price decisions: PricebookEntry; Quote response times: Quote",
+      "sourceIds": [
+        "SRC-145",
+        "SRC-146"
+      ]
+    },
+    {
+      "id": "DB-OPS",
+      "name": "Operations and service",
+      "audience": "Order operations and service",
+      "purpose": "Track delivery reliability, order status transparency, service and return timeliness and product-quality escalation for operations and service teams.",
+      "kpiIds": [
+        "KPI-010",
+        "KPI-011",
+        "KPI-012",
+        "KPI-013"
+      ],
+      "reports": "Fulfillment timeliness: FulfillmentOrder; Shipment status: Shipment; Returns by age: ReturnOrder; Service cases by resolution: Case",
+      "sourceIds": [
+        "SRC-145",
+        "SRC-146",
+        "SRC-147"
+      ]
+    },
+    {
+      "id": "DB-FINANCE",
+      "name": "Finance",
+      "audience": "Finance",
+      "purpose": "Track unresolved billing, tax, invoice, credit and payment exceptions for finance teams.",
+      "kpiIds": [
+        "KPI-014"
+      ],
+      "reports": "Invoices: Invoice; Credits: CreditMemo; Payments: Payment",
+      "sourceIds": [
+        "SRC-145",
+        "SRC-146"
+      ]
+    },
+    {
+      "id": "DB-TRUST",
+      "name": "Trust and admin",
+      "audience": "Commerce admin",
+      "purpose": "Track catalog readiness, buyer data protection and measurement trust for commerce administrators.",
+      "kpiIds": [
+        "KPI-005",
+        "KPI-015",
+        "KPI-016"
+      ],
+      "reports": "Catalog readiness failures: Product2; Negative access test results: BuyerAccount; KPI evidence coverage: OrderSummary",
+      "sourceIds": [
+        "SRC-045",
+        "SRC-146",
+        "SRC-147",
+        "SRC-149"
+      ]
+    }
+  ],
   "coverage": [
     {
       "capabilityId": "CAP-005",
@@ -19981,6 +20903,33 @@
     "llms.section.build": "Build",
     "llms.desc.json": "full guide data, read by the page",
     "llms.desc.markdown": "same content for chat models",
-    "llms.desc.schema": "field list and links"
+    "llms.desc.schema": "field list and links",
+    "nav.kpis": "KPIs",
+    "back.kpis": "← All KPIs",
+    "error.kpi": "KPI not found: {id}",
+    "unit.kpis.one": "{count} KPI",
+    "unit.kpis.other": "{count} KPIs",
+    "kpis.eyebrow": "Performance measures",
+    "kpis.title": "KPIs",
+    "kpis.lead": "KPIs grouped by dashboard. Baselines and targets stay TODO until the business owner approves them.",
+    "kpis.dashboard.audience": "Audience: {audience}",
+    "kpis.dashboard.reports": "Reports",
+    "kpis.detail.successFactor": "Success factor",
+    "kpis.detail.measures": "What it measures",
+    "kpis.detail.formula": "Formula",
+    "kpis.detail.guardrail": "Guardrail",
+    "kpis.detail.dashboard": "Dashboard",
+    "kpis.detail.audience": "Audience",
+    "kpis.detail.stages": "Stages",
+    "kpis.detail.journeys": "Derived journeys",
+    "kpis.detail.stories": "Derived stories",
+    "kpis.detail.dataSource": "Data source",
+    "kpis.detail.baseline": "Baseline",
+    "kpis.detail.target": "Target",
+    "kpis.detail.evidence": "Evidence",
+    "kpis.detail.verification": "Verification",
+    "kpis.detail.sources": "Sources",
+    "kpis.related": "Related KPIs",
+    "kpis.none": "No KPIs mapped."
   }
 }

@@ -9,11 +9,13 @@
 ## Source CSVs
 - [acceptance-criteria.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/acceptance-criteria.csv)
 - [capabilities.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/capabilities.csv)
+- [dashboards.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/dashboards.csv)
 - [data-entities.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/data-entities.csv)
 - [decisions.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/decisions.csv)
 - [external-screens.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/external-screens.csv)
 - [journey-steps.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/journey-steps.csv)
 - [journeys.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/journeys.csv)
+- [kpis.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/kpis.csv)
 - [om-template-map.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/om-template-map.csv)
 - [personas.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/personas.csv)
 - [sources.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/sources.csv)

@@ -26,6 +26,8 @@ TABLE_FILES = {
     "dataEntities": "data-entities.csv",
     "decisions": "decisions.csv",
     "sources": "sources.csv",
+    "kpis": "kpis.csv",
+    "dashboards": "dashboards.csv",
 }
 
 
@@ -153,7 +155,7 @@ def build_markdown(payload):
         "",
         "- Version: " + meta["version"] + " · Snapshot: " + meta["snapshotDate"],
         "- " + meta["company"] + " · Release: " + meta["release"],
-        "- Counts: " + f"{c['stages']} stages, {c['capabilities']} capabilities, {c['stories']} stories, {c['acceptanceCriteria']} acceptance criteria, {c['sources']} sources",
+        "- Counts: " + f"{c['stages']} stages, {c['capabilities']} capabilities, {c['stories']} stories, {c['acceptanceCriteria']} acceptance criteria, {c['sources']} sources, {c.get('kpis', 0)} KPIs, {c.get('dashboards', 0)} dashboards",
         "- Fictional illustrative example — synthetic data; not a real company, not approved requirements, not org-verified.",
         "",
         "## Stages",
@@ -175,6 +177,20 @@ def build_markdown(payload):
             story_title = stories[step["storyId"]]["title"] if step["storyId"] in stories else step["storyId"]
             persona_name = personas[step["personaId"]]["name"] if step["personaId"] in personas else step["personaId"]
             lines.append("- Step " + str(step["stepNo"]) + ": " + stage_name + " · " + story_title + " (" + step["storyId"] + ") · " + step["acId"] + " · Actor " + persona_name + " · Handoff " + step["handoff"])
+        lines.append("")
+    lines.append("## KPIs")
+    lines.append("")
+    kpis_by_dashboard = {}
+    for kpi in payload.get("kpis", []):
+        kpis_by_dashboard.setdefault(kpi.get("dashboardId", ""), []).append(kpi)
+    for dash in payload.get("dashboards", []):
+        lines.append("### " + dash["id"] + " — " + dash["name"])
+        lines.append("- Audience: " + dash.get("audience", "") + " · Reports: " + dash.get("reports", ""))
+        lines.append(dash.get("purpose", ""))
+        for kpi in kpis_by_dashboard.get(dash["id"], []):
+            lines.append("- " + kpi["id"] + " — " + kpi["name"] + " · Success factor: " + kpi.get("successFactor", "") + " · Stages: " + ", ".join(kpi.get("stageIds", [])) + " · Baseline: " + kpi.get("baseline", "") + " · Target: " + kpi.get("target", ""))
+            lines.append("  - Formula: " + kpi.get("formula", ""))
+            lines.append("  - Guardrail: " + kpi.get("guardrail", ""))
         lines.append("")
     lines.append("## Capabilities")
     lines.append("")
@@ -263,6 +279,12 @@ def main():
             r[field] = split_semicolon(r.get(field, ""))
     for r in data["dataEntities"]:
         r["sourceIds"] = split_semicolon(r.get("sourceIds", ""))
+    for r in data["kpis"]:
+        r["stageIds"] = split_semicolon(r.get("stageIds", ""))
+        r["sourceIds"] = split_semicolon(r.get("sourceIds", ""))
+    for r in data["dashboards"]:
+        r["kpiIds"] = split_semicolon(r.get("kpiIds", ""))
+        r["sourceIds"] = split_semicolon(r.get("sourceIds", ""))
 
     stages = {x["id"]: x for x in data["stages"]}
     personas = {x["id"]: x for x in data["personas"]}
@@ -344,6 +366,15 @@ def main():
                     stage_ids.append(step["stageId"])
             journey["stageIds"] = stage_ids
 
+    dashboards_by_id = {x["id"]: x for x in data["dashboards"]}
+    for kpi in data["kpis"]:
+        kpi["dashboardName"] = dashboards_by_id.get(kpi.get("dashboardId", ""), {}).get("name", "")
+        kpi["journeyIds"] = sorted([j["id"] for j in journeys if any(stage in j.get("stageIds", []) for stage in kpi.get("stageIds", []))])
+        kpi["storyIds"] = sorted([s["id"] for s in data["stories"] if s.get("stageId") in kpi.get("stageIds", [])])
+        kpi["capabilityIds"] = sorted([c["id"] for c in data["capabilities"] if c.get("primaryStageId") in kpi.get("stageIds", [])])
+    for dash in data["dashboards"]:
+        dash["kpiIds"] = [k["id"] for k in data["kpis"] if k.get("dashboardId") == dash["id"]]
+
     build_dir = BASE / "build-spec"
     build_specs = sorted((build_dir / "build-specs").glob("*.yaml"))
     e2e_scripts = sorted((build_dir / "e2e").glob("JRN-*.yaml"))
@@ -370,6 +401,8 @@ def main():
                 "gapCount": len(gaps),
                 "journeys": len(journeys),
                 "journeySteps": len(journey_steps),
+                "kpis": len(data["kpis"]),
+                "dashboards": len(data["dashboards"]),
                 "buildSpecs": len(build_specs),
                 "e2eScripts": len(e2e_scripts),
             },

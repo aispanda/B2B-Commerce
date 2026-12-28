@@ -43,6 +43,8 @@ const ROUTES = [
   { name: "stage-detail", hash: "#/stages/STG-CART" },
   { name: "journeys", hash: "#/journeys" },
   { name: "journey-detail", hash: "#/journeys/JRN-01" },
+  { name: "kpis", hash: "#/kpis" },
+  { name: "kpi-detail", hash: "#/kpis/KPI-001" },
   { name: "stories", hash: "#/stories" },
   { name: "stories-filter", hash: "#/stories?stage=STG-CART&persona=PER-BUYER" },
   { name: "story-detail", hash: "#/stories/US-010" },
@@ -86,7 +88,7 @@ async function checkRoute(page, base, route, viewport, expected) {
         sw: de.scrollWidth, vw, offenders, missingUi: txt.includes("missing ui key"),
         stats: q(".stat"), stageCards: q(".stage-card"), journeyCards: q(".journey-card"), journeySteps: q(".jstep"),
         storyCards: q(".story-card"), visibleStoryCards: vis(".story-card"), acCards: q(".ac-card"), traceCards: q(".trace-card"),
-        capCards: q(".capability-card"), tableWraps: q(".table-wrap"), rows: q("tbody tr"), menuGroups: q(".menu-group"),
+        capCards: q(".capability-card"), tableWraps: q(".table-wrap"), rows: q("tbody tr"), menuGroups: q(".menu-group"), kpiCards: q(".kpi-card"),
         tableOverflows: [...document.querySelectorAll("#view .table-wrap")].filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => ({
           first: (el.querySelector("th")?.textContent || "").trim(), sw: el.scrollWidth, cw: el.clientWidth
         })),
@@ -127,6 +129,13 @@ async function checkRoute(page, base, route, viewport, expected) {
         break;
       case "journey-detail":
         if (info.journeySteps !== expected.jrn01Steps) fail(`JRN-01 steps ${info.journeySteps} != ${expected.jrn01Steps}`);
+        break;
+      case "kpis":
+        if (info.kpiCards !== expected.kpis) fail(`KPI cards ${info.kpiCards} != ${expected.kpis}`);
+        break;
+      case "kpi-detail":
+        if (info.traceCards !== 1) fail(`KPI detail trace cards ${info.traceCards} != 1`);
+        if (!info.h1.includes("Repeat order speed")) fail(`KPI detail heading '${info.h1}'`);
         break;
       case "stories":
         if (info.storyCards !== expected.stories) fail(`story cards ${info.storyCards} != ${expected.stories}`);
@@ -299,6 +308,7 @@ async function main() {
     cartStories: api.stories.filter((s) => s.stageId === "STG-CART").length,
     cartBuyerStories: api.stories.filter((s) => s.stageId === "STG-CART" && s.personaId === "PER-BUYER").length,
     story010Acs: api.acceptanceCriteria.filter((a) => a.storyId === "US-010").length,
+    kpis: api.kpis ? api.kpis.length : 0,
     publicBase: (api.ui && api.ui["site.baseUrl"]) || ""
   };
   const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || (existsSync(CHROME) ? CHROME : undefined), headless: true });

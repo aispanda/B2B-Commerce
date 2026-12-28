@@ -46,6 +46,10 @@
   const dataEntities = byId(DATA.dataEntities || []);
   const sources = byId(DATA.sources);
   const decisions = byId(DATA.decisions);
+  const kpis = DATA.kpis || [];
+  const dashboards = DATA.dashboards || [];
+  const kpisById = byId(kpis);
+  const dashboardsById = byId(dashboards);
   const acs = DATA.acceptanceCriteria;
   const acMap = byId(acs);
   const journeys = DATA.journeys || [];
@@ -69,6 +73,20 @@
 
   function acsFor(storyId) {
     return acs.filter((a) => a.storyId === storyId);
+  }
+
+  function kpiChips(list) {
+    if (!list.length) return '<span class="muted">' + esc(t("trace.dash")) + "</span>";
+    return list.map((k) => chip(k.id + " — " + k.name, "#/kpis/" + encodeURIComponent(k.id), k.name)).join(" ");
+  }
+
+  function kpiSection(list) {
+    if (!list.length) return '<p class="muted small">' + esc(t("kpis.none")) + "</p>";
+    return '<div class="link-row">' + kpiChips(list) + "</div>";
+  }
+
+  function kpisForStageIds(stageIds) {
+    return kpis.filter((k) => (k.stageIds || []).some((sid) => stageIds.includes(sid)));
   }
 
   function sourceLinks(sourceIds) {
@@ -176,7 +194,7 @@
       "",
       "- Version: " + DATA.meta.version + " · Snapshot: " + DATA.meta.snapshotDate,
       "- " + DATA.meta.company + " · Release: " + DATA.meta.release,
-      "- Counts: " + c.stages + " stages, " + c.capabilities + " capabilities, " + c.stories + " stories, " + c.acceptanceCriteria + " acceptance criteria, " + c.sources + " sources",
+      "- Counts: " + c.stages + " stages, " + c.capabilities + " capabilities, " + c.stories + " stories, " + c.acceptanceCriteria + " acceptance criteria, " + c.sources + " sources, " + (c.kpis || 0) + " KPIs, " + (c.dashboards || 0) + " dashboards",
       "- Fictional illustrative example — synthetic data; not a real company, not approved requirements, not org-verified.",
       "",
       "## Stages",
@@ -195,6 +213,20 @@
         const story = stories[step.storyId];
         const persona = personas[step.personaId];
         lines.push("- Step " + step.stepNo + ": " + (stage ? stage.name : step.stageId) + " · " + (story ? story.title : step.storyId) + " (" + step.storyId + ") · " + step.acId + " · Actor " + (persona ? persona.name : step.personaId) + " · Handoff " + step.handoff);
+      });
+      lines.push("");
+    });
+    lines.push("## KPIs", "");
+    const kpisByDashboard = {};
+    kpis.forEach((k) => { (kpisByDashboard[k.dashboardId] = kpisByDashboard[k.dashboardId] || []).push(k); });
+    dashboards.forEach((dash) => {
+      lines.push("### " + dash.id + " — " + dash.name);
+      lines.push("- Audience: " + dash.audience + " · Reports: " + dash.reports);
+      lines.push(dash.purpose);
+      (kpisByDashboard[dash.id] || []).forEach((kpi) => {
+        lines.push("- " + kpi.id + " — " + kpi.name + " · Success factor: " + kpi.successFactor + " · Stages: " + (kpi.stageIds || []).join(", ") + " · Baseline: " + kpi.baseline + " · Target: " + kpi.target);
+        lines.push("  - Formula: " + kpi.formula);
+        lines.push("  - Guardrail: " + kpi.guardrail);
       });
       lines.push("");
     });
@@ -375,6 +407,7 @@
     const stageScreens = (stage.screenIds || []).map((sid) => screens[sid]).filter(Boolean);
     const stageEntities = (stage.dataEntityIds || []).map((eid) => dataEntities[eid]).filter(Boolean);
     const stageJourneys = journeysFor("stageId", stage.id);
+    const stageKpis = kpisForStageIds([stage.id]);
     const capCards = stageCaps.map((cap) => card({
       className: "capability-card",
       id: cap.id,
@@ -418,6 +451,7 @@
         <div class="story-meta">${stage.primaryPersonaIds.map((pid) => badge(personas[pid] ? personas[pid].name : pid)).join("")}</div></div>
       <div class="detail-section"><h2>${esc(t("stage.capabilities.title"))}</h2><div class="card-grid">${capCards}</div></div>
       <div class="detail-section"><h2>${esc(t("stage.journeys.title"))}</h2>${journeyLinks}</div>
+      <div class="detail-section"><h2>${esc(t("kpis.related"))}</h2>${kpiSection(stageKpis)}</div>
       ${screensTable}
       ${entitiesTable}
       <div class="detail-section"><h2>${esc(t("stage.stories.title"))}</h2><div class="card-grid">${stageStories.map(storyCard).join("")}</div></div>`;
@@ -542,6 +576,7 @@
       { label: t("trace.screens"), html: (story.screenIds || []).map((sid) => chip(sid, "#/stages/" + esc((screens[sid] || {}).primaryStageId || story.stageId))).join(" ") || esc(t("trace.dash")) },
       { label: t("trace.persona"), value: persona ? persona.name : story.personaId },
       { label: t("trace.capabilities"), html: story.capabilityIds.map((cid) => chip(cid, "#/stages/" + esc((capabilities[cid] || {}).primaryStageId || story.stageId) + "#" + esc(cid))).join(" ") },
+      { label: t("kpis.related"), html: kpiChips(kpisForStageIds([story.stageId])) },
       { label: t("trace.journeys"), html: journeysFor("storyId", story.id).map((item) => '<a class="chip" href="#/journeys/' + esc(item.journey.id) + '">' + esc(t("trace.journeyStep", { journeyId: item.journey.id, stepNo: item.steps.join(", ") })) + "</a>").join(" ") || esc(t("trace.dash")) },
       { label: t("trace.requirementSource"), html: decisionLink(story.requirementSource) },
       { label: t("trace.applicability"), value: story.applicability },
@@ -616,6 +651,7 @@
     const persona = personas[journey.personaId];
     const scriptFile = t("journeys.scriptPath", { id: journey.id });
     const scriptUrl = t("site.githubBase") + scriptFile;
+    const journeyKpis = kpisForStageIds(journey.stageIds || []);
     const stepHtml = steps.map((step) => journeyStep({
       no: step.stepNo,
       stageName: stages[step.stageId] ? stages[step.stageId].name : step.stageId,
@@ -635,9 +671,63 @@
         <div class="journey-meta">${badge(t("journeys.persona", { persona: persona ? persona.name : journey.personaId }))}${badge(UIC.plural("unit.steps", steps.length))}${badge(UIC.plural("unit.stories", (journey.storyIds || []).length))}</div>
         <div class="journey-actions">${button({ label: t("journeys.copyMarkdown"), attrs: { "data-copy-journey": journey.id } })}<a class="journey-script" href="${esc(scriptUrl)}" target="_blank" rel="noopener">${esc(t("journeys.scriptLink", { file: scriptFile }))}</a></div>
       </div>
-      <ol class="journey-steps">${stepHtml}</ol>`;
+      <ol class="journey-steps">${stepHtml}</ol>
+      <div class="detail-section"><h2>${esc(t("kpis.related"))}</h2>${kpiSection(journeyKpis)}</div>`;
     const btn = view.querySelector("[data-copy-journey]");
     if (btn) btn.addEventListener("click", () => copyText(journeyMarkdown(journey), t("copy.label.journeyMarkdown", { id: journey.id })));
+  }
+
+  function renderKpis(id) {
+    if (!id) {
+      const grouped = dashboards.map((db) => {
+        const list = kpis.filter((k) => k.dashboardId === db.id);
+        const cards = list.map((kpi) => card({
+          href: "#/kpis/" + encodeURIComponent(kpi.id),
+          className: "kpi-card",
+          eyebrow: kpi.id + " · " + db.name,
+          title: kpi.name,
+          text: kpi.successFactor,
+          meta: badge(kpi.evidenceStatus) + badge(kpi.verificationStatus, "badge-notrun")
+        })).join("");
+        return `<div class="detail-section"><div class="eyebrow">${esc(db.id)} · ${esc(t("kpis.dashboard.audience", { audience: db.audience }))}</div><h2>${esc(db.name)}</h2><p class="muted">${esc(db.purpose)}</p><p class="small"><strong>${esc(t("kpis.dashboard.reports"))}</strong> ${esc(db.reports)}</p><div class="story-meta">${badge(UIC.plural("unit.kpis", list.length))}</div><div class="card-grid">${cards}</div></div>`;
+      }).join("");
+      view.innerHTML = `
+        <a class="back-link" href="#/overview">${esc(t("back.overview"))}</a>
+        ${sectionHead({ eyebrow: t("kpis.eyebrow"), title: t("kpis.title"), lead: t("kpis.lead") })}
+        ${grouped}`;
+      return;
+    }
+    const kpi = kpisById[id];
+    if (!kpi) { view.innerHTML = '<a class="back-link" href="#/kpis">' + esc(t("back.kpis")) + "</a>" + banner({ kind: "gap", strong: t("error.kpi", { id: id }), text: "" }); return; }
+    const dash = dashboardsById[kpi.dashboardId];
+    const stageLinks = (kpi.stageIds || []).map((sid) => chip(sid, "#/stages/" + encodeURIComponent(sid), stages[sid] ? stages[sid].name : sid)).join(" ");
+    const derivedJourneys = (kpi.journeyIds || []).map((jid) => journeyById[jid]).filter(Boolean);
+    const derivedStories = (kpi.storyIds || []).map((sid) => stories[sid]).filter(Boolean);
+    const asideRows = [
+      { label: t("kpis.detail.successFactor"), value: kpi.successFactor },
+      { label: t("kpis.detail.dashboard"), html: dash ? '<a href="#/kpis">' + esc(dash.id + " — " + dash.name) + "</a>" : esc(kpi.dashboardId) },
+      { label: t("kpis.detail.audience"), value: dash ? dash.audience : "" },
+      { label: t("kpis.detail.stages"), html: stageLinks || esc(t("trace.dash")) },
+      { label: t("kpis.detail.baseline"), value: kpi.baseline },
+      { label: t("kpis.detail.target"), value: kpi.target },
+      { label: t("kpis.detail.dataSource"), value: kpi.dataSource },
+      { label: t("kpis.detail.sources"), html: sourceLinks(kpi.sourceIds) },
+      { label: t("kpis.detail.evidence"), value: kpi.evidenceStatus },
+      { label: t("kpis.detail.verification"), value: kpi.verificationStatus }
+    ];
+    view.innerHTML = `
+      <a class="back-link" href="#/kpis">${esc(t("back.kpis"))}</a>
+      <div class="story-detail-head"><div class="eyebrow">${esc(kpi.id + " · " + (dash ? dash.name : kpi.dashboardId))}</div><h1>${esc(kpi.name)}</h1><p class="muted">${esc(kpi.successFactor)}</p><div class="story-meta">${badge(kpi.evidenceStatus)}${badge(kpi.verificationStatus, "badge-notrun")}</div></div>
+      <div class="detail-grid">
+        <div>
+          <div class="detail-section"><h2>${esc(t("kpis.detail.measures"))}</h2><p>${esc(kpi.measures)}</p></div>
+          <div class="detail-section"><h2>${esc(t("kpis.detail.formula"))}</h2><p>${esc(kpi.formula)}</p></div>
+          <div class="detail-section"><h2>${esc(t("kpis.detail.guardrail"))}</h2><p>${esc(kpi.guardrail)}</p></div>
+          <div class="detail-section"><h2>${esc(t("kpis.detail.journeys"))}</h2>${derivedJourneys.length ? '<div class="link-row">' + derivedJourneys.map((j) => chip(j.id + " — " + j.name, "#/journeys/" + encodeURIComponent(j.id))).join(" ") + "</div>" : '<p class="muted small">' + esc(t("kpis.none")) + "</p>"}</div>
+          <div class="detail-section"><h2>${esc(t("kpis.detail.stories"))}</h2>${derivedStories.length ? '<div class="card-grid">' + derivedStories.map(storyCard).join("") + "</div>" : '<p class="muted small">' + esc(t("kpis.none")) + "</p>"}</div>
+        </div>
+        <aside>${card({ className: "detail-section trace-card", title: t("kpis.detail.dashboard"), titleTag: "h2", titleClass: "card-title", extra: kv(asideRows) })}</aside>
+      </div>`;
   }
 
   function renderCoverage() {
@@ -714,6 +804,7 @@
     if (r.view === "stages") return r.id && stages[r.id] ? stages[r.id].name : t("nav.stages");
     if (r.view === "journeys") return r.id && journeyById[r.id] ? journeyById[r.id].id + " — " + journeyById[r.id].name : t("nav.journeys");
     if (r.view === "stories") return r.id && stories[r.id] ? stories[r.id].id + " — " + stories[r.id].title : t("nav.stories");
+    if (r.view === "kpis") return r.id && kpisById[r.id] ? kpisById[r.id].id + " — " + kpisById[r.id].name : t("nav.kpis");
     if (r.view === "coverage") return t("nav.coverage");
     if (r.view === "sources") return t("nav.sources");
     return t("nav.overview");
@@ -731,6 +822,7 @@
     }
     if (r.view === "stages") renderStages(r.id, r.anchor);
     else if (r.view === "journeys") renderJourneys(r.id, r.anchor);
+    else if (r.view === "kpis") renderKpis(r.id);
     else if (r.view === "stories") renderStories(r.id, r.params, r.anchor);
     else if (r.view === "coverage") renderCoverage();
     else if (r.view === "sources") renderSources();

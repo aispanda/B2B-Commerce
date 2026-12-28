@@ -2,7 +2,7 @@
 
 - Version: 0.1 · Snapshot: 2026-12-27
 - ABC Med — fictional illustrative example · Release: unverified
-- Counts: 14 stages, 54 capabilities, 61 stories, 194 acceptance criteria, 149 sources
+- Counts: 14 stages, 54 capabilities, 61 stories, 194 acceptance criteria, 149 sources, 16 KPIs, 5 dashboards
 - Fictional illustrative example — synthetic data; not a real company, not approved requirements, not org-verified.
 
 ## Stages
@@ -201,6 +201,76 @@ An administrator installs and reviews the standard Commerce Analytics dashboards
 - Step 4: Operations & audit · Set up Data 360 for B2B Commerce and install Intelligence Analytics (US-061) · US-061-AC-04 · Actor Admin · Handoff installed Intelligence Analytics dashboards
 - Step 5: Operations & audit · View Advanced Insights Overview and Shopper Intelligence dashboards (US-062) · US-062-AC-01 · Actor Admin · Handoff advanced insights review
 - Step 6: Operations & audit · View Inventory, Product and Search Intelligence dashboards (US-063) · US-063-AC-01 · Actor Admin · Handoff intelligence dashboard review
+
+## KPIs
+
+### DB-BUYER — Buyer experience
+- Audience: Ecommerce lead · Reports: Orders by source: OrderSummary; Cart progression by stage: WebCart; Checkout reliability by session: CartCheckoutSession; Product catalog views: Product2
+Track repeat ordering, buyer self-service, product findability, cart progression and checkout reliability for hospital and clinic buyers.
+- KPI-001 — Repeat order speed · Success factor: Reduce replenishment effort · Stages: STG-ORDERCAPTURE · Baseline: TODO · Target: TODO
+  - Formula: Median minutes between the buyer reorder start event and the authoritative OrderSummary confirmed order timestamp among successful permitted repeat-order sessions; report abandoned, failed and pending sessions separately with their share of all reorder attempts.
+  - Guardrail: Do not claim speed improvement from successful orders only; show failed and abandoned attempts, enforce current account entitlement and pricing, and never infer clinical substitutions.
+- KPI-002 — Buyer self service · Success factor: Increase self service ordering · Stages: STG-ORDERCAPTURE, STG-CART · Baseline: TODO · Target: TODO
+  - Formula: Confirmed buyer-initiated portal orders divided by all confirmed orders eligible for buyer-driven portal ordering, multiplied by 100; include eligible assisted, phone and email orders in the denominator; report EDI-only or contract-mandated EDI flows separately.
+  - Guardrail: Do not inflate adoption by restricting assistance, hiding difficult orders or counting automated EDI processing as a portal failure.
+- KPI-004 — Product findability · Success factor: Buyers find entitled products · Stages: STG-CATALOG · Baseline: TODO · Target: TODO
+  - Formula: Eligible buyer-scoped search sessions resulting in a permitted product detail view or eligible add-to-cart divided by all in-scope buyer-scoped search sessions multiplied by 100; keep zero-result sessions in the denominator and report restricted searches separately.
+  - Guardrail: No cross-account products, prices or facet counts; opening a product page is not an order.
+- KPI-007 — Cart progression · Success factor: Improve cart completion · Stages: STG-CART · Baseline: TODO · Target: TODO
+  - Formula: Eligible buyer carts entering cart review that proceed to valid checkout within the agreed window divided by all eligible reviewed carts multiplied by 100; distinguish quote-only carts, bulk imports, errors and abandonments.
+  - Guardrail: Checkout initiation is not a completed order or settled payment; do not suppress failed carts or change cohorts to improve conversion.
+- KPI-008 — Checkout reliability · Success factor: Exactly one order per submission · Stages: STG-CART, STG-ORDERCAPTURE · Baseline: TODO · Target: TODO
+  - Formula: Unique authorized checkout intents resulting in exactly one authoritative accepted OrderSummary within the approved service window divided by all eligible submitted checkout intents multiplied by 100; report pending and timeout intents and duplicate-order incidents separately.
+  - Guardrail: No false success message or duplicate order; reconcile the existing intent before retrying.
+
+### DB-COMMERCIAL — Commercial
+- Audience: Sales operations · Reports: Buyer activation by account: BuyerAccount; Contract price decisions: PricebookEntry; Quote response times: Quote
+Track buyer activation, contract price and discount accuracy, and quote responsiveness for commercial teams.
+- KPI-003 — Buyer activation time · Success factor: Enable productive buyer access · Stages: STG-ACCESS · Baseline: TODO · Target: TODO
+  - Formula: Median business hours from approved buyer-access request to first successful login in the authorized buyer organization; report pending and incomplete requests and withheld approvals as separate cohorts.
+  - Guardrail: Do not bypass identity verification, compliance or organization permissions to shorten the measure.
+- KPI-006 — Contract price and discount accuracy · Success factor: Protect buyer specific pricing and discounts · Stages: STG-PRICING, STG-PROMOTIONS · Baseline: TODO · Target: TODO
+  - Formula: Validated buyer, SKU, currency and effective-date price decisions matching authoritative contract terms divided by all evaluated price decisions multiplied by 100; report sampled actual decisions and negative authorization tests separately.
+  - Guardrail: A confirmed cross-account price disclosure blocks release regardless of the overall percentage; no expired or unapproved contract prices.
+- KPI-009 — Quote responsiveness · Success factor: Accelerate quote decisions · Stages: STG-QUOTES · Baseline: TODO · Target: TODO
+  - Formula: Median business hours from complete authorized RFQ submission to the first substantive authoritative quote, counteroffer or commercial decision for requests receiving a response; separately report unanswered, rejected and expired RFQs.
+  - Guardrail: A receipt confirmation is not a usable quote, and a quote is not an accepted order; do not omit RFQs awaiting response.
+
+### DB-OPS — Operations and service
+- Audience: Order operations and service · Reports: Fulfillment timeliness: FulfillmentOrder; Shipment status: Shipment; Returns by age: ReturnOrder; Service cases by resolution: Case
+Track delivery reliability, order status transparency, service and return timeliness and product-quality escalation for operations and service teams.
+- KPI-010 — Delivery on time in full · Success factor: Improve fulfillment reliability · Stages: STG-FULFILLMENT · Baseline: TODO · Target: TODO
+  - Formula: Accepted B2B order lines delivered in full by the initial buyer-accepted committed date divided by all accepted order lines with an initial commitment due in the period multiplied by 100; report partial deliveries and revised commitments separately.
+  - Guardrail: Do not reset the original promise date to improve the metric; preserve initial and revised commitments and actual receipt evidence.
+- KPI-011 — Order status transparency · Success factor: Current, trustworthy order status · Stages: STG-FULFILLMENT, STG-ORDERCAPTURE · Baseline: TODO · Target: TODO
+  - Formula: In-scope active buyer-authorized orders with authoritative order or line status within the approved freshness threshold divided by all in-scope active buyer-authorized orders due for status evaluation multiplied by 100; count missing and stale statuses as failures.
+  - Guardrail: Never invent shipped status, carrier events or ETA; never show another account orders or silently exclude stale records.
+- KPI-012 — Service and return timeliness · Success factor: Resolve returns and service on time · Stages: STG-RETURNS, STG-SERVICE · Baseline: TODO · Target: TODO
+  - Formula: Eligible non-quality service and return cases genuinely resolved by the agreed case-type deadline divided by all eligible cases with a resolution deadline in the period multiplied by 100; report overdue open cases, reopenings and quality escalations separately.
+  - Guardrail: Do not close unresolved cases to improve the result; route product-quality complaints to the specialist process.
+- KPI-013 — Product quality escalation · Success factor: Route quality concerns promptly · Stages: STG-SERVICE · Baseline: TODO · Target: TODO
+  - Formula: Identified potentially reportable or product-quality complaints routed to and acknowledged by the authorized quality owner within the approved triage interval divided by all identified applicable complaints in the period multiplied by 100.
+  - Guardrail: No automatic clinical or quality classification or case closure; track delayed, unacknowledged and misrouted complaints.
+
+### DB-FINANCE — Finance
+- Audience: Finance · Reports: Invoices: Invoice; Credits: CreditMemo; Payments: Payment
+Track unresolved billing, tax, invoice, credit and payment exceptions for finance teams.
+- KPI-014 — Billing, tax and payment exceptions · Success factor: Reconcile tax, invoices, credits and payments · Stages: STG-TAX, STG-INVOICES, STG-PAYMENTS · Baseline: TODO · Target: TODO
+  - Formula: Order-linked invoice, credit and payment events with an unresolved amount, currency, state or duplicate mismatch after the approved reconciliation window divided by all such events due for reconciliation multiplied by 100; lower is better.
+  - Guardrail: Do not remove disputes from the count, treat an authorization as settlement, or permit unapproved refunds or credits.
+
+### DB-TRUST — Trust and admin
+- Audience: Commerce admin · Reports: Catalog readiness failures: Product2; Negative access test results: BuyerAccount; KPI evidence coverage: OrderSummary
+Track catalog readiness, buyer data protection and measurement trust for commerce administrators.
+- KPI-005 — Catalog readiness · Success factor: Improve product data quality · Stages: STG-CATALOG · Baseline: TODO · Target: TODO
+  - Formula: In-scope B2B SKU candidates passing all mandatory data, master identifier, duplicate, pack/UOM and channel publication checks divided by all in-scope SKUs proposed for the release multiplied by 100; keep failed and withheld candidates in the denominator.
+  - Guardrail: Do not exclude failed candidates to improve the pass rate; required quality and regulatory attributes cannot be omitted.
+- KPI-015 — Buyer data protection · Success factor: Block unauthorized access · Stages: STG-ACCESS, STG-OPERATIONS · Baseline: TODO · Target: TODO
+  - Formula: Required executed negative cross-buyer access tests that correctly deny access divided by all required negative test cases multiplied by 100; report unexecuted tests as not demonstrated and any actual leakage as a critical incident.
+  - Guardrail: A single confirmed unauthorized disclosure or mutation blocks release even when the pass rate is high; do not reduce required coverage.
+- KPI-016 — Measurement trust · Success factor: KPIs backed by verifiable evidence · Stages: STG-OPERATIONS · Baseline: TODO · Target: TODO
+  - Formula: Required KPI observations with a valid authoritative source, joins, population, timestamps, freshness and reproducible calculation divided by all KPI observations due for the period multiplied by 100; count untraceable observations as incomplete.
+  - Guardrail: Never turn missing events into zero values or synthetic demo results into production claims; baselines and targets remain TODO until approved.
 
 ## Capabilities
 

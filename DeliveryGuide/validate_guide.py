@@ -41,6 +41,8 @@ PATTERNS = {
     "dataEntities": r"(?:J\d{3}|EXT\d{2})",
     "decisions": r"DEC-\d{3}",
     "sources": r"SRC-\d{3}",
+    "kpis": r"KPI-\d{3}",
+    "dashboards": r"DB-[A-Z]+",
 }
 FILES = {
     "stages": "stages.csv",
@@ -52,6 +54,8 @@ FILES = {
     "dataEntities": "data-entities.csv",
     "decisions": "decisions.csv",
     "sources": "sources.csv",
+    "kpis": "kpis.csv",
+    "dashboards": "dashboards.csv",
 }
 VOCAB = {
     "route": {"OOTB", "Configurable", "License-gated", "Extension", "Constraint"},
@@ -465,6 +469,80 @@ def main():
     else:
         checks.append("journeys: SKIPPED (files absent)")
 
+    # KPIs and dashboards
+    kpi_header = ["id", "name", "successFactor", "measures", "formula", "guardrail", "dataSource", "stageIds", "dashboardId", "sourceIds", "baseline", "target", "evidenceStatus", "verificationStatus"]
+    dash_header = ["id", "name", "audience", "purpose", "kpiIds", "reports", "sourceIds"]
+    kpi_rows = tables["kpis"]
+    dash_rows = tables["dashboards"]
+    check(bool(kpi_rows) and list(kpi_rows[0].keys()) == kpi_header, "kpis: header matches expected columns")
+    check(bool(dash_rows) and list(dash_rows[0].keys()) == dash_header, "dashboards: header matches expected columns")
+    api_names = {row.get("apiName") for row in tables["dataEntities"]}
+    kpi_by_id = ids["kpis"]
+    dash_by_id = ids["dashboards"]
+    stage_ids = set(ids["stages"])
+    for d in dash_rows:
+        did = d["id"]
+        check(bool((d.get("name") or "").strip()) and bool((d.get("audience") or "").strip()) and bool((d.get("purpose") or "").strip()), f"{did}: name, audience and purpose present")
+        dk = split_semicolon(d.get("kpiIds"))
+        check(bool(dk), f"{did}: has at least one KPI")
+        for kid in dk:
+            check(kid in kpi_by_id, f"{did}: KPI resolves: {kid}")
+            if kid in kpi_by_id:
+                check(kpi_by_id[kid].get("dashboardId") == did, f"{did}: KPI {kid} dashboardId points back")
+        reports = split_semicolon(d.get("reports"))
+        check(2 <= len(reports) <= 4, f"{did}: has 2 to 4 reports")
+        for report in reports:
+            parts = report.split(":", 1)
+            check(len(parts) == 2 and bool(parts[0].strip()) and bool(parts[1].strip()), f"{did}: report has name and primary object: {report}")
+            if len(parts) == 2:
+                check(parts[1].strip() in api_names, f"{did}: report object exists in data-entities: {parts[1].strip()}")
+        for sid in split_semicolon(d.get("sourceIds")):
+            check(sid in ids["sources"], f"{did}: source resolves: {sid}")
+            if sid in ids["sources"]:
+                check(ids["sources"][sid].get("status") == "active", f"{did}: source is active: {sid}")
+    stages_with_kpis = set()
+    for k in kpi_rows:
+        kid = k["id"]
+        check(bool((k.get("name") or "").strip()), f"{kid}: name present")
+        check(bool((k.get("successFactor") or "").strip()), f"{kid}: successFactor present")
+        check(bool((k.get("measures") or "").strip()), f"{kid}: measures present")
+        check(bool((k.get("formula") or "").strip()), f"{kid}: formula present")
+        check(bool((k.get("guardrail") or "").strip()), f"{kid}: guardrail present")
+        check(bool((k.get("dataSource") or "").strip()), f"{kid}: dataSource present")
+        check(k.get("dashboardId") in dash_by_id, f"{kid}: dashboardId resolves")
+        if k.get("dashboardId") in dash_by_id:
+            check(kid in split_semicolon(dash_by_id[k["dashboardId"]].get("kpiIds")), f"{kid}: listed in dashboard kpiIds")
+        kstages = split_semicolon(k.get("stageIds"))
+        check(bool(kstages), f"{kid}: has at least one stageId")
+        for sid in kstages:
+            check(sid in stage_ids, f"{kid}: stageId resolves: {sid}")
+            if sid in stage_ids:
+                stages_with_kpis.add(sid)
+        for sid in split_semicolon(k.get("sourceIds")):
+            check(sid in ids["sources"], f"{kid}: sourceId resolves: {sid}")
+            if sid in ids["sources"]:
+                check(ids["sources"][sid].get("status") == "active", f"{kid}: sourceId is active: {sid}")
+        check(k.get("baseline") == "TODO", f"{kid}: baseline is TODO")
+        check(k.get("target") == "TODO", f"{kid}: target is TODO")
+        check(k.get("evidenceStatus") in VOCAB["evidenceStatus"], f"{kid}: evidenceStatus allowed")
+        check(k.get("verificationStatus") in VOCAB["verificationStatus"], f"{kid}: verificationStatus allowed")
+    for stage in tables["stages"]:
+        check(stage["id"] in stages_with_kpis, f"stages: {stage['id']} has at least one KPI")
+    for story in tables["stories"]:
+        check(story.get("stageId") in stages_with_kpis, f"stories: {story['id']} reaches a KPI through its stage")
+    for cap in tables["capabilities"]:
+        check(cap.get("primaryStageId") in stages_with_kpis, f"capabilities: {cap['id']} reaches a KPI through its stage")
+    if JOURNEYS.is_file() and JOURNEY_STEPS.is_file():
+        kpi_jrows = read("journeys.csv")
+        kpi_srows = read("journey-steps.csv")
+        for j in kpi_jrows:
+            jid = j.get("id", "")
+            j_stages = {r.get("stageId") for r in kpi_srows if r.get("journeyId") == jid}
+            check(bool(j_stages & stages_with_kpis), f"journeys: {jid} has at least one KPI through its steps")
+        print(f"KPIs: {len(kpi_rows)} KPIs, {len(dash_rows)} dashboards, {len(stages_with_kpis)}/{len(tables['stages'])} stages, {len(kpi_jrows)}/{len(kpi_jrows)} journeys reach a KPI, {len(tables['stories'])} stories, {len(tables['capabilities'])} capabilities")
+    else:
+        check(False, "kpis: journeys and journey steps needed to check KPI reach")
+
     # Generated JSON check
     check(DATA_JSON.is_file(), "generated delivery-guide-data.json exists")
     if DATA_JSON.is_file():
@@ -478,6 +556,8 @@ def main():
             check(meta_counts.get("acceptanceCriteria") == len(tables["acceptanceCriteria"]), "generated JSON AC count matches")
             check(meta_counts.get("screens") == len(tables["screens"]), "generated JSON screen count matches")
             check(meta_counts.get("dataEntities") == len(tables["dataEntities"]), "generated JSON data entity count matches")
+            check(meta_counts.get("kpis") == len(tables["kpis"]), "generated JSON KPI count matches")
+            check(meta_counts.get("dashboards") == len(tables["dashboards"]), "generated JSON dashboard count matches")
             check(not (gaps and meta_counts.get("gapCount") == 0), "generated JSON gap count honest")
             if DELIVERY_MD.is_file():
                 check(DELIVERY_MD.read_text(encoding="utf-8") == build_markdown(payload), "delivery-guide.md matches a fresh export of the JSON")

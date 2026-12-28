@@ -227,3 +227,30 @@ llms.section.build,Build,llms.txt section heading
 llms.desc.json,"full guide data, read by the page",llms.txt link description
 llms.desc.markdown,same content for chat models,llms.txt link description
 llms.desc.schema,field list and links,llms.txt link description
+nav.kpis,KPIs,tab label
+back.kpis,← All KPIs,back link
+error.kpi,KPI not found: {id},not-found message
+unit.kpis.one,{count} KPI,badge plural
+unit.kpis.other,{count} KPIs,badge plural
+kpis.eyebrow,Performance measures,KPI list eyebrow
+kpis.title,KPIs,KPI list heading
+kpis.lead,KPIs grouped by dashboard. Baselines and targets stay TODO until the business owner approves them.,KPI list lead
+kpis.dashboard.audience,Audience: {audience},dashboard audience line
+kpis.dashboard.reports,Reports,dashboard reports label
+kpis.detail.successFactor,Success factor,KPI detail row
+kpis.detail.measures,What it measures,KPI detail heading
+kpis.detail.formula,Formula,KPI detail heading
+kpis.detail.guardrail,Guardrail,KPI detail heading
+kpis.detail.dashboard,Dashboard,KPI detail row
+kpis.detail.audience,Audience,KPI detail row
+kpis.detail.stages,Stages,KPI detail row
+kpis.detail.journeys,Derived journeys,KPI detail heading
+kpis.detail.stories,Derived stories,KPI detail heading
+kpis.detail.dataSource,Data source,KPI detail row
+kpis.detail.baseline,Baseline,KPI detail row
+kpis.detail.target,Target,KPI detail row
+kpis.detail.evidence,Evidence,KPI detail row
+kpis.detail.verification,Verification,KPI detail row
+kpis.detail.sources,Sources,KPI detail row
+kpis.related,Related KPIs,KPI relation heading and trace row
+kpis.none,No KPIs mapped.,KPI empty state
