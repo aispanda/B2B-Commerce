@@ -2,7 +2,7 @@
 
 - Version: 0.1 · Snapshot: 2026-12-27
 - ABC Med — fictional illustrative example · Release: unverified
-- Counts: 14 stages, 48 capabilities, 55 stories, 178 acceptance criteria, 144 sources
+- Counts: 14 stages, 54 capabilities, 61 stories, 194 acceptance criteria, 149 sources
 - Fictional illustrative example — synthetic data; not a real company, not approved requirements, not org-verified.
 
 ## Stages
@@ -191,6 +191,16 @@ A signed-in buyer builds a cart, chooses a shipping address and delivery method,
 - Step 4: Payments & refunds · Pay by card at checkout (US-054) · US-054-AC-02 · Actor Buyer · Handoff card payment option
 - Step 5: Payments & refunds · Pay by card at checkout (US-054) · US-054-AC-01 · Actor Buyer · Handoff card payment
 - Step 6: Order capture · Maintain order summaries after checkout (US-030) · US-030-AC-01 · Actor Admin · Handoff order summary id
+
+### JRN-12 — Monitor commerce performance
+An administrator installs and reviews the standard Commerce Analytics dashboards, sets up Data 360 and installs Intelligence Analytics dashboards, then uses the Data 360 powered dashboards to monitor store performance; finance reviews the payments and finance dashboards.
+
+- Step 1: Operations & audit · Install Commerce Analytics dashboards and reports (US-058) · US-058-AC-01 · Actor Admin · Handoff installed Commerce Analytics dashboards
+- Step 2: Operations & audit · Review business, order and promotion dashboards (US-059) · US-059-AC-01 · Actor Admin · Handoff orders dashboard review
+- Step 3: Operations & audit · Review revenue, payments and finance dashboards (US-060) · US-060-AC-01 · Actor Finance · Handoff finance dashboard review
+- Step 4: Operations & audit · Set up Data 360 for B2B Commerce and install Intelligence Analytics (US-061) · US-061-AC-04 · Actor Admin · Handoff installed Intelligence Analytics dashboards
+- Step 5: Operations & audit · View Advanced Insights Overview and Shopper Intelligence dashboards (US-062) · US-062-AC-01 · Actor Admin · Handoff advanced insights review
+- Step 6: Operations & audit · View Inventory, Product and Search Intelligence dashboards (US-063) · US-063-AC-01 · Actor Admin · Handoff intelligence dashboard review
 
 ## Capabilities
 
@@ -481,6 +491,42 @@ A signed-in buyer builds a cart, chooses a shipping address and delivery method,
 - Lets a service agent create an order for a customer and generate a payment link for payment.
 - Prerequisites: Order Management Growth or Connected Commerce license; Order on Behalf Of flow configured; customer account and buyer context; Payments setup for payment links.
 - Limits: B2B orders require verifying buyer identity and selecting a buyer owner; multiple payment types and multiple delivery groups are unavailable; payment link requires authorization and reconciliation design.
+
+### CAP-054 — Install Commerce Analytics dashboards and reports
+- Stage: STG-OPERATIONS · Route: Configurable · Disposition: In scope
+- Installs the preconfigured Commerce Analytics dashboards and Lightning reports from Commerce Setup Assistant and opens them from the store Insights menu.
+- Prerequisites: Commerce store; Commerce Setup Assistant; Dashboards and Reports available under Additional Setup; permissions to install and view reports.
+- Limits: Installation steps are documented only; supported editions, permissions and report availability must be verified in the target org.
+
+### CAP-055 — Interpret Commerce Analytics business, order and promotion dashboards
+- Stage: STG-OPERATIONS · Route: OOTB · Disposition: In scope
+- Uses the preconfigured Business Overview, Commerce Orders and Commerce Promotions dashboards and their Lightning reports to monitor key store metrics, order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.
+- Prerequisites: Commerce Analytics dashboards installed; store Insights access; report viewer access.
+- Limits: The cited pages describe dashboards at a summary level and do not list every report or metric; metric definitions and org data must be verified.
+
+### CAP-056 — Interpret revenue, payments and finance dashboards
+- Stage: STG-OPERATIONS · Route: OOTB · Disposition: In scope
+- Uses the preconfigured Commerce Analytics Commerce Payments and Commerce Finance dashboards to monitor payment processing, revenue and overall financial well-being.
+- Prerequisites: Commerce Analytics dashboards installed; Finance persona access to the relevant reports.
+- Limits: Revenue, payment and finance metric definitions are not detailed on the cited page; org permissions and report contents must be verified.
+
+### CAP-057 — Set up Data 360 for B2B Commerce and install Intelligence Analytics
+- Stage: STG-OPERATIONS · Route: License-gated · Disposition: In scope
+- Connects B2B Commerce data with Data 360, assigns stores to a data space and installs the Intelligence Analytics dashboards from Commerce Setup Assistant.
+- Prerequisites: Data 360 for B2B Commerce setup; Commerce Setup Assistant; matching data space in Experience Builder and Commerce Setup Assistant; Data 360 Admin, Commerce Intelligence Admin and Einstein Analytics Admin permission sets; store publish after setup.
+- Limits: The integration process can take up to 60 minutes; once a store is assigned to a data space, you can't unassign it; connecting engagement or inventory data overrides dashboard customizations; Data 360 entitlement and org setup must be verified.
+
+### CAP-058 — View Advanced Insights Overview and Shopper Intelligence dashboards
+- Stage: STG-OPERATIONS · Route: License-gated · Disposition: In scope
+- Views the Data 360 powered Advanced Insights Overview dashboard for goal and action insights by store and the Shopper Intelligence dashboard for active, at-risk and churned customer behavior.
+- Prerequisites: Data 360 for B2B Commerce configured; Intelligence Analytics dashboards installed; access to Analytics dashboards.
+- Limits: The cited page gives dashboard descriptions only; data freshness, calculated insight definitions and org access must be verified.
+
+### CAP-059 — View Inventory, Product and Search Intelligence dashboards
+- Stage: STG-OPERATIONS · Route: License-gated · Disposition: In scope
+- Uses the Data 360 powered Inventory Intelligence, Product Intelligence and Search Intelligence dashboards to review inventory levels, top-selling and low-selling products, search terms with no results, click-through rates and search trends.
+- Prerequisites: Data 360 for B2B Commerce configured; Intelligence Analytics dashboards installed; Salesforce Omnichannel Inventory for Inventory Intelligence; site engagement data sharing for Search Intelligence where required.
+- Limits: Inventory Intelligence uses Salesforce Omnichannel Inventory and the Omnichannel Inventory dashboard is supported only on the home org; search and shopper engagement data require consent and site data sharing; metric definitions and availability must be verified.
 
 ## Stories
 
@@ -3839,6 +3885,332 @@ Scenario: Store validates return before refund
 
 ---
 
+# US-058 — Install Commerce Analytics dashboards and reports
+
+- Stage: Operations & audit
+- Capabilities: CAP-054 — Install Commerce Analytics dashboards and reports
+- Screens: —
+- Persona: Admin
+- Route: Configurable
+- Requirement source: DEC-004
+- Applicability: Fictional example
+- Evidence status: Documented · Verification: NOT RUN
+- Status: DRAFT
+
+## User story
+As a commerce operations administrator, I want to install the Commerce Analytics dashboards and reports from Commerce Setup Assistant, so that I can open the preconfigured dashboards from the store Insights menu and review store performance.
+
+## Scope
+Install Dashboards from Commerce Setup Assistant Additional Setup; refresh to check installation status; open Business Overview Dashboard from store Insights; select All time range and open a report in Report Viewer to customize it.
+
+## Out of scope
+Custom analytics builds; CRM Analytics apps; Tableau; data model or report definitions not described on the cited pages.
+
+## Acceptance criteria
+
+### US-058-AC-01 — Positive — Install Commerce Analytics dashboards
+```gherkin
+@US-058-AC-01 @positive @opt-cap054-01 @opt-cap054-02 @opt-cap054-03
+Scenario: Install Commerce Analytics dashboards
+  Given an administrator opens Commerce Setup Assistant
+  And the Salesforce Commerce Setup tile is visible
+  When the administrator opens Additional Setup under Dashboards and Reports and clicks Install Dashboards
+  Then Commerce Analytics dashboard installation starts and its status can be checked by refreshing the page
+  # Evidence: Commerce Setup Assistant Additional Setup and dashboards installation status  Verification: NOT RUN
+```
+
+### US-058-AC-02 — Positive — Open the Business Overview dashboard
+```gherkin
+@US-058-AC-02 @positive @opt-cap054-01 @opt-cap054-04
+Scenario: Open the Business Overview dashboard
+  Given Commerce Analytics dashboards are installed
+  And the store home page is available
+  When the administrator opens Insights and selects Business Overview Dashboard
+  Then the Business Overview Dashboard opens and its Time Range menu offers All to apply to the dashboard reports
+  # Evidence: Store Insights menu and Business Overview Dashboard Time Range control  Verification: NOT RUN
+```
+
+### US-058-AC-03 — Positive — Open a dashboard report in Report Viewer
+```gherkin
+@US-058-AC-03 @positive @opt-cap054-01 @opt-cap054-05
+Scenario: Open a dashboard report in Report Viewer
+  Given the Business Overview Dashboard is open
+  When the administrator clicks a dashboard report
+  Then the report opens in Report Viewer where the administrator can change the chart type or add filters
+  # Evidence: Report Viewer opened from a dashboard report  Verification: NOT RUN
+```
+
+
+---
+
+# US-059 — Review business, order and promotion dashboards
+
+- Stage: Operations & audit
+- Capabilities: CAP-055 — Interpret Commerce Analytics business, order and promotion dashboards
+- Screens: —
+- Persona: Admin
+- Route: OOTB
+- Requirement source: DEC-004
+- Applicability: Fictional example
+- Evidence status: Documented · Verification: NOT RUN
+- Status: DRAFT
+
+## User story
+As a commerce operations administrator, I want to use the standard Commerce Analytics business overview, order and promotion dashboards, so that I can monitor store metrics, order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.
+
+## Scope
+Use the preconfigured Business Overview Dashboard for key store metrics and the Commerce Orders and Commerce Promotions dashboards for order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.
+
+## Out of scope
+Custom analytics builds; CRM Analytics apps; Tableau; creating new reports beyond opening a preconfigured report in Report Viewer.
+
+## Acceptance criteria
+
+### US-059-AC-01 — Positive — Review order operations in Commerce Orders Dashboard
+```gherkin
+@US-059-AC-01 @positive @opt-cap055-01 @opt-cap055-02
+Scenario: Review order operations in Commerce Orders Dashboard
+  Given the Commerce Orders Dashboard is available
+  When the administrator opens the Commerce Orders Dashboard
+  Then the dashboard shows order volume, fulfillment efficiency, returns and refunds
+  # Evidence: Commerce Orders Dashboard  Verification: NOT RUN
+```
+
+### US-059-AC-02 — Positive — Review promotional effectiveness
+```gherkin
+@US-059-AC-02 @positive @opt-cap055-01 @opt-cap055-03
+Scenario: Review promotional effectiveness
+  Given the Commerce Promotions Dashboard is available
+  When the administrator opens the Commerce Promotions Dashboard
+  Then the dashboard shows promotional effectiveness alongside the other preconfigured Commerce Analytics dashboards
+  # Evidence: Commerce Promotions Dashboard  Verification: NOT RUN
+```
+
+
+---
+
+# US-060 — Review revenue, payments and finance dashboards
+
+- Stage: Operations & audit
+- Capabilities: CAP-056 — Interpret revenue, payments and finance dashboards
+- Screens: —
+- Persona: Finance
+- Route: OOTB
+- Requirement source: DEC-004
+- Applicability: Fictional example
+- Evidence status: Documented · Verification: NOT RUN
+- Status: DRAFT
+
+## User story
+As a finance operations analyst, I want to review the standard Commerce Analytics payments and finance dashboards, so that I can monitor payment processing and overall financial well-being.
+
+## Scope
+Use the Commerce Analytics Commerce Payments and Commerce Finance dashboards to monitor payment processing, revenue and financial well-being.
+
+## Out of scope
+Custom finance reconciliation; external finance systems; custom analytics builds; Tableau or CRM Analytics apps.
+
+## Acceptance criteria
+
+### US-060-AC-01 — Positive — Open Commerce Payments dashboard
+```gherkin
+@US-060-AC-01 @positive @opt-cap056-01 @opt-cap056-02
+Scenario: Open Commerce Payments dashboard
+  Given Commerce Analytics dashboards are installed
+  And the finance persona can access the store dashboards
+  When the finance user opens the Commerce Payments dashboard
+  Then the dashboard shows payment processing information for the store
+  # Evidence: Commerce Payments Dashboard  Verification: NOT RUN
+```
+
+### US-060-AC-02 — Positive — Review financial well-being in Commerce Finance dashboard
+```gherkin
+@US-060-AC-02 @positive @opt-cap056-01 @opt-cap056-03
+Scenario: Review financial well-being in Commerce Finance dashboard
+  Given the Commerce Finance Dashboard is available
+  When the finance user opens the Commerce Finance Dashboard
+  Then the Commerce Finance Dashboard shows the store's overall financial well being
+  # Evidence: Commerce Finance Dashboard  Verification: NOT RUN
+```
+
+
+---
+
+# US-061 — Set up Data 360 for B2B Commerce and install Intelligence Analytics
+
+- Stage: Operations & audit
+- Capabilities: CAP-057 — Set up Data 360 for B2B Commerce and install Intelligence Analytics
+- Screens: —
+- Persona: Admin
+- Route: License-gated
+- Requirement source: DEC-004
+- Applicability: Fictional example
+- Evidence status: Documented · Verification: NOT RUN
+- Status: DRAFT
+
+## User story
+As a commerce operations administrator, I want to set up Data 360 for B2B Commerce, connect store data and install Intelligence Analytics, so that I can open the Data 360 powered Intelligence Analytics dashboards for the store.
+
+## Scope
+Connect store data in Experience Builder and share site data with Data Cloud using the same data space as Commerce Setup Assistant; run Data 360 setup prerequisites and permission sets in Commerce Setup Assistant; assign the store to a data space; install Intelligence Analytics and publish the site.
+
+## Out of scope
+Data 360 connector configuration beyond the cited steps; custom data streams; Omnichannel Inventory connector setup beyond the optional step; Commerce Personalization; custom analytics builds.
+
+## Acceptance criteria
+
+### US-061-AC-01 — Positive — Connect store engagement data in Experience Builder
+```gherkin
+@US-061-AC-01 @positive @opt-cap057-01 @opt-cap057-02
+Scenario: Connect store engagement data in Experience Builder
+  Given an active B2B store site exists
+  And Data 360 is available for the org
+  When the administrator opens Builder Settings Integrations, selects Add to Site on the Data 360 card and turns on Share site data with Data Cloud
+  Then the site is configured to share site data with Data Cloud for the selected data space
+  # Evidence: Experience Builder Data 360 integration settings  Verification: NOT RUN
+```
+
+### US-061-AC-02 — Positive — Complete Data 360 prerequisites in Commerce Setup Assistant
+```gherkin
+@US-061-AC-02 @positive @opt-cap057-01 @opt-cap057-03
+Scenario: Complete Data 360 prerequisites in Commerce Setup Assistant
+  Given the administrator opens Commerce Setup Assistant and enables Commerce and Order Management features
+  When the administrator clicks Set Up for Data 360 Connections and completes setup
+  Then Data 360 setup completes and the Data 360 Admin, Commerce Intelligence Admin and Einstein Analytics Admin permission sets are assigned to the logged in user
+  # Evidence: Commerce Setup Assistant Data 360 prerequisites and assigned permission sets  Verification: NOT RUN
+```
+
+### US-061-AC-03 — Positive — Assign the store to a data space
+```gherkin
+@US-061-AC-03 @positive @opt-cap057-01 @opt-cap057-04
+Scenario: Assign the store to a data space
+  Given Data 360 setup is complete
+  And a store exists in Commerce Setup Assistant
+  When the administrator selects a data space and assigns the store
+  Then the store is assigned to the data space and the same data space is available to Experience Builder and Commerce Setup Assistant
+  # Evidence: Store data space assignment  Verification: NOT RUN
+```
+
+### US-061-AC-04 — Positive — Install Intelligence Analytics dashboards
+```gherkin
+@US-061-AC-04 @positive @opt-cap057-01 @opt-cap057-05
+Scenario: Install Intelligence Analytics dashboards
+  Given Data 360 features are deployed for the assigned data space
+  When the administrator clicks Install next to Install Intelligence Analytics and refreshes until installation completes
+  Then View Intelligence Analytics becomes available and opens the Intelligence Analytics dashboards
+  # Evidence: Install Intelligence Analytics status and View Intelligence Analytics link  Verification: NOT RUN
+```
+
+
+---
+
+# US-062 — View Advanced Insights Overview and Shopper Intelligence dashboards
+
+- Stage: Operations & audit
+- Capabilities: CAP-058 — View Advanced Insights Overview and Shopper Intelligence dashboards
+- Screens: —
+- Persona: Admin
+- Route: License-gated
+- Requirement source: DEC-004
+- Applicability: Fictional example
+- Evidence status: Documented · Verification: NOT RUN
+- Status: DRAFT
+
+## User story
+As a commerce operations administrator, I want to view the Data 360 powered Advanced Insights Overview and Shopper Intelligence dashboards, so that I can act on store performance insights and understand active, at-risk and churned customer behavior.
+
+## Scope
+Review trends, calculated insights, goals, recommended actions and key performance indicators by store in Advanced Insights Overview; review active, at-risk and churned customers and first-time and repeat purchase behavior in Shopper Intelligence.
+
+## Out of scope
+Custom calculated insights; editing dashboard configuration; customer-level personalization; custom analytics builds.
+
+## Acceptance criteria
+
+### US-062-AC-01 — Positive — View Advanced Insights Overview insights
+```gherkin
+@US-062-AC-01 @positive @opt-cap058-01 @opt-cap058-02
+Scenario: View Advanced Insights Overview insights
+  Given Data 360 for B2B Commerce is configured
+  And Intelligence Analytics dashboards are installed
+  When the administrator opens the Advanced Insights Overview dashboard
+  Then the dashboard shows trends, calculated insights tied to goals and recommended actions plus real-time visualizations of key performance indicators by store
+  # Evidence: Advanced Insights Overview dashboard  Verification: NOT RUN
+```
+
+### US-062-AC-02 — Positive — Review Shopper Intelligence segments
+```gherkin
+@US-062-AC-02 @positive @opt-cap058-01 @opt-cap058-03
+Scenario: Review Shopper Intelligence segments
+  Given Intelligence Analytics dashboards are installed
+  And shopper data is available from connected stores
+  When the administrator opens the Shopper Intelligence Analytics Dashboard for B2B Stores
+  Then the dashboard shows behavior for active, at-risk and churned customers plus first-time and repeat purchase behavior
+  # Evidence: Shopper Intelligence Analytics Dashboard for B2B Stores  Verification: NOT RUN
+```
+
+
+---
+
+# US-063 — View Inventory, Product and Search Intelligence dashboards
+
+- Stage: Operations & audit
+- Capabilities: CAP-059 — View Inventory, Product and Search Intelligence dashboards
+- Screens: —
+- Persona: Admin
+- Route: License-gated
+- Requirement source: DEC-004
+- Applicability: Fictional example
+- Evidence status: Documented · Verification: NOT RUN
+- Status: DRAFT
+
+## User story
+As a commerce operations administrator, I want to view the Data 360 powered Inventory, Product and Search Intelligence dashboards, so that I can review inventory health, product and category performance, product searches and storefront search behavior.
+
+## Scope
+Use Inventory Intelligence for inventory levels, orders and units sold across locations and location groups; Product Intelligence for top-selling categories and regions, low-selling products, product searches and products bought together; Search Intelligence for search terms with no results, click-through rates and search trends.
+
+## Out of scope
+Configuring Omnichannel Inventory beyond the setup prerequisite; custom data streams; changing search ranking; custom analytics builds.
+
+## Acceptance criteria
+
+### US-063-AC-01 — Positive — Review inventory performance
+```gherkin
+@US-063-AC-01 @positive @opt-cap059-01 @opt-cap059-02
+Scenario: Review inventory performance
+  Given Data 360 for B2B Commerce is configured
+  And Salesforce Omnichannel Inventory is connected for the dashboard
+  When the administrator opens the Inventory Intelligence Analytics Dashboard
+  Then the dashboard shows inventory levels and orders across locations and location groups plus units sold
+  # Evidence: Inventory Intelligence Analytics Dashboard  Verification: NOT RUN
+```
+
+### US-063-AC-02 — Positive — Review product and category performance
+```gherkin
+@US-063-AC-02 @positive @opt-cap059-01 @opt-cap059-03
+Scenario: Review product and category performance
+  Given Intelligence Analytics dashboards are installed
+  And product data is available
+  When the administrator opens the Product Intelligence Analytics Dashboard
+  Then the dashboard shows top-selling categories across regions, low-selling products, product searches and frequently bought together products
+  # Evidence: Product Intelligence Analytics Dashboard  Verification: NOT RUN
+```
+
+### US-063-AC-03 — Positive — Review storefront search performance
+```gherkin
+@US-063-AC-03 @positive @opt-cap059-01 @opt-cap059-04
+Scenario: Review storefront search performance
+  Given Intelligence Analytics dashboards are installed
+  And storefront engagement data is shared with Data 360
+  When the administrator opens the Search Intelligence Analytics Dashboard for B2B Stores
+  Then the dashboard shows search terms that return no results, click-through rates and search trends over time
+  # Evidence: Search Intelligence Analytics Dashboard for B2B Stores  Verification: NOT RUN
+```
+
+
+---
+
 ## Sources
 
 - SRC-001 — Purchase Quantity Rules for a B2B Store — https://help.salesforce.com/s/articleView?id=commerce.comm_products_qr_intro.htm&language=en_US&type=5 (last checked 2026-12-26)
@@ -3985,6 +4357,11 @@ Scenario: Store validates return before refund
 - SRC-142 — Create a Process Exception — https://help.salesforce.com/s/articleView?id=commerce.om_create_a_process_exception.htm&language=en_US&type=5 (last checked 2026-12-27)
 - SRC-143 — Close Cases — https://help.salesforce.com/s/articleView?id=service.closing_cases.htm&language=en_US&type=5 (last checked 2026-12-27)
 - SRC-144 — Order Self-Service — https://help.salesforce.com/s/articleView?id=commerce.om_order_self_service.htm&language=en_US&type=5 (last checked 2026-12-28)
+- SRC-145 — Commerce Analytics Dashboards and Reports — https://help.salesforce.com/s/articleView?id=commerce.comm_analytics.htm&language=en_US&type=5 (last checked 2026-12-28)
+- SRC-146 — Set Up Commerce Analytics Dashboards and Reports — https://help.salesforce.com/s/articleView?id=commerce.comm_set_up_analytics.htm&language=en_US&type=5 (last checked 2026-12-28)
+- SRC-147 — Intelligence Analytics Dashboards Powered by Data 360 — https://help.salesforce.com/s/articleView?language=en_US&id=commerce.comm_intelligence_dashboards.htm&type=5 (last checked 2026-12-28)
+- SRC-148 — Data 360 for B2B Commerce — https://help.salesforce.com/s/articleView?id=commerce.comm_intelligence_intro.htm&type=5 (last checked 2026-12-28)
+- SRC-149 — Set Up Data 360 for B2B Commerce — https://help.salesforce.com/s/articleView?id=commerce.comm_datacloud_commerce_setup_b2b_d2c.htm&type=5 (last checked 2026-12-28)
 
 ## Decisions
 

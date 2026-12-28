@@ -8,18 +8,18 @@
     "counts": {
       "stages": 14,
       "personas": 5,
-      "capabilities": 48,
-      "stories": 55,
-      "acceptanceCriteria": 178,
+      "capabilities": 54,
+      "stories": 61,
+      "acceptanceCriteria": 194,
       "screens": 30,
       "dataEntities": 186,
       "decisions": 7,
-      "sources": 144,
-      "inScopeCapabilities": 48,
-      "coveredCapabilities": 48,
+      "sources": 149,
+      "inScopeCapabilities": 54,
+      "coveredCapabilities": 54,
       "gapCount": 0,
-      "journeys": 11,
-      "journeySteps": 97,
+      "journeys": 12,
+      "journeySteps": 103,
       "buildSpecs": 55,
       "e2eScripts": 11
     },
@@ -566,15 +566,28 @@
       "name": "Operations & audit",
       "narrative": "Background jobs, events, logs and integrations record operational activity, exceptions and system changes. These are supporting records, not business transactions.",
       "primaryPersonaIds": [
-        "PER-ADMIN"
+        "PER-ADMIN",
+        "PER-FINANCE"
       ],
       "capabilityIds": [
         "CAP-045",
-        "CAP-046"
+        "CAP-046",
+        "CAP-054",
+        "CAP-055",
+        "CAP-056",
+        "CAP-057",
+        "CAP-058",
+        "CAP-059"
       ],
       "storyIds": [
         "US-047",
-        "US-048"
+        "US-048",
+        "US-058",
+        "US-059",
+        "US-060",
+        "US-061",
+        "US-062",
+        "US-063"
       ],
       "screenIds": [],
       "dataEntityIds": [
@@ -2140,6 +2153,178 @@
       "verificationStatus": "NOT RUN",
       "storyIds": [
         "US-052"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-054",
+      "name": "Install Commerce Analytics dashboards and reports",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Configurable",
+      "whatItDoes": "Installs the preconfigured Commerce Analytics dashboards and Lightning reports from Commerce Setup Assistant and opens them from the store Insights menu.",
+      "prerequisites": "Commerce store; Commerce Setup Assistant; Dashboards and Reports available under Additional Setup; permissions to install and view reports.",
+      "limits": "Installation steps are documented only; supported editions, permissions and report availability must be verified in the target org.",
+      "relatedObjects": [
+        "Commerce Setup Assistant",
+        "Business Overview Dashboard",
+        "Commerce Orders Dashboard",
+        "Commerce Payments Dashboard",
+        "Commerce Promotions Dashboard",
+        "Commerce Finance Dashboard",
+        "Lightning reports"
+      ],
+      "sourceIds": [
+        "SRC-145",
+        "SRC-146"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-058"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-055",
+      "name": "Interpret Commerce Analytics business, order and promotion dashboards",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "OOTB",
+      "whatItDoes": "Uses the preconfigured Business Overview, Commerce Orders and Commerce Promotions dashboards and their Lightning reports to monitor key store metrics, order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.",
+      "prerequisites": "Commerce Analytics dashboards installed; store Insights access; report viewer access.",
+      "limits": "The cited pages describe dashboards at a summary level and do not list every report or metric; metric definitions and org data must be verified.",
+      "relatedObjects": [
+        "Business Overview Dashboard",
+        "Commerce Orders Dashboard",
+        "Commerce Promotions Dashboard",
+        "Lightning reports"
+      ],
+      "sourceIds": [
+        "SRC-145",
+        "SRC-146"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-059"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-056",
+      "name": "Interpret revenue, payments and finance dashboards",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "OOTB",
+      "whatItDoes": "Uses the preconfigured Commerce Analytics Commerce Payments and Commerce Finance dashboards to monitor payment processing, revenue and overall financial well-being.",
+      "prerequisites": "Commerce Analytics dashboards installed; Finance persona access to the relevant reports.",
+      "limits": "Revenue, payment and finance metric definitions are not detailed on the cited page; org permissions and report contents must be verified.",
+      "relatedObjects": [
+        "Commerce Payments Dashboard",
+        "Commerce Finance Dashboard",
+        "Lightning reports"
+      ],
+      "sourceIds": [
+        "SRC-145",
+        "SRC-146"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-060"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-057",
+      "name": "Set up Data 360 for B2B Commerce and install Intelligence Analytics",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "License-gated",
+      "whatItDoes": "Connects B2B Commerce data with Data 360, assigns stores to a data space and installs the Intelligence Analytics dashboards from Commerce Setup Assistant.",
+      "prerequisites": "Data 360 for B2B Commerce setup; Commerce Setup Assistant; matching data space in Experience Builder and Commerce Setup Assistant; Data 360 Admin, Commerce Intelligence Admin and Einstein Analytics Admin permission sets; store publish after setup.",
+      "limits": "The integration process can take up to 60 minutes; once a store is assigned to a data space, you can't unassign it; connecting engagement or inventory data overrides dashboard customizations; Data 360 entitlement and org setup must be verified.",
+      "relatedObjects": [
+        "Data 360",
+        "Commerce Setup Assistant",
+        "Intelligence Analytics dashboards",
+        "Data 360 Admin permission set",
+        "Commerce Intelligence Admin permission set",
+        "Einstein Analytics Admin permission set"
+      ],
+      "sourceIds": [
+        "SRC-148",
+        "SRC-149"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-061"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-058",
+      "name": "View Advanced Insights Overview and Shopper Intelligence dashboards",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "License-gated",
+      "whatItDoes": "Views the Data 360 powered Advanced Insights Overview dashboard for goal and action insights by store and the Shopper Intelligence dashboard for active, at-risk and churned customer behavior.",
+      "prerequisites": "Data 360 for B2B Commerce configured; Intelligence Analytics dashboards installed; access to Analytics dashboards.",
+      "limits": "The cited page gives dashboard descriptions only; data freshness, calculated insight definitions and org access must be verified.",
+      "relatedObjects": [
+        "Advanced Insights Overview Dashboard",
+        "Shopper Intelligence Analytics Dashboard for B2B Stores",
+        "Data 360"
+      ],
+      "sourceIds": [
+        "SRC-147",
+        "SRC-148"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-062"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-059",
+      "name": "View Inventory, Product and Search Intelligence dashboards",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "License-gated",
+      "whatItDoes": "Uses the Data 360 powered Inventory Intelligence, Product Intelligence and Search Intelligence dashboards to review inventory levels, top-selling and low-selling products, search terms with no results, click-through rates and search trends.",
+      "prerequisites": "Data 360 for B2B Commerce configured; Intelligence Analytics dashboards installed; Salesforce Omnichannel Inventory for Inventory Intelligence; site engagement data sharing for Search Intelligence where required.",
+      "limits": "Inventory Intelligence uses Salesforce Omnichannel Inventory and the Omnichannel Inventory dashboard is supported only on the home org; search and shopper engagement data require consent and site data sharing; metric definitions and availability must be verified.",
+      "relatedObjects": [
+        "Inventory Intelligence Analytics Dashboard",
+        "Product Intelligence Analytics Dashboard",
+        "Search Intelligence Analytics Dashboard for B2B Stores",
+        "Data 360",
+        "Omnichannel Inventory"
+      ],
+      "sourceIds": [
+        "SRC-147",
+        "SRC-149"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-063"
       ],
       "screenIds": []
     }
@@ -4142,6 +4327,191 @@
       "docRefs": [
         "SRC-144",
         "SRC-035"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-058",
+      "title": "Install Commerce Analytics dashboards and reports",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-054"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce operations administrator",
+      "iWant": "to install the Commerce Analytics dashboards and reports from Commerce Setup Assistant",
+      "soThat": "I can open the preconfigured dashboards from the store Insights menu and review store performance",
+      "scope": "Install Dashboards from Commerce Setup Assistant Additional Setup; refresh to check installation status; open Business Overview Dashboard from store Insights; select All time range and open a report in Report Viewer to customize it.",
+      "outOfScope": "Custom analytics builds; CRM Analytics apps; Tableau; data model or report definitions not described on the cited pages.",
+      "route": "Configurable",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce operations administrator, I want to install the Commerce Analytics dashboards and reports from Commerce Setup Assistant, so that I can open the preconfigured dashboards from the store Insights menu and review store performance.",
+      "acceptanceCriteriaIds": [
+        "US-058-AC-01",
+        "US-058-AC-02",
+        "US-058-AC-03"
+      ],
+      "docRefs": [
+        "SRC-146"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-059",
+      "title": "Review business, order and promotion dashboards",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-055"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce operations administrator",
+      "iWant": "to use the standard Commerce Analytics business overview, order and promotion dashboards",
+      "soThat": "I can monitor store metrics, order volume, fulfillment efficiency, returns, refunds and promotional effectiveness",
+      "scope": "Use the preconfigured Business Overview Dashboard for key store metrics and the Commerce Orders and Commerce Promotions dashboards for order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.",
+      "outOfScope": "Custom analytics builds; CRM Analytics apps; Tableau; creating new reports beyond opening a preconfigured report in Report Viewer.",
+      "route": "OOTB",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce operations administrator, I want to use the standard Commerce Analytics business overview, order and promotion dashboards, so that I can monitor store metrics, order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.",
+      "acceptanceCriteriaIds": [
+        "US-059-AC-01",
+        "US-059-AC-02"
+      ],
+      "docRefs": [
+        "SRC-145"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-060",
+      "title": "Review revenue, payments and finance dashboards",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-056"
+      ],
+      "screenIds": [],
+      "personaId": "PER-FINANCE",
+      "asA": "a finance operations analyst",
+      "iWant": "to review the standard Commerce Analytics payments and finance dashboards",
+      "soThat": "I can monitor payment processing and overall financial well-being",
+      "scope": "Use the Commerce Analytics Commerce Payments and Commerce Finance dashboards to monitor payment processing, revenue and financial well-being.",
+      "outOfScope": "Custom finance reconciliation; external finance systems; custom analytics builds; Tableau or CRM Analytics apps.",
+      "route": "OOTB",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a finance operations analyst, I want to review the standard Commerce Analytics payments and finance dashboards, so that I can monitor payment processing and overall financial well-being.",
+      "acceptanceCriteriaIds": [
+        "US-060-AC-01",
+        "US-060-AC-02"
+      ],
+      "docRefs": [
+        "SRC-145"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-061",
+      "title": "Set up Data 360 for B2B Commerce and install Intelligence Analytics",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-057"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce operations administrator",
+      "iWant": "to set up Data 360 for B2B Commerce, connect store data and install Intelligence Analytics",
+      "soThat": "I can open the Data 360 powered Intelligence Analytics dashboards for the store",
+      "scope": "Connect store data in Experience Builder and share site data with Data Cloud using the same data space as Commerce Setup Assistant; run Data 360 setup prerequisites and permission sets in Commerce Setup Assistant; assign the store to a data space; install Intelligence Analytics and publish the site.",
+      "outOfScope": "Data 360 connector configuration beyond the cited steps; custom data streams; Omnichannel Inventory connector setup beyond the optional step; Commerce Personalization; custom analytics builds.",
+      "route": "License-gated",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce operations administrator, I want to set up Data 360 for B2B Commerce, connect store data and install Intelligence Analytics, so that I can open the Data 360 powered Intelligence Analytics dashboards for the store.",
+      "acceptanceCriteriaIds": [
+        "US-061-AC-01",
+        "US-061-AC-02",
+        "US-061-AC-03",
+        "US-061-AC-04"
+      ],
+      "docRefs": [
+        "SRC-149"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-062",
+      "title": "View Advanced Insights Overview and Shopper Intelligence dashboards",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-058"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce operations administrator",
+      "iWant": "to view the Data 360 powered Advanced Insights Overview and Shopper Intelligence dashboards",
+      "soThat": "I can act on store performance insights and understand active, at-risk and churned customer behavior",
+      "scope": "Review trends, calculated insights, goals, recommended actions and key performance indicators by store in Advanced Insights Overview; review active, at-risk and churned customers and first-time and repeat purchase behavior in Shopper Intelligence.",
+      "outOfScope": "Custom calculated insights; editing dashboard configuration; customer-level personalization; custom analytics builds.",
+      "route": "License-gated",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce operations administrator, I want to view the Data 360 powered Advanced Insights Overview and Shopper Intelligence dashboards, so that I can act on store performance insights and understand active, at-risk and churned customer behavior.",
+      "acceptanceCriteriaIds": [
+        "US-062-AC-01",
+        "US-062-AC-02"
+      ],
+      "docRefs": [
+        "SRC-147"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-063",
+      "title": "View Inventory, Product and Search Intelligence dashboards",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-059"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce operations administrator",
+      "iWant": "to view the Data 360 powered Inventory, Product and Search Intelligence dashboards",
+      "soThat": "I can review inventory health, product and category performance, product searches and storefront search behavior",
+      "scope": "Use Inventory Intelligence for inventory levels, orders and units sold across locations and location groups; Product Intelligence for top-selling categories and regions, low-selling products, product searches and products bought together; Search Intelligence for search terms with no results, click-through rates and search trends.",
+      "outOfScope": "Configuring Omnichannel Inventory beyond the setup prerequisite; custom data streams; changing search ranking; custom analytics builds.",
+      "route": "License-gated",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce operations administrator, I want to view the Data 360 powered Inventory, Product and Search Intelligence dashboards, so that I can review inventory health, product and category performance, product searches and storefront search behavior.",
+      "acceptanceCriteriaIds": [
+        "US-063-AC-01",
+        "US-063-AC-02",
+        "US-063-AC-03"
+      ],
+      "docRefs": [
+        "SRC-147",
+        "SRC-149"
       ],
       "dataEntityIds": []
     }
@@ -9238,6 +9608,451 @@
       "evidence": "Order confirmation page and order record for the guest session",
       "sourceIds": [
         "SRC-084"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-058-AC-01",
+      "storyId": "US-058",
+      "type": "Positive",
+      "tags": [
+        "@US-058-AC-01",
+        "@positive",
+        "@opt-cap054-01",
+        "@opt-cap054-02",
+        "@opt-cap054-03"
+      ],
+      "scenario": "Install Commerce Analytics dashboards",
+      "given": [
+        "an administrator opens Commerce Setup Assistant",
+        "the Salesforce Commerce Setup tile is visible"
+      ],
+      "when": [
+        "the administrator opens Additional Setup under Dashboards and Reports and clicks Install Dashboards"
+      ],
+      "then": [
+        "Commerce Analytics dashboard installation starts and its status can be checked by refreshing the page"
+      ],
+      "evidence": "Commerce Setup Assistant Additional Setup and dashboards installation status",
+      "sourceIds": [
+        "SRC-146"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-058-AC-02",
+      "storyId": "US-058",
+      "type": "Positive",
+      "tags": [
+        "@US-058-AC-02",
+        "@positive",
+        "@opt-cap054-01",
+        "@opt-cap054-04"
+      ],
+      "scenario": "Open the Business Overview dashboard",
+      "given": [
+        "Commerce Analytics dashboards are installed",
+        "the store home page is available"
+      ],
+      "when": [
+        "the administrator opens Insights and selects Business Overview Dashboard"
+      ],
+      "then": [
+        "the Business Overview Dashboard opens and its Time Range menu offers All to apply to the dashboard reports"
+      ],
+      "evidence": "Store Insights menu and Business Overview Dashboard Time Range control",
+      "sourceIds": [
+        "SRC-146"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-058-AC-03",
+      "storyId": "US-058",
+      "type": "Positive",
+      "tags": [
+        "@US-058-AC-03",
+        "@positive",
+        "@opt-cap054-01",
+        "@opt-cap054-05"
+      ],
+      "scenario": "Open a dashboard report in Report Viewer",
+      "given": [
+        "the Business Overview Dashboard is open"
+      ],
+      "when": [
+        "the administrator clicks a dashboard report"
+      ],
+      "then": [
+        "the report opens in Report Viewer where the administrator can change the chart type or add filters"
+      ],
+      "evidence": "Report Viewer opened from a dashboard report",
+      "sourceIds": [
+        "SRC-146"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-059-AC-01",
+      "storyId": "US-059",
+      "type": "Positive",
+      "tags": [
+        "@US-059-AC-01",
+        "@positive",
+        "@opt-cap055-01",
+        "@opt-cap055-02"
+      ],
+      "scenario": "Review order operations in Commerce Orders Dashboard",
+      "given": [
+        "the Commerce Orders Dashboard is available"
+      ],
+      "when": [
+        "the administrator opens the Commerce Orders Dashboard"
+      ],
+      "then": [
+        "the dashboard shows order volume, fulfillment efficiency, returns and refunds"
+      ],
+      "evidence": "Commerce Orders Dashboard",
+      "sourceIds": [
+        "SRC-145"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-059-AC-02",
+      "storyId": "US-059",
+      "type": "Positive",
+      "tags": [
+        "@US-059-AC-02",
+        "@positive",
+        "@opt-cap055-01",
+        "@opt-cap055-03"
+      ],
+      "scenario": "Review promotional effectiveness",
+      "given": [
+        "the Commerce Promotions Dashboard is available"
+      ],
+      "when": [
+        "the administrator opens the Commerce Promotions Dashboard"
+      ],
+      "then": [
+        "the dashboard shows promotional effectiveness alongside the other preconfigured Commerce Analytics dashboards"
+      ],
+      "evidence": "Commerce Promotions Dashboard",
+      "sourceIds": [
+        "SRC-145"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-060-AC-01",
+      "storyId": "US-060",
+      "type": "Positive",
+      "tags": [
+        "@US-060-AC-01",
+        "@positive",
+        "@opt-cap056-01",
+        "@opt-cap056-02"
+      ],
+      "scenario": "Open Commerce Payments dashboard",
+      "given": [
+        "Commerce Analytics dashboards are installed",
+        "the finance persona can access the store dashboards"
+      ],
+      "when": [
+        "the finance user opens the Commerce Payments dashboard"
+      ],
+      "then": [
+        "the dashboard shows payment processing information for the store"
+      ],
+      "evidence": "Commerce Payments Dashboard",
+      "sourceIds": [
+        "SRC-145"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-060-AC-02",
+      "storyId": "US-060",
+      "type": "Positive",
+      "tags": [
+        "@US-060-AC-02",
+        "@positive",
+        "@opt-cap056-01",
+        "@opt-cap056-03"
+      ],
+      "scenario": "Review financial well-being in Commerce Finance dashboard",
+      "given": [
+        "the Commerce Finance Dashboard is available"
+      ],
+      "when": [
+        "the finance user opens the Commerce Finance Dashboard"
+      ],
+      "then": [
+        "the Commerce Finance Dashboard shows the store's overall financial well being"
+      ],
+      "evidence": "Commerce Finance Dashboard",
+      "sourceIds": [
+        "SRC-145"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-061-AC-01",
+      "storyId": "US-061",
+      "type": "Positive",
+      "tags": [
+        "@US-061-AC-01",
+        "@positive",
+        "@opt-cap057-01",
+        "@opt-cap057-02"
+      ],
+      "scenario": "Connect store engagement data in Experience Builder",
+      "given": [
+        "an active B2B store site exists",
+        "Data 360 is available for the org"
+      ],
+      "when": [
+        "the administrator opens Builder Settings Integrations, selects Add to Site on the Data 360 card and turns on Share site data with Data Cloud"
+      ],
+      "then": [
+        "the site is configured to share site data with Data Cloud for the selected data space"
+      ],
+      "evidence": "Experience Builder Data 360 integration settings",
+      "sourceIds": [
+        "SRC-149"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-061-AC-02",
+      "storyId": "US-061",
+      "type": "Positive",
+      "tags": [
+        "@US-061-AC-02",
+        "@positive",
+        "@opt-cap057-01",
+        "@opt-cap057-03"
+      ],
+      "scenario": "Complete Data 360 prerequisites in Commerce Setup Assistant",
+      "given": [
+        "the administrator opens Commerce Setup Assistant and enables Commerce and Order Management features"
+      ],
+      "when": [
+        "the administrator clicks Set Up for Data 360 Connections and completes setup"
+      ],
+      "then": [
+        "Data 360 setup completes and the Data 360 Admin, Commerce Intelligence Admin and Einstein Analytics Admin permission sets are assigned to the logged in user"
+      ],
+      "evidence": "Commerce Setup Assistant Data 360 prerequisites and assigned permission sets",
+      "sourceIds": [
+        "SRC-149"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-061-AC-03",
+      "storyId": "US-061",
+      "type": "Positive",
+      "tags": [
+        "@US-061-AC-03",
+        "@positive",
+        "@opt-cap057-01",
+        "@opt-cap057-04"
+      ],
+      "scenario": "Assign the store to a data space",
+      "given": [
+        "Data 360 setup is complete",
+        "a store exists in Commerce Setup Assistant"
+      ],
+      "when": [
+        "the administrator selects a data space and assigns the store"
+      ],
+      "then": [
+        "the store is assigned to the data space and the same data space is available to Experience Builder and Commerce Setup Assistant"
+      ],
+      "evidence": "Store data space assignment",
+      "sourceIds": [
+        "SRC-149"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-061-AC-04",
+      "storyId": "US-061",
+      "type": "Positive",
+      "tags": [
+        "@US-061-AC-04",
+        "@positive",
+        "@opt-cap057-01",
+        "@opt-cap057-05"
+      ],
+      "scenario": "Install Intelligence Analytics dashboards",
+      "given": [
+        "Data 360 features are deployed for the assigned data space"
+      ],
+      "when": [
+        "the administrator clicks Install next to Install Intelligence Analytics and refreshes until installation completes"
+      ],
+      "then": [
+        "View Intelligence Analytics becomes available and opens the Intelligence Analytics dashboards"
+      ],
+      "evidence": "Install Intelligence Analytics status and View Intelligence Analytics link",
+      "sourceIds": [
+        "SRC-149"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-062-AC-01",
+      "storyId": "US-062",
+      "type": "Positive",
+      "tags": [
+        "@US-062-AC-01",
+        "@positive",
+        "@opt-cap058-01",
+        "@opt-cap058-02"
+      ],
+      "scenario": "View Advanced Insights Overview insights",
+      "given": [
+        "Data 360 for B2B Commerce is configured",
+        "Intelligence Analytics dashboards are installed"
+      ],
+      "when": [
+        "the administrator opens the Advanced Insights Overview dashboard"
+      ],
+      "then": [
+        "the dashboard shows trends, calculated insights tied to goals and recommended actions plus real-time visualizations of key performance indicators by store"
+      ],
+      "evidence": "Advanced Insights Overview dashboard",
+      "sourceIds": [
+        "SRC-147"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-062-AC-02",
+      "storyId": "US-062",
+      "type": "Positive",
+      "tags": [
+        "@US-062-AC-02",
+        "@positive",
+        "@opt-cap058-01",
+        "@opt-cap058-03"
+      ],
+      "scenario": "Review Shopper Intelligence segments",
+      "given": [
+        "Intelligence Analytics dashboards are installed",
+        "shopper data is available from connected stores"
+      ],
+      "when": [
+        "the administrator opens the Shopper Intelligence Analytics Dashboard for B2B Stores"
+      ],
+      "then": [
+        "the dashboard shows behavior for active, at-risk and churned customers plus first-time and repeat purchase behavior"
+      ],
+      "evidence": "Shopper Intelligence Analytics Dashboard for B2B Stores",
+      "sourceIds": [
+        "SRC-147"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-063-AC-01",
+      "storyId": "US-063",
+      "type": "Positive",
+      "tags": [
+        "@US-063-AC-01",
+        "@positive",
+        "@opt-cap059-01",
+        "@opt-cap059-02"
+      ],
+      "scenario": "Review inventory performance",
+      "given": [
+        "Data 360 for B2B Commerce is configured",
+        "Salesforce Omnichannel Inventory is connected for the dashboard"
+      ],
+      "when": [
+        "the administrator opens the Inventory Intelligence Analytics Dashboard"
+      ],
+      "then": [
+        "the dashboard shows inventory levels and orders across locations and location groups plus units sold"
+      ],
+      "evidence": "Inventory Intelligence Analytics Dashboard",
+      "sourceIds": [
+        "SRC-147",
+        "SRC-149"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-063-AC-02",
+      "storyId": "US-063",
+      "type": "Positive",
+      "tags": [
+        "@US-063-AC-02",
+        "@positive",
+        "@opt-cap059-01",
+        "@opt-cap059-03"
+      ],
+      "scenario": "Review product and category performance",
+      "given": [
+        "Intelligence Analytics dashboards are installed",
+        "product data is available"
+      ],
+      "when": [
+        "the administrator opens the Product Intelligence Analytics Dashboard"
+      ],
+      "then": [
+        "the dashboard shows top-selling categories across regions, low-selling products, product searches and frequently bought together products"
+      ],
+      "evidence": "Product Intelligence Analytics Dashboard",
+      "sourceIds": [
+        "SRC-147"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-063-AC-03",
+      "storyId": "US-063",
+      "type": "Positive",
+      "tags": [
+        "@US-063-AC-03",
+        "@positive",
+        "@opt-cap059-01",
+        "@opt-cap059-04"
+      ],
+      "scenario": "Review storefront search performance",
+      "given": [
+        "Intelligence Analytics dashboards are installed",
+        "storefront engagement data is shared with Data 360"
+      ],
+      "when": [
+        "the administrator opens the Search Intelligence Analytics Dashboard for B2B Stores"
+      ],
+      "then": [
+        "the dashboard shows search terms that return no results, click-through rates and search trends over time"
+      ],
+      "evidence": "Search Intelligence Analytics Dashboard for B2B Stores",
+      "sourceIds": [
+        "SRC-147",
+        "SRC-149"
       ],
       "verificationStatus": "NOT RUN",
       "status": ""
@@ -16976,6 +17791,132 @@
       ],
       "authorityTier": "primary-official",
       "status": "active"
+    },
+    {
+      "id": "SRC-145",
+      "title": "Commerce Analytics Dashboards and Reports",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_analytics.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-28",
+      "supports": "Take action on insights about revenue, product performance, and customer behavior from Commerce Analytics dashboards and reports.; Commerce Analytics provides preconfigured dashboards composed of Lightning reports. To monitor key metrics for your B2B Commerce stores, use the Business Overview Dashboard. For details about your store's payment processing, promotional effectiveness, and overall financial well-being, use the Commerce Payments, Promotions, and Finance dashboards. To get insights into order volume, fulfillment efficiency, returns, and refunds, use the Commerce Orders Dashboard.",
+      "limits": "Overview only; preconfigured dashboard and report contents, supported editions and org data must be verified.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "analytics",
+        "dashboards",
+        "reports",
+        "commerce-analytics"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-146",
+      "title": "Set Up Commerce Analytics Dashboards and Reports",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_set_up_analytics.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-28",
+      "supports": "On the Additional Setup tab, locate Dashboards and Reports. Click Install Dashboards.; Go to your store's home page, and in the navigation menu, click Insights. Click Business Overview Dashboard. From the Time Range dropdown, select All to apply the time range filters to all the reports in the dashboard. Click a dashboard report to open it in the Report Viewer, where you can make customizations, such as change the chart type or add filters.",
+      "limits": "Installation steps only; editions, permissions and installed report contents must be verified in the target org.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "analytics",
+        "dashboards",
+        "reports",
+        "setup",
+        "report-viewer"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-147",
+      "title": "Intelligence Analytics Dashboards Powered by Data 360",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=commerce.comm_intelligence_dashboards.htm&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-28",
+      "supports": "Intelligence Analytics dashboards display key store performance metrics to help you make data-driven decisions for business agility.; Advanced Insights Overview; view trends and calculated insights tied to specific goals and recommended actions; real-time visualizations of key performance indicators by store. Shopper Intelligence; active, at-risk, and churned customers. Inventory Intelligence; inventory levels and orders across locations and units sold. Product Intelligence; top-selling categories across regions; low-selling products, product searches, and; frequently bought together. Search Intelligence; search terms that return no results, track click-through rates, and understand search trends over time. If you're using Salesforce Omnichannel Inventory, use this dashboard to get insight into inventory performance.",
+      "limits": "Descriptions only; dashboard availability, calculated insights, data refresh and permissions must be verified.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "analytics",
+        "dashboards",
+        "intelligence",
+        "data360",
+        "inventory",
+        "product",
+        "search"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-148",
+      "title": "Data 360 for B2B Commerce",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_intelligence_intro.htm&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-28",
+      "supports": "By combining the power of Data 360 with B2B Commerce, you can gain key business insights and unlock valuable analytics, personalization, and automation capabilities to provide connected, personalized experiences to your customers.; Data 360 Connectors for B2B Commerce; Intelligence Analytics Dashboards Powered by Data 360; ",
+      "limits": "Overview only; prerequisites, entitlements and org setup are not verified.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "analytics",
+        "intelligence",
+        "data360",
+        "setup"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-149",
+      "title": "Set Up Data 360 for B2B Commerce",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_datacloud_commerce_setup_b2b_d2c.htm&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-28",
+      "supports": "On the Data 360 card, select Add to Site. Turn on Share site data with Data Cloud. Select a data space and save your changes.; These permission sets are assigned to the currently logged in user: Data 360 Admin, Commerce Intelligence Admin, and Einstein Analytics Admin.; Next to the Install Intelligence Analytics step, click Install.; When the installation is complete, click View Intelligence Analytics to access the Intelligence Analytics dashboards.; Turn on site conversion rate. The integration process can take up to 60 minutes. Once you assign a store to a data space, you can't unassign it. Connecting web and mobile app engagement data to your existing Intelligence Analytics setup overrides customizations to your dashboards. The Omnichannel Inventory dashboard is supported only on the home org.",
+      "limits": "Setup steps only; Data 360 entitlement, data space mapping, site consent and org state must be verified; connecting data overrides dashboard customizations.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "analytics",
+        "intelligence",
+        "data360",
+        "setup",
+        "data-space",
+        "consent"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
     }
   ],
   "coverage": [
@@ -17561,6 +18502,78 @@
       ],
       "gapFlag": false,
       "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-054",
+      "name": "Install Commerce Analytics dashboards and reports",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-058"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-055",
+      "name": "Interpret Commerce Analytics business, order and promotion dashboards",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-059"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-056",
+      "name": "Interpret revenue, payments and finance dashboards",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-060"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-057",
+      "name": "Set up Data 360 for B2B Commerce and install Intelligence Analytics",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-061"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-058",
+      "name": "View Advanced Insights Overview and Shopper Intelligence dashboards",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-062"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-059",
+      "name": "View Inventory, Product and Search Intelligence dashboards",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-063"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
     }
   ],
   "journeys": [
@@ -17790,6 +18803,24 @@
         "STG-CART",
         "STG-PAYMENTS",
         "STG-ORDERCAPTURE"
+      ]
+    },
+    {
+      "id": "JRN-12",
+      "name": "Monitor commerce performance",
+      "personaId": "PER-ADMIN",
+      "narrative": "An administrator installs and reviews the standard Commerce Analytics dashboards, sets up Data 360 and installs Intelligence Analytics dashboards, then uses the Data 360 powered dashboards to monitor store performance; finance reviews the payments and finance dashboards.",
+      "storyIds": [
+        "US-058",
+        "US-059",
+        "US-060",
+        "US-061",
+        "US-062",
+        "US-063"
+      ],
+      "stepCount": 6,
+      "stageIds": [
+        "STG-OPERATIONS"
       ]
     }
   ],
@@ -18666,6 +19697,60 @@
       "acId": "US-030-AC-01",
       "personaId": "PER-ADMIN",
       "handoff": "order summary id"
+    },
+    {
+      "journeyId": "JRN-12",
+      "stepNo": 1,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-058",
+      "acId": "US-058-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "installed Commerce Analytics dashboards"
+    },
+    {
+      "journeyId": "JRN-12",
+      "stepNo": 2,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-059",
+      "acId": "US-059-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "orders dashboard review"
+    },
+    {
+      "journeyId": "JRN-12",
+      "stepNo": 3,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-060",
+      "acId": "US-060-AC-01",
+      "personaId": "PER-FINANCE",
+      "handoff": "finance dashboard review"
+    },
+    {
+      "journeyId": "JRN-12",
+      "stepNo": 4,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-061",
+      "acId": "US-061-AC-04",
+      "personaId": "PER-ADMIN",
+      "handoff": "installed Intelligence Analytics dashboards"
+    },
+    {
+      "journeyId": "JRN-12",
+      "stepNo": 5,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-062",
+      "acId": "US-062-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "advanced insights review"
+    },
+    {
+      "journeyId": "JRN-12",
+      "stepNo": 6,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-063",
+      "acId": "US-063-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "intelligence dashboard review"
     }
   ],
   "ui": {
