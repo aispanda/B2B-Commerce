@@ -13,7 +13,7 @@ window.DELIVERY_GUIDE_DATA = {
       "acceptanceCriteria": 194,
       "screens": 30,
       "dataEntities": 186,
-      "decisions": 7,
+      "decisions": 19,
       "sources": 149,
       "inScopeCapabilities": 54,
       "coveredCapabilities": 54,
@@ -612,27 +612,37 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "PER-BUYER",
       "name": "Buyer",
-      "role": "Authorized purchaser at a hospital, clinic or distributor account; browses the storefront, builds a cart, checks out and manages orders, returns and payment within their authority."
+      "role": "Authorized purchaser at a hospital, clinic or distributor account; browses the storefront, builds a cart, checks out and manages orders, returns and payment within their authority.",
+      "goals": "Replenish hospital and clinic supplies accurately and quickly from permitted products and contract prices, using self-service ordering and clear order status.",
+      "challenges": "Product eligibility, contract pricing, pack-size and approval complexity; order-status gaps and manual assistance slow repeat purchasing."
     },
     {
       "id": "PER-ADMIN",
       "name": "Admin",
-      "role": "Umbrella administrative persona with role variants: buyer-side administrator/approver (users, roles, addresses, approvals, purchase limits) and manufacturer-side commerce/merchandising/integration operations owner (catalog, pricing, promotions, store settings, operations)."
+      "role": "Umbrella administrative persona with role variants: buyer-side administrator/approver (users, roles, addresses, approvals, purchase limits) and manufacturer-side commerce/merchandising/integration operations owner (catalog, pricing, promotions, store settings, operations).",
+      "goals": "Enable the right colleagues and buyer organizations, keep catalog, pricing and order operations accurate, and maintain secure integrations.",
+      "challenges": "Delegated provisioning and entitlement coordination, contract-to-catalog synchronization, fragmented product data, exception handling and legacy IT complexity."
     },
     {
       "id": "PER-FINANCE",
       "name": "Finance",
-      "role": "Finance, accounts payable, tax and billing operations persona: invoices, credits, refunds, settlement, reconciliation and tax policy/configuration."
+      "role": "Finance, accounts payable, tax and billing operations persona: invoices, credits, refunds, settlement, reconciliation and tax policy/configuration.",
+      "goals": "Apply approved financial rules and resolve billing, credit, invoice and payment exceptions without unauthorized adjustments.",
+      "challenges": "Credit and invoice disputes interrupt ordering and manual reconciliation delays resolution."
     },
     {
       "id": "PER-INVENTORY",
       "name": "Inventory",
-      "role": "Receiving, inventory, consignment and warehouse/fulfillment operations persona: stock availability, fulfillment, shipments, receiving, returns inspection and discrepancy handling."
+      "role": "Receiving, inventory, consignment and warehouse/fulfillment operations persona: stock availability, fulfillment, shipments, receiving, returns inspection and discrepancy handling.",
+      "goals": "Maintain stock availability, receive correct quantities and keep fulfillment promises and exceptions transparent.",
+      "challenges": "Limited shipment and backorder transparency, upstream supply dependencies and reconciliation of receipts and shortages."
     },
     {
       "id": "PER-SERVICE",
       "name": "Service",
-      "role": "Customer service, order support, returns/RMA and warranty/service coordination persona: handles post-order issues, cases, returns support and service entitlements."
+      "role": "Customer service, order support, returns/RMA and warranty/service coordination persona: handles post-order issues, cases, returns support and service entitlements.",
+      "goals": "Resolve ordinary service and return cases with evidenced outcomes, clear ownership and timely quality escalation.",
+      "challenges": "Fragmented fulfillment and service histories, unclear handoffs and the need to separate routine returns from product-quality concerns."
     }
   ],
   "capabilities": [
@@ -14613,6 +14623,102 @@ window.DELIVERY_GUIDE_DATA = {
       "date": "2026-12-27",
       "status": "Accepted",
       "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-008",
+      "statement": "Is a B2B Commerce-enabled Salesforce org with buyer context and API access available for ABC Med verification?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-009",
+      "statement": "Which hospital and clinic accounts order online, in which regions, and which workflows are in scope?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-010",
+      "statement": "How are buyer organizations and users provisioned, and who can purchase, approve or delegate access?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-011",
+      "statement": "Which systems and effective contract rules own catalogs, prices, pack sizes, eligibility and customer-specific terms?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-012",
+      "statement": "Which systems are authoritative for orders, inventory, shipping, invoicing and cancellation, and which APIs are accessible?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-013",
+      "statement": "For which products and markets are compatibility, UDI or lot/serial, recall or field-action and documentation workflows relevant?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-014",
+      "statement": "When are buyer approvals, purchase orders, credit checks, payment authorization and RFQs required?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-015",
+      "statement": "May the proof of concept inspect a real authorized buyer journey and use a B2B Commerce-enabled Salesforce org?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-016",
+      "statement": "Which incoming product complaints need capture or forwarding from B2B commerce, and which quality systems perform intake, investigation and field action?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-017",
+      "statement": "Which event systems and owners can produce reliable timestamps, source identifiers, channel tags and buyer-scoped joins for all KPIs, and which values are measurable in the proof of concept versus production only?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-018",
+      "statement": "Which order channels qualify for portal self-service versus EDI-only, and who approves each KPI population, baseline, target, freshness threshold and reporting owner?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-019",
+      "statement": "Which authoritative product, ERP, WMS and QMS records determine SKU and market authorization, labeling, lot or serial, expiry, quarantine or recall and quality-release status before publication, allocation and shipment?",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
     }
   ],
   "sources": [
@@ -19516,6 +19622,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-036",
         "US-042"
       ],
+      "demoScenario": "A commerce administrator enables a hospital account as a buyer and a contact as a customer user, associates the account buyer group with the store, assigns products to catalog categories, sets price books and a contract price, and configures a promotion, shipping profile, tax and payment method for checkout.",
       "stepCount": 13,
       "stageIds": [
         "STG-ACCESS",
@@ -19553,6 +19660,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-043",
         "US-031"
       ],
+      "demoScenario": "A signed-in hospital buyer browses and searches permitted products, views product details and a resolved price, selects a permitted quantity, reviews the cart with a coupon and eligible promotion, chooses shipping, sees tax, submits a purchase-order checkout and sees the order summary, shipment and invoice; the buyer later reviews order history and reorders.",
       "stepCount": 21,
       "stageIds": [
         "STG-ACCESS",
@@ -19580,6 +19688,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-003",
         "US-030"
       ],
+      "demoScenario": "A buyer requests a quote from the cart, the seller reviews and approves the quote, and the buyer reviews the quote details, requests renegotiation or accepts the approved quote into the cart at approved prices before submitting a purchase-order checkout and creating an order summary.",
       "stepCount": 6,
       "stageIds": [
         "STG-QUOTES",
@@ -19602,6 +19711,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-049",
         "US-050"
       ],
+      "demoScenario": "A buyer cancels an eligible item before shipment and later starts a return for a delivered item; service creates and closes a return order, a credit memo is generated and a refund request is sent to the payment provider, and service can process an exchange or reshipment for eligible items.",
       "stepCount": 10,
       "stageIds": [
         "STG-RETURNS",
@@ -19621,6 +19731,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-051",
         "US-052"
       ],
+      "demoScenario": "A buyer opens a post-order case for a damaged product; service links it to the buyer account and contact, checks asset warranty and support coverage, applies a post-order discount through change orders, places an order on behalf of the buyer with a payment link, and closes the solved case with a contact notification.",
       "stepCount": 8,
       "stageIds": [
         "STG-SERVICE"
@@ -19639,6 +19750,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-007",
         "US-008"
       ],
+      "demoScenario": "",
       "stepCount": 11,
       "stageIds": [
         "STG-ACCESS"
@@ -19657,6 +19769,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-028",
         "US-003"
       ],
+      "demoScenario": "A buyer saves products to a wishlist, adds products from a bundle, set or Quick Order, saves and shares a cart, saves a cart as an order template and adds the template back to the cart before submitting a purchase-order checkout.",
       "stepCount": 9,
       "stageIds": [
         "STG-CATALOG",
@@ -19672,6 +19785,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-012",
         "US-031"
       ],
+      "demoScenario": "A buyer manager switches the store context to an external managed account, places an order for that account, and sees the order in that managed account order history.",
       "stepCount": 2,
       "stageIds": [
         "STG-ACCESS",
@@ -19686,6 +19800,7 @@ window.DELIVERY_GUIDE_DATA = {
       "storyIds": [
         "US-033"
       ],
+      "demoScenario": "",
       "stepCount": 3,
       "stageIds": [
         "STG-ORDERCAPTURE"
@@ -19701,6 +19816,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-047",
         "US-048"
       ],
+      "demoScenario": "A buyer checkout payment is polled while pending and a gateway error is recorded; operations records and retriggers a failed order placement process exception, releases reserved items, and audits the change event, order status change and change order in logs.",
       "stepCount": 8,
       "stageIds": [
         "STG-PAYMENTS",
@@ -19719,6 +19835,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-054",
         "US-030"
       ],
+      "demoScenario": "A signed-in buyer reviews cart lines, chooses a shipping address and delivery method, selects card payment and pays by card at checkout; the card payment is accepted and an order summary is created.",
       "stepCount": 6,
       "stageIds": [
         "STG-ACCESS",
@@ -19740,6 +19857,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-062",
         "US-063"
       ],
+      "demoScenario": "An administrator installs Commerce Analytics dashboards, opens Business Overview and uses Report Viewer, reviews Commerce Orders, Promotions, Payments and Finance dashboards, sets up Data 360 and installs Intelligence Analytics, then views Advanced Insights Overview, Shopper, Inventory, Product and Search Intelligence dashboards.",
       "stepCount": 6,
       "stageIds": [
         "STG-OPERATIONS"
@@ -20930,6 +21048,16 @@ window.DELIVERY_GUIDE_DATA = {
     "kpis.detail.verification": "Verification",
     "kpis.detail.sources": "Sources",
     "kpis.related": "Related KPIs",
-    "kpis.none": "No KPIs mapped."
+    "kpis.none": "No KPIs mapped.",
+    "journeys.demo": "Demo scenario",
+    "persona.eyebrow": "Persona",
+    "persona.role": "Role",
+    "persona.goals": "Goals",
+    "persona.challenges": "Challenges",
+    "persona.stages": "Primary stages",
+    "persona.journeys": "Journeys",
+    "persona.stories": "Stories",
+    "persona.details": "Persona details",
+    "error.persona": "Persona not found: {id}"
   }
 };

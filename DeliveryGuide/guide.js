@@ -89,6 +89,11 @@
     return kpis.filter((k) => (k.stageIds || []).some((sid) => stageIds.includes(sid)));
   }
 
+  function personaChip(pid) {
+    const p = personas[pid];
+    return '<a class="chip" href="#/personas/' + encodeURIComponent(pid) + '">' + esc(p ? p.name : pid) + "</a>";
+  }
+
   function sourceLinks(sourceIds) {
     if (!sourceIds || !sourceIds.length) return '<span class="muted">' + esc(t("sources.unknown")) + "</span>";
     return sourceIds.map((id) => {
@@ -207,7 +212,9 @@
     lines.push("## Journeys", "");
     journeys.forEach((journey) => {
       lines.push("### " + journey.id + " — " + journey.name);
-      lines.push(journey.narrative, "");
+      lines.push(journey.narrative);
+      if (journey.demoScenario) lines.push("- Demo scenario: " + journey.demoScenario);
+      lines.push("");
       (stepsByJourney[journey.id] || []).forEach((step) => {
         const stage = stages[step.stageId];
         const story = stories[step.storyId];
@@ -448,7 +455,7 @@
     view.innerHTML = `
       <a class="back-link" href="#/stages">${esc(t("back.stages"))}</a>
       <div class="story-detail-head"><div class="eyebrow">${esc(t("stage.eyebrow", { id: stage.id }))}</div><h1>${esc(stage.name)}</h1><p class="muted">${esc(stage.narrative)}</p>
-        <div class="story-meta">${stage.primaryPersonaIds.map((pid) => badge(personas[pid] ? personas[pid].name : pid)).join("")}</div></div>
+        <div class="story-meta">${stage.primaryPersonaIds.map((pid) => personaChip(pid)).join(" ")}</div></div>
       <div class="detail-section"><h2>${esc(t("stage.capabilities.title"))}</h2><div class="card-grid">${capCards}</div></div>
       <div class="detail-section"><h2>${esc(t("stage.journeys.title"))}</h2>${journeyLinks}</div>
       <div class="detail-section"><h2>${esc(t("kpis.related"))}</h2>${kpiSection(stageKpis)}</div>
@@ -574,7 +581,7 @@
     const traceRows = [
       { label: t("trace.stage"), html: '<a href="#/stages/' + esc(story.stageId) + '">' + esc(stage ? stage.name : story.stageId) + "</a>" },
       { label: t("trace.screens"), html: (story.screenIds || []).map((sid) => chip(sid, "#/stages/" + esc((screens[sid] || {}).primaryStageId || story.stageId))).join(" ") || esc(t("trace.dash")) },
-      { label: t("trace.persona"), value: persona ? persona.name : story.personaId },
+      { label: t("trace.persona"), html: personaChip(story.personaId) },
       { label: t("trace.capabilities"), html: story.capabilityIds.map((cid) => chip(cid, "#/stages/" + esc((capabilities[cid] || {}).primaryStageId || story.stageId) + "#" + esc(cid))).join(" ") },
       { label: t("kpis.related"), html: kpiChips(kpisForStageIds([story.stageId])) },
       { label: t("trace.journeys"), html: journeysFor("storyId", story.id).map((item) => '<a class="chip" href="#/journeys/' + esc(item.journey.id) + '">' + esc(t("trace.journeyStep", { journeyId: item.journey.id, stepNo: item.steps.join(", ") })) + "</a>").join(" ") || esc(t("trace.dash")) },
@@ -668,10 +675,11 @@
         <div class="eyebrow">${esc(journey.id)} · ${esc(persona ? persona.name : journey.personaId)}</div>
         <h1>${esc(journey.name)}</h1>
         <p class="muted">${esc(journey.narrative)}</p>
-        <div class="journey-meta">${badge(t("journeys.persona", { persona: persona ? persona.name : journey.personaId }))}${badge(UIC.plural("unit.steps", steps.length))}${badge(UIC.plural("unit.stories", (journey.storyIds || []).length))}</div>
+        <div class="journey-meta"><a class="chip" href="#/personas/${esc(journey.personaId)}">${esc(t("journeys.persona", { persona: persona ? persona.name : journey.personaId }))}</a>${badge(UIC.plural("unit.steps", steps.length))}${badge(UIC.plural("unit.stories", (journey.storyIds || []).length))}</div>
         <div class="journey-actions">${button({ label: t("journeys.copyMarkdown"), attrs: { "data-copy-journey": journey.id } })}<a class="journey-script" href="${esc(scriptUrl)}" target="_blank" rel="noopener">${esc(t("journeys.scriptLink", { file: scriptFile }))}</a></div>
       </div>
       <ol class="journey-steps">${stepHtml}</ol>
+      ${journey.demoScenario ? '<div class="detail-section journey-demo"><h2>' + esc(t("journeys.demo")) + "</h2><p>" + esc(journey.demoScenario) + "</p></div>" : ""}
       <div class="detail-section"><h2>${esc(t("kpis.related"))}</h2>${kpiSection(journeyKpis)}</div>`;
     const btn = view.querySelector("[data-copy-journey]");
     if (btn) btn.addEventListener("click", () => copyText(journeyMarkdown(journey), t("copy.label.journeyMarkdown", { id: journey.id })));
@@ -727,6 +735,31 @@
           <div class="detail-section"><h2>${esc(t("kpis.detail.stories"))}</h2>${derivedStories.length ? '<div class="card-grid">' + derivedStories.map(storyCard).join("") + "</div>" : '<p class="muted small">' + esc(t("kpis.none")) + "</p>"}</div>
         </div>
         <aside>${card({ className: "detail-section trace-card", title: t("kpis.detail.dashboard"), titleTag: "h2", titleClass: "card-title", extra: kv(asideRows) })}</aside>
+      </div>`;
+  }
+
+  function renderPersona(id) {
+    const persona = personas[id];
+    if (!persona) { view.innerHTML = '<a class="back-link" href="#/overview">' + esc(t("back.overview")) + "</a>" + banner({ kind: "gap", strong: t("error.persona", { id: id }), text: "" }); return; }
+    const pStages = DATA.stages.filter((s) => (s.primaryPersonaIds || []).includes(id));
+    const pJourneys = journeys.filter((j) => j.personaId === id);
+    const pStories = DATA.stories.filter((s) => s.personaId === id);
+    const stageChips = pStages.length ? pStages.map((s) => chip(s.name, "#/stages/" + encodeURIComponent(s.id))).join(" ") : '<span class="muted">' + esc(t("trace.dash")) + "</span>";
+    const journeyChips = pJourneys.length ? pJourneys.map((j) => chip(j.id + " — " + j.name, "#/journeys/" + encodeURIComponent(j.id))).join(" ") : '<span class="muted">' + esc(t("trace.dash")) + "</span>";
+    view.innerHTML = `
+      <a class="back-link" href="#/overview">${esc(t("back.overview"))}</a>
+      <div class="story-detail-head"><div class="eyebrow">${esc(t("persona.eyebrow"))} · ${esc(persona.id)}</div><h1>${esc(persona.name)}</h1><p class="muted">${esc(persona.role)}</p></div>
+      <div class="detail-grid">
+        <div>
+          <div class="detail-section"><h2>${esc(t("persona.goals"))}</h2><p>${esc(persona.goals || t("trace.dash"))}</p></div>
+          <div class="detail-section"><h2>${esc(t("persona.challenges"))}</h2><p>${esc(persona.challenges || t("trace.dash"))}</p></div>
+          <div class="detail-section"><h2>${esc(t("persona.stories"))}</h2>${pStories.length ? '<div class="card-grid">' + pStories.map(storyCard).join("") + "</div>" : '<p class="muted small">' + esc(t("trace.dash")) + "</p>"}</div>
+        </div>
+        <aside>${card({ className: "detail-section trace-card", title: t("persona.details"), titleTag: "h2", titleClass: "card-title", extra: kv([
+          { label: t("persona.role"), value: persona.role },
+          { label: t("persona.stages"), html: stageChips },
+          { label: t("persona.journeys"), html: journeyChips }
+        ]) })}</aside>
       </div>`;
   }
 
@@ -805,6 +838,7 @@
     if (r.view === "journeys") return r.id && journeyById[r.id] ? journeyById[r.id].id + " — " + journeyById[r.id].name : t("nav.journeys");
     if (r.view === "stories") return r.id && stories[r.id] ? stories[r.id].id + " — " + stories[r.id].title : t("nav.stories");
     if (r.view === "kpis") return r.id && kpisById[r.id] ? kpisById[r.id].id + " — " + kpisById[r.id].name : t("nav.kpis");
+    if (r.view === "personas") return r.id && personas[r.id] ? personas[r.id].id + " — " + personas[r.id].name : t("persona.eyebrow");
     if (r.view === "coverage") return t("nav.coverage");
     if (r.view === "sources") return t("nav.sources");
     return t("nav.overview");
@@ -823,6 +857,7 @@
     if (r.view === "stages") renderStages(r.id, r.anchor);
     else if (r.view === "journeys") renderJourneys(r.id, r.anchor);
     else if (r.view === "kpis") renderKpis(r.id);
+    else if (r.view === "personas") renderPersona(r.id);
     else if (r.view === "stories") renderStories(r.id, r.params, r.anchor);
     else if (r.view === "coverage") renderCoverage();
     else if (r.view === "sources") renderSources();

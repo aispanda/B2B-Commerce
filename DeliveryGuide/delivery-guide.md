@@ -53,6 +53,7 @@ Background jobs, events, logs and integrations record operational activity, exce
 
 ### JRN-01 — Store setup
 An administrator enables the buyer account, links the buyer group to the store, publishes the catalog and sets prices, promotions, shipping, tax and payment, leaving the store ready for a buyer to order.
+- Demo scenario: A commerce administrator enables a hospital account as a buyer and a contact as a customer user, associates the account buyer group with the store, assigns products to catalog categories, sets price books and a contract price, and configures a promotion, shipping profile, tax and payment method for checkout.
 
 - Step 1: Buyer access · Enable a business or person account as a buyer (US-004) · US-004-AC-01 · Actor Admin · Handoff buyer account
 - Step 2: Buyer access · Enable a business or person account as a buyer (US-004) · US-004-AC-03 · Actor Admin · Handoff buyer user
@@ -70,6 +71,7 @@ An administrator enables the buyer account, links the buyer group to the store, 
 
 ### JRN-02 — Buy to pay
 A signed in buyer finds a product, builds a cart with a coupon, submits checkout, and the order is fulfilled, shipped, invoiced and paid; the buyer then reviews and reorders.
+- Demo scenario: A signed-in hospital buyer browses and searches permitted products, views product details and a resolved price, selects a permitted quantity, reviews the cart with a coupon and eligible promotion, chooses shipping, sees tax, submits a purchase-order checkout and sees the order summary, shipment and invoice; the buyer later reviews order history and reorders.
 
 - Step 1: Buyer access · Sign in and recover store access (US-011) · US-011-AC-01 · Actor Buyer · Handoff buyer session
 - Step 2: Store & catalog · Browse and search the product assortment (US-014) · US-014-AC-01 · Actor Buyer · Handoff category product list
@@ -95,6 +97,7 @@ A signed in buyer finds a product, builds a cart with a coupon, submits checkout
 
 ### JRN-03 — Quote to order
 A buyer requests a quote from the cart, reviews it once approved, accepts it into the cart at the approved prices and checks out.
+- Demo scenario: A buyer requests a quote from the cart, the seller reviews and approves the quote, and the buyer reviews the quote details, requests renegotiation or accepts the approved quote into the cart at approved prices before submitting a purchase-order checkout and creating an order summary.
 
 - Step 1: Quotes · Request a quote for products and quantities (US-023) · US-023-AC-02 · Actor Buyer · Handoff quote id
 - Step 2: Quotes · Seller reviews and approves a buyer quote (US-055) · US-055-AC-01 · Actor Admin · Handoff approved quote
@@ -105,6 +108,7 @@ A buyer requests a quote from the cart, reviews it once approved, accepts it int
 
 ### JRN-04 — Cancel, return and refund
 Service cancels an unshipped item, then returns a delivered item; finance issues the credit memo and refund. Separate eligible items exercise an uneven exchange and a reship.
+- Demo scenario: A buyer cancels an eligible item before shipment and later starts a return for a delivered item; service creates and closes a return order, a credit memo is generated and a refund request is sent to the payment provider, and service can process an exchange or reshipment for eligible items.
 
 - Step 1: Cancel or return · Cancel eligible order items before shipment (US-038) · US-038-AC-01 · Actor Service · Handoff change order
 - Step 2: Tax · Record tax on orders, fulfillment and returns (US-037) · US-037-AC-04 · Actor Finance · Handoff tax reversal
@@ -119,6 +123,7 @@ Service cancels an unshipped item, then returns a delivered item; finance issues
 
 ### JRN-05 — Service
 Service logs a case for a buyer issue, checks warranty coverage, applies a goodwill discount, places an assisted order with a payment link and closes the case.
+- Demo scenario: A buyer opens a post-order case for a damaged product; service links it to the buyer account and contact, checks asset warranty and support coverage, applies a post-order discount through change orders, places an order on behalf of the buyer with a payment link, and closes the solved case with a contact notification.
 
 - Step 1: Service & warranty · Create a case for a post-order buyer issue (US-045) · US-045-AC-01 · Actor Service · Handoff case id
 - Step 2: Service & warranty · Determine support coverage from assets, warranties and entitlements (US-046) · US-046-AC-01 · Actor Service · Handoff asset warranty
@@ -146,6 +151,7 @@ A visitor browses and places an order as a guest, then registers, signs in with 
 
 ### JRN-07 — Faster repeat ordering
 A buyer saves favorites, adds products in bulk, saves and shares carts and templates, and checks out from a template.
+- Demo scenario: A buyer saves products to a wishlist, adds products from a bundle, set or Quick Order, saves and shares a cart, saves a cart as an order template and adds the template back to the cart before submitting a purchase-order checkout.
 
 - Step 1: Store & catalog · Save products to a wishlist and manage lists (US-017) · US-017-AC-01 · Actor Buyer · Handoff wishlist item
 - Step 2: Store & catalog · View a product bundle, set or configurable product (US-016) · US-016-AC-01 · Actor Buyer · Handoff bundle shown
@@ -159,6 +165,7 @@ A buyer saves favorites, adds products in bulk, saves and shares carts and templ
 
 ### JRN-08 — Buy for a managed account
 A buyer manager switches to an external managed account, orders for it and sees the order in that account's history.
+- Demo scenario: A buyer manager switches the store context to an external managed account, places an order for that account, and sees the order in that managed account order history.
 
 - Step 1: Buyer access · Switch to an external managed account and act on its behalf (US-012) · US-012-AC-01 · Actor Buyer · Handoff order for managed account
 - Step 2: Order capture · Review order history and reorder items (US-031) · US-031-AC-05 · Actor Buyer · Handoff order in history
@@ -172,6 +179,7 @@ A buyer reviews subscription products and terms, sees the amendment history and 
 
 ### JRN-10 — Order exceptions and audit
 An administrator handles a pending or failed payment, records and retriggers a failed order operation, releases reservations and audits the changes.
+- Demo scenario: A buyer checkout payment is polled while pending and a gateway error is recorded; operations records and retriggers a failed order placement process exception, releases reserved items, and audits the change event, order status change and change order in logs.
 
 - Step 1: Payments & refunds · Handle pending and failed asynchronous payments (US-044) · US-044-AC-01 · Actor Admin · Handoff payment status
 - Step 2: Payments & refunds · Handle pending and failed asynchronous payments (US-044) · US-044-AC-02 · Actor Admin · Handoff payment failure record
@@ -184,6 +192,7 @@ An administrator handles a pending or failed payment, records and retriggers a f
 
 ### JRN-11 — Buy with card
 A signed-in buyer builds a cart, chooses a shipping address and delivery method, pays by card at checkout and receives an order summary.
+- Demo scenario: A signed-in buyer reviews cart lines, chooses a shipping address and delivery method, selects card payment and pays by card at checkout; the card payment is accepted and an order summary is created.
 
 - Step 1: Buyer access · Sign in and recover store access (US-011) · US-011-AC-01 · Actor Buyer · Handoff buyer session
 - Step 2: Cart & checkout · Review, update and remove cart lines (US-002) · US-002-AC-01 · Actor Buyer · Handoff cart
@@ -194,6 +203,7 @@ A signed-in buyer builds a cart, chooses a shipping address and delivery method,
 
 ### JRN-12 — Monitor commerce performance
 An administrator installs and reviews the standard Commerce Analytics dashboards, sets up Data 360 and installs Intelligence Analytics dashboards, then uses the Data 360 powered dashboards to monitor store performance; finance reviews the payments and finance dashboards.
+- Demo scenario: An administrator installs Commerce Analytics dashboards, opens Business Overview and uses Report Viewer, reviews Commerce Orders, Promotions, Payments and Finance dashboards, sets up Data 360 and installs Intelligence Analytics, then views Advanced Insights Overview, Shopper, Inventory, Product and Search Intelligence dashboards.
 
 - Step 1: Operations & audit · Install Commerce Analytics dashboards and reports (US-058) · US-058-AC-01 · Actor Admin · Handoff installed Commerce Analytics dashboards
 - Step 2: Operations & audit · Review business, order and promotion dashboards (US-059) · US-059-AC-01 · Actor Admin · Handoff orders dashboard review
@@ -4442,3 +4452,15 @@ Scenario: Review storefront search performance
 - DEC-005 — Use Buyer access as the second story slice for the fictional ABC Med worked example; stories are illustrative and unverified.
 - DEC-006 — Draft fictional ABC Med example stories for all remaining buying-journey stages; stories are illustrative and unverified.
 - DEC-007 — Bound the buying-journey coverage: B2C Concierge bots and external finance reconciliation are out of scope; standard guest checkout is in scope; guest Order Lookup is out of scope (owner, 2026-12-28); the Order Management journey scenarios are a coverage checklist mapped to stories, gaps or out-of-scope rather than one story each.
+- DEC-008 — Is a B2B Commerce-enabled Salesforce org with buyer context and API access available for ABC Med verification?
+- DEC-009 — Which hospital and clinic accounts order online, in which regions, and which workflows are in scope?
+- DEC-010 — How are buyer organizations and users provisioned, and who can purchase, approve or delegate access?
+- DEC-011 — Which systems and effective contract rules own catalogs, prices, pack sizes, eligibility and customer-specific terms?
+- DEC-012 — Which systems are authoritative for orders, inventory, shipping, invoicing and cancellation, and which APIs are accessible?
+- DEC-013 — For which products and markets are compatibility, UDI or lot/serial, recall or field-action and documentation workflows relevant?
+- DEC-014 — When are buyer approvals, purchase orders, credit checks, payment authorization and RFQs required?
+- DEC-015 — May the proof of concept inspect a real authorized buyer journey and use a B2B Commerce-enabled Salesforce org?
+- DEC-016 — Which incoming product complaints need capture or forwarding from B2B commerce, and which quality systems perform intake, investigation and field action?
+- DEC-017 — Which event systems and owners can produce reliable timestamps, source identifiers, channel tags and buyer-scoped joins for all KPIs, and which values are measurable in the proof of concept versus production only?
+- DEC-018 — Which order channels qualify for portal self-service versus EDI-only, and who approves each KPI population, baseline, target, freshness threshold and reporting owner?
+- DEC-019 — Which authoritative product, ERP, WMS and QMS records determine SKU and market authorization, labeling, lot or serial, expiry, quarantine or recall and quality-release status before publication, allocation and shipment?

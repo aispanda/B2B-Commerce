@@ -32,7 +32,7 @@ Collections: `stages`, `personas`, `capabilities`, `stories`, `acceptanceCriteri
 `id` (SCR-NNN), `title`, `route`, `primaryStageId` -> stages, `personaIds` -> personas, `purpose`, `keyStates`, `relatedCapabilityIds` -> capabilities, `dataEntityIds` -> dataEntities, `sourceIds` -> sources, `status`, `storyIds` -> stories.
 
 ### journeys
-`id` (JRN-NN), `name`, `personaId` -> personas, `narrative`, `storyIds` -> stories (ordered array), `stepCount`, `stageIds` (ordered unique stage ids).
+`id` (JRN-NN), `name`, `personaId` -> personas, `narrative`, `storyIds` -> stories (ordered array), `demoScenario` (optional demo narrative), `stepCount`, `stageIds` (ordered unique stage ids).
 
 ### journeySteps
 `journeyId` -> journeys, `stepNo` (integer, ordered from 1), `stageId` -> stages, `storyId` -> stories, `acId` -> acceptanceCriteria, `personaId` -> personas, `handoff`.
@@ -47,5 +47,5 @@ Collections: `stages`, `personas`, `capabilities`, `stories`, `acceptanceCriteri
 `id` (JNNN or EXTNN), `name`, `apiName`, `primaryStageId` -> stages, `subcategory`, `classification`, `role`, `meaning`, `example`, `notes`, `sourceIds` -> sources, `sourceUrl`, `status`, `screenIds` -> screens.
 
 ### personas and decisions
-`personas`: `id` (PER-...), `name`, `role`.
+`personas`: `id` (PER-...), `name`, `role`, `goals`, `challenges`.
 `decisions`: `id` (DEC-NNN), `statement`, `owner`, `date`, `status`, `authority`.

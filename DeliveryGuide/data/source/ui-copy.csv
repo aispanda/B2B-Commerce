@@ -254,3 +254,13 @@ kpis.detail.verification,Verification,KPI detail row
 kpis.detail.sources,Sources,KPI detail row
 kpis.related,Related KPIs,KPI relation heading and trace row
 kpis.none,No KPIs mapped.,KPI empty state
+journeys.demo,Demo scenario,journey detail section
+persona.eyebrow,Persona,persona detail eyebrow
+persona.role,Role,persona detail row
+persona.goals,Goals,persona detail heading
+persona.challenges,Challenges,persona detail heading
+persona.stages,Primary stages,persona detail row
+persona.journeys,Journeys,persona detail row
+persona.stories,Stories,persona detail heading
+persona.details,Persona details,persona detail card title
+error.persona,Persona not found: {id},persona not-found message

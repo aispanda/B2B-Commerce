@@ -170,6 +170,8 @@ def build_markdown(payload):
     for journey in payload.get("journeys", []):
         lines.append("### " + journey["id"] + " — " + journey["name"])
         lines.append(journey["narrative"])
+        if journey.get("demoScenario"):
+            lines.append("- Demo scenario: " + journey["demoScenario"])
         lines.append("")
         steps = sorted([s for s in payload.get("journeySteps", []) if s["journeyId"] == journey["id"]], key=lambda x: int(x["stepNo"]))
         for step in steps:

@@ -43,6 +43,7 @@ const ROUTES = [
   { name: "stage-detail", hash: "#/stages/STG-CART" },
   { name: "journeys", hash: "#/journeys" },
   { name: "journey-detail", hash: "#/journeys/JRN-01" },
+  { name: "persona-detail", hash: "#/personas/PER-BUYER" },
   { name: "kpis", hash: "#/kpis" },
   { name: "kpi-detail", hash: "#/kpis/KPI-001" },
   { name: "stories", hash: "#/stories" },
@@ -88,7 +89,7 @@ async function checkRoute(page, base, route, viewport, expected) {
         sw: de.scrollWidth, vw, offenders, missingUi: txt.includes("missing ui key"),
         stats: q(".stat"), stageCards: q(".stage-card"), journeyCards: q(".journey-card"), journeySteps: q(".jstep"),
         storyCards: q(".story-card"), visibleStoryCards: vis(".story-card"), acCards: q(".ac-card"), traceCards: q(".trace-card"),
-        capCards: q(".capability-card"), tableWraps: q(".table-wrap"), rows: q("tbody tr"), menuGroups: q(".menu-group"), kpiCards: q(".kpi-card"),
+        capCards: q(".capability-card"), tableWraps: q(".table-wrap"), rows: q("tbody tr"), menuGroups: q(".menu-group"), kpiCards: q(".kpi-card"), demoScenarios: q(".journey-demo"),
         tableOverflows: [...document.querySelectorAll("#view .table-wrap")].filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => ({
           first: (el.querySelector("th")?.textContent || "").trim(), sw: el.scrollWidth, cw: el.clientWidth
         })),
@@ -129,6 +130,10 @@ async function checkRoute(page, base, route, viewport, expected) {
         break;
       case "journey-detail":
         if (info.journeySteps !== expected.jrn01Steps) fail(`JRN-01 steps ${info.journeySteps} != ${expected.jrn01Steps}`);
+        if (info.demoScenarios !== 1) fail(`JRN-01 demo scenarios ${info.demoScenarios} != 1`);
+        break;
+      case "persona-detail":
+        if (info.h1 !== "Buyer") fail(`persona detail heading '${info.h1}' != Buyer`);
         break;
       case "kpis":
         if (info.kpiCards !== expected.kpis) fail(`KPI cards ${info.kpiCards} != ${expected.kpis}`);

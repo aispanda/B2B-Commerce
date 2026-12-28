@@ -6,3 +6,15 @@ DEC-004,Complete the reusable DeliveryGuide capability catalogue across all buyi
 DEC-005,Use Buyer access as the second story slice for the fictional ABC Med worked example; stories are illustrative and unverified.,Rajeev (BA + SA),2026-12-27,Superseded by DEC-006,Owner decision
 DEC-006,Draft fictional ABC Med example stories for all remaining buying-journey stages; stories are illustrative and unverified.,Rajeev (BA + SA),2026-12-27,Accepted,Owner decision
 DEC-007,"Bound the buying-journey coverage: B2C Concierge bots and external finance reconciliation are out of scope; standard guest checkout is in scope; guest Order Lookup is out of scope (owner, 2026-12-28); the Order Management journey scenarios are a coverage checklist mapped to stories, gaps or out-of-scope rather than one story each.",Rajeev (BA + SA),2026-12-27,Accepted,Owner decision
+DEC-008,Is a B2B Commerce-enabled Salesforce org with buyer context and API access available for ABC Med verification?,Owner (TBC),2026-12-28,Open,Owner decision
+DEC-009,"Which hospital and clinic accounts order online, in which regions, and which workflows are in scope?",Owner (TBC),2026-12-28,Open,Owner decision
+DEC-010,"How are buyer organizations and users provisioned, and who can purchase, approve or delegate access?",Owner (TBC),2026-12-28,Open,Owner decision
+DEC-011,"Which systems and effective contract rules own catalogs, prices, pack sizes, eligibility and customer-specific terms?",Owner (TBC),2026-12-28,Open,Owner decision
+DEC-012,"Which systems are authoritative for orders, inventory, shipping, invoicing and cancellation, and which APIs are accessible?",Owner (TBC),2026-12-28,Open,Owner decision
+DEC-013,"For which products and markets are compatibility, UDI or lot/serial, recall or field-action and documentation workflows relevant?",Owner (TBC),2026-12-28,Open,Owner decision
+DEC-014,"When are buyer approvals, purchase orders, credit checks, payment authorization and RFQs required?",Owner (TBC),2026-12-28,Open,Owner decision
+DEC-015,May the proof of concept inspect a real authorized buyer journey and use a B2B Commerce-enabled Salesforce org?,Owner (TBC),2026-12-28,Open,Owner decision
+DEC-016,"Which incoming product complaints need capture or forwarding from B2B commerce, and which quality systems perform intake, investigation and field action?",Owner (TBC),2026-12-28,Open,Owner decision
+DEC-017,"Which event systems and owners can produce reliable timestamps, source identifiers, channel tags and buyer-scoped joins for all KPIs, and which values are measurable in the proof of concept versus production only?",Owner (TBC),2026-12-28,Open,Owner decision
+DEC-018,"Which order channels qualify for portal self-service versus EDI-only, and who approves each KPI population, baseline, target, freshness threshold and reporting owner?",Owner (TBC),2026-12-28,Open,Owner decision
+DEC-019,"Which authoritative product, ERP, WMS and QMS records determine SKU and market authorization, labeling, lot or serial, expiry, quarantine or recall and quality-release status before publication, allocation and shipment?",Owner (TBC),2026-12-28,Open,Owner decision

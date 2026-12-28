@@ -422,7 +422,7 @@ def main():
             jrows = list(csv.DictReader(f))
         with JOURNEY_STEPS.open(encoding="utf-8", newline="") as f:
             srows = list(csv.DictReader(f))
-        check(bool(jrows) and list(jrows[0].keys()) == ["id", "name", "personaId", "narrative", "storyIds"], "journeys: header matches expected columns")
+        check(bool(jrows) and list(jrows[0].keys()) == ["id", "name", "personaId", "narrative", "storyIds", "demoScenario"], "journeys: header matches expected columns")
         check(bool(srows) and list(srows[0].keys()) == ["journeyId", "stepNo", "stageId", "storyId", "acId", "personaId", "handoff"], "journey-steps: header matches expected columns")
         story_by_id = {s["id"]: s for s in tables["stories"]}
         ac_by_id = {a["id"]: a for a in tables["acceptanceCriteria"]}

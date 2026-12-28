@@ -29,7 +29,7 @@ Edit the CSV files in `data/source/` only:
 | File | Entity |
 |---|---|
 | `stages.csv` | journey stages and primary personas |
-| `personas.csv` | personas |
+| `personas.csv` | personas: `id, name, role, goals, challenges` |
 | `capabilities.csv` | capabilities, route, disposition, sources, evidence/verification |
 | `stories.csv` | stories and child-side links |
 | `acceptance-criteria.csv` | Gherkin acceptance criteria (Gherkin steps use ` | ` for multiple lines) |
@@ -37,7 +37,7 @@ Edit the CSV files in `data/source/` only:
 | `data-entities.csv` | journey objects from the DataModel guide: id, name, apiName, stage, subcategory, classification, role, meaning, example, notes, sourceIds, sourceUrl, status. `sourceUrl` is a direct official Salesforce object-reference link from the DataModel snapshot (blank for external records and captured Custom / packaged inventory rows) |
 | `decisions.csv` | requirement-source decisions |
 | `sources.csv` | curated source register: `id, title, url, versionOrState, lastChecked, supports, limits, category, useFor, topics, authorityTier, status` |
-| `journeys.csv` | end to end journeys (process flow and scenarios): `id, name, personaId, narrative, storyIds` (storyIds in step order) |
+| `journeys.csv` | end to end journeys (process flow and scenarios): `id, name, personaId, narrative, storyIds, demoScenario` (storyIds in step order; demoScenario optional) |
 | `journey-steps.csv` | ordered journey steps: `journeyId, stepNo, stageId, storyId, acId, personaId, handoff`. Each step is one Positive or Boundary AC; `handoff` names the record passed to the next step. A per stage flow is a filter on `stageId` |
 | `kpis.csv` | KPIs grouped by dashboard: `id, name, successFactor, measures, formula, guardrail, dataSource, stageIds, dashboardId, sourceIds, baseline, target, evidenceStatus, verificationStatus`. Baselines and targets are `TODO`; verification is `NOT RUN`. |
 | `dashboards.csv` | KPI dashboards: `id, name, audience, purpose, kpiIds, reports, sourceIds`; reports name a primary Salesforce object from `data-entities.csv`. |
