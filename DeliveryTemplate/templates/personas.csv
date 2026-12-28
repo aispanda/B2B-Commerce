@@ -1,2 +1,2 @@
-id,name,role,goals,challenges
-EXAMPLE-PER-FINANCE,Finance,"Finance, accounts payable, tax and billing operations persona: invoices, credits, refunds, settlement, reconciliation and tax policy/configuration.",EXAMPLE goals.,EXAMPLE challenges.
+id,name,role,goals,challenges,businessQuestions
+EXAMPLE-PER-FINANCE,Finance,"Finance, accounts payable, tax and billing operations persona: invoices, credits, refunds, settlement, reconciliation and tax policy/configuration.",EXAMPLE goals.,EXAMPLE challenges.,Which invoices are overdue?;Which credits are awaiting refund?

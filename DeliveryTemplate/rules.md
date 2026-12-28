@@ -28,6 +28,7 @@ One line per carried rule with its origin. Rules with no origin are not added.
 | Personas have goals and challenges. | KPI-1 part 2 (`d24fea6`) |
 | Journeys have demoScenario that only describes actions an existing story or AC in that journey covers. | KPI-1 part 2 (`d24fea6`) |
 | Public repo text (README, SECURITY.md, docs) does not mention team size or that the work is done by one person. | owner decision Dec 28 |
+| Personas list business questions; every KPI answers at least one. | TableauNext first run; owner review Dec 28 |
 
 ## Plain language pass
 

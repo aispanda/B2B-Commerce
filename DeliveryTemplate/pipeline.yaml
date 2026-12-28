@@ -39,13 +39,13 @@ stages:
       - run.yaml
       - allowed source domains
     output:
-      - data/source/sources.csv
-      - data/source/decisions.csv
+      - DeliveryGuide/data/source/sources.csv
+      - DeliveryGuide/data/source/decisions.csv
     template:
       - templates/sources.csv
       - templates/decisions.csv
     rules:
-      - Search allowed domains only. In official-docs-only mode research official Salesforce docs and Trailhead only; every capability row cites a page.
+      - Search allowed domains only. In official-docs-only mode research official vendor product docs and Trailhead only, on run.yaml allowedSourceDomains; every source row is one page on an allowed domain.
       - Record each page in sources.csv with id, title, url, versionOrState, lastChecked, supports, limits, category, useFor, topics, authorityTier and status.
       - URLs live in sources.csv. Never paste raw URLs into stories, acceptance criteria or capabilities except data-entities sourceUrl on the allowlist.
       - Never invent a URL, API name, id, flow or field. Unknown is TODO plus an open question.
@@ -59,11 +59,11 @@ stages:
     name: capabilities
     owner: Agentic IDE A, high
     input:
-      - data/source/sources.csv
-      - data/source/decisions.csv
+      - DeliveryGuide/data/source/sources.csv
+      - DeliveryGuide/data/source/decisions.csv
     output:
-      - data/source/capabilities.csv
-      - data/source/data-entities.csv
+      - DeliveryGuide/data/source/capabilities.csv
+      - DeliveryGuide/data/source/data-entities.csv
     template:
       - templates/capabilities.csv
       - templates/data-entities.csv
@@ -83,11 +83,11 @@ stages:
     name: stages
     owner: Agentic IDE A, high
     input:
-      - data/source/capabilities.csv
-      - data/source/sources.csv
+      - DeliveryGuide/data/source/capabilities.csv
+      - DeliveryGuide/data/source/sources.csv
     output:
-      - data/source/stages.csv
-      - data/source/external-screens.csv
+      - DeliveryGuide/data/source/stages.csv
+      - DeliveryGuide/data/source/external-screens.csv
     template:
       - templates/stages.csv
       - templates/external-screens.csv
@@ -105,13 +105,13 @@ stages:
     name: personas
     owner: Agentic IDE A, high
     input:
-      - data/source/stages.csv
+      - DeliveryGuide/data/source/stages.csv
     output:
-      - data/source/personas.csv
+      - DeliveryGuide/data/source/personas.csv
     template:
       - templates/personas.csv
     rules:
-      - One row per persona with id, name, role, goals and challenges. Role states what the persona does in the process.
+      - One row per persona with id, name, role, goals, challenges and businessQuestions. Role states what the persona does in the process. Each persona lists 1 to 5 businessQuestions.
       - Every primary persona named by a stage or screen resolves to a persona row.
     gate:
       - check_template.py PASS and persona ids are unique with name and role.
@@ -121,13 +121,13 @@ stages:
     name: stories
     owner: Agentic IDE A, high
     input:
-      - data/source/stages.csv
-      - data/source/personas.csv
-      - data/source/capabilities.csv
-      - data/source/external-screens.csv
-      - data/source/decisions.csv
+      - DeliveryGuide/data/source/stages.csv
+      - DeliveryGuide/data/source/personas.csv
+      - DeliveryGuide/data/source/capabilities.csv
+      - DeliveryGuide/data/source/external-screens.csv
+      - DeliveryGuide/data/source/decisions.csv
     output:
-      - data/source/stories.csv
+      - DeliveryGuide/data/source/stories.csv
     template:
       - templates/stories.csv
     rules:
@@ -148,11 +148,11 @@ stages:
     name: acceptance criteria
     owner: Agentic IDE A, high
     input:
-      - data/source/stories.csv
-      - data/source/capabilities.csv
-      - data/source/sources.csv
+      - DeliveryGuide/data/source/stories.csv
+      - DeliveryGuide/data/source/capabilities.csv
+      - DeliveryGuide/data/source/sources.csv
     output:
-      - data/source/acceptance-criteria.csv
+      - DeliveryGuide/data/source/acceptance-criteria.csv
     template:
       - templates/acceptance-criteria.csv
     rules:
@@ -172,13 +172,13 @@ stages:
     name: journeys and steps
     owner: Agentic IDE A, high
     input:
-      - data/source/stories.csv
-      - data/source/acceptance-criteria.csv
-      - data/source/stages.csv
-      - data/source/personas.csv
+      - DeliveryGuide/data/source/stories.csv
+      - DeliveryGuide/data/source/acceptance-criteria.csv
+      - DeliveryGuide/data/source/stages.csv
+      - DeliveryGuide/data/source/personas.csv
     output:
-      - data/source/journeys.csv
-      - data/source/journey-steps.csv
+      - DeliveryGuide/data/source/journeys.csv
+      - DeliveryGuide/data/source/journey-steps.csv
     template:
       - templates/journeys.csv
       - templates/journey-steps.csv
@@ -194,15 +194,15 @@ stages:
     name: KPIs and dashboards
     owner: Agentic IDE A, high
     input:
-      - data/source/stages.csv
-      - data/source/capabilities.csv
-      - data/source/stories.csv
-      - data/source/journeys.csv
-      - data/source/journey-steps.csv
-      - data/source/data-entities.csv
+      - DeliveryGuide/data/source/stages.csv
+      - DeliveryGuide/data/source/capabilities.csv
+      - DeliveryGuide/data/source/stories.csv
+      - DeliveryGuide/data/source/journeys.csv
+      - DeliveryGuide/data/source/journey-steps.csv
+      - DeliveryGuide/data/source/data-entities.csv
     output:
-      - data/source/kpis.csv
-      - data/source/dashboards.csv
+      - DeliveryGuide/data/source/kpis.csv
+      - DeliveryGuide/data/source/dashboards.csv
     template:
       - templates/kpis.csv
       - templates/dashboards.csv
@@ -212,6 +212,7 @@ stages:
       - Baseline and target are TODO for fictional data. evidenceStatus Candidate and verificationStatus NOT RUN.
       - Where a KPI needs data Salesforce does not store, dataSource is External event: TODO and say so.
       - Sources are existing active sourceIds or new official source rows.
+      - Each KPI answers at least one persona business question; each dashboard serves the personas whose questions its KPIs answer.
     gate:
       - check_template.py PASS and every stage has at least one KPI, every journey reaches a KPI through step stages, and every story and capability reaches a KPI through its stage.
       - Every KPI has one dashboard and every dashboard has at least one KPI; baseline and target are TODO; report objects exist in data-entities.csv.
@@ -220,7 +221,7 @@ stages:
     name: build specs
     owner: Agentic IDE B, medium
     input:
-      - all data/source CSVs
+      - all DeliveryGuide/data/source CSVs
       - build-spec/build-profile.yaml
       - build-spec/build-spec.template.yaml
     output:
@@ -239,9 +240,9 @@ stages:
     name: e2e scripts
     owner: Agentic IDE B, medium
     input:
-      - data/source/journeys.csv
-      - data/source/journey-steps.csv
-      - data/source/acceptance-criteria.csv
+      - DeliveryGuide/data/source/journeys.csv
+      - DeliveryGuide/data/source/journey-steps.csv
+      - DeliveryGuide/data/source/acceptance-criteria.csv
       - build-spec/e2e/e2e-journey.template.yaml
     output:
       - build-spec/e2e/JRN-NN.yaml

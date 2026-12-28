@@ -2,9 +2,11 @@
 """Check DeliveryTemplate completeness, headers, run config and hygiene.
 
 Usage: uv run --with pyyaml python3 DeliveryTemplate/check_template.py [--reference <guide folder>]
-Default reference is ../DeliveryGuide when it exists. Without a reference guide,
-headers are taken from templates/ and checked for presence and uniqueness only.
-Prints PASS lines and RESULT: PASS or FAIL. Exit 0 on PASS, 1 on FAIL.
+Templates always keep one EXAMPLE row; in a product run real rows live in
+DeliveryGuide/data/source/ and absent files print an INFO pending-stage line.
+Default reference ../DeliveryGuide is used only with --reference or while runId is TODO.
+Without a reference guide, headers are taken from templates/ and checked for presence and uniqueness.
+Prints PASS/INFO lines and RESULT: PASS or FAIL. Exit 0 on PASS, 1 on FAIL.
 """
 from __future__ import annotations
 
@@ -27,7 +29,7 @@ EXPECTED_HEADERS = {
     "journey-steps.csv": ["journeyId", "stepNo", "stageId", "storyId", "acId", "personaId", "handoff"],
     "journeys.csv": ["id", "name", "personaId", "narrative", "storyIds", "demoScenario"],
     "kpis.csv": ["id", "name", "successFactor", "measures", "formula", "guardrail", "dataSource", "stageIds", "dashboardId", "sourceIds", "baseline", "target", "evidenceStatus", "verificationStatus"],
-    "personas.csv": ["id", "name", "role", "goals", "challenges"],
+    "personas.csv": ["id", "name", "role", "goals", "challenges", "businessQuestions"],
     "sources.csv": ["id", "title", "url", "versionOrState", "lastChecked", "supports", "limits", "category", "useFor", "topics", "authorityTier", "status"],
     "stages.csv": ["id", "name", "narrative", "primaryPersonaIds"],
     "stories.csv": ["id", "title", "stageId", "capabilityIds", "screenIds", "personaId", "asA", "iWant", "soThat", "scope", "outOfScope", "route", "requirementSource", "applicability", "evidenceStatus", "verificationStatus", "status"],
@@ -62,6 +64,7 @@ REQUIRED_DOMAINS = [
     "architect.salesforce.com",
     "salesforce.com",
 ]
+BARE_HOST_RE = re.compile(r"^(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$")
 
 # Same assembled fragments as DeliveryGuide/validate_guide.py, kept self contained for new repos.
 _FORBIDDEN_PARTS = (
@@ -85,6 +88,21 @@ def main() -> int:
     parser.add_argument("--reference", default=None, help="path to a reference DeliveryGuide folder")
     args = parser.parse_args()
 
+    try:
+        import yaml
+    except ImportError:
+        print("FAIL: PyYAML is required: uv run --with pyyaml python3 DeliveryTemplate/check_template.py")
+        print("RESULT: FAIL")
+        return 1
+
+    run: dict = {}
+    run_load_error = None
+    try:
+        loaded = yaml.safe_load((BASE / "run.yaml").read_text(encoding="utf-8"))
+        run = loaded if isinstance(loaded, dict) else {}
+    except Exception as exc:  # noqa: BLE001
+        run_load_error = str(exc)
+
     reference = None
     if args.reference is not None:
         candidate = Path(args.reference).expanduser()
@@ -96,7 +114,7 @@ def main() -> int:
             print("RESULT: FAIL")
             return 1
         reference = candidate
-    else:
+    elif run.get("runId") == "TODO":
         default = REPO / "DeliveryGuide"
         if default.is_dir():
             reference = default
@@ -106,19 +124,14 @@ def main() -> int:
 
     checks: list[str] = []
     failures: list[str] = []
+    if run_load_error is not None:
+        failures.append(f"run.yaml parses: {run_load_error}")
 
     def check(ok: bool, msg: str) -> None:
         if ok:
             checks.append(msg)
         else:
             failures.append(msg)
-
-    try:
-        import yaml
-    except ImportError:
-        print("FAIL: PyYAML is required: uv run --with pyyaml python3 DeliveryTemplate/check_template.py")
-        print("RESULT: FAIL")
-        return 1
 
     # Files and templates.
     for name in REQUIRED_FILES:
@@ -139,12 +152,6 @@ def main() -> int:
     check(actual_csv == sorted(EXPECTED_HEADERS), f"templates contain exactly {len(EXPECTED_HEADERS)} CSV files")
 
     # run.yaml.
-    run: dict = {}
-    try:
-        loaded = yaml.safe_load((BASE / "run.yaml").read_text(encoding="utf-8"))
-        run = loaded if isinstance(loaded, dict) else {}
-    except Exception as exc:  # noqa: BLE001
-        failures.append(f"run.yaml parses: {exc}")
     for key in RUN_KEYS:
         check(key in run, f"run.yaml key present: {key}")
     sandbox = run.get("sandbox") if isinstance(run.get("sandbox"), dict) else {}
@@ -155,9 +162,14 @@ def main() -> int:
     check(isinstance(run.get("sourceSheets"), list), "run.yaml sourceSheets is a list")
     if run.get("sourceMode") == "sheets":
         check(bool(run.get("sourceSheets")), "run.yaml sourceSheets filled when sourceMode is sheets")
-    domains = run.get("allowedSourceDomains") if isinstance(run.get("allowedSourceDomains"), list) else []
-    for domain in REQUIRED_DOMAINS:
-        check(domain in domains, f"run.yaml allowed domain present: {domain}")
+    domains = run.get("allowedSourceDomains")
+    check(isinstance(domains, list) and bool(domains), "run.yaml allowedSourceDomains is a non-empty list")
+    domain_list = domains if isinstance(domains, list) else []
+    for domain in domain_list:
+        check(isinstance(domain, str) and bool(BARE_HOST_RE.fullmatch(domain)), f"run.yaml allowed domain is a bare host name: {domain}")
+    if run.get("runId") == "TODO":
+        for domain in REQUIRED_DOMAINS:
+            check(domain in domain_list, f"run.yaml allowed domain present: {domain}")
 
     # pipeline.yaml.
     pipe: dict = {}
@@ -181,7 +193,7 @@ def main() -> int:
         for rel in templates:
             if str(rel).startswith(("templates/", "repo-setup/")):
                 path = BASE / rel
-            elif reference is not None:
+            elif run.get("runId") == "TODO" and reference is not None:
                 path = reference / rel
             else:
                 path = REPO / rel
@@ -192,7 +204,8 @@ def main() -> int:
     for rel in support:
         check((BASE / rel).is_file(), f"supporting template exists: {rel}")
 
-    # CSV headers, one EXAMPLE row while template, and real rows after run start.
+    # CSV headers: templates always keep one EXAMPLE row; product rows live in DeliveryGuide/data/source/.
+    product_run = run.get("runId") != "TODO"
     for name, fallback in EXPECTED_HEADERS.items():
         path = template_dir / name
         if not path.is_file():
@@ -209,17 +222,26 @@ def main() -> int:
                 with src.open(encoding="utf-8", newline="") as handle:
                     src_rows = list(csv.reader(handle))
                 source_header = src_rows[0] if src_rows else None
-            expected = source_header if source_header is not None else fallback
+            expected = (source_header + [c for c in fallback if c not in source_header]) if source_header is not None else fallback
             origin = "reference DeliveryGuide source CSV" if source_header is not None else "brief header list"
             check(header == expected, f"{name} header matches {origin}")
         data_rows = rows[1:]
         marked_example = [bool(row) and (row[0].startswith("EXAMPLE-") or row[0].startswith("EXAMPLE.")) for row in data_rows]
-        if run.get("runId") == "TODO":
-            check(len(data_rows) == 1, f"{name} has one EXAMPLE row while runId is TODO")
-            check(marked_example == [True], f"{name} sample row marked EXAMPLE")
-        else:
-            check(len(data_rows) >= 1, f"{name} has at least one data row")
-            check(not any(marked_example), f"{name} EXAMPLE rows replaced after run start")
+        check(len(data_rows) == 1, f"{name} has exactly one EXAMPLE row in templates")
+        check(marked_example == [True], f"{name} template sample row marked EXAMPLE")
+        if product_run:
+            real_path = REPO / "DeliveryGuide" / "data" / "source" / name
+            if not real_path.is_file():
+                print(f"INFO: {name} pending stage")
+                continue
+            with real_path.open(encoding="utf-8", newline="") as handle:
+                real_rows = list(csv.reader(handle))
+            real_header = real_rows[0] if real_rows else []
+            real_data = real_rows[1:]
+            real_marked = [bool(row) and (row[0].startswith("EXAMPLE-") or row[0].startswith("EXAMPLE.")) for row in real_data]
+            check(real_header == header, f"{name} product data header matches templates/{name}")
+            check(len(real_data) >= 1, f"{name} has at least one data row in DeliveryGuide/data/source")
+            check(not any(real_marked), f"{name} product data has no EXAMPLE rows")
 
     # Template row rules that can be checked without a product dataset.
     def template_rows(name: str) -> list[dict]:
@@ -250,6 +272,7 @@ def main() -> int:
 
     check(all(bool(split_semicolon(r.get("primaryPersonaIds"))) for r in stage_rows), "stages template EXAMPLE row has primaryPersonaIds")
     check(all((r.get("goals") or "").strip() and (r.get("challenges") or "").strip() for r in persona_rows), "personas template EXAMPLE row has goals and challenges")
+    check(all((r.get("businessQuestions") or "").strip() for r in persona_rows), "personas template EXAMPLE row has businessQuestions")
     check(all((r.get("demoScenario") or "").strip() for r in journey_rows), "journeys template EXAMPLE row has demoScenario")
     open_decisions = [r for r in decision_rows if (r.get("status") or "").strip().lower() in ("open", "pending", "proposed")]
     check(all((r.get("owner") or "").strip() == "Owner (TBC)" for r in open_decisions), "open decisions template rows use owner Owner (TBC)")

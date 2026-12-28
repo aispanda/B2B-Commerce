@@ -17,5 +17,5 @@ allowedSourceDomains:
   - trailhead.salesforce.com
   - architect.salesforce.com
   - salesforce.com   # product and release notes pages only, not blog or partner posts
-  # Add product doc domains per run when official, e.g. help.tableau.com for Tableau products.
+  # Add the product's official doc domains per run, for example help.tableau.com and other official Tableau domains for Tableau products.
 status: DRAFT
