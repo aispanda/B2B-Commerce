@@ -27,7 +27,7 @@ EXPECTED_HEADERS = {
     "decisions.csv": ["id", "statement", "owner", "date", "status", "authority"],
     "external-screens.csv": ["id", "title", "route", "primaryStageId", "personaIds", "purpose", "keyStates", "relatedCapabilityIds", "dataEntityIds", "sourceIds", "status"],
     "journey-steps.csv": ["journeyId", "stepNo", "stageId", "storyId", "acId", "personaId", "handoff"],
-    "journeys.csv": ["id", "name", "personaId", "narrative", "storyIds", "demoScenario"],
+    "journeys.csv": ["id", "name", "personaId", "narrative", "storyIds", "demoScenario", "journeyType", "trigger", "predictionSource", "thresholdOwner", "humanCheck", "fallback", "feedbackMeasure"],
     "kpis.csv": ["id", "name", "successFactor", "measures", "formula", "guardrail", "dataSource", "stageIds", "dashboardId", "sourceIds", "baseline", "target", "evidenceStatus", "verificationStatus"],
     "personas.csv": ["id", "name", "role", "goals", "challenges", "businessQuestions"],
     "sources.csv": ["id", "title", "url", "versionOrState", "lastChecked", "supports", "limits", "category", "useFor", "topics", "authorityTier", "status"],

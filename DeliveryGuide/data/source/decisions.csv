@@ -18,3 +18,5 @@ DEC-016,"Which incoming product complaints need capture or forwarding from B2B c
 DEC-017,"Which event systems and owners can produce reliable timestamps, source identifiers, channel tags and buyer-scoped joins for all KPIs, and which values are measurable in the proof of concept versus production only?",Owner (TBC),2026-12-28,Open,Owner decision
 DEC-018,"Which order channels qualify for portal self-service versus EDI-only, and who approves each KPI population, baseline, target, freshness threshold and reporting owner?",Owner (TBC),2026-12-28,Open,Owner decision
 DEC-019,"Which authoritative product, ERP, WMS and QMS records determine SKU and market authorization, labeling, lot or serial, expiry, quarantine or recall and quality-release status before publication, allocation and shipment?",Owner (TBC),2026-12-28,Open,Owner decision
+DEC-020,What the buyer sees after an agent creates a case,Owner (TBC),2026-12-28,Open,Owner decision
+DEC-021,Who owns the reorder prediction threshold and what counts as past due,Owner (TBC),2026-12-28,Open,Owner decision

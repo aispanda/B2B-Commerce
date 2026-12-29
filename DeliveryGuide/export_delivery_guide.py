@@ -170,6 +170,18 @@ def build_markdown(payload):
     for journey in payload.get("journeys", []):
         lines.append("### " + journey["id"] + " — " + journey["name"])
         lines.append(journey["narrative"])
+        for label, key in (
+            ("Type", "journeyType"),
+            ("Trigger", "trigger"),
+            ("Prediction source", "predictionSource"),
+            ("Threshold owner", "thresholdOwner"),
+            ("Human check", "humanCheck"),
+            ("Fallback", "fallback"),
+            ("Feedback measure", "feedbackMeasure"),
+        ):
+            value = (journey.get(key) or "").strip()
+            if value:
+                lines.append("- " + label + ": " + value)
         if journey.get("demoScenario"):
             lines.append("- Demo scenario: " + journey["demoScenario"])
         lines.append("")

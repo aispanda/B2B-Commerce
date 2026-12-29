@@ -32,7 +32,9 @@ Collections: `stages`, `personas`, `capabilities`, `stories`, `acceptanceCriteri
 `id` (SCR-NNN), `title`, `route`, `primaryStageId` -> stages, `personaIds` -> personas, `purpose`, `keyStates`, `relatedCapabilityIds` -> capabilities, `dataEntityIds` -> dataEntities, `sourceIds` -> sources, `status`, `storyIds` -> stories.
 
 ### journeys
-`id` (JRN-NN), `name`, `personaId` -> personas, `narrative`, `storyIds` -> stories (ordered array), `demoScenario` (optional demo narrative), `stepCount`, `stageIds` (ordered unique stage ids).
+`id` (JRN-NN), `name`, `personaId` -> personas, `narrative`, `storyIds` -> stories (ordered array), `demoScenario` (optional demo narrative), `journeyType` (regular, ai), `trigger`, `predictionSource`, `thresholdOwner`, `humanCheck`, `fallback`, `feedbackMeasure`, `stepCount`, `stageIds` (ordered unique stage ids).
+
+`journeyType` is `regular` or `ai`. Regular journeys leave `trigger`, `predictionSource`, `thresholdOwner`, `humanCheck`, `fallback` and `feedbackMeasure` blank. An `ai` journey fills all six fields; use `none` where the journey has no prediction or threshold, and `GAP: ` followed by a plain reason where no cited source supports a value.
 
 ### journeySteps
 `journeyId` -> journeys, `stepNo` (integer, ordered from 1), `stageId` -> stages, `storyId` -> stories, `acId` -> acceptanceCriteria, `personaId` -> personas, `handoff`.

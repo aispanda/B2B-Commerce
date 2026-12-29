@@ -58,11 +58,12 @@ FILES = {
     "dashboards": "dashboards.csv",
 }
 VOCAB = {
-    "route": {"OOTB", "Configurable", "License-gated", "Extension", "Constraint"},
+    "route": {"OOTB", "Configurable", "License-gated", "Extension", "Constraint", "Build workflow", "Build integration"},
     "disposition": {"In scope", "Deferred", "Out of scope", "Not applicable"},
     "evidenceStatus": {"Documented", "Candidate"},
     "verificationStatus": {"NOT RUN"},
     "acType": {"Positive", "Negative", "Permission", "Failure", "Boundary"},
+    "journeyType": {"regular", "ai"},
     "applicability": {"Industry", "Segment", "Region", "Fictional example"},
     "requirementSourcePrefix": ("DEC-",),
     "sourceCategory": {"Salesforce B2B Commerce", "Salesforce Order Management", "Salesforce Agentforce", "Salesforce Data 360", "Salesforce Service", "Salesforce Manufacturing", "Salesforce GitHub", "Industry standard", "Regulatory", "BA/process practice", "Independent research", "Project reference"},
@@ -422,7 +423,9 @@ def main():
             jrows = list(csv.DictReader(f))
         with JOURNEY_STEPS.open(encoding="utf-8", newline="") as f:
             srows = list(csv.DictReader(f))
-        check(bool(jrows) and list(jrows[0].keys()) == ["id", "name", "personaId", "narrative", "storyIds", "demoScenario"], "journeys: header matches expected columns")
+        journey_header = ["id", "name", "personaId", "narrative", "storyIds", "demoScenario", "journeyType", "trigger", "predictionSource", "thresholdOwner", "humanCheck", "fallback", "feedbackMeasure"]
+        journey_ai_fields = ["trigger", "predictionSource", "thresholdOwner", "humanCheck", "fallback", "feedbackMeasure"]
+        check(bool(jrows) and list(jrows[0].keys()) == journey_header, "journeys: header matches expected columns")
         check(bool(srows) and list(srows[0].keys()) == ["journeyId", "stepNo", "stageId", "storyId", "acId", "personaId", "handoff"], "journey-steps: header matches expected columns")
         story_by_id = {s["id"]: s for s in tables["stories"]}
         stage_by_id = {s["id"]: s for s in tables["stages"]}
@@ -435,6 +438,13 @@ def main():
             jids.add(jid)
             check(bool((j.get("name") or "").strip()) and bool((j.get("narrative") or "").strip()), f"journeys: {jid} name and narrative present")
             check(j.get("personaId") in ids["personas"], f"journeys: {jid} personaId resolves")
+            check(j.get("journeyType") in VOCAB["journeyType"], f"journeys: {jid} journeyType allowed")
+            if j.get("journeyType") == "ai":
+                for col in journey_ai_fields:
+                    check(bool((j.get(col) or "").strip()), f"journeys: {jid} {col} present for ai journey")
+            elif j.get("journeyType") == "regular":
+                for col in journey_ai_fields:
+                    check(not (j.get(col) or "").strip(), f"journeys: {jid} {col} blank for regular journey")
             step_stories = []
             for r in srows:
                 if r.get("journeyId") == jid and r.get("storyId") not in step_stories:

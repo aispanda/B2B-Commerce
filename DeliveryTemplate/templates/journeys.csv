@@ -1,2 +1,2 @@
-id,name,personaId,narrative,storyIds,demoScenario
-EXAMPLE-JRN-09,Subscription lifecycle,PER-BUYER,"A buyer reviews subscription products and terms, sees the amendment history and cancels an active subscription.",US-033,EXAMPLE demo scenario.
+id,name,personaId,narrative,storyIds,demoScenario,journeyType,trigger,predictionSource,thresholdOwner,humanCheck,fallback,feedbackMeasure
+EXAMPLE-JRN-09,Subscription lifecycle,PER-BUYER,"A buyer reviews subscription products and terms, sees the amendment history and cancels an active subscription.",US-033,EXAMPLE demo scenario.,regular,,,,,,

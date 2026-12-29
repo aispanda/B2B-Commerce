@@ -7,19 +7,19 @@ window.DELIVERY_GUIDE_DATA = {
     "release": "unverified",
     "counts": {
       "stages": 14,
-      "personas": 5,
-      "capabilities": 54,
-      "stories": 61,
-      "acceptanceCriteria": 194,
+      "personas": 7,
+      "capabilities": 86,
+      "stories": 88,
+      "acceptanceCriteria": 281,
       "screens": 30,
       "dataEntities": 186,
-      "decisions": 19,
+      "decisions": 21,
       "sources": 192,
-      "inScopeCapabilities": 54,
-      "coveredCapabilities": 54,
+      "inScopeCapabilities": 86,
+      "coveredCapabilities": 86,
       "gapCount": 0,
-      "journeys": 12,
-      "journeySteps": 103,
+      "journeys": 21,
+      "journeySteps": 130,
       "kpis": 16,
       "dashboards": 5,
       "buildSpecs": 61,
@@ -120,14 +120,19 @@ window.DELIVERY_GUIDE_DATA = {
         "CAP-015",
         "CAP-016",
         "CAP-017",
-        "CAP-018"
+        "CAP-018",
+        "CAP-060",
+        "CAP-088",
+        "CAP-089"
       ],
       "storyIds": [
         "US-013",
         "US-014",
         "US-015",
         "US-016",
-        "US-017"
+        "US-017",
+        "US-064",
+        "US-065"
       ],
       "screenIds": [
         "SCR-012",
@@ -274,7 +279,8 @@ window.DELIVERY_GUIDE_DATA = {
         "CAP-033",
         "CAP-047",
         "CAP-048",
-        "CAP-049"
+        "CAP-049",
+        "CAP-061"
       ],
       "storyIds": [
         "US-001",
@@ -284,7 +290,8 @@ window.DELIVERY_GUIDE_DATA = {
         "US-027",
         "US-028",
         "US-029",
-        "US-053"
+        "US-053",
+        "US-066"
       ],
       "screenIds": [
         "SCR-001",
@@ -319,12 +326,14 @@ window.DELIVERY_GUIDE_DATA = {
       "capabilityIds": [
         "CAP-027",
         "CAP-028",
-        "CAP-030"
+        "CAP-030",
+        "CAP-062"
       ],
       "storyIds": [
         "US-030",
         "US-031",
-        "US-033"
+        "US-033",
+        "US-067"
       ],
       "screenIds": [
         "SCR-027",
@@ -554,7 +563,8 @@ window.DELIVERY_GUIDE_DATA = {
         "US-045",
         "US-046",
         "US-051",
-        "US-052"
+        "US-052",
+        "US-068"
       ],
       "screenIds": [],
       "dataEntityIds": [
@@ -573,7 +583,9 @@ window.DELIVERY_GUIDE_DATA = {
       "narrative": "Background jobs, events, logs and integrations record operational activity, exceptions and system changes. These are supporting records, not business transactions.",
       "primaryPersonaIds": [
         "PER-ADMIN",
-        "PER-FINANCE"
+        "PER-FINANCE",
+        "PER-REP",
+        "PER-MANAGER"
       ],
       "capabilityIds": [
         "CAP-045",
@@ -583,7 +595,34 @@ window.DELIVERY_GUIDE_DATA = {
         "CAP-056",
         "CAP-057",
         "CAP-058",
-        "CAP-059"
+        "CAP-059",
+        "CAP-063",
+        "CAP-064",
+        "CAP-065",
+        "CAP-066",
+        "CAP-067",
+        "CAP-068",
+        "CAP-069",
+        "CAP-070",
+        "CAP-071",
+        "CAP-072",
+        "CAP-073",
+        "CAP-074",
+        "CAP-075",
+        "CAP-076",
+        "CAP-077",
+        "CAP-078",
+        "CAP-079",
+        "CAP-080",
+        "CAP-081",
+        "CAP-082",
+        "CAP-083",
+        "CAP-084",
+        "CAP-085",
+        "CAP-086",
+        "CAP-087",
+        "CAP-090",
+        "CAP-091"
       ],
       "storyIds": [
         "US-047",
@@ -593,7 +632,29 @@ window.DELIVERY_GUIDE_DATA = {
         "US-060",
         "US-061",
         "US-062",
-        "US-063"
+        "US-063",
+        "US-069",
+        "US-070",
+        "US-071",
+        "US-072",
+        "US-073",
+        "US-074",
+        "US-075",
+        "US-076",
+        "US-077",
+        "US-078",
+        "US-079",
+        "US-080",
+        "US-081",
+        "US-082",
+        "US-083",
+        "US-084",
+        "US-085",
+        "US-086",
+        "US-087",
+        "US-088",
+        "US-089",
+        "US-090"
       ],
       "screenIds": [],
       "dataEntityIds": [
@@ -645,6 +706,20 @@ window.DELIVERY_GUIDE_DATA = {
       "role": "Customer service, order support, returns/RMA and warranty/service coordination persona: handles post-order issues, cases, returns support and service entitlements.",
       "goals": "Resolve ordinary service and return cases with evidenced outcomes, clear ownership and timely quality escalation.",
       "challenges": "Fragmented fulfillment and service histories, unclear handoffs and the need to separate routine returns from product-quality concerns."
+    },
+    {
+      "id": "PER-REP",
+      "name": "Account rep",
+      "role": "Account representative for hospital and clinic accounts: manages account relationships, reviews account health, follows up on reorders and coordinates account follow-up.",
+      "goals": "Keep hospital and clinic accounts healthy by spotting reorder needs early, reviewing account activity and following up before orders lapse.",
+      "challenges": "Account data is spread across commerce and enterprise systems, reorder cadence is hard to see, and follow-up across many accounts is manual."
+    },
+    {
+      "id": "PER-MANAGER",
+      "name": "Sales manager",
+      "role": "Sales manager for a territory: reviews account exceptions each week and coaches account reps on follow-up.",
+      "goals": "Review territory exceptions each week so at risk accounts and reorder gaps receive attention.",
+      "challenges": "Exceptions are spread across storefront, order and account data, consolidated views are limited, and reviewing many accounts is manual."
     }
   ],
   "capabilities": [
@@ -1953,7 +2028,8 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "storyIds": [
-        "US-045"
+        "US-045",
+        "US-068"
       ],
       "screenIds": []
     },
@@ -2341,6 +2417,890 @@ window.DELIVERY_GUIDE_DATA = {
       "verificationStatus": "NOT RUN",
       "storyIds": [
         "US-063"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-060",
+      "name": "Discover products with the guided shopping agent",
+      "primaryStageId": "STG-CATALOG",
+      "route": "License-gated",
+      "whatItDoes": "Uses the Guided Shopping Agent in a B2B store to help buyers discover products and view product details in a conversational messaging channel.",
+      "prerequisites": "Agentforce for Guided Shopping for B2B Commerce entitlement; B2B guided shopping agent created from the Agentforce for Guided Shopping - B2B template; messaging channel configured; Commerce Customer Verification subagent updated with the store ID and store URL; store domain added as a trusted site.",
+      "limits": "Documentation only; availability and behavior depend on org entitlements and configuration; the Commerce Product Details subagent doesn't support custom branding; agent data masking is disabled and usage consumes Einstein Requests and possibly Data 360 credits.",
+      "relatedObjects": [
+        "Agent",
+        "AgentTopic",
+        "Product2"
+      ],
+      "sourceIds": [
+        "SRC-044",
+        "SRC-150",
+        "SRC-151",
+        "SRC-152"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-064"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-061",
+      "name": "Reorder past orders into the cart with the guided shopping agent",
+      "primaryStageId": "STG-CART",
+      "route": "License-gated",
+      "whatItDoes": "Lets a buyer ask the Guided Shopping Agent to reorder a previous order, with the agent adding products to the cart and presenting a cart URL.",
+      "prerequisites": "Agentforce Guided Shopping Agent configured; buyer identified through the Commerce Customer Verification subagent; Commerce Order and Commerce Cart Management subagents available; standard Add Order to Cart action available.",
+      "limits": "Documentation only; the Commerce Cart Management subagent supports only simple products; qualification rules and localization on Lightning web components aren't supported by the agent; the cited reorder flow adds products to the cart and presents a cart URL; availability depends on org entitlements and configuration; usage consumes Einstein Requests and possibly Data 360 credits.",
+      "relatedObjects": [
+        "Agent",
+        "AgentTopic",
+        "WebCart",
+        "CartItem",
+        "Order"
+      ],
+      "sourceIds": [
+        "SRC-043",
+        "SRC-044",
+        "SRC-150",
+        "SRC-151",
+        "SRC-152"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-066",
+        "US-075"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-062",
+      "name": "Look up order status with the guided shopping agent",
+      "primaryStageId": "STG-ORDERCAPTURE",
+      "route": "License-gated",
+      "whatItDoes": "Lets a buyer ask the Guided Shopping Agent to look up an existing order and returns order status with an order URL.",
+      "prerequisites": "Agentforce Guided Shopping Agent configured; buyer identified through the Commerce Customer Verification subagent; Commerce Order subagent configured with the store URL and order summary URL; standard Look Up Order Summary for Commerce action available.",
+      "limits": "Documentation only; the Commerce Order subagent must be configured with the store URL and order summary URL; the cited order lookup flow returns order status and an order URL; availability depends on org entitlements and configuration; usage consumes Einstein Requests and possibly Data 360 credits.",
+      "relatedObjects": [
+        "Agent",
+        "AgentTopic",
+        "Order",
+        "OrderSummary"
+      ],
+      "sourceIds": [
+        "SRC-043",
+        "SRC-044",
+        "SRC-150",
+        "SRC-151",
+        "SRC-152"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-067"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-063",
+      "name": "Create a guided shopping agent for a B2B store",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "License-gated",
+      "whatItDoes": "Creates a B2B guided shopping agent from the Agentforce for Guided Shopping - B2B template with its standard subagents, then configures its messaging channel, store URLs and trusted site.",
+      "prerequisites": "Agentforce Studio; Agentforce for Guided Shopping - B2B template; a user selected for the agent; Messaging Settings enabled with an Enhanced Chat channel; store webstore ID and store URL; store domain added as a trusted site.",
+      "limits": "Documentation only; agent creation requires entitlements and configuration that aren't verified in the target org; the Commerce Product Details subagent doesn't support custom branding; the Commerce Cart Management subagent supports only simple products; qualification rules and localization on Lightning web components aren't supported by the agent; data masking is disabled for agents.",
+      "relatedObjects": [
+        "Agent",
+        "AgentTopic",
+        "MessagingChannel"
+      ],
+      "sourceIds": [
+        "SRC-044",
+        "SRC-150",
+        "SRC-151",
+        "SRC-152"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-078"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-064",
+      "name": "Author subagents with instructions and actions",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Build workflow",
+      "whatItDoes": "Defines subagents with a name, description, reasoning instructions, reasoning actions and agent actions, and resolves reasoning instructions in order to build the prompt sent to the language model.",
+      "prerequisites": "Agentforce agent in Agentforce Studio or Builder; subagents added or customized; reasoning actions and agent actions configured; Enterprise, Performance, Unlimited or Developer Edition with the required agent-type add-on licenses.",
+      "limits": "Documentation only; agent topics are renamed subagents beginning April 2026 with no change in functionality; reasoning instructions resolve top to bottom before reasoning and transitions can redirect the conversation before any reasoning occurs; available subagents and actions depend on org configuration and add-on licenses.",
+      "relatedObjects": [
+        "Agent",
+        "AgentTopic",
+        "AgentAction",
+        "PromptTemplate"
+      ],
+      "sourceIds": [
+        "SRC-154",
+        "SRC-155"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-079"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-065",
+      "name": "Control Agent Script flow and subagent transitions",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Build workflow",
+      "whatItDoes": "Controls Agent Script execution from the start_agent router through subagent reasoning, one-way transitions and before_reasoning or after_reasoning blocks.",
+      "prerequisites": "Agent Script agent; subagent instructions and actions; Agentforce Studio or Builder; configured reasoning actions and transition utilities.",
+      "limits": "Documentation only; transitions are one-way and discard the previous subagent's prompt; after_reasoning doesn't run when a subagent transitions away; before_reasoning and after_reasoning aren't supported with all subagent model configurations; transition behavior and latency depend on agent configuration and must be validated in the target org.",
+      "relatedObjects": [
+        "Agent",
+        "AgentTopic",
+        "AgentAction"
+      ],
+      "sourceIds": [
+        "SRC-157",
+        "SRC-158",
+        "SRC-159"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-079"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-066",
+      "name": "Create custom agent actions with Flow, Apex or prompts",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Build workflow",
+      "whatItDoes": "Creates custom agent actions from the asset library or within an agent using flows, Apex (including Apex REST, invocable methods and named queries) or prompt templates as the reference action, and configures inputs, outputs, loading text and user confirmation.",
+      "prerequisites": "Manage AI Agents permission and permissions required for the agent type; Manage Flow to create or modify flows; Prompt Template Manager to create or modify prompt templates; Agentforce agent in draft state; Apex REST and Apex controller actions require the class, OpenAPI document and metadata deployed to the API catalog.",
+      "limits": "Documentation only; action access depends on the permissions, field-level security and sharing of the referenced flow or Apex; changes require a draft agent; at least one output must be used and when all outputs are hidden the agent summarizes them in natural language; custom actions created in an agent version aren't available in the asset library.",
+      "relatedObjects": [
+        "Agent",
+        "AgentTopic",
+        "AgentAction",
+        "Flow",
+        "ApexClass",
+        "PromptTemplate"
+      ],
+      "sourceIds": [
+        "SRC-042",
+        "SRC-160"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-068",
+        "US-075"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-067",
+      "name": "Connect agent actions to external services or MuleSoft APIs",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Build integration",
+      "whatItDoes": "Lets a custom agent action call external services or MuleSoft APIs and expose the response as action inputs and outputs.",
+      "prerequisites": "Custom agent action; external service or MuleSoft API configured; Manage AI Agents permission and permissions for the referenced functionality; draft agent state.",
+      "limits": "Documentation only; access to the custom action depends on the permissions, field-level security and sharing of the referenced functionality; external service and MuleSoft API availability and security boundaries require target-org verification.",
+      "relatedObjects": [
+        "AgentAction",
+        "ExternalService"
+      ],
+      "sourceIds": [
+        "SRC-160"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-080"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-068",
+      "name": "Enhance agent action responses with custom UI and citations",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Build workflow",
+      "whatItDoes": "Extends custom actions with custom Lightning Web Components, Lightning types, global copy and Apex citations for knowledge articles, PDF data and external URLs.",
+      "prerequisites": "Custom agent action; Apex classes and metadata; OpenAPI document and API catalog deployment for API-based actions; Agentforce Builder.",
+      "limits": "Documentation only; action availability and security boundaries require org verification; citations show source URLs in agent responses when configured, even if the domain isn't in trusted URLs; custom UI and citation behavior depend on the target org.",
+      "relatedObjects": [
+        "AgentAction",
+        "ApexClass"
+      ],
+      "sourceIds": [
+        "SRC-042",
+        "SRC-156"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-081"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-069",
+      "name": "Use standard agent actions",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "OOTB",
+      "whatItDoes": "Uses the standard action catalog included with agents, including Agentforce Platform actions and B2B Commerce actions such as Add Order to Cart and Look Up Order Summary for Commerce.",
+      "prerequisites": "Permission to access Agentforce; add-on licenses or permissions for standard actions built for specific clouds or products; required per-user subscriptions for certain actions.",
+      "limits": "Documentation only; some standard actions are beta; some standard actions require an additional license or permission and per-user add-on subscriptions, which aren't technically enforced yet but will be; presence in documentation doesn't prove enablement in the target org; using standard actions consumes Einstein Requests if enabled and used.",
+      "relatedObjects": [
+        "AgentAction"
+      ],
+      "sourceIds": [
+        "SRC-043",
+        "SRC-156"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-082"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-070",
+      "name": "Require user confirmation before agent actions change records",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Configurable",
+      "whatItDoes": "Lets an agent action that makes a change to a record require user confirmation before the change executes.",
+      "prerequisites": "Custom agent action; Require user confirmation enabled in the action settings.",
+      "limits": "Documentation only; the setting applies to actions that make a change to a record; behavior must be verified in the target org.",
+      "relatedObjects": [
+        "AgentAction"
+      ],
+      "sourceIds": [
+        "SRC-160"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-068",
+        "US-076"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-071",
+      "name": "Apply Einstein Trust Layer and Agentforce guardrails",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Configurable",
+      "whatItDoes": "Uses Einstein Trust Layer and Agentforce guardrails for zero-data retention, dynamic grounding, prompt defense, toxicity detection, audit and feedback, instruction adherence, trusted URLs and Salesforce access controls.",
+      "prerequisites": "Generative AI features enabled; Einstein Trust Layer setup; org settings for guardrails and trusted URLs; appropriate Agentforce permissions.",
+      "limits": "Documentation only; pattern-based and field-based data masking is disabled for agents and for prompt templates invoked through agent actions; unapproved URLs are replaced with URL_Redacted; Trust Layer services and configuration depend on enabled generative AI features and org settings; pattern-based detection can't guarantee complete accuracy.",
+      "relatedObjects": [
+        "Agent",
+        "PromptTemplate"
+      ],
+      "sourceIds": [
+        "SRC-156",
+        "SRC-184",
+        "SRC-185",
+        "SRC-186"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-083"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-072",
+      "name": "Test agents and prompt templates in Agentforce Testing Center",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "License-gated",
+      "whatItDoes": "Runs batch tests of agents and prompt templates for response accuracy, subagent and action recognition, knowledge retrieval and quality metrics such as completeness, coherence, conciseness, latency and instruction adherence.",
+      "prerequisites": "Agentforce editions and add-on licenses; Testing Center access in Agentforce Studio or Setup; generated or uploaded test scenarios.",
+      "limits": "Documentation only; testing agents can modify CRM data, so Testing Center should be used only in a sandbox environment; availability depends on edition and add-on licenses; reported tools and metrics depend on enabled features and permissions in the target org.",
+      "relatedObjects": [
+        "Agent",
+        "PromptTemplate"
+      ],
+      "sourceIds": [
+        "SRC-161",
+        "SRC-163"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-084"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-073",
+      "name": "Monitor agent performance with Agentforce Observability",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "License-gated",
+      "whatItDoes": "Monitors agent performance with Agent Analytics, session tracing, intent clustering and tagging, session and intent views and Agent Health alerts.",
+      "prerequisites": "Agentforce Observability available in Enterprise, Performance or Unlimited Editions with Salesforce Foundations or Agentforce 1 Edition; add-on licenses vary by agent type; Session Tracing and other observability toggles enabled from Setup.",
+      "limits": "Documentation only; availability depends on edition and add-on licenses; Session Tracing must be enabled before other observability tools have data; reported tools and metrics depend on enabled features and permissions in the target org; observability uses the Analytics Foundation data model.",
+      "relatedObjects": [
+        "Agent",
+        "Dashboard"
+      ],
+      "sourceIds": [
+        "SRC-162",
+        "SRC-163"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-085"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-074",
+      "name": "Create and ground prompt templates in Prompt Builder",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Build workflow",
+      "whatItDoes": "Creates reusable prompt templates in Prompt Builder and grounds them with CRM merge fields, flows, Apex, Data 360 data model objects, related lists and data graphs; template-triggered prompt flows add logic and retrieve Data 360 objects.",
+      "prerequisites": "Prompt Builder available with Einstein for Platform, Einstein or Agentforce for Sales or Service add-on or Agentforce Foundations; Prompt Template Manager or Customize Application permission; Data Cloud permission for retrievers; flow and Apex inputs that match the prompt template inputs.",
+      "limits": "Documentation only; flow inputs are all required and Apex inputs are optional unless marked required; changing flow or Apex inputs can break the prompt template; data graphs must match supported object inputs and don't support DMO template inputs, lookup fields or subgraphs; available prompt template types and grounding behavior depend on org configuration.",
+      "relatedObjects": [
+        "PromptTemplate",
+        "DataModelObject",
+        "DataGraph",
+        "Flow",
+        "ApexClass"
+      ],
+      "sourceIds": [
+        "SRC-164",
+        "SRC-165",
+        "SRC-166",
+        "SRC-167"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-075"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-075",
+      "name": "Connect and ingest data into Data 360",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Build integration",
+      "whatItDoes": "Connects external and Salesforce data sources to Data 360 with connectors, SDKs, the Ingestion API, MuleSoft or third-party integrations and creates data streams that ingest source data into data lake objects.",
+      "prerequisites": "Data 360 entitlement; connector or source setup; data space; data stream mapping to data lake objects and data model objects.",
+      "limits": "Documentation only; connector availability and release status vary and must be confirmed for the target org; refresh behavior depends on connector type; data ingestion and Data 360 data streams consume credits; connectors still use Data Cloud naming in places.",
+      "relatedObjects": [
+        "DataStream",
+        "DataLakeObject",
+        "DataModelObject"
+      ],
+      "sourceIds": [
+        "SRC-045",
+        "SRC-168",
+        "SRC-169",
+        "SRC-174"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-069",
+        "US-077"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-076",
+      "name": "Integrate and query Data 360 with APIs and SDKs",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Build integration",
+      "whatItDoes": "Uses the Data 360 API, Connect API and SDKs to integrate data, run queries and access profiles, calculated insights, identity resolution rulesets, data source records and metadata.",
+      "prerequisites": "Data 360 tenant; API and SDK access; Connect API uses Apex classes for a subset of operations; org entitlements and setup.",
+      "limits": "Documentation only; the Data 360 API is tenant-specific and Connect API is part of the Salesforce Platform; API access, authentication and limits must be verified in the target org; Data 360 availability remains unverified.",
+      "relatedObjects": [
+        "DataModelObject",
+        "CalculatedInsight",
+        "IdentityResolutionRuleset",
+        "DataStream"
+      ],
+      "sourceIds": [
+        "SRC-045",
+        "SRC-169"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-086"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-077",
+      "name": "Model and customize data with Data 360 DMOs",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Configurable",
+      "whatItDoes": "Views, creates, edits and relates data model objects (DMOs) to organize harmonized data for segmentation and activation, including mapping data lake object fields to a DMO.",
+      "prerequisites": "Data 360 data space; data lake objects and data streams; access to the Data 360 data model.",
+      "limits": "Documentation only; a DMO category can change only from Profile to Other or Other to Profile and only when the object isn't used in segmentation or activation; DMO relationships are one-to-one or many-to-one; DMO changes must be verified in the target org.",
+      "relatedObjects": [
+        "DataModelObject",
+        "DataLakeObject",
+        "DataGraph"
+      ],
+      "sourceIds": [
+        "SRC-045",
+        "SRC-171"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-069"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-078",
+      "name": "Unify profiles with Data 360 identity resolution",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Configurable",
+      "whatItDoes": "Runs identity resolution rulesets on source profile data to generate unified profiles across source records, including real-time identity resolution.",
+      "prerequisites": "Data 360 source profile data; data model objects; identity resolution ruleset; unified profile data space.",
+      "limits": "Documentation only; unified profiles are not golden records and don't pick winning values or override source data; rulesets process as frequently as every 60 minutes to 24 hours depending on the data source; identity resolution consumes credits.",
+      "relatedObjects": [
+        "UnifiedProfile",
+        "IdentityResolutionRuleset",
+        "DataModelObject"
+      ],
+      "sourceIds": [
+        "SRC-045",
+        "SRC-170"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-069"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-079",
+      "name": "Define calculated, streaming and real-time insights",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Configurable",
+      "whatItDoes": "Defines and calculates calculated, streaming and real-time insights as multidimensional metrics on Data 360 data for segmentation, activation and analysis.",
+      "prerequisites": "Data 360 data; data model objects; calculated insight or streaming data sources; visual builder or SQL authoring; permissions.",
+      "limits": "Documentation only; streaming insights aren't supported in segmentation and activation; real-time insights require a real-time data graph; insights consume Data 360 credits; metric definitions and recompute behavior must be verified.",
+      "relatedObjects": [
+        "CalculatedInsight",
+        "DataModelObject",
+        "DataGraph"
+      ],
+      "sourceIds": [
+        "SRC-045",
+        "SRC-172"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-071"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-080",
+      "name": "Create and activate Data 360 segments",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Configurable",
+      "whatItDoes": "Creates standard, real-time, waterfall and dynamic segments on data model objects and publishes them to activation targets on a schedule or on demand.",
+      "prerequisites": "Data 360 data model; data model objects; activation targets; permissions to create and publish segments.",
+      "limits": "Documentation only; composite keys require manual queries because Segment Canvas joins on a single field; real-time segments can't use exclusion criteria or nested batch segments and don't support segment counts or manual publish; segmentation consumes Data 360 credits.",
+      "relatedObjects": [
+        "Segment",
+        "DataModelObject",
+        "ActivationTarget"
+      ],
+      "sourceIds": [
+        "SRC-173"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-087"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-081",
+      "name": "Create, connect and activate predictive models",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Configurable",
+      "whatItDoes": "Creates predictive models in Data 360 with clicks or templates for clustering, forecasting, sentiment analysis and topic classification, connects external models and activates models for inference.",
+      "prerequisites": "Data 360; AI Models (formerly Einstein Studio); training data; model activation before use.",
+      "limits": "Documentation only; the cited page uses both Einstein Studio and AI Models names; model availability depends on activation and permissions; predictive model monitoring is needed to maintain accuracy and detect data quality or connectivity issues.",
+      "relatedObjects": [
+        "PredictiveModel",
+        "DataModelObject"
+      ],
+      "sourceIds": [
+        "SRC-175"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-073"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-082",
+      "name": "Consume predictions, prescriptions and top predictors",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Build workflow",
+      "whatItDoes": "Uses activated predictive models to get predictions, prescriptions and top predictors on demand, in batches or in streams through flows, prediction jobs, batch data transforms, agents, prompt templates, Apex and REST.",
+      "prerequisites": "Activated predictive model; Data 360; Flow, Apex or REST access; model permissions.",
+      "limits": "Documentation only; model availability depends on activation and permissions; inference usage consumes Data 360 credits; predictive outputs must be verified in the target org.",
+      "relatedObjects": [
+        "PredictiveModel",
+        "DataModelObject",
+        "Flow"
+      ],
+      "sourceIds": [
+        "SRC-176",
+        "SRC-187"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-073"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-083",
+      "name": "Trigger flows from Data 360 data changes",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Build workflow",
+      "whatItDoes": "Creates Data Cloud-triggered flows that run when a new or changed record in a mapped DMO, calculated insight object or accelerated external object meets the start conditions.",
+      "prerequisites": "Flow; DMO mapped as part of a data stream; calculated insight object or accelerated BYOL external object; Flow and Data 360 permissions such as Manage Flow, View Setup, View All Data, Data Cloud User and read access to DMOs and calculated insight objects.",
+      "limits": "Documentation only; triggered flows ignore existing records and don't run on flow activation or DMO mapping; data stream refresh, connector or ingestion API loads trigger only when they produce a qualifying record change; non-accelerated BYOL external objects can't trigger; data volume, flow complexity and refresh schedule can delay the flow.",
+      "relatedObjects": [
+        "Flow",
+        "DataModelObject",
+        "CalculatedInsight"
+      ],
+      "sourceIds": [
+        "SRC-177"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-074"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-084",
+      "name": "Send Data 360 events to targets with data actions",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Build integration",
+      "whatItDoes": "Creates data actions that monitor data model object and calculated insight object changes and send events to Salesforce Platform Event, Marketing Cloud Engagement, Webhook or Amazon Kinesis targets.",
+      "prerequisites": "Data 360; data action target created for the chosen target type; data action conditions; target-specific setup such as webhook secret key or Kinesis stream.",
+      "limits": "Documentation only; data action targets created by an integration user are read-only and can't be edited, disabled or deleted; delivery to external subscribers is subject to Data 360 delivery allocation limits; data actions and streaming usage consume Data 360 credits; target behavior must be verified.",
+      "relatedObjects": [
+        "DataAction",
+        "DataActionTarget",
+        "DataModelObject",
+        "CalculatedInsight"
+      ],
+      "sourceIds": [
+        "SRC-178",
+        "SRC-179"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-077"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-085",
+      "name": "Package and deploy Data 360 metadata with data kits",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "Configurable",
+      "whatItDoes": "Packages Data 360 metadata such as data streams, batch data transforms, calculated insights and data graphs in standard or DevOps data kits and deploys them to a target org data space.",
+      "prerequisites": "Data 360; Data Cloud Architect permission set to deploy components; managed package for a standard data kit; matching project, database, dataset, schema and table names; deployment sequence defined in the publisher org.",
+      "limits": "Documentation only; deployment follows the publisher-defined order and stops on failure; source and target project, database, dataset, schema and table names must match or deployment fails; standard data kits deploy to any data space while DevOps data kits deploy only to the same data space; deployment must be verified in the target org.",
+      "relatedObjects": [
+        "DataKit",
+        "DataStream",
+        "DataModelObject",
+        "CalculatedInsight",
+        "DataGraph"
+      ],
+      "sourceIds": [
+        "SRC-180",
+        "SRC-181"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-088"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-086",
+      "name": "Build Tableau Next analytics on Data 360",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "License-gated",
+      "whatItDoes": "Uses Data 360 as the unified data layer and Tableau Semantics as the semantic layer to build Tableau Next workspaces, visualizations and dashboards and ask questions with conversational analytics.",
+      "prerequisites": "Tableau Next, Tableau Semantics and Data 360 licenses and setup; Tableau Next Platform Analyst permission set; semantic models; data space; Data Cloud Architect permission set and change set permissions for data kit deployment.",
+      "limits": "Documentation only; Tableau Next and Data 360 integration depends on enabled licenses and setup; Tableau Next assets deploy from a DevOps data kit in the order semantic models, workspaces, visualizations and dashboards; deployment fails if the publishing sequence isn't updated and preview sandbox release version rules apply.",
+      "relatedObjects": [
+        "SemanticModel",
+        "Workspace",
+        "Visualization",
+        "Dashboard"
+      ],
+      "sourceIds": [
+        "SRC-182",
+        "SRC-183"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-072"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-087",
+      "name": "Track Data 360 credit consumption",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "License-gated",
+      "whatItDoes": "Monitors Data 360 usage in Digital Wallet and maps consumed usage types to Data Services credits or Flex Credits based on the org's license and contract.",
+      "prerequisites": "Data 360 license and contract; Digital Wallet access; review of the org's licenses and consumption card.",
+      "limits": "Documentation only; billing depends on the org's license and contract; credits before and after February 24, 2026 use different models; Flex Credit multipliers and volume tiers aren't verified; Data 360 Profiles licenses unmeter some usage types; actual rates must be confirmed in the contract.",
+      "relatedObjects": [
+        "DataSpace"
+      ],
+      "sourceIds": [
+        "SRC-187",
+        "SRC-188"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-089"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-088",
+      "name": "Enable Commerce Einstein for storefront personalization",
+      "primaryStageId": "STG-CATALOG",
+      "route": "Configurable",
+      "whatItDoes": "Enables Commerce Einstein so merchandisers can turn on storefront activity tracking, turn on semantic search and configure Einstein recommendations.",
+      "prerequisites": "Commerce Einstein enabled; Content Security Policy trusted site added for the Commerce Einstein domain before turning on storefront activity tracking and semantic search; shopper cookies and session storage allowed as required.",
+      "limits": "Documentation only; deployment can take up to 24 hours; catalog changes are sent to Commerce Einstein every 7 days by default and manual reindexing can take up to 24 hours; storefront activity tracking uses cookies and session storage; functionality and data use must be verified in the target org.",
+      "relatedObjects": [
+        "WebStore",
+        "Product2",
+        "WebCart"
+      ],
+      "sourceIds": [
+        "SRC-189",
+        "SRC-192"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-065"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-089",
+      "name": "Show product recommendations on B2B store pages",
+      "primaryStageId": "STG-CATALOG",
+      "route": "Configurable",
+      "whatItDoes": "Adds a Carousel component with the Product Recommendations data source to B2B store pages and configures the source, recommender type and minimum product count.",
+      "prerequisites": "Commerce Einstein enabled; Experience Builder; Carousel and Product Card components; source and recommender selected for the page; store published.",
+      "limits": "Documentation only; recommendations rely on shopper activity data and may not appear or may show fallback recommendations when data is insufficient; available recommenders depend on the selected source and page configuration; the default Hide Fewer Than value is 1; feature availability depends on store configuration.",
+      "relatedObjects": [
+        "WebStore",
+        "Product2",
+        "WebCart"
+      ],
+      "sourceIds": [
+        "SRC-189",
+        "SRC-190",
+        "SRC-191",
+        "SRC-192"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-065"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-090",
+      "name": "Generate account briefs and interaction summaries with Agentforce Account Management",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "License-gated",
+      "whatItDoes": "Uses Agentforce Account Management to research accounts, create account briefs for meetings, summarize recent calls, emails and notes, and recommend next steps.",
+      "prerequisites": "Agentforce Account Management available with Agentforce for Sales or Agentforce for an Industry add-on or Agentforce 1 Sales or Industry Edition; each user requires the add-on to access the actions; internal data such as opportunities, service cases, contacts and account plans and external web data.",
+      "limits": "Documentation only; the cited page describes account briefs and interaction summaries rather than a separately named talking points feature; required add-on licenses vary and must be verified in the target org; notifications for account field updates aren't available in Slack.",
+      "relatedObjects": [
+        "Account",
+        "Opportunity",
+        "Case",
+        "Contact"
+      ],
+      "sourceIds": [
+        "SRC-153"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-070"
+      ],
+      "screenIds": []
+    },
+    {
+      "id": "CAP-091",
+      "name": "Suggest and apply account field updates with Agentforce Account Management",
+      "primaryStageId": "STG-OPERATIONS",
+      "route": "License-gated",
+      "whatItDoes": "Uses Agentforce Account Management to keep account text fields current from recent notes, calls and emails, with automatic updates or suggestions that a user can accept, decline or edit.",
+      "prerequisites": "Agentforce Account Management add-on; admin setup for each field to update automatically or require review; Account Intelligence view.",
+      "limits": "Documentation only; the page describes field update suggestions and automatic updates in the Account Intelligence view; notifications for account field updates aren't available in Slack; behavior and permissions must be verified in the target org.",
+      "relatedObjects": [
+        "Account",
+        "Opportunity",
+        "Case",
+        "Contact"
+      ],
+      "sourceIds": [
+        "SRC-153"
+      ],
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "storyIds": [
+        "US-090"
       ],
       "screenIds": []
     }
@@ -4528,6 +5488,904 @@ window.DELIVERY_GUIDE_DATA = {
       "docRefs": [
         "SRC-147",
         "SRC-149"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-064",
+      "title": "Discover products with the Guided Shopping Agent",
+      "stageId": "STG-CATALOG",
+      "capabilityIds": [
+        "CAP-060"
+      ],
+      "screenIds": [],
+      "personaId": "PER-BUYER",
+      "asA": "a hospital buyer",
+      "iWant": "to ask the Guided Shopping Agent to find products and view product details in a conversational messaging channel",
+      "soThat": "I can discover permitted products without leaving the conversation",
+      "scope": "Ask the Guided Shopping Agent in a B2B store about products, receive product results and view product details in the messaging channel.",
+      "outOfScope": "Substitute product step; reorder, order status and case creation through the agent; custom branding for the Commerce Product Details subagent; agent data masking is disabled; usage consumes Einstein Requests and possibly Data 360 credits.",
+      "route": "License-gated",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a hospital buyer, I want to ask the Guided Shopping Agent to find products and view product details in a conversational messaging channel, so that I can discover permitted products without leaving the conversation.",
+      "acceptanceCriteriaIds": [
+        "US-064-AC-01",
+        "US-064-AC-02",
+        "US-064-AC-03"
+      ],
+      "docRefs": [
+        "SRC-044",
+        "SRC-150",
+        "SRC-152",
+        "SRC-151"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-065",
+      "title": "Enable Commerce Einstein and show product recommendations",
+      "stageId": "STG-CATALOG",
+      "capabilityIds": [
+        "CAP-088",
+        "CAP-089"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce administrator",
+      "iWant": "to enable Commerce Einstein and add product recommendations to B2B store pages",
+      "soThat": "buyers see recommendations from the configured source on store pages",
+      "scope": "Enable Commerce Einstein for storefront personalization, turn on storefront activity tracking and semantic search, and add a Carousel component with the Product Recommendations data source to B2B store pages.",
+      "outOfScope": "Recommendation quality or availability when shopper activity data is insufficient; custom recommender models; documented timing and data limits apply: deployment can take up to 24 hours, catalog changes are sent to Commerce Einstein every 7 days by default, manual reindexing can take up to 24 hours, the default Hide Fewer Than value is 1, and storefront activity tracking uses cookies and session storage; Einstein data use beyond the cited page.",
+      "route": "Configurable",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce administrator, I want to enable Commerce Einstein and add product recommendations to B2B store pages, so that buyers see recommendations from the configured source on store pages.",
+      "acceptanceCriteriaIds": [
+        "US-065-AC-01",
+        "US-065-AC-02",
+        "US-065-AC-03",
+        "US-065-AC-04"
+      ],
+      "docRefs": [
+        "SRC-189",
+        "SRC-190",
+        "SRC-191"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-066",
+      "title": "Reorder a past order with the Guided Shopping Agent",
+      "stageId": "STG-CART",
+      "capabilityIds": [
+        "CAP-061"
+      ],
+      "screenIds": [],
+      "personaId": "PER-BUYER",
+      "asA": "a hospital buyer",
+      "iWant": "to ask the Guided Shopping Agent to reorder a past order into the cart",
+      "soThat": "I can review the cart and continue through standard checkout",
+      "scope": "Ask the Guided Shopping Agent to reorder a previous order; the agent adds the previous order products to the cart and presents a cart URL (uniform resource locator) for the buyer to review and check out through standard checkout.",
+      "outOfScope": "Placing the order through the agent; products that are not simple products; qualification rules and localization on Lightning web components; Einstein Requests and Data 360 credit consumption.",
+      "route": "License-gated",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a hospital buyer, I want to ask the Guided Shopping Agent to reorder a past order into the cart, so that I can review the cart and continue through standard checkout.",
+      "acceptanceCriteriaIds": [
+        "US-066-AC-01",
+        "US-066-AC-02",
+        "US-066-AC-03"
+      ],
+      "docRefs": [
+        "SRC-043",
+        "SRC-150",
+        "SRC-151",
+        "SRC-152"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-067",
+      "title": "Look up order status with the Guided Shopping Agent",
+      "stageId": "STG-ORDERCAPTURE",
+      "capabilityIds": [
+        "CAP-062"
+      ],
+      "screenIds": [],
+      "personaId": "PER-BUYER",
+      "asA": "a hospital buyer",
+      "iWant": "to ask the Guided Shopping Agent for the status of an existing order",
+      "soThat": "I can check order status without leaving the conversation",
+      "scope": "Ask the Guided Shopping Agent to look up an existing order; the agent returns order status and an order URL (uniform resource locator).",
+      "outOfScope": "Shipment details, which remain on the existing order page; citation step; order changes; Einstein Requests and Data 360 credit consumption.",
+      "route": "License-gated",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a hospital buyer, I want to ask the Guided Shopping Agent for the status of an existing order, so that I can check order status without leaving the conversation.",
+      "acceptanceCriteriaIds": [
+        "US-067-AC-01",
+        "US-067-AC-02"
+      ],
+      "docRefs": [
+        "SRC-043",
+        "SRC-150",
+        "SRC-152",
+        "SRC-151"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-068",
+      "title": "Report an order problem through a confirmed agent action",
+      "stageId": "STG-SERVICE",
+      "capabilityIds": [
+        "CAP-066",
+        "CAP-070",
+        "CAP-043"
+      ],
+      "screenIds": [],
+      "personaId": "PER-BUYER",
+      "asA": "a hospital buyer",
+      "iWant": "to report an order problem in the agent conversation and create a case after I confirm",
+      "soThat": "the issue is recorded against my account and order for follow-up",
+      "scope": "Report a post-order issue such as a damaged product to an agent; a custom agent action that uses a flow creates a case linked to the buyer and order context after the buyer confirms.",
+      "outOfScope": "What the buyer sees after the case is created, including whether a case number is returned (named gap, DEC-020); entitlement policy and Service Cloud case process setup; custom actions created in an agent version are not available in the asset library.",
+      "route": "Build workflow",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a hospital buyer, I want to report an order problem in the agent conversation and create a case after I confirm, so that the issue is recorded against my account and order for follow-up.",
+      "acceptanceCriteriaIds": [
+        "US-068-AC-01",
+        "US-068-AC-02",
+        "US-068-AC-03"
+      ],
+      "docRefs": [
+        "SRC-160",
+        "SRC-107"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-069",
+      "title": "Ingest ERP and store data and unify accounts in Data 360",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-075",
+        "CAP-077",
+        "CAP-078"
+      ],
+      "screenIds": [],
+      "personaId": "PER-REP",
+      "asA": "an account rep",
+      "iWant": "to have ERP and store data ingested into Data 360 and accounts unified",
+      "soThat": "I can review account health from unified account data",
+      "scope": "Connect enterprise resource planning (ERP) and store data sources to Data 360, map data streams to data lake objects and data model objects, and run identity resolution to generate unified account profiles.",
+      "outOfScope": "Data 360 credits consumed by ingestion, data streams and identity resolution; unified profiles are not golden records and do not pick winning values or override source data; connector availability and refresh behavior vary; data model object (DMO) category and relationship restrictions. Identity resolution rulesets process as frequently as every 60 minutes to 24 hours depending on the data source.",
+      "route": "Build integration",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an account rep, I want to have ERP and store data ingested into Data 360 and accounts unified, so that I can review account health from unified account data.",
+      "acceptanceCriteriaIds": [
+        "US-069-AC-01",
+        "US-069-AC-02",
+        "US-069-AC-03"
+      ],
+      "docRefs": [
+        "SRC-045",
+        "SRC-168",
+        "SRC-169",
+        "SRC-174",
+        "SRC-171",
+        "SRC-170"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-070",
+      "title": "Review an account brief and recommended next steps",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-090"
+      ],
+      "screenIds": [],
+      "personaId": "PER-REP",
+      "asA": "an account rep",
+      "iWant": "to read an account brief with interaction summaries and recommended next steps",
+      "soThat": "I am prepared for account meetings and follow-up",
+      "scope": "Research an account with Agentforce Account Management, create an account brief, summarize recent calls, emails and notes, and recommend next steps.",
+      "outOfScope": "Separately named talking points feature is not described on the cited page; account field update suggestions; Slack notifications for account field updates are not available; add-on license availability varies.",
+      "route": "License-gated",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an account rep, I want to read an account brief with interaction summaries and recommended next steps, so that I am prepared for account meetings and follow-up.",
+      "acceptanceCriteriaIds": [
+        "US-070-AC-01",
+        "US-070-AC-02",
+        "US-070-AC-03"
+      ],
+      "docRefs": [
+        "SRC-153"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-071",
+      "title": "Track reorder cadence with a calculated insight",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-079"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "an operations administrator",
+      "iWant": "to track account reorder cadence as a calculated insight",
+      "soThat": "I can see reorder timing across accounts from Data 360 data",
+      "scope": "Define a calculated insight for reorder cadence on Data 360 data and use the resulting multidimensional metric for analysis.",
+      "outOfScope": "Exact reorder cadence metric definition and recompute behavior (named gap); streaming insights in segmentation and activation; real-time insight data graph setup; excess Data 360 credit consumption.",
+      "route": "Build workflow",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an operations administrator, I want to track account reorder cadence as a calculated insight, so that I can see reorder timing across accounts from Data 360 data.",
+      "acceptanceCriteriaIds": [
+        "US-071-AC-01",
+        "US-071-AC-02",
+        "US-071-AC-03"
+      ],
+      "docRefs": [
+        "SRC-045",
+        "SRC-172"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-072",
+      "title": "Review territory exceptions in a Tableau Next dashboard",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-086"
+      ],
+      "screenIds": [],
+      "personaId": "PER-MANAGER",
+      "asA": "a sales manager",
+      "iWant": "to review territory exceptions in a Tableau Next dashboard built on Data 360",
+      "soThat": "I can review exceptions across my territory each week",
+      "scope": "Build Tableau Next workspaces, visualizations and dashboards on Data 360 with Tableau Semantics as the semantic layer, and ask questions with conversational analytics.",
+      "outOfScope": "Weekly digest delivery (dropped); license and setup verification; Data 360 credit consumption; preview sandbox release version rules; semantic model authoring beyond the cited page.",
+      "route": "License-gated",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a sales manager, I want to review territory exceptions in a Tableau Next dashboard built on Data 360, so that I can review exceptions across my territory each week.",
+      "acceptanceCriteriaIds": [
+        "US-072-AC-01",
+        "US-072-AC-02",
+        "US-072-AC-03",
+        "US-072-AC-04"
+      ],
+      "docRefs": [
+        "SRC-182",
+        "SRC-183"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-073",
+      "title": "Flag accounts with a predictive model",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-081",
+        "CAP-082"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "an operations administrator",
+      "iWant": "to see accounts flagged by a Data 360 predictive model for a predicted reorder",
+      "soThat": "I can follow up on accounts that may be ready to reorder",
+      "scope": "Create and activate a predictive model in Data 360 and consume predictions for accounts on demand, in batches or in streams.",
+      "outOfScope": "Who owns the reorder prediction threshold and what counts as past due (named gap, DEC-021); model monitoring and accuracy; prediction write-back to Data 360; Data 360 credits consumed by inference.",
+      "route": "Configurable",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an operations administrator, I want to see accounts flagged by a Data 360 predictive model for a predicted reorder, so that I can follow up on accounts that may be ready to reorder.",
+      "acceptanceCriteriaIds": [
+        "US-073-AC-01",
+        "US-073-AC-02",
+        "US-073-AC-03",
+        "US-073-AC-04"
+      ],
+      "docRefs": [
+        "SRC-175",
+        "SRC-176",
+        "SRC-187"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-074",
+      "title": "Start a flow when Data 360 data meets a condition",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-083"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "an operations administrator",
+      "iWant": "to have a Data 360 triggered flow start when an account record meets the start conditions",
+      "soThat": "the reorder follow-up can begin when Data 360 data changes",
+      "scope": "Create a Data Cloud-triggered flow that runs when a new or changed record in a mapped DMO or calculated insight object meets the start conditions.",
+      "outOfScope": "Existing records are ignored and the flow does not run on flow activation or data model object (DMO) mapping; non-accelerated external objects cannot trigger; delays from data volume, flow complexity or refresh schedule; prediction threshold and past due definition (DEC-021).",
+      "route": "Build workflow",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an operations administrator, I want to have a Data 360 triggered flow start when an account record meets the start conditions, so that the reorder follow-up can begin when Data 360 data changes.",
+      "acceptanceCriteriaIds": [
+        "US-074-AC-01",
+        "US-074-AC-02",
+        "US-074-AC-03",
+        "US-074-AC-04"
+      ],
+      "docRefs": [
+        "SRC-177"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-075",
+      "title": "Draft a follow-up note with a prompt template",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-074",
+        "CAP-061",
+        "CAP-066"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "an operations administrator",
+      "iWant": "to have a prompt template draft a follow-up note and cart for review",
+      "soThat": "I can confirm the follow-up before anything changes",
+      "scope": "Create a prompt template in Prompt Builder grounded with customer relationship management (CRM) and Data 360 data, use a template-triggered prompt flow to retrieve Data 360 objects, and reference the prompt template from a custom agent action.",
+      "outOfScope": "Named gap: the cited pages do not describe an agent drafting a follow-up note and cart for a rep from a predicted reorder, including any cart URL (uniform resource locator) for rep review; the buyer initiated reorder flow; qualification rules, localization and non-simple products; data graph limitations.",
+      "route": "Build workflow",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an operations administrator, I want to have a prompt template draft a follow-up note and cart for review, so that I can confirm the follow-up before anything changes.",
+      "acceptanceCriteriaIds": [
+        "US-075-AC-01",
+        "US-075-AC-02",
+        "US-075-AC-03"
+      ],
+      "docRefs": [
+        "SRC-164",
+        "SRC-165",
+        "SRC-167",
+        "SRC-166",
+        "SRC-042",
+        "SRC-160"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-076",
+      "title": "Confirm before an agent changes a record",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-070"
+      ],
+      "screenIds": [],
+      "personaId": "PER-REP",
+      "asA": "an account rep",
+      "iWant": "to confirm before an agent action changes a record",
+      "soThat": "nothing changes without my approval",
+      "scope": "Enable Require user confirmation on a custom agent action that makes a change to a record so the rep confirms before the change executes.",
+      "outOfScope": "Agent actions that do not change a record; approval workflow setup; behavior verification in the target org.",
+      "route": "Configurable",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an account rep, I want to confirm before an agent action changes a record, so that nothing changes without my approval.",
+      "acceptanceCriteriaIds": [
+        "US-076-AC-01",
+        "US-076-AC-02",
+        "US-076-AC-03"
+      ],
+      "docRefs": [
+        "SRC-160"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-077",
+      "title": "Send and ingest follow-up outcomes for measurement",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-075",
+        "CAP-084"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "an operations administrator",
+      "iWant": "to have my reorder follow-up outcome recorded and sent for measurement",
+      "soThat": "the reorder prediction can be measured from Data 360 data",
+      "scope": "Ingest follow-up outcome records into Data 360 and use a data action to monitor data model object (DMO) or calculated insight object changes and send events to a Salesforce Platform Event, Marketing Cloud Engagement, Webhook or Amazon Kinesis target.",
+      "outOfScope": "Named gap: the end to end write-back of the confirmed rep outcome to Data 360 for measurement is not described in the cited sources; delivery allocation limits; targets created by an integration user are read-only and cannot be edited, disabled or deleted; data action and streaming credit consumption.",
+      "route": "Build integration",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an operations administrator, I want to have my reorder follow-up outcome recorded and sent for measurement, so that the reorder prediction can be measured from Data 360 data.",
+      "acceptanceCriteriaIds": [
+        "US-077-AC-01",
+        "US-077-AC-02",
+        "US-077-AC-03",
+        "US-077-AC-04"
+      ],
+      "docRefs": [
+        "SRC-178",
+        "SRC-179",
+        "SRC-045",
+        "SRC-168",
+        "SRC-169"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-078",
+      "title": "Create a Guided Shopping Agent for a B2B store",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-063"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce administrator",
+      "iWant": "to create a Guided Shopping Agent for a B2B store from the standard template",
+      "soThat": "buyers can use guided shopping in the store messaging channel",
+      "scope": "Create a B2B guided shopping agent from the Agentforce for Guided Shopping - B2B template with its standard subagents and configure its messaging channel, store URLs and trusted site.",
+      "outOfScope": "Agent data masking is disabled for agents; Commerce Product Details subagent does not support custom branding; Commerce Cart Management subagent supports only simple products; qualification rules and localization on Lightning web components are not supported; entitlement verification.",
+      "route": "License-gated",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce administrator, I want to create a Guided Shopping Agent for a B2B store from the standard template, so that buyers can use guided shopping in the store messaging channel.",
+      "acceptanceCriteriaIds": [
+        "US-078-AC-01",
+        "US-078-AC-02"
+      ],
+      "docRefs": [
+        "SRC-152",
+        "SRC-150"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-079",
+      "title": "Author subagents and control Agent Script transitions",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-064",
+        "CAP-065"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce administrator",
+      "iWant": "to author subagents and control Agent Script flow and transitions",
+      "soThat": "agent conversations follow the configured instructions and subagent flow",
+      "scope": "Define subagents with a name, description, reasoning instructions, reasoning actions and agent actions, and control Agent Script execution through the start_agent router, subagent reasoning, one-way transitions and before_reasoning or after_reasoning blocks.",
+      "outOfScope": "Agent topics renamed subagents beginning April 2026 with no change in functionality; unavailable subagents and actions due to org configuration or licenses; transitions discard the previous subagent prompt and after_reasoning does not run when a subagent transitions away; before_reasoning and after_reasoning are not supported with all subagent model configurations.",
+      "route": "Build workflow",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce administrator, I want to author subagents and control Agent Script flow and transitions, so that agent conversations follow the configured instructions and subagent flow.",
+      "acceptanceCriteriaIds": [
+        "US-079-AC-01",
+        "US-079-AC-02",
+        "US-079-AC-03",
+        "US-079-AC-04"
+      ],
+      "docRefs": [
+        "SRC-154",
+        "SRC-155",
+        "SRC-157",
+        "SRC-159",
+        "SRC-158"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-080",
+      "title": "Connect custom agent actions to external services",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-067"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce administrator",
+      "iWant": "to connect a custom agent action to an external service or MuleSoft application programming interface (API)",
+      "soThat": "agents can call external functionality and return the response as action outputs",
+      "scope": "Create a custom agent action that calls an external service or MuleSoft API (application programming interface) and expose the response as action inputs and outputs.",
+      "outOfScope": "Access depends on permissions, field-level security and sharing of the referenced functionality; external service and MuleSoft API availability and security boundaries require target-org verification.",
+      "route": "Build integration",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce administrator, I want to connect a custom agent action to an external service or MuleSoft application programming interface (API), so that agents can call external functionality and return the response as action outputs.",
+      "acceptanceCriteriaIds": [
+        "US-080-AC-01",
+        "US-080-AC-02",
+        "US-080-AC-03"
+      ],
+      "docRefs": [
+        "SRC-160"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-081",
+      "title": "Enhance agent action responses with custom user interface and citations",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-068"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce administrator",
+      "iWant": "to extend custom agent action responses with custom user interface (UI), Lightning types, global copy and Apex citations",
+      "soThat": "buyers see richer action responses with cited sources",
+      "scope": "Extend custom agent actions with custom Lightning Web Components, Lightning types, global copy and Apex citations for knowledge articles, PDF data and external URLs.",
+      "outOfScope": "application programming interface (API)-based action OpenAPI document and API catalog deployment beyond the cited actions; action availability and security boundaries require org verification; custom user interface (UI) and citation behavior depend on the target org; citations show source URLs (uniform resource locators) when configured even if the domain is not in trusted URLs.",
+      "route": "Build workflow",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce administrator, I want to extend custom agent action responses with custom user interface (UI), Lightning types, global copy and Apex citations, so that buyers see richer action responses with cited sources.",
+      "acceptanceCriteriaIds": [
+        "US-081-AC-01",
+        "US-081-AC-02",
+        "US-081-AC-03"
+      ],
+      "docRefs": [
+        "SRC-042",
+        "SRC-156"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-082",
+      "title": "Use standard agent actions",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-069"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce administrator",
+      "iWant": "to use the standard agent action catalog including B2B Commerce actions",
+      "soThat": "agents can use standard actions such as Add Order to Cart and Look Up Order Summary for Commerce",
+      "scope": "Use standard agent actions included with agents, including Agentforce Platform actions and B2B Commerce actions such as Add Order to Cart and Look Up Order Summary for Commerce.",
+      "outOfScope": "Some standard actions are beta; some require additional licenses, permissions or per-user add-on subscriptions that are not technically enforced yet but will be; presence in documentation does not prove enablement in the target org; using standard actions consumes Einstein Requests if enabled and used.",
+      "route": "OOTB",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce administrator, I want to use the standard agent action catalog including B2B Commerce actions, so that agents can use standard actions such as Add Order to Cart and Look Up Order Summary for Commerce.",
+      "acceptanceCriteriaIds": [
+        "US-082-AC-01",
+        "US-082-AC-02"
+      ],
+      "docRefs": [
+        "SRC-043",
+        "SRC-156"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-083",
+      "title": "Apply Einstein Trust Layer and Agentforce guardrails",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-071"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce administrator",
+      "iWant": "to apply Einstein Trust Layer and Agentforce guardrails to agent conversations",
+      "soThat": "agent interactions follow configured trust, safety and access controls",
+      "scope": "Use Einstein Trust Layer and Agentforce guardrails for zero-data retention, dynamic grounding, prompt defense, toxicity detection, audit and feedback, instruction adherence, trusted URLs and Salesforce access controls.",
+      "outOfScope": "Pattern-based and field-based data masking is disabled for agents and for prompt templates invoked through agent actions; unapproved URLs (uniform resource locators) are replaced with URL_Redacted; pattern-based detection cannot guarantee complete accuracy; Trust Layer services and configuration depend on enabled generative AI features and org settings.",
+      "route": "Configurable",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce administrator, I want to apply Einstein Trust Layer and Agentforce guardrails to agent conversations, so that agent interactions follow configured trust, safety and access controls.",
+      "acceptanceCriteriaIds": [
+        "US-083-AC-01",
+        "US-083-AC-02",
+        "US-083-AC-03",
+        "US-083-AC-04"
+      ],
+      "docRefs": [
+        "SRC-156",
+        "SRC-184",
+        "SRC-185",
+        "SRC-186"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-084",
+      "title": "Test agents and prompt templates in Agentforce Testing Center",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-072"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce administrator",
+      "iWant": "to run batch tests of agents and prompt templates in Agentforce Testing Center",
+      "soThat": "I can check response accuracy, recognition and quality before release",
+      "scope": "Run batch tests of agents and prompt templates for response accuracy, subagent and action recognition, knowledge retrieval and quality metrics such as completeness, coherence, conciseness, latency and instruction adherence.",
+      "outOfScope": "Testing agents can modify customer relationship management (CRM) data, so Testing Center should be used only in a sandbox environment; availability depends on edition and add-on licenses; reported tools and metrics depend on enabled features and permissions in the target org.",
+      "route": "License-gated",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce administrator, I want to run batch tests of agents and prompt templates in Agentforce Testing Center, so that I can check response accuracy, recognition and quality before release.",
+      "acceptanceCriteriaIds": [
+        "US-084-AC-01",
+        "US-084-AC-02"
+      ],
+      "docRefs": [
+        "SRC-161",
+        "SRC-163"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-085",
+      "title": "Monitor agent performance with Agentforce Observability",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-073"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce administrator",
+      "iWant": "to monitor agent performance with Agentforce Observability",
+      "soThat": "I can review agent sessions, analytics and health alerts after release",
+      "scope": "Use Agent Analytics, session tracing, intent clustering and tagging, session and intent views and Agent Health alerts to monitor agent performance.",
+      "outOfScope": "Availability depends on edition and add-on licenses; Session Tracing must be enabled before other observability tools have data; reported tools and metrics depend on enabled features and permissions in the target org; observability uses the Analytics Foundation data model.",
+      "route": "License-gated",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce administrator, I want to monitor agent performance with Agentforce Observability, so that I can review agent sessions, analytics and health alerts after release.",
+      "acceptanceCriteriaIds": [
+        "US-085-AC-01",
+        "US-085-AC-02",
+        "US-085-AC-03"
+      ],
+      "docRefs": [
+        "SRC-162",
+        "SRC-163"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-086",
+      "title": "Query Data 360 with APIs and SDKs",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-076"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "an operations administrator",
+      "iWant": "to integrate and query Data 360 with application programming interfaces (APIs) and software development kits (SDKs)",
+      "soThat": "I can access profiles, calculated insights, identity resolution rulesets, data source records and metadata",
+      "scope": "Use the Data 360 API (application programming interface), Connect API and SDKs (software development kits) to integrate data, run queries and access profiles, calculated insights, identity resolution rulesets, data source records and metadata.",
+      "outOfScope": "Data 360 API is tenant specific and Connect API is part of the Salesforce Platform; API access, authentication and limits must be verified in the target org; Data 360 availability remains unverified; Connect API uses Apex classes for a subset of operations.",
+      "route": "Build integration",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an operations administrator, I want to integrate and query Data 360 with application programming interfaces (APIs) and software development kits (SDKs), so that I can access profiles, calculated insights, identity resolution rulesets, data source records and metadata.",
+      "acceptanceCriteriaIds": [
+        "US-086-AC-01",
+        "US-086-AC-02",
+        "US-086-AC-03"
+      ],
+      "docRefs": [
+        "SRC-045",
+        "SRC-169"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-087",
+      "title": "Create and activate Data 360 segments",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-080"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "an operations administrator",
+      "iWant": "to create and activate Data 360 segments on data model objects",
+      "soThat": "audiences can be published to activation targets",
+      "scope": "Create standard, real-time, waterfall and dynamic segments on data model objects and publish them to activation targets on a schedule or on demand.",
+      "outOfScope": "Composite keys require manual queries because Segment Canvas joins on a single field; real-time segments cannot use exclusion criteria or nested batch segments and do not support segment counts or manual publish; segmentation consumes Data 360 credits.",
+      "route": "Configurable",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an operations administrator, I want to create and activate Data 360 segments on data model objects, so that audiences can be published to activation targets.",
+      "acceptanceCriteriaIds": [
+        "US-087-AC-01",
+        "US-087-AC-02",
+        "US-087-AC-03",
+        "US-087-AC-04"
+      ],
+      "docRefs": [
+        "SRC-173"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-088",
+      "title": "Deploy Data 360 metadata with data kits",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-085"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "an operations administrator",
+      "iWant": "to package and deploy Data 360 metadata with data kits",
+      "soThat": "data streams, batch data transforms, calculated insights and data graphs reach the target org",
+      "scope": "Package Data 360 metadata such as data streams, batch data transforms, calculated insights and data graphs in standard or DevOps data kits and deploy them to a target org data space.",
+      "outOfScope": "Deployment follows the publisher-defined order and stops on failure; source and target project, database, dataset, schema and table names must match or deployment fails; standard data kits deploy to any data space while DevOps data kits deploy only to the same data space; deployment must be verified in the target org.",
+      "route": "Configurable",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an operations administrator, I want to package and deploy Data 360 metadata with data kits, so that data streams, batch data transforms, calculated insights and data graphs reach the target org.",
+      "acceptanceCriteriaIds": [
+        "US-088-AC-01",
+        "US-088-AC-02",
+        "US-088-AC-03",
+        "US-088-AC-04"
+      ],
+      "docRefs": [
+        "SRC-180",
+        "SRC-181"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-089",
+      "title": "Track Data 360 credit consumption",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-087"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "an operations administrator",
+      "iWant": "to track Data 360 credit consumption in Digital Wallet",
+      "soThat": "I can see how usage maps to Data Services credits or Flex Credits",
+      "scope": "Monitor Data 360 usage in Digital Wallet and map consumed usage types to Data Services credits or Flex Credits based on the org license and contract.",
+      "outOfScope": "Billing depends on the org license and contract; credits before and after February 24, 2026 use different models; Flex Credit multipliers and volume tiers are not verified; Data 360 Profiles licenses unmeter some usage types; actual rates must be confirmed in the contract.",
+      "route": "License-gated",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As an operations administrator, I want to track Data 360 credit consumption in Digital Wallet, so that I can see how usage maps to Data Services credits or Flex Credits.",
+      "acceptanceCriteriaIds": [
+        "US-089-AC-01",
+        "US-089-AC-02",
+        "US-089-AC-04"
+      ],
+      "docRefs": [
+        "SRC-187",
+        "SRC-188"
+      ],
+      "dataEntityIds": []
+    },
+    {
+      "id": "US-090",
+      "title": "Suggest and apply account field updates",
+      "stageId": "STG-OPERATIONS",
+      "capabilityIds": [
+        "CAP-091"
+      ],
+      "screenIds": [],
+      "personaId": "PER-ADMIN",
+      "asA": "a commerce administrator",
+      "iWant": "to let Agentforce Account Management suggest and apply account field updates",
+      "soThat": "account text fields stay current from recent notes, calls and emails",
+      "scope": "Keep account text fields current from recent notes, calls and emails with automatic updates or suggestions that a user can accept, decline or edit in the Account Intelligence view.",
+      "outOfScope": "Notifications for account field updates are not available in Slack; admin setup is required for each field to update automatically or require review; behavior and permissions must be verified in the target org.",
+      "route": "License-gated",
+      "requirementSource": "DEC-004",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Documented",
+      "verificationStatus": "NOT RUN",
+      "status": "DRAFT",
+      "userStory": "As a commerce administrator, I want to let Agentforce Account Management suggest and apply account field updates, so that account text fields stay current from recent notes, calls and emails.",
+      "acceptanceCriteriaIds": [
+        "US-090-AC-01",
+        "US-090-AC-02",
+        "US-090-AC-03",
+        "US-090-AC-04"
+      ],
+      "docRefs": [
+        "SRC-153"
       ],
       "dataEntityIds": []
     }
@@ -10072,6 +11930,2435 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "verificationStatus": "NOT RUN",
       "status": ""
+    },
+    {
+      "id": "US-064-AC-01",
+      "storyId": "US-064",
+      "type": "Positive",
+      "tags": [
+        "@US-064-AC-01",
+        "@positive",
+        "@opt-cap-060-01"
+      ],
+      "scenario": "Ask the Guided Shopping Agent for products",
+      "given": [
+        "a B2B store has the Guided Shopping Agent configured",
+        "the messaging channel is available"
+      ],
+      "when": [
+        "the buyer asks the Guided Shopping Agent to find products"
+      ],
+      "then": [
+        "the agent returns product information in the conversation"
+      ],
+      "evidence": "Guided Shopping Agent conversation showing product results",
+      "sourceIds": [
+        "SRC-044",
+        "SRC-150",
+        "SRC-152"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-064-AC-02",
+      "storyId": "US-064",
+      "type": "Positive",
+      "tags": [
+        "@US-064-AC-02",
+        "@positive",
+        "@opt-cap-060-01"
+      ],
+      "scenario": "View product details in the conversation",
+      "given": [
+        "a buyer is in a product discovery conversation with the Guided Shopping Agent",
+        "the buyer is identified"
+      ],
+      "when": [
+        "the buyer asks to open a product"
+      ],
+      "then": [
+        "the agent shows the product details in the conversation"
+      ],
+      "evidence": "Guided Shopping Agent conversation showing product details",
+      "sourceIds": [
+        "SRC-150",
+        "SRC-151"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-064-AC-03",
+      "storyId": "US-064",
+      "type": "Positive",
+      "tags": [
+        "@US-064-AC-03",
+        "@positive",
+        "@opt-cap-060-01"
+      ],
+      "scenario": "Use guided shopping in the messaging channel",
+      "given": [
+        "the messaging channel is configured",
+        "the store domain is added as a trusted site"
+      ],
+      "when": [
+        "the buyer starts a conversation with the Guided Shopping Agent"
+      ],
+      "then": [
+        "the conversation runs in the messaging channel"
+      ],
+      "evidence": "Messaging channel conversation with the Guided Shopping Agent",
+      "sourceIds": [
+        "SRC-044",
+        "SRC-152"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-065-AC-01",
+      "storyId": "US-065",
+      "type": "Positive",
+      "tags": [
+        "@US-065-AC-01",
+        "@positive",
+        "@opt-cap-088-01",
+        "@opt-cap-089-01"
+      ],
+      "scenario": "Turn on storefront activity tracking and semantic search",
+      "given": [
+        "Commerce Einstein is enabled",
+        "the Content Security Policy trusted site for the Commerce Einstein domain is added",
+        "shopper cookies and session storage are allowed"
+      ],
+      "when": [
+        "the administrator turns on storefront activity tracking and semantic search"
+      ],
+      "then": [
+        "storefront activity tracking and semantic search are enabled"
+      ],
+      "evidence": "Commerce Einstein settings showing storefront activity tracking and semantic search enabled",
+      "sourceIds": [
+        "SRC-189"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-065-AC-02",
+      "storyId": "US-065",
+      "type": "Positive",
+      "tags": [
+        "@US-065-AC-02",
+        "@positive",
+        "@opt-cap-088-01",
+        "@opt-cap-089-01"
+      ],
+      "scenario": "Add product recommendations to a store page",
+      "given": [
+        "Commerce Einstein is enabled",
+        "Experience Builder, Carousel and Product Card components are available",
+        "the store is published"
+      ],
+      "when": [
+        "the administrator adds a Carousel component with the Product Recommendations data source and selects the source and recommender"
+      ],
+      "then": [
+        "the store page shows product recommendations from the selected source"
+      ],
+      "evidence": "Store page showing the recommendations Carousel",
+      "sourceIds": [
+        "SRC-189",
+        "SRC-190",
+        "SRC-191"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-065-AC-03",
+      "storyId": "US-065",
+      "type": "Boundary",
+      "tags": [
+        "@US-065-AC-03",
+        "@boundary",
+        "@opt-cap-089-01"
+      ],
+      "scenario": "Apply the minimum product count",
+      "given": [
+        "a Carousel component uses the Product Recommendations data source",
+        "the Hide Fewer Than value is left at the default value of 1"
+      ],
+      "when": [
+        "fewer than 1 product qualifies for recommendations"
+      ],
+      "then": [
+        "recommendations may not appear or may show fallback recommendations"
+      ],
+      "evidence": "Store page recommendations Carousel state",
+      "sourceIds": [
+        "SRC-190"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-065-AC-04",
+      "storyId": "US-065",
+      "type": "Boundary",
+      "tags": [
+        "@US-065-AC-04",
+        "@boundary",
+        "@opt-cap-088-01"
+      ],
+      "scenario": "Respect catalog change timing",
+      "given": [
+        "Commerce Einstein is enabled"
+      ],
+      "when": [
+        "catalog changes are made and a manual reindex is requested"
+      ],
+      "then": [
+        "catalog changes are sent to Commerce Einstein every 7 days by default",
+        "manual reindexing can take up to 24 hours"
+      ],
+      "evidence": "Commerce Einstein catalog sync and reindex status",
+      "sourceIds": [
+        "SRC-189"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-066-AC-01",
+      "storyId": "US-066",
+      "type": "Positive",
+      "tags": [
+        "@US-066-AC-01",
+        "@positive",
+        "@opt-cap-061-01"
+      ],
+      "scenario": "Reorder a previous order into the cart",
+      "given": [
+        "the buyer is identified through the Commerce Customer Verification subagent",
+        "a previous order exists",
+        "the Commerce Order and Commerce Cart Management subagents are available",
+        "the standard Add Order to Cart action is available"
+      ],
+      "when": [
+        "the buyer asks the Guided Shopping Agent to reorder the previous order"
+      ],
+      "then": [
+        "the agent adds the previous order products to the cart",
+        "the agent presents a cart URL (uniform resource locator)"
+      ],
+      "evidence": "Cart showing the added products and the cart URL (uniform resource locator) in the conversation",
+      "sourceIds": [
+        "SRC-043",
+        "SRC-150",
+        "SRC-151",
+        "SRC-152"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-066-AC-02",
+      "storyId": "US-066",
+      "type": "Positive",
+      "tags": [
+        "@US-066-AC-02",
+        "@positive",
+        "@opt-cap-061-01"
+      ],
+      "scenario": "Return the cart without placing the order",
+      "given": [
+        "the Guided Shopping Agent has added products from a previous order to the cart"
+      ],
+      "when": [
+        "the agent responds to the reorder request"
+      ],
+      "then": [
+        "the agent presents the cart URL (uniform resource locator) so the buyer can review the cart and continue through standard checkout",
+        "the agent does not place an order"
+      ],
+      "evidence": "Agent response with cart URL (uniform resource locator) and no order created",
+      "sourceIds": [
+        "SRC-150",
+        "SRC-151",
+        "SRC-152"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-066-AC-03",
+      "storyId": "US-066",
+      "type": "Negative",
+      "tags": [
+        "@US-066-AC-03",
+        "@negative",
+        "@opt-cap-061-01"
+      ],
+      "scenario": "Reject a product that is not a simple product",
+      "given": [
+        "a previous order contains a product that is not a simple product"
+      ],
+      "when": [
+        "the buyer asks the Guided Shopping Agent to reorder the previous order"
+      ],
+      "then": [
+        "the Commerce Cart Management subagent does not add that product to the cart"
+      ],
+      "evidence": "Cart missing the non-simple product",
+      "sourceIds": [
+        "SRC-152"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-067-AC-01",
+      "storyId": "US-067",
+      "type": "Positive",
+      "tags": [
+        "@US-067-AC-01",
+        "@positive",
+        "@opt-cap-062-01"
+      ],
+      "scenario": "Look up an existing order",
+      "given": [
+        "the buyer is identified",
+        "an existing order exists",
+        "the Commerce Order subagent is configured with the store URL (uniform resource locator) and order summary URL",
+        "the standard Look Up Order Summary for Commerce action is available"
+      ],
+      "when": [
+        "the buyer asks the Guided Shopping Agent for the status of the order"
+      ],
+      "then": [
+        "the agent returns the order status",
+        "the agent returns an order URL"
+      ],
+      "evidence": "Agent response showing order status and order URL",
+      "sourceIds": [
+        "SRC-043",
+        "SRC-150",
+        "SRC-152"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-067-AC-02",
+      "storyId": "US-067",
+      "type": "Positive",
+      "tags": [
+        "@US-067-AC-02",
+        "@positive",
+        "@opt-cap-062-01"
+      ],
+      "scenario": "Open the order from the returned URL",
+      "given": [
+        "the agent returned an order URL (uniform resource locator) for an existing order"
+      ],
+      "when": [
+        "the buyer opens the order URL"
+      ],
+      "then": [
+        "the order summary page opens for that order"
+      ],
+      "evidence": "Order summary page opened from the agent response",
+      "sourceIds": [
+        "SRC-150",
+        "SRC-151"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-068-AC-01",
+      "storyId": "US-068",
+      "type": "Positive",
+      "tags": [
+        "@US-068-AC-01",
+        "@positive",
+        "@opt-cap-066-01",
+        "@opt-cap-070-01",
+        "@opt-cap-043-01"
+      ],
+      "scenario": "Configure a custom action that creates a case",
+      "given": [
+        "the agent is in draft state",
+        "a flow that creates a case is available",
+        "the user has Manage AI Agents and Manage Flow permissions"
+      ],
+      "when": [
+        "the administrator creates a custom agent action using the flow and enables Require user confirmation"
+      ],
+      "then": [
+        "the custom agent action is available in the agent with user confirmation required"
+      ],
+      "evidence": "Agent action settings showing Require user confirmation",
+      "sourceIds": [
+        "SRC-160"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-068-AC-02",
+      "storyId": "US-068",
+      "type": "Positive",
+      "tags": [
+        "@US-068-AC-02",
+        "@positive",
+        "@opt-cap-066-01",
+        "@opt-cap-070-01",
+        "@opt-cap-043-01"
+      ],
+      "scenario": "Ask for confirmation before creating the case",
+      "given": [
+        "the custom action for case creation has Require user confirmation enabled"
+      ],
+      "when": [
+        "the buyer reports a damaged product and the agent proposes to create a case"
+      ],
+      "then": [
+        "the agent asks the buyer to confirm before the case is created",
+        "the case is not created before confirmation"
+      ],
+      "evidence": "Confirmation prompt in the agent conversation and no case before confirmation",
+      "sourceIds": [
+        "SRC-160"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-068-AC-03",
+      "storyId": "US-068",
+      "type": "Positive",
+      "tags": [
+        "@US-068-AC-03",
+        "@positive",
+        "@opt-cap-066-01",
+        "@opt-cap-070-01",
+        "@opt-cap-043-01"
+      ],
+      "scenario": "Create the order linked case after confirmation",
+      "given": [
+        "the buyer reports a post-order issue",
+        "Service setup, case assignment and buyer access are configured",
+        "order data is available",
+        "the buyer confirms the action"
+      ],
+      "when": [
+        "the custom agent action runs"
+      ],
+      "then": [
+        "a case is created",
+        "the case is linked to the buyer and the order context"
+      ],
+      "evidence": "Case record linked to the buyer and order created after confirmation",
+      "sourceIds": [
+        "SRC-107",
+        "SRC-160"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-069-AC-01",
+      "storyId": "US-069",
+      "type": "Positive",
+      "tags": [
+        "@US-069-AC-01",
+        "@positive",
+        "@opt-cap-075-01",
+        "@opt-cap-077-01",
+        "@opt-cap-078-01"
+      ],
+      "scenario": "Connect ERP and store data sources",
+      "given": [
+        "the org is entitled to Data 360",
+        "enterprise resource planning (ERP) and store data sources are configured",
+        "a data space exists"
+      ],
+      "when": [
+        "the administrator connects the ERP and store data sources and maps the data streams to data lake objects and data model objects"
+      ],
+      "then": [
+        "the data streams ingest ERP and store source data into data lake objects"
+      ],
+      "evidence": "Data streams and data lake objects showing ingested ERP and store data",
+      "sourceIds": [
+        "SRC-045",
+        "SRC-168",
+        "SRC-169",
+        "SRC-174"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-069-AC-02",
+      "storyId": "US-069",
+      "type": "Positive",
+      "tags": [
+        "@US-069-AC-02",
+        "@positive",
+        "@opt-cap-075-01",
+        "@opt-cap-077-01",
+        "@opt-cap-078-01"
+      ],
+      "scenario": "Map account data to a data model object",
+      "given": [
+        "data lake objects and data streams exist for account data"
+      ],
+      "when": [
+        "the administrator maps data lake object fields to a data model object and relates it to related data model objects"
+      ],
+      "then": [
+        "the account data is organized in the data model object for segmentation and activation"
+      ],
+      "evidence": "Data model object mapping and relationships showing account data",
+      "sourceIds": [
+        "SRC-045",
+        "SRC-171"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-069-AC-03",
+      "storyId": "US-069",
+      "type": "Positive",
+      "tags": [
+        "@US-069-AC-03",
+        "@positive",
+        "@opt-cap-075-01",
+        "@opt-cap-077-01",
+        "@opt-cap-078-01"
+      ],
+      "scenario": "Unify accounts with identity resolution",
+      "given": [
+        "source profile data exists",
+        "data model objects exist",
+        "an identity resolution ruleset exists",
+        "a unified profile data space exists"
+      ],
+      "when": [
+        "the identity resolution ruleset runs"
+      ],
+      "then": [
+        "unified profiles are generated across the source records for the accounts"
+      ],
+      "evidence": "Unified profile records for the accounts",
+      "sourceIds": [
+        "SRC-045",
+        "SRC-170"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-070-AC-01",
+      "storyId": "US-070",
+      "type": "Positive",
+      "tags": [
+        "@US-070-AC-01",
+        "@positive",
+        "@opt-cap-090-01"
+      ],
+      "scenario": "Create an account brief",
+      "given": [
+        "Agentforce Account Management is available with the required add-on for the user",
+        "internal data such as opportunities, service cases, contacts and account plans is available"
+      ],
+      "when": [
+        "the account rep requests an account brief for the account"
+      ],
+      "then": [
+        "an account brief is created for the account"
+      ],
+      "evidence": "Account brief shown for the account",
+      "sourceIds": [
+        "SRC-153"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-070-AC-02",
+      "storyId": "US-070",
+      "type": "Positive",
+      "tags": [
+        "@US-070-AC-02",
+        "@positive",
+        "@opt-cap-090-01"
+      ],
+      "scenario": "Summarize recent interactions",
+      "given": [
+        "recent calls, emails and notes exist for the account"
+      ],
+      "when": [
+        "the account rep requests a summary of recent interactions"
+      ],
+      "then": [
+        "the summary includes recent calls, emails and notes"
+      ],
+      "evidence": "Interaction summary for the account",
+      "sourceIds": [
+        "SRC-153"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-070-AC-03",
+      "storyId": "US-070",
+      "type": "Positive",
+      "tags": [
+        "@US-070-AC-03",
+        "@positive",
+        "@opt-cap-090-01"
+      ],
+      "scenario": "Show recommended next steps",
+      "given": [
+        "an account brief exists"
+      ],
+      "when": [
+        "the account rep views the account brief"
+      ],
+      "then": [
+        "recommended next steps are shown"
+      ],
+      "evidence": "Next steps shown with the account brief",
+      "sourceIds": [
+        "SRC-153"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-071-AC-01",
+      "storyId": "US-071",
+      "type": "Positive",
+      "tags": [
+        "@US-071-AC-01",
+        "@positive",
+        "@opt-cap-079-01"
+      ],
+      "scenario": "Define a reorder cadence calculated insight",
+      "given": [
+        "Data 360 data and data model objects exist",
+        "calculated insight authoring is available"
+      ],
+      "when": [
+        "the operations administrator defines a calculated insight for reorder cadence using the visual builder or SQL (Structured Query Language)"
+      ],
+      "then": [
+        "the calculated insight calculates the reorder cadence metric on the Data 360 data"
+      ],
+      "evidence": "Calculated insight definition showing the reorder cadence metric",
+      "sourceIds": [
+        "SRC-045",
+        "SRC-172"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-071-AC-02",
+      "storyId": "US-071",
+      "type": "Positive",
+      "tags": [
+        "@US-071-AC-02",
+        "@positive",
+        "@opt-cap-079-01"
+      ],
+      "scenario": "Use the calculated insight as a metric",
+      "given": [
+        "the reorder cadence calculated insight is defined"
+      ],
+      "when": [
+        "the operations administrator uses the insight for analysis"
+      ],
+      "then": [
+        "the multidimensional metric is available for analysis, segmentation and activation"
+      ],
+      "evidence": "Calculated insight available in analysis, segmentation and activation",
+      "sourceIds": [
+        "SRC-172"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-071-AC-03",
+      "storyId": "US-071",
+      "type": "Boundary",
+      "tags": [
+        "@US-071-AC-03",
+        "@boundary",
+        "@opt-cap-079-01"
+      ],
+      "scenario": "Limit streaming insights in segmentation and activation",
+      "given": [
+        "a streaming insight is defined"
+      ],
+      "when": [
+        "the operations administrator tries to use the streaming insight in segmentation or activation"
+      ],
+      "then": [
+        "the streaming insight is not supported in segmentation and activation"
+      ],
+      "evidence": "Streaming insight unavailable in segmentation and activation",
+      "sourceIds": [
+        "SRC-172"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-072-AC-01",
+      "storyId": "US-072",
+      "type": "Positive",
+      "tags": [
+        "@US-072-AC-01",
+        "@positive",
+        "@opt-cap-086-01"
+      ],
+      "scenario": "Open a Tableau Next dashboard on Data 360",
+      "given": [
+        "Tableau Next, Tableau Semantics and Data 360 are licensed and set up",
+        "semantic models exist",
+        "the Tableau Next Platform Analyst permission set is assigned"
+      ],
+      "when": [
+        "the sales manager opens a Tableau Next dashboard built on Data 360"
+      ],
+      "then": [
+        "the dashboard shows visualizations from the Data 360 data"
+      ],
+      "evidence": "Tableau Next dashboard showing Data 360 visualizations",
+      "sourceIds": [
+        "SRC-182"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-072-AC-02",
+      "storyId": "US-072",
+      "type": "Positive",
+      "tags": [
+        "@US-072-AC-02",
+        "@positive",
+        "@opt-cap-086-01"
+      ],
+      "scenario": "Ask a question with conversational analytics",
+      "given": [
+        "a Tableau Next workspace and Data 360 data are available"
+      ],
+      "when": [
+        "the sales manager asks a question with conversational analytics"
+      ],
+      "then": [
+        "a conversational analytics response is returned"
+      ],
+      "evidence": "Conversational analytics response in Tableau Next",
+      "sourceIds": [
+        "SRC-182"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-072-AC-03",
+      "storyId": "US-072",
+      "type": "Boundary",
+      "tags": [
+        "@US-072-AC-03",
+        "@boundary",
+        "@opt-cap-086-01"
+      ],
+      "scenario": "Deploy Tableau Next assets in dependency order",
+      "given": [
+        "a DevOps data kit contains semantic models, workspaces, visualizations and dashboards"
+      ],
+      "when": [
+        "the Data Cloud Architect deploys the data kit"
+      ],
+      "then": [
+        "the assets deploy in the order semantic models, workspaces, visualizations and dashboards"
+      ],
+      "evidence": "Data kit deployment results showing Tableau Next asset order",
+      "sourceIds": [
+        "SRC-183"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-072-AC-04",
+      "storyId": "US-072",
+      "type": "Failure",
+      "tags": [
+        "@US-072-AC-04",
+        "@failure",
+        "@opt-cap-086-01"
+      ],
+      "scenario": "Fail when the publishing sequence is not updated",
+      "given": [
+        "the publishing sequence for a data kit is not updated"
+      ],
+      "when": [
+        "the data kit deploys Tableau Next assets"
+      ],
+      "then": [
+        "the deployment fails"
+      ],
+      "evidence": "Data kit deployment failure state",
+      "sourceIds": [
+        "SRC-183"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-073-AC-01",
+      "storyId": "US-073",
+      "type": "Positive",
+      "tags": [
+        "@US-073-AC-01",
+        "@positive",
+        "@opt-cap-081-01",
+        "@opt-cap-082-01"
+      ],
+      "scenario": "Create a predictive model",
+      "given": [
+        "Data 360 is available",
+        "training data exists",
+        "AI Models is available"
+      ],
+      "when": [
+        "the operations administrator creates a predictive model using clicks or a template for forecasting"
+      ],
+      "then": [
+        "the predictive model is created in Data 360"
+      ],
+      "evidence": "Predictive model in Data 360",
+      "sourceIds": [
+        "SRC-175"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-073-AC-02",
+      "storyId": "US-073",
+      "type": "Positive",
+      "tags": [
+        "@US-073-AC-02",
+        "@positive",
+        "@opt-cap-081-01",
+        "@opt-cap-082-01"
+      ],
+      "scenario": "Activate the predictive model",
+      "given": [
+        "a predictive model exists in Data 360"
+      ],
+      "when": [
+        "the operations administrator activates the model"
+      ],
+      "then": [
+        "the model is active for inference"
+      ],
+      "evidence": "Activated predictive model state",
+      "sourceIds": [
+        "SRC-175"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-073-AC-03",
+      "storyId": "US-073",
+      "type": "Positive",
+      "tags": [
+        "@US-073-AC-03",
+        "@positive",
+        "@opt-cap-081-01",
+        "@opt-cap-082-01"
+      ],
+      "scenario": "Consume predictions for accounts",
+      "given": [
+        "the predictive model is activated",
+        "Flow, Apex or REST access is available",
+        "model permissions are present"
+      ],
+      "when": [
+        "the operations administrator gets predictions for accounts in a batch or on demand"
+      ],
+      "then": [
+        "predictions are returned for the accounts"
+      ],
+      "evidence": "Prediction output for the accounts",
+      "sourceIds": [
+        "SRC-176",
+        "SRC-187"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-073-AC-04",
+      "storyId": "US-073",
+      "type": "Boundary",
+      "tags": [
+        "@US-073-AC-04",
+        "@boundary",
+        "@opt-cap-081-01",
+        "@opt-cap-082-01"
+      ],
+      "scenario": "Consume Data 360 credits for inference",
+      "given": [
+        "predictions are consumed from an activated model"
+      ],
+      "when": [
+        "inference runs"
+      ],
+      "then": [
+        "inference usage consumes Data 360 credits"
+      ],
+      "evidence": "Data 360 usage showing inference credit consumption",
+      "sourceIds": [
+        "SRC-176",
+        "SRC-187"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-074-AC-01",
+      "storyId": "US-074",
+      "type": "Positive",
+      "tags": [
+        "@US-074-AC-01",
+        "@positive",
+        "@opt-cap-083-01"
+      ],
+      "scenario": "Trigger the flow on a qualifying record change",
+      "given": [
+        "a data model object is mapped as part of a data stream",
+        "a calculated insight object exists",
+        "the flow has start conditions",
+        "the user has the required Flow and Data 360 permissions"
+      ],
+      "when": [
+        "a new or changed record meets the start conditions"
+      ],
+      "then": [
+        "the Data Cloud-triggered flow runs"
+      ],
+      "evidence": "Flow run record showing the triggered execution",
+      "sourceIds": [
+        "SRC-177"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-074-AC-02",
+      "storyId": "US-074",
+      "type": "Positive",
+      "tags": [
+        "@US-074-AC-02",
+        "@positive",
+        "@opt-cap-083-01"
+      ],
+      "scenario": "Trigger from a data stream refresh",
+      "given": [
+        "a data stream refresh, connector or Ingestion API (application programming interface) load runs"
+      ],
+      "when": [
+        "the load produces a qualifying record change"
+      ],
+      "then": [
+        "the triggered flow runs"
+      ],
+      "evidence": "Flow run record after a qualifying load",
+      "sourceIds": [
+        "SRC-177"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-074-AC-03",
+      "storyId": "US-074",
+      "type": "Boundary",
+      "tags": [
+        "@US-074-AC-03",
+        "@boundary",
+        "@opt-cap-083-01"
+      ],
+      "scenario": "Ignore existing records",
+      "given": [
+        "records exist before flow activation or before the data model object is mapped"
+      ],
+      "when": [
+        "the flow is activated or the data model object is mapped"
+      ],
+      "then": [
+        "the flow does not run for the existing records"
+      ],
+      "evidence": "No flow run for existing records after activation or mapping",
+      "sourceIds": [
+        "SRC-177"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-074-AC-04",
+      "storyId": "US-074",
+      "type": "Negative",
+      "tags": [
+        "@US-074-AC-04",
+        "@negative",
+        "@opt-cap-083-01"
+      ],
+      "scenario": "Do not trigger from non-accelerated external objects",
+      "given": [
+        "a non-accelerated external object is selected as the start object"
+      ],
+      "when": [
+        "the start conditions are met"
+      ],
+      "then": [
+        "the flow does not trigger"
+      ],
+      "evidence": "No flow run from the non-accelerated external object",
+      "sourceIds": [
+        "SRC-177"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-075-AC-01",
+      "storyId": "US-075",
+      "type": "Positive",
+      "tags": [
+        "@US-075-AC-01",
+        "@positive",
+        "@opt-cap-074-01",
+        "@opt-cap-061-01",
+        "@opt-cap-066-01"
+      ],
+      "scenario": "Create a grounded prompt template",
+      "given": [
+        "Prompt Builder is available with a supported add-on",
+        "the user has Prompt Template Manager or Customize Application permission"
+      ],
+      "when": [
+        "the operations administrator creates a prompt template grounded with customer relationship management (CRM) merge fields and Data 360 data model objects"
+      ],
+      "then": [
+        "the prompt template is created with the grounded inputs"
+      ],
+      "evidence": "Prompt template in Prompt Builder showing grounded inputs",
+      "sourceIds": [
+        "SRC-164",
+        "SRC-165",
+        "SRC-167"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-075-AC-02",
+      "storyId": "US-075",
+      "type": "Positive",
+      "tags": [
+        "@US-075-AC-02",
+        "@positive",
+        "@opt-cap-074-01",
+        "@opt-cap-061-01",
+        "@opt-cap-066-01"
+      ],
+      "scenario": "Retrieve Data 360 data with a template-triggered prompt flow",
+      "given": [
+        "a prompt template has a template-triggered prompt flow",
+        "flow inputs match the prompt template inputs",
+        "Data Cloud permission for retrievers is present"
+      ],
+      "when": [
+        "the prompt template runs"
+      ],
+      "then": [
+        "the flow retrieves Data 360 objects and adds prompt instructions"
+      ],
+      "evidence": "Prompt template run output showing Data 360 data",
+      "sourceIds": [
+        "SRC-166"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-075-AC-03",
+      "storyId": "US-075",
+      "type": "Positive",
+      "tags": [
+        "@US-075-AC-03",
+        "@positive",
+        "@opt-cap-074-01",
+        "@opt-cap-061-01",
+        "@opt-cap-066-01"
+      ],
+      "scenario": "Reference the prompt template from a custom agent action",
+      "given": [
+        "the agent is in draft state",
+        "the prompt template exists",
+        "the custom agent action uses the prompt template as the reference action",
+        "at least one output is used"
+      ],
+      "when": [
+        "the custom agent action runs"
+      ],
+      "then": [
+        "the action returns the prompt template response"
+      ],
+      "evidence": "Agent action response generated from the prompt template",
+      "sourceIds": [
+        "SRC-042",
+        "SRC-160"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-076-AC-01",
+      "storyId": "US-076",
+      "type": "Positive",
+      "tags": [
+        "@US-076-AC-01",
+        "@positive",
+        "@opt-cap-070-01"
+      ],
+      "scenario": "Prompt for confirmation before a record change",
+      "given": [
+        "a custom agent action makes a change to a record",
+        "Require user confirmation is enabled in the action settings"
+      ],
+      "when": [
+        "the agent proposes the record change to the account rep"
+      ],
+      "then": [
+        "the account rep is asked to confirm before the change executes"
+      ],
+      "evidence": "Confirmation prompt in the agent conversation",
+      "sourceIds": [
+        "SRC-160"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-076-AC-02",
+      "storyId": "US-076",
+      "type": "Positive",
+      "tags": [
+        "@US-076-AC-02",
+        "@positive",
+        "@opt-cap-070-01"
+      ],
+      "scenario": "Execute the record change after confirmation",
+      "given": [
+        "the account rep is asked to confirm a record change"
+      ],
+      "when": [
+        "the account rep confirms"
+      ],
+      "then": [
+        "the record change executes"
+      ],
+      "evidence": "Record changed after confirmation",
+      "sourceIds": [
+        "SRC-160"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-076-AC-03",
+      "storyId": "US-076",
+      "type": "Positive",
+      "tags": [
+        "@US-076-AC-03",
+        "@positive",
+        "@opt-cap-070-01"
+      ],
+      "scenario": "Keep the record unchanged until confirmation",
+      "given": [
+        "the action requires user confirmation and the confirmation is pending"
+      ],
+      "when": [
+        "the account rep has not confirmed"
+      ],
+      "then": [
+        "the record change does not execute"
+      ],
+      "evidence": "Record unchanged while confirmation is pending",
+      "sourceIds": [
+        "SRC-160"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-077-AC-01",
+      "storyId": "US-077",
+      "type": "Positive",
+      "tags": [
+        "@US-077-AC-01",
+        "@positive",
+        "@opt-cap-075-01",
+        "@opt-cap-084-01"
+      ],
+      "scenario": "Send an event with a data action",
+      "given": [
+        "a data action target exists for a Salesforce Platform Event, Marketing Cloud Engagement, Webhook or Amazon Kinesis target",
+        "data action conditions are defined"
+      ],
+      "when": [
+        "a monitored data model object or calculated insight object changes and meets the conditions"
+      ],
+      "then": [
+        "a data action sends an event to the target"
+      ],
+      "evidence": "Event received at the data action target",
+      "sourceIds": [
+        "SRC-178",
+        "SRC-179"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-077-AC-02",
+      "storyId": "US-077",
+      "type": "Positive",
+      "tags": [
+        "@US-077-AC-02",
+        "@positive",
+        "@opt-cap-075-01",
+        "@opt-cap-084-01"
+      ],
+      "scenario": "Ingest follow-up outcome records into Data 360",
+      "given": [
+        "a data source for follow-up outcomes is configured",
+        "data streams are mapped to data lake objects and data model objects"
+      ],
+      "when": [
+        "the data stream ingests the outcome records"
+      ],
+      "then": [
+        "the outcome records are ingested into Data 360"
+      ],
+      "evidence": "Data lake object records showing follow-up outcomes",
+      "sourceIds": [
+        "SRC-045",
+        "SRC-168",
+        "SRC-169"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-077-AC-03",
+      "storyId": "US-077",
+      "type": "Boundary",
+      "tags": [
+        "@US-077-AC-03",
+        "@boundary",
+        "@opt-cap-075-01",
+        "@opt-cap-084-01"
+      ],
+      "scenario": "Read-only data action targets",
+      "given": [
+        "a data action target was created by an integration user"
+      ],
+      "when": [
+        "the administrator tries to edit, disable or delete the target"
+      ],
+      "then": [
+        "the target is read-only and cannot be changed"
+      ],
+      "evidence": "Data action target read-only state",
+      "sourceIds": [
+        "SRC-179"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-077-AC-04",
+      "storyId": "US-077",
+      "type": "Boundary",
+      "tags": [
+        "@US-077-AC-04",
+        "@boundary",
+        "@opt-cap-075-01",
+        "@opt-cap-084-01"
+      ],
+      "scenario": "Consume Data 360 credits for data actions",
+      "given": [
+        "data actions and streaming are used"
+      ],
+      "when": [
+        "events are sent from Data 360"
+      ],
+      "then": [
+        "data actions and streaming usage consume Data 360 credits"
+      ],
+      "evidence": "Data 360 usage showing data action credit consumption",
+      "sourceIds": [
+        "SRC-178",
+        "SRC-179"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-078-AC-01",
+      "storyId": "US-078",
+      "type": "Positive",
+      "tags": [
+        "@US-078-AC-01",
+        "@positive",
+        "@opt-cap-063-01"
+      ],
+      "scenario": "Create an agent from the B2B template",
+      "given": [
+        "Agentforce Studio is available",
+        "the Agentforce for Guided Shopping - B2B template is available",
+        "a user is selected for the agent"
+      ],
+      "when": [
+        "the administrator creates the Guided Shopping Agent from the template"
+      ],
+      "then": [
+        "the agent is created with the template standard subagents"
+      ],
+      "evidence": "Agent created from the B2B template with standard subagents",
+      "sourceIds": [
+        "SRC-152"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-078-AC-02",
+      "storyId": "US-078",
+      "type": "Positive",
+      "tags": [
+        "@US-078-AC-02",
+        "@positive",
+        "@opt-cap-063-01"
+      ],
+      "scenario": "Configure the messaging channel, store URLs and trusted site",
+      "given": [
+        "Messaging Settings is enabled with an Enhanced Chat channel",
+        "the webstore ID (identifier) and store URL (uniform resource locator) are available",
+        "the store domain is added as a trusted site"
+      ],
+      "when": [
+        "the administrator configures the messaging channel, store URLs and trusted site"
+      ],
+      "then": [
+        "the Guided Shopping Agent uses the store context in the messaging channel"
+      ],
+      "evidence": "Agent channel, store URL (uniform resource locator) and trusted site configuration",
+      "sourceIds": [
+        "SRC-150",
+        "SRC-152"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-079-AC-01",
+      "storyId": "US-079",
+      "type": "Positive",
+      "tags": [
+        "@US-079-AC-01",
+        "@positive",
+        "@opt-cap-064-01",
+        "@opt-cap-065-01"
+      ],
+      "scenario": "Define a subagent with instructions and actions",
+      "given": [
+        "an agent exists in Agentforce Studio or Builder",
+        "the subagent is added or customized",
+        "reasoning actions and agent actions are configured"
+      ],
+      "when": [
+        "the administrator defines the subagent name, description, reasoning instructions, reasoning actions and agent actions"
+      ],
+      "then": [
+        "the subagent is available",
+        "its reasoning instructions resolve top to bottom before reasoning"
+      ],
+      "evidence": "Subagent definition showing name, instructions and actions",
+      "sourceIds": [
+        "SRC-154",
+        "SRC-155"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-079-AC-02",
+      "storyId": "US-079",
+      "type": "Positive",
+      "tags": [
+        "@US-079-AC-02",
+        "@positive",
+        "@opt-cap-064-01",
+        "@opt-cap-065-01"
+      ],
+      "scenario": "Run a one-way transition between subagents",
+      "given": [
+        "an Agent Script agent uses the start_agent router and configured subagents"
+      ],
+      "when": [
+        "the conversation transitions from one subagent to another"
+      ],
+      "then": [
+        "the transition is one-way",
+        "the previous subagent prompt is discarded"
+      ],
+      "evidence": "Agent Script session showing a one-way transition",
+      "sourceIds": [
+        "SRC-157",
+        "SRC-159"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-079-AC-03",
+      "storyId": "US-079",
+      "type": "Boundary",
+      "tags": [
+        "@US-079-AC-03",
+        "@boundary",
+        "@opt-cap-064-01",
+        "@opt-cap-065-01"
+      ],
+      "scenario": "Skip after_reasoning when a subagent transitions away",
+      "given": [
+        "a subagent has an after_reasoning block"
+      ],
+      "when": [
+        "the subagent transitions to another subagent"
+      ],
+      "then": [
+        "after_reasoning does not run"
+      ],
+      "evidence": "Agent Script trace showing after_reasoning skipped",
+      "sourceIds": [
+        "SRC-158"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-079-AC-04",
+      "storyId": "US-079",
+      "type": "Boundary",
+      "tags": [
+        "@US-079-AC-04",
+        "@boundary",
+        "@opt-cap-064-01",
+        "@opt-cap-065-01"
+      ],
+      "scenario": "Unsupported reasoning blocks by model configuration",
+      "given": [
+        "a subagent model configuration does not support before_reasoning or after_reasoning"
+      ],
+      "when": [
+        "the administrator configures the block"
+      ],
+      "then": [
+        "the block is not supported for that configuration"
+      ],
+      "evidence": "Agent Script configuration validation",
+      "sourceIds": [
+        "SRC-158"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-080-AC-01",
+      "storyId": "US-080",
+      "type": "Positive",
+      "tags": [
+        "@US-080-AC-01",
+        "@positive",
+        "@opt-cap-067-01"
+      ],
+      "scenario": "Call an external service from a custom agent action",
+      "given": [
+        "a custom agent action exists",
+        "an external service is configured",
+        "the agent is in draft state",
+        "the user has Manage AI Agents permission"
+      ],
+      "when": [
+        "the administrator configures the action to call the external service and defines inputs and outputs"
+      ],
+      "then": [
+        "the action calls the external service",
+        "the response is exposed as action outputs"
+      ],
+      "evidence": "Agent action response from the external service",
+      "sourceIds": [
+        "SRC-160"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-080-AC-02",
+      "storyId": "US-080",
+      "type": "Positive",
+      "tags": [
+        "@US-080-AC-02",
+        "@positive",
+        "@opt-cap-067-01"
+      ],
+      "scenario": "Call a MuleSoft application programming interface (API) from a custom agent action",
+      "given": [
+        "a custom agent action exists",
+        "a MuleSoft API is configured",
+        "the agent is in draft state"
+      ],
+      "when": [
+        "the administrator configures the action to call the MuleSoft API and defines inputs and outputs"
+      ],
+      "then": [
+        "the action calls the MuleSoft API",
+        "the response is exposed as action outputs"
+      ],
+      "evidence": "Agent action response from the MuleSoft API",
+      "sourceIds": [
+        "SRC-160"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-080-AC-03",
+      "storyId": "US-080",
+      "type": "Permission",
+      "tags": [
+        "@US-080-AC-03",
+        "@permission",
+        "@opt-cap-067-01"
+      ],
+      "scenario": "Apply permissions and sharing to the custom action",
+      "given": [
+        "the referenced external service or MuleSoft API (application programming interface) access depends on permissions, field-level security and sharing"
+      ],
+      "when": [
+        "a user without access to the referenced functionality uses the action"
+      ],
+      "then": [
+        "access to the custom action is denied"
+      ],
+      "evidence": "Custom action unavailable to a user without access",
+      "sourceIds": [
+        "SRC-160"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-081-AC-01",
+      "storyId": "US-081",
+      "type": "Positive",
+      "tags": [
+        "@US-081-AC-01",
+        "@positive",
+        "@opt-cap-068-01"
+      ],
+      "scenario": "Extend an action with custom user interface components",
+      "given": [
+        "a custom agent action exists",
+        "Apex classes and metadata exist",
+        "Agentforce Builder is available"
+      ],
+      "when": [
+        "the administrator extends the action with a custom Lightning Web Component, Lightning type or global copy"
+      ],
+      "then": [
+        "the action response shows the custom UI content"
+      ],
+      "evidence": "Agent action showing custom Lightning Web Component content",
+      "sourceIds": [
+        "SRC-042"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-081-AC-02",
+      "storyId": "US-081",
+      "type": "Positive",
+      "tags": [
+        "@US-081-AC-02",
+        "@positive",
+        "@opt-cap-068-01"
+      ],
+      "scenario": "Cite knowledge articles, Portable Document Format (PDF) data or external uniform resource locators (URLs)",
+      "given": [
+        "a custom agent action is configured with Apex citations for knowledge articles, PDF data or external URLs"
+      ],
+      "when": [
+        "the action returns a response with citations"
+      ],
+      "then": [
+        "the response shows citations with source URLs"
+      ],
+      "evidence": "Agent response showing citation source URLs",
+      "sourceIds": [
+        "SRC-042",
+        "SRC-156"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-081-AC-03",
+      "storyId": "US-081",
+      "type": "Boundary",
+      "tags": [
+        "@US-081-AC-03",
+        "@boundary",
+        "@opt-cap-068-01"
+      ],
+      "scenario": "Show citation uniform resource locators (URLs) outside trusted URLs",
+      "given": [
+        "a citation source URL has a domain that is not in trusted URLs"
+      ],
+      "when": [
+        "the action returns the citation in an agent response"
+      ],
+      "then": [
+        "the source URL is shown in the agent response"
+      ],
+      "evidence": "Citation source URL shown for a domain not in trusted URLs",
+      "sourceIds": [
+        "SRC-156"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-082-AC-01",
+      "storyId": "US-082",
+      "type": "Positive",
+      "tags": [
+        "@US-082-AC-01",
+        "@positive",
+        "@opt-cap-069-01"
+      ],
+      "scenario": "Open the standard action catalog",
+      "given": [
+        "the user has permission to access Agentforce",
+        "add-on licenses or permissions for B2B Commerce standard actions are present"
+      ],
+      "when": [
+        "the administrator opens the standard action catalog in the agent"
+      ],
+      "then": [
+        "Add Order to Cart and Look Up Order Summary for Commerce are available as standard actions"
+      ],
+      "evidence": "Standard action catalog showing Add Order to Cart and Look Up Order Summary for Commerce",
+      "sourceIds": [
+        "SRC-043",
+        "SRC-156"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-082-AC-02",
+      "storyId": "US-082",
+      "type": "Positive",
+      "tags": [
+        "@US-082-AC-02",
+        "@positive",
+        "@opt-cap-069-01"
+      ],
+      "scenario": "Use a standard action in the agent",
+      "given": [
+        "a standard action is available in the agent"
+      ],
+      "when": [
+        "the agent uses the standard action and Einstein Requests are enabled and used"
+      ],
+      "then": [
+        "the standard action is used",
+        "Einstein Requests are consumed"
+      ],
+      "evidence": "Agent session showing standard action use and Einstein Request consumption",
+      "sourceIds": [
+        "SRC-043",
+        "SRC-156"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-083-AC-01",
+      "storyId": "US-083",
+      "type": "Positive",
+      "tags": [
+        "@US-083-AC-01",
+        "@positive",
+        "@opt-cap-071-01"
+      ],
+      "scenario": "Apply Trust Layer protections to agent requests",
+      "given": [
+        "generative artificial intelligence (AI) features are enabled",
+        "Einstein Trust Layer setup is complete",
+        "org settings for guardrails and trusted URLs are configured",
+        "the user has appropriate Agentforce permissions"
+      ],
+      "when": [
+        "an agent processes a request"
+      ],
+      "then": [
+        "zero-data retention, dynamic grounding, prompt defense, toxicity detection, audit and feedback, instruction adherence, trusted URLs and Salesforce access controls apply"
+      ],
+      "evidence": "Einstein Trust Layer audit record for the agent request",
+      "sourceIds": [
+        "SRC-156",
+        "SRC-184"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-083-AC-02",
+      "storyId": "US-083",
+      "type": "Boundary",
+      "tags": [
+        "@US-083-AC-02",
+        "@boundary",
+        "@opt-cap-071-01"
+      ],
+      "scenario": "Keep data masking disabled for agents",
+      "given": [
+        "an agent handles a request that pattern-based or field-based masking would otherwise match"
+      ],
+      "when": [
+        "the agent sends the prompt to the language model"
+      ],
+      "then": [
+        "pattern-based and field-based data masking is disabled for the agent",
+        "the data is not masked by those methods"
+      ],
+      "evidence": "Agent request not masked by pattern-based or field-based masking",
+      "sourceIds": [
+        "SRC-185",
+        "SRC-186"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-083-AC-03",
+      "storyId": "US-083",
+      "type": "Boundary",
+      "tags": [
+        "@US-083-AC-03",
+        "@boundary",
+        "@opt-cap-071-01"
+      ],
+      "scenario": "Keep data masking disabled for prompt templates in agent actions",
+      "given": [
+        "a prompt template is invoked through an agent action"
+      ],
+      "when": [
+        "the prompt template sends a prompt"
+      ],
+      "then": [
+        "pattern-based and field-based data masking is disabled for the prompt template"
+      ],
+      "evidence": "Prompt template invocation without pattern-based or field-based masking",
+      "sourceIds": [
+        "SRC-186"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-083-AC-04",
+      "storyId": "US-083",
+      "type": "Boundary",
+      "tags": [
+        "@US-083-AC-04",
+        "@boundary",
+        "@opt-cap-071-01"
+      ],
+      "scenario": "Replace unapproved uniform resource locators (URLs) with URL_Redacted",
+      "given": [
+        "an agent response includes a URL that is not in trusted URLs"
+      ],
+      "when": [
+        "the response is returned"
+      ],
+      "then": [
+        "the URL is replaced with URL_Redacted"
+      ],
+      "evidence": "Agent response showing URL_Redacted",
+      "sourceIds": [
+        "SRC-156"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-084-AC-01",
+      "storyId": "US-084",
+      "type": "Positive",
+      "tags": [
+        "@US-084-AC-01",
+        "@positive",
+        "@opt-cap-072-01"
+      ],
+      "scenario": "Run a batch test of an agent",
+      "given": [
+        "Testing Center access is available in Agentforce Studio or Setup",
+        "test scenarios are generated or uploaded"
+      ],
+      "when": [
+        "the administrator runs a batch test of the agent"
+      ],
+      "then": [
+        "the test results show response accuracy, subagent and action recognition and knowledge retrieval"
+      ],
+      "evidence": "Testing Center batch test results",
+      "sourceIds": [
+        "SRC-161"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-084-AC-02",
+      "storyId": "US-084",
+      "type": "Positive",
+      "tags": [
+        "@US-084-AC-02",
+        "@positive",
+        "@opt-cap-072-01"
+      ],
+      "scenario": "Review quality metrics",
+      "given": [
+        "a batch test has run"
+      ],
+      "when": [
+        "the administrator opens the test results"
+      ],
+      "then": [
+        "quality metrics include completeness, coherence, conciseness, latency and instruction adherence"
+      ],
+      "evidence": "Quality metrics shown in Testing Center results",
+      "sourceIds": [
+        "SRC-161",
+        "SRC-163"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-085-AC-01",
+      "storyId": "US-085",
+      "type": "Positive",
+      "tags": [
+        "@US-085-AC-01",
+        "@positive",
+        "@opt-cap-073-01"
+      ],
+      "scenario": "Enable Session Tracing and review agent sessions",
+      "given": [
+        "Agentforce Observability is available",
+        "Session Tracing is enabled from Setup"
+      ],
+      "when": [
+        "the administrator opens the session and intent views"
+      ],
+      "then": [
+        "the views show agent session data"
+      ],
+      "evidence": "Observability session and intent views",
+      "sourceIds": [
+        "SRC-162",
+        "SRC-163"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-085-AC-02",
+      "storyId": "US-085",
+      "type": "Positive",
+      "tags": [
+        "@US-085-AC-02",
+        "@positive",
+        "@opt-cap-073-01"
+      ],
+      "scenario": "Review Agent Analytics and Agent Health",
+      "given": [
+        "Session Tracing is enabled and observability data exists"
+      ],
+      "when": [
+        "the administrator opens Agent Analytics, intent clustering and tagging and Agent Health alerts"
+      ],
+      "then": [
+        "agent performance analytics, intent clusters and tags and health alerts are shown"
+      ],
+      "evidence": "Agent Analytics dashboard and Agent Health alerts",
+      "sourceIds": [
+        "SRC-162",
+        "SRC-163"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-085-AC-03",
+      "storyId": "US-085",
+      "type": "Boundary",
+      "tags": [
+        "@US-085-AC-03",
+        "@boundary",
+        "@opt-cap-073-01"
+      ],
+      "scenario": "Require Session Tracing before other tools have data",
+      "given": [
+        "Session Tracing is not enabled"
+      ],
+      "when": [
+        "the administrator opens other observability tools"
+      ],
+      "then": [
+        "those observability tools do not have data"
+      ],
+      "evidence": "Observability tools without data before Session Tracing is enabled",
+      "sourceIds": [
+        "SRC-162",
+        "SRC-163"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-086-AC-01",
+      "storyId": "US-086",
+      "type": "Positive",
+      "tags": [
+        "@US-086-AC-01",
+        "@positive",
+        "@opt-cap-076-01"
+      ],
+      "scenario": "Run a Data 360 application programming interface (API) query",
+      "given": [
+        "a Data 360 tenant exists",
+        "API access is available"
+      ],
+      "when": [
+        "the operations administrator runs a query with the Data 360 API"
+      ],
+      "then": [
+        "the query returns Data 360 results"
+      ],
+      "evidence": "Data 360 API query response",
+      "sourceIds": [
+        "SRC-045",
+        "SRC-169"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-086-AC-02",
+      "storyId": "US-086",
+      "type": "Positive",
+      "tags": [
+        "@US-086-AC-02",
+        "@positive",
+        "@opt-cap-076-01"
+      ],
+      "scenario": "Access profiles, insights, rulesets and metadata",
+      "given": [
+        "Data 360 profiles, calculated insights, identity resolution rulesets and data source records exist",
+        "application programming interface (API) or software development kit (SDK) access is available"
+      ],
+      "when": [
+        "the operations administrator requests them through the Data 360 API or SDKs"
+      ],
+      "then": [
+        "the API or SDK returns the requested profiles, calculated insights, rulesets, records or metadata"
+      ],
+      "evidence": "API or SDK response for Data 360 objects",
+      "sourceIds": [
+        "SRC-045",
+        "SRC-169"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-086-AC-03",
+      "storyId": "US-086",
+      "type": "Positive",
+      "tags": [
+        "@US-086-AC-03",
+        "@positive",
+        "@opt-cap-076-01"
+      ],
+      "scenario": "Use Connect API with Apex classes",
+      "given": [
+        "Connect API (application programming interface) access is available",
+        "Apex classes exist for a supported subset of operations"
+      ],
+      "when": [
+        "the operations administrator calls the Connect API for a supported operation"
+      ],
+      "then": [
+        "the operation returns the Data 360 result"
+      ],
+      "evidence": "Connect API response from Apex",
+      "sourceIds": [
+        "SRC-045",
+        "SRC-169"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-087-AC-01",
+      "storyId": "US-087",
+      "type": "Positive",
+      "tags": [
+        "@US-087-AC-01",
+        "@positive",
+        "@opt-cap-080-01"
+      ],
+      "scenario": "Create and publish a standard segment",
+      "given": [
+        "data model objects exist",
+        "an activation target exists",
+        "permissions to create and publish segments are present"
+      ],
+      "when": [
+        "the operations administrator creates a standard segment on a data model object and publishes it"
+      ],
+      "then": [
+        "the segment is published to the activation target on a schedule or on demand"
+      ],
+      "evidence": "Segment published to the activation target",
+      "sourceIds": [
+        "SRC-173"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-087-AC-02",
+      "storyId": "US-087",
+      "type": "Positive",
+      "tags": [
+        "@US-087-AC-02",
+        "@positive",
+        "@opt-cap-080-01"
+      ],
+      "scenario": "Create a waterfall or dynamic segment",
+      "given": [
+        "data model objects exist"
+      ],
+      "when": [
+        "the operations administrator creates a waterfall or dynamic segment"
+      ],
+      "then": [
+        "the segment is created on the data model objects"
+      ],
+      "evidence": "Waterfall or dynamic segment definition",
+      "sourceIds": [
+        "SRC-173"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-087-AC-03",
+      "storyId": "US-087",
+      "type": "Boundary",
+      "tags": [
+        "@US-087-AC-03",
+        "@boundary",
+        "@opt-cap-080-01"
+      ],
+      "scenario": "Limit real-time segment capabilities",
+      "given": [
+        "a real-time segment is created"
+      ],
+      "when": [
+        "the operations administrator configures the segment"
+      ],
+      "then": [
+        "exclusion criteria and nested batch segments cannot be used",
+        "segment counts and manual publish are not supported"
+      ],
+      "evidence": "Real-time segment configuration limits",
+      "sourceIds": [
+        "SRC-173"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-087-AC-04",
+      "storyId": "US-087",
+      "type": "Boundary",
+      "tags": [
+        "@US-087-AC-04",
+        "@boundary",
+        "@opt-cap-080-01"
+      ],
+      "scenario": "Require manual queries for composite keys",
+      "given": [
+        "a segment uses data model objects with composite keys"
+      ],
+      "when": [
+        "the operations administrator builds the segment in Segment Canvas"
+      ],
+      "then": [
+        "manual queries are required because Segment Canvas joins on a single field"
+      ],
+      "evidence": "Segment Canvas manual query requirement",
+      "sourceIds": [
+        "SRC-173"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-088-AC-01",
+      "storyId": "US-088",
+      "type": "Positive",
+      "tags": [
+        "@US-088-AC-01",
+        "@positive",
+        "@opt-cap-085-01"
+      ],
+      "scenario": "Deploy data kit components in publisher order",
+      "given": [
+        "a managed package with a data kit is installed",
+        "the Data Cloud Architect permission set is assigned",
+        "the deployment sequence is defined in the publisher org"
+      ],
+      "when": [
+        "the operations administrator deploys the data kit components"
+      ],
+      "then": [
+        "data streams, batch data transforms, calculated insights and data graphs deploy in the publisher-defined order"
+      ],
+      "evidence": "Data kit deployment results showing component order",
+      "sourceIds": [
+        "SRC-180",
+        "SRC-181"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-088-AC-02",
+      "storyId": "US-088",
+      "type": "Failure",
+      "tags": [
+        "@US-088-AC-02",
+        "@failure",
+        "@opt-cap-085-01"
+      ],
+      "scenario": "Stop deployment on failure",
+      "given": [
+        "a data kit component deployment encounters a failure"
+      ],
+      "when": [
+        "the deployment reaches the failed component"
+      ],
+      "then": [
+        "the deployment stops"
+      ],
+      "evidence": "Data kit deployment halted at the failed component",
+      "sourceIds": [
+        "SRC-181"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-088-AC-03",
+      "storyId": "US-088",
+      "type": "Failure",
+      "tags": [
+        "@US-088-AC-03",
+        "@failure",
+        "@opt-cap-085-01"
+      ],
+      "scenario": "Fail when project, database, dataset, schema or table names do not match",
+      "given": [
+        "the source and target project, database, dataset, schema or table names do not match"
+      ],
+      "when": [
+        "the operations administrator deploys the data kit"
+      ],
+      "then": [
+        "deployment fails"
+      ],
+      "evidence": "Data kit deployment failure state",
+      "sourceIds": [
+        "SRC-181"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-088-AC-04",
+      "storyId": "US-088",
+      "type": "Boundary",
+      "tags": [
+        "@US-088-AC-04",
+        "@boundary",
+        "@opt-cap-085-01"
+      ],
+      "scenario": "Respect data kit data space scope",
+      "given": [
+        "a standard data kit or a DevOps data kit is available"
+      ],
+      "when": [
+        "the operations administrator deploys it to a target data space"
+      ],
+      "then": [
+        "a standard data kit deploys to any data space",
+        "a DevOps data kit deploys only to the same data space"
+      ],
+      "evidence": "Data kit deployment target data space",
+      "sourceIds": [
+        "SRC-180"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-089-AC-01",
+      "storyId": "US-089",
+      "type": "Positive",
+      "tags": [
+        "@US-089-AC-01",
+        "@positive",
+        "@opt-cap-087-01"
+      ],
+      "scenario": "Review Data 360 usage in Digital Wallet",
+      "given": [
+        "the org has a Data 360 license and contract",
+        "Digital Wallet access is available"
+      ],
+      "when": [
+        "the operations administrator opens the Data 360 consumption card in Digital Wallet"
+      ],
+      "then": [
+        "Data 360 usage types are shown in Digital Wallet"
+      ],
+      "evidence": "Digital Wallet Data 360 consumption card",
+      "sourceIds": [
+        "SRC-187",
+        "SRC-188"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-089-AC-02",
+      "storyId": "US-089",
+      "type": "Positive",
+      "tags": [
+        "@US-089-AC-02",
+        "@positive",
+        "@opt-cap-087-01"
+      ],
+      "scenario": "Map usage to Data Services credits or Flex Credits",
+      "given": [
+        "the org has a Data 360 license and contract"
+      ],
+      "when": [
+        "the operations administrator reviews consumed usage types"
+      ],
+      "then": [
+        "usage types map to Data Services credits or Flex Credits based on the license and contract"
+      ],
+      "evidence": "Consumption card showing Data Services credits or Flex Credits mapping",
+      "sourceIds": [
+        "SRC-187",
+        "SRC-188"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-089-AC-04",
+      "storyId": "US-089",
+      "type": "Boundary",
+      "tags": [
+        "@US-089-AC-04",
+        "@boundary",
+        "@opt-cap-087-01"
+      ],
+      "scenario": "Leave some usage types unmetered with Profiles licenses",
+      "given": [
+        "the org has Data 360 Profiles licenses"
+      ],
+      "when": [
+        "the operations administrator reviews usage"
+      ],
+      "then": [
+        "some usage types are unmetered"
+      ],
+      "evidence": "Consumption card showing unmetered usage types",
+      "sourceIds": [
+        "SRC-187",
+        "SRC-188"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-090-AC-01",
+      "storyId": "US-090",
+      "type": "Positive",
+      "tags": [
+        "@US-090-AC-01",
+        "@positive",
+        "@opt-cap-091-01"
+      ],
+      "scenario": "Update an account field automatically",
+      "given": [
+        "the Agentforce Account Management add-on is available",
+        "the administrator set an account text field to update automatically"
+      ],
+      "when": [
+        "recent notes, calls or emails change the account text field value"
+      ],
+      "then": [
+        "the account text field is updated automatically in the Account Intelligence view"
+      ],
+      "evidence": "Account text field updated in the Account Intelligence view",
+      "sourceIds": [
+        "SRC-153"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-090-AC-02",
+      "storyId": "US-090",
+      "type": "Positive",
+      "tags": [
+        "@US-090-AC-02",
+        "@positive",
+        "@opt-cap-091-01"
+      ],
+      "scenario": "Review a suggested field update",
+      "given": [
+        "the administrator set an account text field to require review"
+      ],
+      "when": [
+        "a field update is suggested from recent notes, calls or emails"
+      ],
+      "then": [
+        "the user can accept, decline or edit the suggestion in the Account Intelligence view"
+      ],
+      "evidence": "Field update suggestion in the Account Intelligence view",
+      "sourceIds": [
+        "SRC-153"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-090-AC-03",
+      "storyId": "US-090",
+      "type": "Positive",
+      "tags": [
+        "@US-090-AC-03",
+        "@positive",
+        "@opt-cap-091-01"
+      ],
+      "scenario": "Apply an edited suggestion",
+      "given": [
+        "a field update suggestion is shown"
+      ],
+      "when": [
+        "the user accepts or edits the suggestion"
+      ],
+      "then": [
+        "the account text field shows the accepted or edited value"
+      ],
+      "evidence": "Account text field value after accepting or editing a suggestion",
+      "sourceIds": [
+        "SRC-153"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-090-AC-04",
+      "storyId": "US-090",
+      "type": "Boundary",
+      "tags": [
+        "@US-090-AC-04",
+        "@boundary",
+        "@opt-cap-091-01"
+      ],
+      "scenario": "No Slack notification for account field updates",
+      "given": [
+        "account field updates occur"
+      ],
+      "when": [
+        "the user checks for notifications"
+      ],
+      "then": [
+        "notifications for account field updates are not available in Slack"
+      ],
+      "evidence": "No account field update notification in Slack",
+      "sourceIds": [
+        "SRC-153"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
     }
   ],
   "screens": [
@@ -14721,6 +19008,22 @@ window.DELIVERY_GUIDE_DATA = {
       "date": "2026-12-28",
       "status": "Open",
       "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-020",
+      "statement": "What the buyer sees after an agent creates a case",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-021",
+      "statement": "Who owns the reorder prediction threshold and what counts as past due",
+      "owner": "Owner (TBC)",
+      "date": "2026-12-28",
+      "status": "Open",
+      "authority": "Owner decision"
     }
   ],
   "sources": [
@@ -19059,17 +23362,20 @@ window.DELIVERY_GUIDE_DATA = {
         "JRN-03",
         "JRN-08",
         "JRN-09",
-        "JRN-11"
+        "JRN-11",
+        "JRN-15"
       ],
       "storyIds": [
         "US-030",
         "US-031",
-        "US-033"
+        "US-033",
+        "US-067"
       ],
       "capabilityIds": [
         "CAP-027",
         "CAP-028",
-        "CAP-030"
+        "CAP-030",
+        "CAP-062"
       ]
     },
     {
@@ -19105,7 +23411,9 @@ window.DELIVERY_GUIDE_DATA = {
         "JRN-07",
         "JRN-08",
         "JRN-09",
-        "JRN-11"
+        "JRN-11",
+        "JRN-14",
+        "JRN-15"
       ],
       "storyIds": [
         "US-001",
@@ -19118,7 +23426,9 @@ window.DELIVERY_GUIDE_DATA = {
         "US-030",
         "US-031",
         "US-033",
-        "US-053"
+        "US-053",
+        "US-066",
+        "US-067"
       ],
       "capabilityIds": [
         "CAP-005",
@@ -19129,7 +23439,9 @@ window.DELIVERY_GUIDE_DATA = {
         "CAP-033",
         "CAP-047",
         "CAP-048",
-        "CAP-049"
+        "CAP-049",
+        "CAP-061",
+        "CAP-062"
       ]
     },
     {
@@ -19211,21 +23523,27 @@ window.DELIVERY_GUIDE_DATA = {
       "journeyIds": [
         "JRN-01",
         "JRN-02",
-        "JRN-07"
+        "JRN-07",
+        "JRN-13"
       ],
       "storyIds": [
         "US-013",
         "US-014",
         "US-015",
         "US-016",
-        "US-017"
+        "US-017",
+        "US-064",
+        "US-065"
       ],
       "capabilityIds": [
         "CAP-014",
         "CAP-015",
         "CAP-016",
         "CAP-017",
-        "CAP-018"
+        "CAP-018",
+        "CAP-060",
+        "CAP-088",
+        "CAP-089"
       ]
     },
     {
@@ -19254,21 +23572,27 @@ window.DELIVERY_GUIDE_DATA = {
       "journeyIds": [
         "JRN-01",
         "JRN-02",
-        "JRN-07"
+        "JRN-07",
+        "JRN-13"
       ],
       "storyIds": [
         "US-013",
         "US-014",
         "US-015",
         "US-016",
-        "US-017"
+        "US-017",
+        "US-064",
+        "US-065"
       ],
       "capabilityIds": [
         "CAP-014",
         "CAP-015",
         "CAP-016",
         "CAP-017",
-        "CAP-018"
+        "CAP-018",
+        "CAP-060",
+        "CAP-088",
+        "CAP-089"
       ]
     },
     {
@@ -19345,7 +23669,8 @@ window.DELIVERY_GUIDE_DATA = {
         "JRN-02",
         "JRN-03",
         "JRN-07",
-        "JRN-11"
+        "JRN-11",
+        "JRN-14"
       ],
       "storyIds": [
         "US-001",
@@ -19355,7 +23680,8 @@ window.DELIVERY_GUIDE_DATA = {
         "US-027",
         "US-028",
         "US-029",
-        "US-053"
+        "US-053",
+        "US-066"
       ],
       "capabilityIds": [
         "CAP-005",
@@ -19363,7 +23689,8 @@ window.DELIVERY_GUIDE_DATA = {
         "CAP-033",
         "CAP-047",
         "CAP-048",
-        "CAP-049"
+        "CAP-049",
+        "CAP-061"
       ]
     },
     {
@@ -19401,7 +23728,9 @@ window.DELIVERY_GUIDE_DATA = {
         "JRN-07",
         "JRN-08",
         "JRN-09",
-        "JRN-11"
+        "JRN-11",
+        "JRN-14",
+        "JRN-15"
       ],
       "storyIds": [
         "US-001",
@@ -19414,7 +23743,9 @@ window.DELIVERY_GUIDE_DATA = {
         "US-030",
         "US-031",
         "US-033",
-        "US-053"
+        "US-053",
+        "US-066",
+        "US-067"
       ],
       "capabilityIds": [
         "CAP-005",
@@ -19425,7 +23756,9 @@ window.DELIVERY_GUIDE_DATA = {
         "CAP-033",
         "CAP-047",
         "CAP-048",
-        "CAP-049"
+        "CAP-049",
+        "CAP-061",
+        "CAP-062"
       ]
     },
     {
@@ -19534,21 +23867,24 @@ window.DELIVERY_GUIDE_DATA = {
         "JRN-03",
         "JRN-08",
         "JRN-09",
-        "JRN-11"
+        "JRN-11",
+        "JRN-15"
       ],
       "storyIds": [
         "US-030",
         "US-031",
         "US-033",
         "US-034",
-        "US-035"
+        "US-035",
+        "US-067"
       ],
       "capabilityIds": [
         "CAP-027",
         "CAP-028",
         "CAP-030",
         "CAP-031",
-        "CAP-032"
+        "CAP-032",
+        "CAP-062"
       ]
     },
     {
@@ -19586,7 +23922,8 @@ window.DELIVERY_GUIDE_DATA = {
       "dashboardName": "Operations and service",
       "journeyIds": [
         "JRN-04",
-        "JRN-05"
+        "JRN-05",
+        "JRN-16"
       ],
       "storyIds": [
         "US-038",
@@ -19597,7 +23934,8 @@ window.DELIVERY_GUIDE_DATA = {
         "US-050",
         "US-051",
         "US-052",
-        "US-056"
+        "US-056",
+        "US-068"
       ],
       "capabilityIds": [
         "CAP-036",
@@ -19635,13 +23973,15 @@ window.DELIVERY_GUIDE_DATA = {
       "verificationStatus": "NOT RUN",
       "dashboardName": "Operations and service",
       "journeyIds": [
-        "JRN-05"
+        "JRN-05",
+        "JRN-16"
       ],
       "storyIds": [
         "US-045",
         "US-046",
         "US-051",
-        "US-052"
+        "US-052",
+        "US-068"
       ],
       "capabilityIds": [
         "CAP-043",
@@ -19765,7 +24105,12 @@ window.DELIVERY_GUIDE_DATA = {
         "JRN-08",
         "JRN-10",
         "JRN-11",
-        "JRN-12"
+        "JRN-12",
+        "JRN-17",
+        "JRN-18",
+        "JRN-19",
+        "JRN-20",
+        "JRN-21"
       ],
       "storyIds": [
         "US-004",
@@ -19784,7 +24129,29 @@ window.DELIVERY_GUIDE_DATA = {
         "US-060",
         "US-061",
         "US-062",
-        "US-063"
+        "US-063",
+        "US-069",
+        "US-070",
+        "US-071",
+        "US-072",
+        "US-073",
+        "US-074",
+        "US-075",
+        "US-076",
+        "US-077",
+        "US-078",
+        "US-079",
+        "US-080",
+        "US-081",
+        "US-082",
+        "US-083",
+        "US-084",
+        "US-085",
+        "US-086",
+        "US-087",
+        "US-088",
+        "US-089",
+        "US-090"
       ],
       "capabilityIds": [
         "CAP-007",
@@ -19801,7 +24168,34 @@ window.DELIVERY_GUIDE_DATA = {
         "CAP-056",
         "CAP-057",
         "CAP-058",
-        "CAP-059"
+        "CAP-059",
+        "CAP-063",
+        "CAP-064",
+        "CAP-065",
+        "CAP-066",
+        "CAP-067",
+        "CAP-068",
+        "CAP-069",
+        "CAP-070",
+        "CAP-071",
+        "CAP-072",
+        "CAP-073",
+        "CAP-074",
+        "CAP-075",
+        "CAP-076",
+        "CAP-077",
+        "CAP-078",
+        "CAP-079",
+        "CAP-080",
+        "CAP-081",
+        "CAP-082",
+        "CAP-083",
+        "CAP-084",
+        "CAP-085",
+        "CAP-086",
+        "CAP-087",
+        "CAP-090",
+        "CAP-091"
       ]
     },
     {
@@ -19836,7 +24230,12 @@ window.DELIVERY_GUIDE_DATA = {
       "dashboardName": "Trust and admin",
       "journeyIds": [
         "JRN-10",
-        "JRN-12"
+        "JRN-12",
+        "JRN-17",
+        "JRN-18",
+        "JRN-19",
+        "JRN-20",
+        "JRN-21"
       ],
       "storyIds": [
         "US-047",
@@ -19846,7 +24245,29 @@ window.DELIVERY_GUIDE_DATA = {
         "US-060",
         "US-061",
         "US-062",
-        "US-063"
+        "US-063",
+        "US-069",
+        "US-070",
+        "US-071",
+        "US-072",
+        "US-073",
+        "US-074",
+        "US-075",
+        "US-076",
+        "US-077",
+        "US-078",
+        "US-079",
+        "US-080",
+        "US-081",
+        "US-082",
+        "US-083",
+        "US-084",
+        "US-085",
+        "US-086",
+        "US-087",
+        "US-088",
+        "US-089",
+        "US-090"
       ],
       "capabilityIds": [
         "CAP-045",
@@ -19856,7 +24277,34 @@ window.DELIVERY_GUIDE_DATA = {
         "CAP-056",
         "CAP-057",
         "CAP-058",
-        "CAP-059"
+        "CAP-059",
+        "CAP-063",
+        "CAP-064",
+        "CAP-065",
+        "CAP-066",
+        "CAP-067",
+        "CAP-068",
+        "CAP-069",
+        "CAP-070",
+        "CAP-071",
+        "CAP-072",
+        "CAP-073",
+        "CAP-074",
+        "CAP-075",
+        "CAP-076",
+        "CAP-077",
+        "CAP-078",
+        "CAP-079",
+        "CAP-080",
+        "CAP-081",
+        "CAP-082",
+        "CAP-083",
+        "CAP-084",
+        "CAP-085",
+        "CAP-086",
+        "CAP-087",
+        "CAP-090",
+        "CAP-091"
       ]
     }
   ],
@@ -20406,7 +24854,8 @@ window.DELIVERY_GUIDE_DATA = {
       "reason": "",
       "decisionId": "DEC-004",
       "storyIds": [
-        "US-045"
+        "US-045",
+        "US-068"
       ],
       "gapFlag": false,
       "gapReasons": []
@@ -20602,6 +25051,394 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "gapFlag": false,
       "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-060",
+      "name": "Discover products with the guided shopping agent",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-064"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-061",
+      "name": "Reorder past orders into the cart with the guided shopping agent",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-066",
+        "US-075"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-062",
+      "name": "Look up order status with the guided shopping agent",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-067"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-063",
+      "name": "Create a guided shopping agent for a B2B store",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-078"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-064",
+      "name": "Author subagents with instructions and actions",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-079"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-065",
+      "name": "Control Agent Script flow and subagent transitions",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-079"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-066",
+      "name": "Create custom agent actions with Flow, Apex or prompts",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-068",
+        "US-075"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-067",
+      "name": "Connect agent actions to external services or MuleSoft APIs",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-080"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-068",
+      "name": "Enhance agent action responses with custom UI and citations",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-081"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-069",
+      "name": "Use standard agent actions",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-082"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-070",
+      "name": "Require user confirmation before agent actions change records",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-068",
+        "US-076"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-071",
+      "name": "Apply Einstein Trust Layer and Agentforce guardrails",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-083"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-072",
+      "name": "Test agents and prompt templates in Agentforce Testing Center",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-084"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-073",
+      "name": "Monitor agent performance with Agentforce Observability",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-085"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-074",
+      "name": "Create and ground prompt templates in Prompt Builder",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-075"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-075",
+      "name": "Connect and ingest data into Data 360",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-069",
+        "US-077"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-076",
+      "name": "Integrate and query Data 360 with APIs and SDKs",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-086"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-077",
+      "name": "Model and customize data with Data 360 DMOs",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-069"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-078",
+      "name": "Unify profiles with Data 360 identity resolution",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-069"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-079",
+      "name": "Define calculated, streaming and real-time insights",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-071"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-080",
+      "name": "Create and activate Data 360 segments",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-087"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-081",
+      "name": "Create, connect and activate predictive models",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-073"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-082",
+      "name": "Consume predictions, prescriptions and top predictors",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-073"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-083",
+      "name": "Trigger flows from Data 360 data changes",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-074"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-084",
+      "name": "Send Data 360 events to targets with data actions",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-077"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-085",
+      "name": "Package and deploy Data 360 metadata with data kits",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-088"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-086",
+      "name": "Build Tableau Next analytics on Data 360",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-072"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-087",
+      "name": "Track Data 360 credit consumption",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-089"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-088",
+      "name": "Enable Commerce Einstein for storefront personalization",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-065"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-089",
+      "name": "Show product recommendations on B2B store pages",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-065"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-090",
+      "name": "Generate account briefs and interaction summaries with Agentforce Account Management",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-070"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
+    },
+    {
+      "capabilityId": "CAP-091",
+      "name": "Suggest and apply account field updates with Agentforce Account Management",
+      "disposition": "In scope",
+      "reason": "",
+      "decisionId": "DEC-004",
+      "storyIds": [
+        "US-090"
+      ],
+      "gapFlag": false,
+      "gapReasons": []
     }
   ],
   "journeys": [
@@ -20623,6 +25460,13 @@ window.DELIVERY_GUIDE_DATA = {
         "US-042"
       ],
       "demoScenario": "A commerce administrator enables a hospital account as a buyer and a contact as a customer user, associates the account buyer group with the store, assigns products to catalog categories, sets price books and a contract price, and configures a promotion, shipping profile, tax and payment method for checkout.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 13,
       "stageIds": [
         "STG-ACCESS",
@@ -20661,6 +25505,13 @@ window.DELIVERY_GUIDE_DATA = {
         "US-031"
       ],
       "demoScenario": "A signed-in hospital buyer browses and searches permitted products, views product details and a resolved price, selects a permitted quantity, reviews the cart with a coupon and eligible promotion, chooses shipping, sees tax, submits a purchase-order checkout and sees the order summary, shipment and invoice; the buyer later reviews order history and reorders.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 21,
       "stageIds": [
         "STG-ACCESS",
@@ -20689,6 +25540,13 @@ window.DELIVERY_GUIDE_DATA = {
         "US-030"
       ],
       "demoScenario": "A buyer requests a quote from the cart, the seller reviews and approves the quote, and the buyer reviews the quote details, requests renegotiation or accepts the approved quote into the cart at approved prices before submitting a purchase-order checkout and creating an order summary.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 6,
       "stageIds": [
         "STG-QUOTES",
@@ -20712,6 +25570,13 @@ window.DELIVERY_GUIDE_DATA = {
         "US-050"
       ],
       "demoScenario": "A buyer cancels an eligible item before shipment and later starts a return for a delivered item; service creates and closes a return order, a credit memo is generated and a refund request is sent to the payment provider, and service can process an exchange or reshipment for eligible items.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 10,
       "stageIds": [
         "STG-RETURNS",
@@ -20732,6 +25597,13 @@ window.DELIVERY_GUIDE_DATA = {
         "US-052"
       ],
       "demoScenario": "A buyer opens a post-order case for a damaged product; service links it to the buyer account and contact, checks asset warranty and support coverage, applies a post-order discount through change orders, places an order on behalf of the buyer with a payment link, and closes the solved case with a contact notification.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 8,
       "stageIds": [
         "STG-SERVICE"
@@ -20751,6 +25623,13 @@ window.DELIVERY_GUIDE_DATA = {
         "US-008"
       ],
       "demoScenario": "",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 11,
       "stageIds": [
         "STG-ACCESS"
@@ -20770,6 +25649,13 @@ window.DELIVERY_GUIDE_DATA = {
         "US-003"
       ],
       "demoScenario": "A buyer saves products to a wishlist, adds products from a bundle, set or Quick Order, saves and shares a cart, saves a cart as an order template and adds the template back to the cart before submitting a purchase-order checkout.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 9,
       "stageIds": [
         "STG-CATALOG",
@@ -20786,6 +25672,13 @@ window.DELIVERY_GUIDE_DATA = {
         "US-031"
       ],
       "demoScenario": "A buyer manager switches the store context to an external managed account, places an order for that account, and sees the order in that managed account order history.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 2,
       "stageIds": [
         "STG-ACCESS",
@@ -20801,6 +25694,13 @@ window.DELIVERY_GUIDE_DATA = {
         "US-033"
       ],
       "demoScenario": "",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 3,
       "stageIds": [
         "STG-ORDERCAPTURE"
@@ -20817,6 +25717,13 @@ window.DELIVERY_GUIDE_DATA = {
         "US-048"
       ],
       "demoScenario": "A buyer checkout payment is polled while pending and a gateway error is recorded; operations records and retriggers a failed order placement process exception, releases reserved items, and audits the change event, order status change and change order in logs.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 8,
       "stageIds": [
         "STG-PAYMENTS",
@@ -20836,6 +25743,13 @@ window.DELIVERY_GUIDE_DATA = {
         "US-030"
       ],
       "demoScenario": "A signed-in buyer reviews cart lines, chooses a shipping address and delivery method, selects card payment and pays by card at checkout; the card payment is accepted and an order summary is created.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 6,
       "stageIds": [
         "STG-ACCESS",
@@ -20858,7 +25772,221 @@ window.DELIVERY_GUIDE_DATA = {
         "US-063"
       ],
       "demoScenario": "An administrator installs Commerce Analytics dashboards, opens Business Overview and uses Report Viewer, reviews Commerce Orders, Promotions, Payments and Finance dashboards, sets up Data 360 and installs Intelligence Analytics, then views Advanced Insights Overview, Shopper, Inventory, Product and Search Intelligence dashboards.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
       "stepCount": 6,
+      "stageIds": [
+        "STG-OPERATIONS"
+      ]
+    },
+    {
+      "id": "JRN-13",
+      "name": "Find a product with the store agent",
+      "personaId": "PER-BUYER",
+      "narrative": "A buyer asks the Guided Shopping Agent in the messaging channel to find a product and view product details, while a commerce administrator enables Commerce Einstein and adds product recommendations to store pages.",
+      "storyIds": [
+        "US-064",
+        "US-065"
+      ],
+      "demoScenario": "A fictional hospital buyer at ABC Med asks the Guided Shopping Agent in the store messaging channel for a product and opens the returned product detail; the store page shows a Product Recommendations carousel from the configured source.",
+      "journeyType": "ai",
+      "trigger": "buyer asks the agent",
+      "predictionSource": "none",
+      "thresholdOwner": "none",
+      "humanCheck": "buyer chooses the product",
+      "fallback": "GAP: SRC-150 to SRC-152 do not describe a fallback when the agent cannot find a product",
+      "feedbackMeasure": "GAP: no existing KPI measures product discovery in a guided shopping agent conversation",
+      "stepCount": 2,
+      "stageIds": [
+        "STG-CATALOG"
+      ]
+    },
+    {
+      "id": "JRN-14",
+      "name": "Reorder with the store agent",
+      "personaId": "PER-BUYER",
+      "narrative": "A buyer asks the Guided Shopping Agent to reorder a previous order, reviews the returned cart and checks out through standard checkout.",
+      "storyIds": [
+        "US-066"
+      ],
+      "demoScenario": "A fictional hospital buyer at ABC Med asks the Guided Shopping Agent to reorder a previous order, reviews the returned cart and checks out; a product that is not a simple product is not added to the cart.",
+      "journeyType": "ai",
+      "trigger": "buyer asks the agent to reorder a previous order",
+      "predictionSource": "none",
+      "thresholdOwner": "none",
+      "humanCheck": "buyer reviews the returned cart and checks out",
+      "fallback": "US-066-AC-03 case: a product that is not a simple product is not added to the cart",
+      "feedbackMeasure": "KPI-001",
+      "stepCount": 1,
+      "stageIds": [
+        "STG-CART"
+      ]
+    },
+    {
+      "id": "JRN-15",
+      "name": "Check an order with the store agent",
+      "personaId": "PER-BUYER",
+      "narrative": "A buyer asks the Guided Shopping Agent for an existing order's status and opens the returned order URL.",
+      "storyIds": [
+        "US-067"
+      ],
+      "demoScenario": "A fictional hospital buyer at ABC Med asks the Guided Shopping Agent for the status of an existing order, receives the order status and opens the returned order URL.",
+      "journeyType": "ai",
+      "trigger": "buyer asks the agent for the status of an existing order",
+      "predictionSource": "none",
+      "thresholdOwner": "none",
+      "humanCheck": "buyer opens the order page",
+      "fallback": "GAP: SRC-150 to SRC-152 do not describe a fallback when the agent cannot look up an order",
+      "feedbackMeasure": "KPI-011",
+      "stepCount": 1,
+      "stageIds": [
+        "STG-ORDERCAPTURE"
+      ]
+    },
+    {
+      "id": "JRN-16",
+      "name": "Report an order problem with the store agent",
+      "personaId": "PER-BUYER",
+      "narrative": "A buyer reports an order problem to the Guided Shopping Agent, confirms the proposed action and the agent creates a case linked to the buyer and order.",
+      "storyIds": [
+        "US-068"
+      ],
+      "demoScenario": "A fictional clinic buyer at ABC Med reports a damaged product to the agent, confirms the proposed action, and the agent creates a case linked to the buyer and order.",
+      "journeyType": "ai",
+      "trigger": "buyer reports an order problem to the agent",
+      "predictionSource": "none",
+      "thresholdOwner": "none",
+      "humanCheck": "buyer confirms before the case is created",
+      "fallback": "GAP: buyer response after case creation pending DEC-020",
+      "feedbackMeasure": "KPI-012",
+      "stepCount": 1,
+      "stageIds": [
+        "STG-SERVICE"
+      ]
+    },
+    {
+      "id": "JRN-17",
+      "name": "Review account health",
+      "personaId": "PER-REP",
+      "narrative": "An account rep reviews account health from Data 360 unified accounts, a reorder cadence calculated insight and an account brief, and accepts, edits or declines suggested account field updates.",
+      "storyIds": [
+        "US-069",
+        "US-071",
+        "US-070",
+        "US-090"
+      ],
+      "demoScenario": "At ABC Med, an account rep reviews an account brief built from unified Data 360 account data and a reorder cadence calculated insight, then accepts, edits or declines a suggested account field update in the Account Intelligence view.",
+      "journeyType": "ai",
+      "trigger": "rep requests an account brief for the account",
+      "predictionSource": "none",
+      "thresholdOwner": "none",
+      "humanCheck": "rep accepts, edits or declines suggested field updates",
+      "fallback": "GAP: cited sources do not describe a fallback when account health data is unavailable",
+      "feedbackMeasure": "GAP: no existing KPI measures account health review",
+      "stepCount": 4,
+      "stageIds": [
+        "STG-OPERATIONS"
+      ]
+    },
+    {
+      "id": "JRN-18",
+      "name": "Review territory exceptions",
+      "personaId": "PER-MANAGER",
+      "narrative": "A sales manager reviews territory exceptions in a Tableau Next dashboard built on Data 360 and asks questions with conversational analytics.",
+      "storyIds": [
+        "US-072"
+      ],
+      "demoScenario": "At ABC Med, a sales manager opens a Tableau Next dashboard built on Data 360 to review territory exceptions and asks a question with conversational analytics.",
+      "journeyType": "ai",
+      "trigger": "manager opens a Tableau Next dashboard built on Data 360",
+      "predictionSource": "none",
+      "thresholdOwner": "none",
+      "humanCheck": "manager reviews the dashboard output",
+      "fallback": "GAP: cited sources do not describe a fallback when a territory exception dashboard is unavailable",
+      "feedbackMeasure": "GAP: no existing KPI measures territory exception review",
+      "stepCount": 1,
+      "stageIds": [
+        "STG-OPERATIONS"
+      ]
+    },
+    {
+      "id": "JRN-19",
+      "name": "Predicted reorder",
+      "personaId": "PER-REP",
+      "narrative": "Data 360 predictive model output, a Data 360 triggered flow, a prompt template, a rep confirmation and data actions support a predicted reorder follow-up.",
+      "storyIds": [
+        "US-073",
+        "US-074",
+        "US-075",
+        "US-076",
+        "US-077"
+      ],
+      "demoScenario": "A Data 360 record change for a fictional hospital account at ABC Med meets the flow start conditions and triggers the predicted reorder follow-up; the account rep confirms before any record change and follow-up outcome records are ingested back into Data 360.",
+      "journeyType": "ai",
+      "trigger": "Data 360 record change meets flow start conditions",
+      "predictionSource": "Data 360 predictive model (US-073)",
+      "thresholdOwner": "DEC-021",
+      "humanCheck": "rep confirms before any record change (US-076)",
+      "fallback": "GAP: no cited source describes a fallback when a record change does not meet the flow start conditions",
+      "feedbackMeasure": "outcome records ingested back (US-077)",
+      "stepCount": 5,
+      "stageIds": [
+        "STG-OPERATIONS"
+      ]
+    },
+    {
+      "id": "JRN-20",
+      "name": "Set up the store agent",
+      "personaId": "PER-ADMIN",
+      "narrative": "A commerce administrator creates the Guided Shopping Agent for a B2B store, authors subagents and actions, applies guardrails, tests in a sandbox and monitors agent performance.",
+      "storyIds": [
+        "US-078",
+        "US-079",
+        "US-080",
+        "US-081",
+        "US-082",
+        "US-083",
+        "US-084",
+        "US-085"
+      ],
+      "demoScenario": "At ABC Med, a commerce administrator creates the Guided Shopping Agent for the B2B store from the template, configures subagents, actions and guardrails, runs a batch test in a sandbox and monitors sessions.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
+      "stepCount": 8,
+      "stageIds": [
+        "STG-OPERATIONS"
+      ]
+    },
+    {
+      "id": "JRN-21",
+      "name": "Set up and run Data 360",
+      "personaId": "PER-ADMIN",
+      "narrative": "An operations administrator integrates and queries Data 360, creates and activates segments, deploys metadata with data kits and tracks credit consumption.",
+      "storyIds": [
+        "US-086",
+        "US-087",
+        "US-088",
+        "US-089"
+      ],
+      "demoScenario": "At ABC Med, an operations administrator queries Data 360 through the API, creates and publishes a segment, deploys data kit components and reviews Data 360 usage in Digital Wallet.",
+      "journeyType": "regular",
+      "trigger": "",
+      "predictionSource": "",
+      "thresholdOwner": "",
+      "humanCheck": "",
+      "fallback": "",
+      "feedbackMeasure": "",
+      "stepCount": 4,
       "stageIds": [
         "STG-OPERATIONS"
       ]
@@ -21791,6 +26919,249 @@ window.DELIVERY_GUIDE_DATA = {
       "acId": "US-063-AC-01",
       "personaId": "PER-ADMIN",
       "handoff": "intelligence dashboard review"
+    },
+    {
+      "journeyId": "JRN-13",
+      "stepNo": 1,
+      "stageId": "STG-CATALOG",
+      "storyId": "US-064",
+      "acId": "US-064-AC-01",
+      "personaId": "PER-BUYER",
+      "handoff": "product information"
+    },
+    {
+      "journeyId": "JRN-13",
+      "stepNo": 2,
+      "stageId": "STG-CATALOG",
+      "storyId": "US-065",
+      "acId": "US-065-AC-02",
+      "personaId": "PER-ADMIN",
+      "handoff": "product recommendations"
+    },
+    {
+      "journeyId": "JRN-14",
+      "stepNo": 1,
+      "stageId": "STG-CART",
+      "storyId": "US-066",
+      "acId": "US-066-AC-01",
+      "personaId": "PER-BUYER",
+      "handoff": "reordered cart"
+    },
+    {
+      "journeyId": "JRN-15",
+      "stepNo": 1,
+      "stageId": "STG-ORDERCAPTURE",
+      "storyId": "US-067",
+      "acId": "US-067-AC-01",
+      "personaId": "PER-BUYER",
+      "handoff": "order status and order URL"
+    },
+    {
+      "journeyId": "JRN-16",
+      "stepNo": 1,
+      "stageId": "STG-SERVICE",
+      "storyId": "US-068",
+      "acId": "US-068-AC-03",
+      "personaId": "PER-BUYER",
+      "handoff": "order linked case"
+    },
+    {
+      "journeyId": "JRN-17",
+      "stepNo": 1,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-069",
+      "acId": "US-069-AC-03",
+      "personaId": "PER-REP",
+      "handoff": "unified profiles"
+    },
+    {
+      "journeyId": "JRN-17",
+      "stepNo": 2,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-071",
+      "acId": "US-071-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "reorder cadence calculated insight"
+    },
+    {
+      "journeyId": "JRN-17",
+      "stepNo": 3,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-070",
+      "acId": "US-070-AC-01",
+      "personaId": "PER-REP",
+      "handoff": "account brief"
+    },
+    {
+      "journeyId": "JRN-17",
+      "stepNo": 4,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-090",
+      "acId": "US-090-AC-02",
+      "personaId": "PER-ADMIN",
+      "handoff": "suggested field update"
+    },
+    {
+      "journeyId": "JRN-18",
+      "stepNo": 1,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-072",
+      "acId": "US-072-AC-01",
+      "personaId": "PER-MANAGER",
+      "handoff": "territory exceptions dashboard"
+    },
+    {
+      "journeyId": "JRN-19",
+      "stepNo": 1,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-073",
+      "acId": "US-073-AC-03",
+      "personaId": "PER-ADMIN",
+      "handoff": "account reorder predictions"
+    },
+    {
+      "journeyId": "JRN-19",
+      "stepNo": 2,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-074",
+      "acId": "US-074-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "triggered follow-up flow"
+    },
+    {
+      "journeyId": "JRN-19",
+      "stepNo": 3,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-075",
+      "acId": "US-075-AC-03",
+      "personaId": "PER-ADMIN",
+      "handoff": "drafted follow-up note"
+    },
+    {
+      "journeyId": "JRN-19",
+      "stepNo": 4,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-076",
+      "acId": "US-076-AC-02",
+      "personaId": "PER-REP",
+      "handoff": "confirmed record change"
+    },
+    {
+      "journeyId": "JRN-19",
+      "stepNo": 5,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-077",
+      "acId": "US-077-AC-02",
+      "personaId": "PER-ADMIN",
+      "handoff": "follow-up outcome records"
+    },
+    {
+      "journeyId": "JRN-20",
+      "stepNo": 1,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-078",
+      "acId": "US-078-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "guided shopping agent"
+    },
+    {
+      "journeyId": "JRN-20",
+      "stepNo": 2,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-079",
+      "acId": "US-079-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "configured subagent"
+    },
+    {
+      "journeyId": "JRN-20",
+      "stepNo": 3,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-080",
+      "acId": "US-080-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "custom action outputs"
+    },
+    {
+      "journeyId": "JRN-20",
+      "stepNo": 4,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-081",
+      "acId": "US-081-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "custom action response"
+    },
+    {
+      "journeyId": "JRN-20",
+      "stepNo": 5,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-082",
+      "acId": "US-082-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "standard action catalog"
+    },
+    {
+      "journeyId": "JRN-20",
+      "stepNo": 6,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-083",
+      "acId": "US-083-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "guarded agent request"
+    },
+    {
+      "journeyId": "JRN-20",
+      "stepNo": 7,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-084",
+      "acId": "US-084-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "batch test results"
+    },
+    {
+      "journeyId": "JRN-20",
+      "stepNo": 8,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-085",
+      "acId": "US-085-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "agent session views"
+    },
+    {
+      "journeyId": "JRN-21",
+      "stepNo": 1,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-086",
+      "acId": "US-086-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "query results"
+    },
+    {
+      "journeyId": "JRN-21",
+      "stepNo": 2,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-087",
+      "acId": "US-087-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "published segment"
+    },
+    {
+      "journeyId": "JRN-21",
+      "stepNo": 3,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-088",
+      "acId": "US-088-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "deployed data kit"
+    },
+    {
+      "journeyId": "JRN-21",
+      "stepNo": 4,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-089",
+      "acId": "US-089-AC-01",
+      "personaId": "PER-ADMIN",
+      "handoff": "Data 360 usage view"
     }
   ],
   "ui": {
