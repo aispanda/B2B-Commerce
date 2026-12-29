@@ -25,6 +25,7 @@ EXPECTED_HEADERS = {
     "dashboards.csv": ["id", "name", "audience", "purpose", "kpiIds", "reports", "sourceIds"],
     "data-entities.csv": ["id", "name", "apiName", "primaryStageId", "subcategory", "classification", "role", "meaning", "example", "notes", "sourceIds", "sourceUrl", "status"],
     "decisions.csv": ["id", "statement", "owner", "date", "status", "authority"],
+    "enablers.csv": ["id", "name", "type", "enablesCapIds", "mechanism", "limits", "sourceIds", "status"],
     "external-screens.csv": ["id", "title", "route", "primaryStageId", "personaIds", "purpose", "keyStates", "relatedCapabilityIds", "dataEntityIds", "sourceIds", "status"],
     "journey-steps.csv": ["journeyId", "stepNo", "stageId", "storyId", "acId", "personaId", "handoff"],
     "journeys.csv": ["id", "name", "personaId", "narrative", "storyIds", "demoScenario", "journeyType", "trigger", "predictionSource", "thresholdOwner", "humanCheck", "fallback", "feedbackMeasure"],
@@ -313,8 +314,12 @@ def main() -> int:
     kpi_rows = template_rows("kpis.csv")
     dashboard_rows = template_rows("dashboards.csv")
     entity_rows = template_rows("data-entities.csv")
+    enabler_rows = template_rows("enablers.csv")
 
     check(all(bool(split_semicolon(r.get("primaryPersonaIds"))) for r in stage_rows), "stages template EXAMPLE row has primaryPersonaIds")
+    check(all(r.get("type") in ("enabler", "nfr") for r in enabler_rows), "enablers template type is enabler or nfr")
+    check(all(bool(split_semicolon(r.get("enablesCapIds"))) for r in enabler_rows), "enablers template EXAMPLE row has enablesCapIds")
+    check(all(bool(split_semicolon(r.get("sourceIds"))) for r in enabler_rows), "enablers template EXAMPLE row has sourceIds")
     check(all((r.get("goals") or "").strip() and (r.get("challenges") or "").strip() for r in persona_rows), "personas template EXAMPLE row has goals and challenges")
     check(all((r.get("businessQuestions") or "").strip() for r in persona_rows), "personas template EXAMPLE row has businessQuestions")
     check(all((r.get("demoScenario") or "").strip() for r in journey_rows), "journeys template EXAMPLE row has demoScenario")

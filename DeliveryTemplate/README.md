@@ -16,7 +16,7 @@ Generic, repeatable delivery pipeline distilled from the ABC Med B2B Commerce ru
 | `build-kit/` | Neutral copies of build-profile.yaml, orchestration.yaml and ORCHESTRATION.md for the new repo; platform facts come from profiles/<platform>.yaml. |
 | `agents/` | Role cards (roles.yaml), renderer and checker; see agents/README.md. |
 | `skills/` | One skill per stage task plus shared working rules. |
-| `templates/*.csv` | Header plus one ABC Med EXAMPLE row per source CSV. `om-template-map.csv` is an optional product specific map and is excluded. |
+| `templates/*.csv` | Header plus one ABC Med EXAMPLE row per source CSV, including `enablers.csv` for platform mechanisms, setup, integration, test tooling, deploy steps and NFRs. `om-template-map.csv` is an optional product specific map and is excluded. |
 
 ## Stage order, owners and gates
 
@@ -26,7 +26,7 @@ Agentic IDE labels only. A is high; B is medium; C and D are medium in fresh ses
 |---|---|---|---|
 | S0 Repo setup | Repo license, security and scan files, GitHub settings checklist | Agentic IDE A, high | `check_repo_files.py` PASS, owner confirms `repo-setup/CHECKLIST.md` |
 | S1 Sources | `sources.csv`, `decisions.csv` | Agentic IDE A, high | Checker PASS, owner approves source scope, Duet review |
-| S2 Capabilities | `capabilities.csv`, `data-entities.csv` | Agentic IDE A, high | Checker PASS, Duet review; analytics coverage checked before S5 closes |
+| S2 Capabilities | `capabilities.csv`, `enablers.csv`, `data-entities.csv` | Agentic IDE A, high | Checker PASS, Duet review; analytics coverage checked before S5 closes |
 | S3 Stages | `stages.csv`, `external-screens.csv` | Agentic IDE A, high | Checker PASS, Duet review |
 | S4 Personas | `personas.csv` | Agentic IDE A, high | Checker PASS, Duet review |
 | S5 Stories | `stories.csv` | Agentic IDE A, high | Checker PASS, plain language pass, Duet review |

@@ -6,7 +6,7 @@
 
 `meta`: title, version, snapshotDate, company, release, counts, sourceFileNames.
 `ui`: key to text map from `ui-copy.csv` used for page copy.
-Collections: `stages`, `personas`, `capabilities`, `stories`, `acceptanceCriteria`, `screens`, `dataEntities`, `decisions`, `sources`, `coverage`, `journeys`, `journeySteps`, `kpis`, `dashboards`.
+Collections: `stages`, `personas`, `capabilities`, `enablers`, `stories`, `acceptanceCriteria`, `screens`, `dataEntities`, `decisions`, `sources`, `coverage`, `journeys`, `journeySteps`, `kpis`, `dashboards`.
 
 ## Collections
 
@@ -26,7 +26,14 @@ Collections: `stages`, `personas`, `capabilities`, `stories`, `acceptanceCriteri
 `id` (US-NNN-AC-NN), `storyId` -> stories, `type` (Positive, Negative, Permission, Failure, Boundary), `tags` (array), `scenario`, `given`, `when`, `then` (arrays of Gherkin lines), `evidence`, `sourceIds` -> sources, `verificationStatus`, `status`.
 
 ### capabilities
-`id` (CAP-NNN), `name`, `primaryStageId` -> stages, `route`, `whatItDoes`, `prerequisites`, `limits`, `relatedObjects`, `sourceIds` -> sources, `disposition`, `reason`, `decisionId` -> decisions, `evidenceStatus`, `verificationStatus`, `storyIds` -> stories, `screenIds` -> screens.
+`id` (CAP-NNN), `name`, `primaryStageId` -> stages, `route`, `whatItDoes`, `prerequisites`, `limits`, `relatedObjects`, `sourceIds` -> sources, `disposition`, `reason`, `decisionId` -> decisions, `evidenceStatus`, `verificationStatus`, `storyIds` -> stories, `screenIds` -> screens, `enablerIds` -> enablers.
+
+### enablers
+`id` (ENB-NNN), `name`, `type` (`enabler` or `nfr`), `enablesCapIds` -> capabilities (at least one in scope), `mechanism`, `limits`, `sourceIds` -> sources, `status`.
+
+Enablers hold the platform mechanism, setup, integration, test tooling, deploy step or NFR that makes a capability work. They are never a capability, story or journey step. `validate_guide.py` fails when an enabler has no in-scope `enablesCapIds`.
+
+Business wording check: capability `name` and story `title`, `iWant` and `soThat` must not contain a platform `technicalTerms` entry from the platform profile (whole word, case insensitive). Old rows listed in the validator allowlist stay pending owner review.
 
 ### screens
 `id` (SCR-NNN), `title`, `route`, `primaryStageId` -> stages, `personaIds` -> personas, `purpose`, `keyStates`, `relatedCapabilityIds` -> capabilities, `dataEntityIds` -> dataEntities, `sourceIds` -> sources, `status`, `storyIds` -> stories.

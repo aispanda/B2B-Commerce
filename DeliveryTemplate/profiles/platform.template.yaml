@@ -27,3 +27,5 @@ patternSkills:                    # platform pattern skills
   pinnedVersion: TODO
   loadedBy: [builder, escalation]
 standardFirst: TODO               # one line: what standard means on this platform
+technicalTerms:                   # platform mechanisms that must not appear in capability names or story title, iWant or soThat (whole word, case insensitive); TODO until set
+  - TODO

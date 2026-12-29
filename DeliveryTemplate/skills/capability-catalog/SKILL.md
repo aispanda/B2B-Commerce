@@ -9,6 +9,13 @@ description: Use for stage S2 to build or revise capabilities.csv and data-entit
 - `runs/<RUN_ID>/doc-excerpts.md`: excerpts for the cited sources. No live fetching during this skill.
 - sources.csv, decisions.csv, and only the rows for the brief's stage.
 
+## Definitions (quoted from working-rules.md)
+- Capability: something a persona can do or a business outcome the business gets, named in business words. Test: a business owner would ask for it by that name.
+- Story: a persona's business goal. asA names a business role; iWant and soThat contain no platform mechanism.
+- AC: behavior a persona can observe (what they see, can or cannot do). Setup and configuration steps belong in Given, never as the thing tested.
+- Enabler: the platform mechanism, setup, integration, test tooling, deploy step or NFR that makes a capability work. Goes to enablers.csv, later build specs. Never a capability, story or journey step.
+- Every brief states: business framing only; technical mechanisms go to enablers.
+
 ## Steps
 1. Work one family or stage at a time; at most the brief's batch size (default 15).
 2. For each capability keep a stable `CAP-NNN` and fill the template header: name, primaryStageId, route, whatItDoes, prerequisites, limits, relatedObjects, sourceIds, disposition, reason, decisionId, evidenceStatus, verificationStatus.

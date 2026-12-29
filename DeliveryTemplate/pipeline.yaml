@@ -63,9 +63,11 @@ stages:
       - DeliveryGuide/data/source/decisions.csv
     output:
       - DeliveryGuide/data/source/capabilities.csv
+      - DeliveryGuide/data/source/enablers.csv
       - DeliveryGuide/data/source/data-entities.csv
     template:
       - templates/capabilities.csv
+      - templates/enablers.csv
       - templates/data-entities.csv
     rules:
       - Build capabilities only from recorded active official pages. Every capability row has at least one active sourceId.
@@ -74,9 +76,15 @@ stages:
       - Data entities record name, apiName, classification, role, meaning, sourceIds and status; sourceUrl uses only official object reference pages.
       - Non in scope capabilities need a reason or decision. Do not invent product behavior without a source.
       - Capabilities must cover the product's standard reporting and analytics (dashboards, reports, setup of analytics apps), each backed by an official page, or a named gap.
+      - "Capability: something a persona can do or a business outcome the business gets, named in business words. Test: a business owner would ask for it by that name."
+      - "Story: a persona's business goal. asA names a business role; iWant and soThat contain no platform mechanism."
+      - "AC: behavior a persona can observe (what they see, can or cannot do). Setup and configuration steps belong in Given, never as the thing tested."
+      - "Enabler: the platform mechanism, setup, integration, test tooling, deploy step or NFR that makes a capability work. Goes to enablers.csv, later build specs. Never a capability, story or journey step."
+      - "Every brief states: business framing only; technical mechanisms go to enablers."
     gate:
       - check_template.py PASS and every capability has primary stage, route, disposition, at least one active sourceId, evidenceStatus Documented or Candidate and verificationStatus NOT RUN.
       - Every data entity has classification, role, meaning, sourceIds and status.
+      - Every enabler has at least one in-scope enablesCapId.
       - Every in scope capability is covered by a story at S5.
       - Duet review.
   - id: S3
@@ -138,6 +146,11 @@ stages:
       - Fictional company only, no real client names.
       - Stories must cover the product's standard reporting and analytics (dashboards, reports, setup of analytics apps), each backed by an official page, or a named gap.
       - "Plain language pass at end of S5: wording only, no change in meaning; exact product labels, buttons, flows, objects, fields and quoted text unchanged; abbreviations spelled out at first use in each story; proposals only, reviewer decides each edit; reviewer compares old and new word by word and checks every edit that changes a word, not only the reason label; build spec lines that quote changed text are synced in the same commit."
+      - "Capability: something a persona can do or a business outcome the business gets, named in business words. Test: a business owner would ask for it by that name."
+      - "Story: a persona's business goal. asA names a business role; iWant and soThat contain no platform mechanism."
+      - "AC: behavior a persona can observe (what they see, can or cannot do). Setup and configuration steps belong in Given, never as the thing tested."
+      - "Enabler: the platform mechanism, setup, integration, test tooling, deploy step or NFR that makes a capability work. Goes to enablers.csv, later build specs. Never a capability, story or journey step."
+      - "Every brief states: business framing only; technical mechanisms go to enablers."
     gate:
       - check_template.py PASS and story ids are unique; stage, persona, capabilities, screens and requirementSource resolve.
       - Reviewer checks standard reporting and analytics coverage before S5 closes.
@@ -162,6 +175,11 @@ stages:
       - Empty states are Positive. AC sourceIds resolve to active sources in the story capability and screen source union.
       - No invented numbers, fields, URLs or behavior; verificationStatus stays NOT RUN until a sandbox run.
       - "Plain language pass at end of S6: wording only, no change in meaning; exact product labels, buttons, flows, objects, fields and quoted text unchanged; abbreviations spelled out at first use in each AC; proposals only, reviewer decides each edit; reviewer compares old and new word by word and checks every edit that changes a word, not only the reason label; build spec lines that quote changed text are synced in the same commit."
+      - "Capability: something a persona can do or a business outcome the business gets, named in business words. Test: a business owner would ask for it by that name."
+      - "Story: a persona's business goal. asA names a business role; iWant and soThat contain no platform mechanism."
+      - "AC: behavior a persona can observe (what they see, can or cannot do). Setup and configuration steps belong in Given, never as the thing tested."
+      - "Enabler: the platform mechanism, setup, integration, test tooling, deploy step or NFR that makes a capability work. Goes to enablers.csv, later build specs. Never a capability, story or journey step."
+      - "Every brief states: business framing only; technical mechanisms go to enablers."
     gate:
       - check_template.py PASS and every story has 2 to 5 ACs with at least one Positive.
       - Plain language pass proposals reviewed and decided by the reviewer.

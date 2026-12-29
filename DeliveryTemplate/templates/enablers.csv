@@ -1,0 +1,2 @@
+id,name,type,enablesCapIds,mechanism,limits,sourceIds,status
+EXAMPLE-ENB-001,EXAMPLE platform enabler,enabler,CAP-041,EXAMPLE mechanism that makes the capability work.,EXAMPLE limits and prerequisites.,SRC-019,active

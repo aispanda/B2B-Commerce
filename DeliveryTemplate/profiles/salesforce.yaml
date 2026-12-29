@@ -30,3 +30,26 @@ patternSkills:
   pinnedVersion: TODO
   loadedBy: [builder, escalation]
 standardFirst: "Use standard Salesforce objects, features and APIs before custom objects or fields; custom only if unavoidable, marked [OPEN] and (candidate)."
+technicalTerms:
+  - subagent
+  - Agent Script
+  - prompt template
+  - Prompt Builder
+  - Apex
+  - API
+  - SDK
+  - MuleSoft
+  - data kit
+  - data action
+  - data stream
+  - data model object
+  - DMO
+  - data lake object
+  - identity resolution
+  - calculated insight
+  - Testing Center
+  - Trust Layer
+  - metadata
+  - Lightning Web Component
+  - MCP
+  - triggered flow

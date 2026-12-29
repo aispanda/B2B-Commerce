@@ -35,6 +35,7 @@ PATTERNS = {
     "stages": r"STG-[A-Z0-9]+",
     "personas": r"PER-[A-Z0-9]+",
     "capabilities": r"CAP-\d{3}",
+    "enablers": r"ENB-\d{3}",
     "stories": r"US-\d{3}",
     "acceptanceCriteria": r"US-\d{3}-AC-\d{2}",
     "screens": r"SCR-\d{3}",
@@ -48,6 +49,7 @@ FILES = {
     "stages": "stages.csv",
     "personas": "personas.csv",
     "capabilities": "capabilities.csv",
+    "enablers": "enablers.csv",
     "stories": "stories.csv",
     "acceptanceCriteria": "acceptance-criteria.csv",
     "screens": "external-screens.csv",
@@ -73,6 +75,12 @@ VOCAB = {
     "screenStatus": {"active", "draft", "retired"},
     "dataEntityRole": {"Main", "Supporting"},
     "dataEntityClassification": {"Standard / system", "Change event (not record)", "Custom / packaged", "External record"},
+}
+ENABLER_HEADER = ["id", "name", "type", "enablesCapIds", "mechanism", "limits", "sourceIds", "status"]
+ENABLER_TYPES = {"enabler", "nfr"}
+# Pending owner review: old rows CAP-001..059 and US-001..063 hit by the technical-term gate.
+# They are not edited here; add {row_id: {allowed_term, ...}} only when the owner accepts one.
+TECHNICAL_TERM_ALLOWLIST = {
 }
 ALLOWED_URLS = (
     "https://developer.salesforce.com/",
@@ -118,6 +126,50 @@ def split_semicolon(v):
 
 def split_pipe(v):
     return [x.strip() for x in (v or "").split("|") if x.strip()]
+
+
+def load_technical_terms():
+    template_dir = BASE.parent / "DeliveryTemplate"
+    profile = None
+    run_path = template_dir / "run.yaml"
+    if run_path.is_file():
+        for line in run_path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^\s*platformProfile:\s*([^\s#]+)", line)
+            if m and m.group(1) != "TODO":
+                profile = template_dir / m.group(1)
+                break
+    candidates = [profile] if profile else []
+    candidates.append(template_dir / "profiles" / "salesforce.yaml")
+    for path in candidates:
+        if path and path.is_file():
+            terms, in_list = [], False
+            for raw in path.read_text(encoding="utf-8").splitlines():
+                line = raw.split("#", 1)[0].rstrip()
+                if not line.strip():
+                    continue
+                if re.match(r"^\s*technicalTerms:\s*$", line):
+                    in_list = True
+                    continue
+                if in_list:
+                    m = re.match(r"^\s+-\s+(.+?)\s*$", line)
+                    if m:
+                        term = m.group(1).strip().strip("'\"")
+                        if term and term != "TODO":
+                            terms.append(term)
+                    elif not raw.startswith((" ", "\t")):
+                        break
+            if terms:
+                return terms
+    return []
+
+
+def technical_term_hits(text, terms):
+    hits = []
+    for term in terms:
+        pattern = r"(?<![A-Za-z0-9_])" + re.escape(term) + r"(?![A-Za-z0-9_])"
+        if re.search(pattern, text or "", re.I):
+            hits.append(term)
+    return hits
 
 
 
@@ -174,6 +226,8 @@ def main():
 
     tables = {k: read(v) for k, v in FILES.items()}
     ids = {k: {r["id"]: r for r in rows} for k, rows in tables.items()}
+    technical_terms = load_technical_terms()
+    check(bool(technical_terms), "technicalTerms loaded from the platform profile")
 
     # IDs and uniqueness
     for table, rows in tables.items():
@@ -184,6 +238,26 @@ def main():
         dupes = [k for k, c in Counter(r.get("id", "") for r in rows).items() if c > 1]
         check(not dupes, f"{table}: IDs unique" + (f" (dupes: {dupes})" if dupes else ""))
 
+    check(bool(tables["enablers"]) and list(tables["enablers"][0].keys()) == ENABLER_HEADER, "enablers: header matches expected columns")
+    for row in tables["enablers"]:
+        eid = row["id"]
+        check(bool((row.get("name") or "").strip()), f"{eid}: name present")
+        check(row.get("type") in ENABLER_TYPES, f"{eid}: type is enabler or nfr")
+        enables = split_semicolon(row.get("enablesCapIds"))
+        in_scope_enables = [cid for cid in enables if ids["capabilities"].get(cid, {}).get("disposition") == "In scope"]
+        for cid in enables:
+            check(cid in ids["capabilities"], f"{eid}: enablesCapId resolves: {cid}")
+        check(bool(in_scope_enables), f"{eid}: has at least one in-scope enablesCapId")
+        sources = split_semicolon(row.get("sourceIds"))
+        check(bool(sources), f"{eid}: has at least one sourceId")
+        for sid in sources:
+            check(sid in ids["sources"], f"{eid}: source resolves: {sid}")
+            if sid in ids["sources"]:
+                check(ids["sources"][sid].get("status") == "active", f"{eid}: source is active: {sid}")
+        check(bool((row.get("mechanism") or "").strip()), f"{eid}: mechanism present")
+        check(bool((row.get("limits") or "").strip()), f"{eid}: limits present")
+        check(bool((row.get("status") or "").strip()), f"{eid}: status present")
+
     # Link resolution and vocabularies
     for row in tables["stages"]:
         for pid in split_semicolon(row.get("primaryPersonaIds")):
@@ -191,6 +265,9 @@ def main():
 
     for row in tables["capabilities"]:
         cid = row["id"]
+        allowed = TECHNICAL_TERM_ALLOWLIST.get(cid, set())
+        hits = [t for t in technical_term_hits(row.get("name"), technical_terms) if t not in allowed]
+        check(not hits, f"{cid}: capability name has no technical term" + (f" (found: {', '.join(hits)})" if hits else ""))
         check(row.get("primaryStageId") in ids["stages"], f"{cid}: primaryStageId resolves")
         check(row.get("route") in VOCAB["route"], f"{cid}: route in closed vocabulary")
         check(row.get("disposition") in VOCAB["disposition"], f"{cid}: disposition in closed vocabulary")
@@ -246,6 +323,10 @@ def main():
     story_ids = ids["stories"]
     for row in tables["stories"]:
         sid = row["id"]
+        allowed = TECHNICAL_TERM_ALLOWLIST.get(sid, set())
+        for field_name in ("title", "iWant", "soThat"):
+            hits = [t for t in technical_term_hits(row.get(field_name), technical_terms) if t not in allowed]
+            check(not hits, f"{sid}: {field_name} has no technical term" + (f" (found: {', '.join(hits)})" if hits else ""))
         check(row.get("stageId") in ids["stages"], f"{sid}: stageId resolves")
         check(row.get("personaId") in ids["personas"], f"{sid}: personaId resolves")
         caps = split_semicolon(row.get("capabilityIds"))
@@ -566,6 +647,7 @@ def main():
             covered = len([c for c in tables["capabilities"] if c.get("disposition") == "In scope" and any(c["id"] in split_semicolon(s.get("capabilityIds")) for s in tables["stories"])])
             gaps = len([c for c in tables["capabilities"] if c.get("disposition") == "In scope" and not any(c["id"] in split_semicolon(s.get("capabilityIds")) for s in tables["stories"])])
             check(meta_counts.get("stories") == len(tables["stories"]), "generated JSON story count matches")
+            check(meta_counts.get("enablers") == len(tables["enablers"]), "generated JSON enabler count matches")
             check(meta_counts.get("acceptanceCriteria") == len(tables["acceptanceCriteria"]), "generated JSON AC count matches")
             check(meta_counts.get("screens") == len(tables["screens"]), "generated JSON screen count matches")
             check(meta_counts.get("dataEntities") == len(tables["dataEntities"]), "generated JSON data entity count matches")

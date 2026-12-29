@@ -31,6 +31,7 @@ Edit the CSV files in `data/source/` only:
 | `stages.csv` | journey stages and primary personas |
 | `personas.csv` | personas: `id, name, role, goals, challenges` |
 | `capabilities.csv` | capabilities, route, disposition, sources, evidence/verification |
+| `enablers.csv` | platform mechanisms, setup, integration, test tooling, deploy steps and NFRs: id, name, type, enablesCapIds, mechanism, limits, sourceIds, status; each enabler enables at least one in-scope capability |
 | `stories.csv` | stories and child-side links |
 | `acceptance-criteria.csv` | Gherkin acceptance criteria (Gherkin steps use ` | ` for multiple lines) |
 | `external-screens.csv` | external LWR storefront screens only: id, title, route, stage, personas, purpose, key states, capabilities, dataEntities, sources, status. Internal Salesforce OOTB/configurable pages are out of scope and the filename makes the scope explicit |
@@ -97,6 +98,8 @@ The validator enforces:
 - ID patterns, uniqueness and resolvable links
 - closed vocabularies and child-side link rules
 - in-scope capabilities have at least one story; non-in-scope need a reason or decision
+- capability names and story title, iWant and soThat contain no platform technical term from the profile (whole word, case insensitive); old allowlisted rows stay pending owner review
+- every enabler has at least one in-scope enablesCapId
 - every story has a requirement source and at least one positive and one negative/failure/permission AC
 - non-empty Gherkin steps and evidence; no placeholders
 - public-build rules: no `Org-verified`, `Passed`, `Client-specific` or client applies-to rows

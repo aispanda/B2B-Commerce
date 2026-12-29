@@ -9,6 +9,13 @@ description: Use for stage S5 to turn an owner approved capability slice into DR
 - `runs/<RUN_ID>/doc-excerpts.md`; rows for the slice only (stages, personas, capabilities, screens, decisions).
 - `examples.md` in this folder.
 
+## Definitions (quoted from working-rules.md)
+- Capability: something a persona can do or a business outcome the business gets, named in business words. Test: a business owner would ask for it by that name.
+- Story: a persona's business goal. asA names a business role; iWant and soThat contain no platform mechanism.
+- AC: behavior a persona can observe (what they see, can or cannot do). Setup and configuration steps belong in Given, never as the thing tested.
+- Enabler: the platform mechanism, setup, integration, test tooling, deploy step or NFR that makes a capability work. Goes to enablers.csv, later build specs. Never a capability, story or journey step.
+- Every brief states: business framing only; technical mechanisms go to enablers.
+
 ## Stop if
 - The brief lacks any required line, a decision is missing or not Accepted, or a capability, persona or screen id does not resolve.
 

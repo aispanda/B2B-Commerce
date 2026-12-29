@@ -20,6 +20,7 @@ TABLE_FILES = {
     "stages": "stages.csv",
     "personas": "personas.csv",
     "capabilities": "capabilities.csv",
+    "enablers": "enablers.csv",
     "stories": "stories.csv",
     "acceptanceCriteria": "acceptance-criteria.csv",
     "screens": "external-screens.csv",
@@ -155,7 +156,7 @@ def build_markdown(payload):
         "",
         "- Version: " + meta["version"] + " · Snapshot: " + meta["snapshotDate"],
         "- " + meta["company"] + " · Release: " + meta["release"],
-        "- Counts: " + f"{c['stages']} stages, {c['capabilities']} capabilities, {c['stories']} stories, {c['acceptanceCriteria']} acceptance criteria, {c['sources']} sources, {c.get('kpis', 0)} KPIs, {c.get('dashboards', 0)} dashboards",
+        "- Counts: " + f"{c['stages']} stages, {c['capabilities']} capabilities, {c.get('enablers', 0)} enablers, {c['stories']} stories, {c['acceptanceCriteria']} acceptance criteria, {c['sources']} sources, {c.get('kpis', 0)} KPIs, {c.get('dashboards', 0)} dashboards",
         "- Fictional illustrative example — synthetic data; not a real company, not approved requirements, not org-verified.",
         "",
         "## Stages",
@@ -214,6 +215,14 @@ def build_markdown(payload):
         lines.append("- " + cap["whatItDoes"])
         lines.append("- Prerequisites: " + cap["prerequisites"])
         lines.append("- Limits: " + cap["limits"])
+        lines.append("")
+    lines.append("## Enablers")
+    lines.append("")
+    for enabler in payload.get("enablers", []):
+        lines.append("### " + enabler["id"] + " — " + enabler["name"])
+        lines.append("- Type: " + enabler["type"] + " · Enables: " + ", ".join(enabler.get("enablesCapIds", [])) + " · Status: " + enabler.get("status", ""))
+        lines.append("- Mechanism: " + enabler.get("mechanism", ""))
+        lines.append("- Limits: " + enabler.get("limits", ""))
         lines.append("")
     lines.append("## Stories")
     lines.append("")
@@ -274,6 +283,9 @@ def main():
     for r in data["capabilities"]:
         r["sourceIds"] = split_semicolon(r.get("sourceIds", ""))
         r["relatedObjects"] = split_semicolon(r.get("relatedObjects", ""))
+    for r in data["enablers"]:
+        r["enablesCapIds"] = split_semicolon(r.get("enablesCapIds", ""))
+        r["sourceIds"] = split_semicolon(r.get("sourceIds", ""))
     for r in data["stories"]:
         for field in ("capabilityIds", "screenIds"):
             r[field] = split_semicolon(r.get(field, ""))
@@ -339,6 +351,7 @@ def main():
     for cap in data["capabilities"]:
         cap["storyIds"] = sorted([s["id"] for s in data["stories"] if cap["id"] in s["capabilityIds"]])
         cap["screenIds"] = sorted([s["id"] for s in data["screens"] if cap["id"] in s["relatedCapabilityIds"]])
+        cap["enablerIds"] = sorted([e["id"] for e in data["enablers"] if cap["id"] in e.get("enablesCapIds", [])])
 
     coverage = []
     for cap in sorted(data["capabilities"], key=lambda x: x["id"]):
@@ -404,6 +417,7 @@ def main():
                 "stages": len(data["stages"]),
                 "personas": len(data["personas"]),
                 "capabilities": len(data["capabilities"]),
+                "enablers": len(data["enablers"]),
                 "stories": len(data["stories"]),
                 "acceptanceCriteria": len(data["acceptanceCriteria"]),
                 "screens": len(data["screens"]),

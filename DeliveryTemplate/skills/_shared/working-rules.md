@@ -21,6 +21,13 @@ Use these in notes and reviews: `[FACT]` quoted from a cited source, `[INFERENCE
 ## Standard first
 Prefer standard objects, features and APIs. A custom object or field only when no standard one works; mark it `(candidate)` and record why as `[OPEN]`.
 
+## Definitions
+- Capability: something a persona can do or a business outcome the business gets, named in business words. Test: a business owner would ask for it by that name.
+- Story: a persona's business goal. asA names a business role; iWant and soThat contain no platform mechanism.
+- AC: behavior a persona can observe (what they see, can or cannot do). Setup and configuration steps belong in Given, never as the thing tested.
+- Enabler: the platform mechanism, setup, integration, test tooling, deploy step or NFR that makes a capability work. Goes to enablers.csv, later build specs. Never a capability, story or journey step.
+- Every brief states: business framing only; technical mechanisms go to enablers.
+
 ## Stop and ask the owner
 Missing approval line in a brief, missing or non Accepted decision, a product area with no official page, a scope change, missing access, a write outside the sandbox, or a gate that still fails after its attempts.
 
