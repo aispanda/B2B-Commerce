@@ -14,7 +14,7 @@ window.DELIVERY_GUIDE_DATA = {
       "screens": 30,
       "dataEntities": 186,
       "decisions": 19,
-      "sources": 149,
+      "sources": 192,
       "inScopeCapabilities": 54,
       "coveredCapabilities": 54,
       "gapCount": 0,
@@ -15632,7 +15632,7 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Salesforce Agentforce Custom Action Developer Guide",
       "url": "https://developer.salesforce.com/docs/ai/agentforce/guide/get-started-actions.html",
       "versionOrState": "Current",
-      "lastChecked": "2026-10-23",
+      "lastChecked": "2026-12-29",
       "supports": "Agentforce custom action extensibility through Apex REST, invocable and named-query actions.",
       "limits": "Action availability and security boundaries require org verification.",
       "category": "Salesforce Agentforce",
@@ -15653,7 +15653,7 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Agentforce Standard Action Reference",
       "url": "https://help.salesforce.com/s/articleView?id=ai.copilot_actions_ref.htm&language=en_US&type=5",
       "versionOrState": "Current",
-      "lastChecked": "2026-10-23",
+      "lastChecked": "2026-12-29",
       "supports": "Standard Agentforce action catalog and documented behavior.",
       "limits": "Presence in documentation does not prove enablement in the target org.",
       "category": "Salesforce Agentforce",
@@ -15674,7 +15674,7 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Agent Guided Shopping Implementation",
       "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_agent_guided_shopping_implement.htm&language=en_US&type=5",
       "versionOrState": "Current",
-      "lastChecked": "2026-10-23",
+      "lastChecked": "2026-12-29",
       "supports": "Guided shopping implementation concepts for commerce storefronts.",
       "limits": "Agent capabilities and licensing require target-org verification.",
       "category": "Salesforce Agentforce",
@@ -15695,7 +15695,7 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Salesforce Data 360 Development Overview",
       "url": "https://developer.salesforce.com/docs/data/data-cloud-dev/guide/dc-dev-overview.html",
       "versionOrState": "Current",
-      "lastChecked": "2026-10-23",
+      "lastChecked": "2026-12-29",
       "supports": "Data ingestion, source-to-object mapping, calculated insights and governed analytics.",
       "limits": "Data Cloud/Data 360 availability and KPI evidence remain unverified.",
       "category": "Salesforce Data 360",
@@ -15717,7 +15717,7 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Headless 360 MCP Server",
       "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/headless-360-mcp.html",
       "versionOrState": "Current",
-      "lastChecked": "2026-11-01",
+      "lastChecked": "2026-12-29",
       "supports": "Salesforce Headless 360 MCP server documentation and capabilities.",
       "limits": "Documentation only; org authorization and tool discovery must be verified.",
       "category": "Salesforce Agentforce",
@@ -15823,7 +15823,7 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Salesforce Agents Repository",
       "url": "https://github.com/forcedotcom/agents",
       "versionOrState": "Current",
-      "lastChecked": "2026-10-23",
+      "lastChecked": "2026-12-29",
       "supports": "Official Salesforce agents examples and reference assets.",
       "limits": "Samples are not deployed solutions or product commitments.",
       "category": "Salesforce GitHub",
@@ -16161,7 +16161,7 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Salesforce Skills and Plugins Library (sf-skills)",
       "url": "https://github.com/forcedotcom/sf-skills",
       "versionOrState": "Current",
-      "lastChecked": "2026-12-27",
+      "lastChecked": "2026-12-29",
       "supports": "Official and community agent skills, plugins and sample apps for Salesforce development (Agentforce, Flow, Apex, SOQL, LWC, UI bundles).",
       "limits": "Community-contributed skills are mixed with official ones; verify individual skill provenance and applicability before use.",
       "category": "Salesforce GitHub",
@@ -17958,7 +17958,7 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Intelligence Analytics Dashboards Powered by Data 360",
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=commerce.comm_intelligence_dashboards.htm&type=5",
       "versionOrState": "Current",
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-29",
       "supports": "Intelligence Analytics dashboards display key store performance metrics to help you make data-driven decisions for business agility.; Advanced Insights Overview; view trends and calculated insights tied to specific goals and recommended actions; real-time visualizations of key performance indicators by store. Shopper Intelligence; active, at-risk, and churned customers. Inventory Intelligence; inventory levels and orders across locations and units sold. Product Intelligence; top-selling categories across regions; low-selling products, product searches, and; frequently bought together. Search Intelligence; search terms that return no results, track click-through rates, and understand search trends over time. If you're using Salesforce Omnichannel Inventory, use this dashboard to get insight into inventory performance.",
       "limits": "Descriptions only; dashboard availability, calculated insights, data refresh and permissions must be verified.",
       "category": "Salesforce Data 360",
@@ -17985,7 +17985,7 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Data 360 for B2B Commerce",
       "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_intelligence_intro.htm&type=5",
       "versionOrState": "Current",
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-29",
       "supports": "By combining the power of Data 360 with B2B Commerce, you can gain key business insights and unlock valuable analytics, personalization, and automation capabilities to provide connected, personalized experiences to your customers.; Data 360 Connectors for B2B Commerce; Intelligence Analytics Dashboards Powered by Data 360; ",
       "limits": "Overview only; prerequisites, entitlements and org setup are not verified.",
       "category": "Salesforce Data 360",
@@ -18009,7 +18009,7 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Set Up Data 360 for B2B Commerce",
       "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_datacloud_commerce_setup_b2b_d2c.htm&type=5",
       "versionOrState": "Current",
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-29",
       "supports": "On the Data 360 card, select Add to Site. Turn on Share site data with Data Cloud. Select a data space and save your changes.; These permission sets are assigned to the currently logged in user: Data 360 Admin, Commerce Intelligence Admin, and Einstein Analytics Admin.; Next to the Install Intelligence Analytics step, click Install.; When the installation is complete, click View Intelligence Analytics to access the Intelligence Analytics dashboards.; Turn on site conversion rate. The integration process can take up to 60 minutes. Once you assign a store to a data space, you can't unassign it. Connecting web and mobile app engagement data to your existing Intelligence Analytics setup overrides customizations to your dashboards. The Omnichannel Inventory dashboard is supported only on the home org.",
       "limits": "Setup steps only; Data 360 entitlement, data space mapping, site consent and org state must be verified; connecting data overrides dashboard customizations.",
       "category": "Salesforce Data 360",
@@ -18026,6 +18026,1004 @@ window.DELIVERY_GUIDE_DATA = {
         "setup",
         "data-space",
         "consent"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-150",
+      "title": "Agentforce for Guided Shopping for B2B Commerce",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_agent_guided_shopping.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Guided Shopping Agent blends in-store and online shopping in B2B stores and helps customers discover products, view past orders, reorder, and check order status.",
+      "limits": "Documentation only, not proven in the target org; page describes capabilities and does not prove enablement or behavior in a specific store.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "agentforce",
+        "guided-shopping",
+        "storefront",
+        "product-discovery",
+        "order-lookup"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-151",
+      "title": "Considerations for Agentforce Guided Shopping for B2B Commerce",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_agent_guided_shopping_considerations.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Lists supported locales, language-model support, Einstein Trust Layer services, usage billing and limitations for Agentforce Guided Shopping Agent.",
+      "limits": "Documentation only, not proven in the target org; supported locales, language-model support and billing depend on org entitlements and configuration.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "agentforce",
+        "guided-shopping",
+        "storefront",
+        "availability",
+        "entitlements"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-152",
+      "title": "Create a Guided Shopping Agent for a B2B Store",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_agent_guided_shopping_create_agent.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Shows how to create a B2B guided shopping agent from the Agentforce for Guided Shopping - B2B template and configure its subagents, messaging channel and store URLs.",
+      "limits": "Documentation only, not proven in the target org; Commerce Cart Management supports only simple products, Commerce Product Details does not support custom branding, and qualification rules and LWC localization are not supported by the agent.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "agentforce",
+        "guided-shopping",
+        "storefront",
+        "setup",
+        "agents"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-153",
+      "title": "Agentforce Account Management Overview",
+      "url": "https://help.salesforce.com/s/articleView?id=sales.account_mgmt_overview.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Agentforce Account Management helps sales teams research accounts, create account briefs for meetings, summarize recent calls, emails and notes, and recommend next steps.",
+      "limits": "Documentation only, not proven in the target org; the page describes account briefs and interaction summaries rather than a separately named talking points feature, and requires the Agentforce for Sales or Industry add-on.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "agentforce",
+        "account-summary",
+        "meeting-prep",
+        "agents"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-154",
+      "title": "Subagents",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "A subagent is a job an agent can do, defined by a name, description, reasoning instructions, reasoning actions and agent actions.",
+      "limits": "Documentation only, not proven in the target org; the page notes that agent topics were renamed subagents in April 2026 with no change in functionality.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design"
+      ],
+      "topics": [
+        "agentforce",
+        "subagents",
+        "instructions",
+        "actions"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-155",
+      "title": "How Subagent Instructions are Resolved to Build a Prompt",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_topics_instructions_resolve.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Explains how a subagent's reasoning instructions are resolved top to bottom before reasoning, including references, inline actions and conditionals.",
+      "limits": "Documentation only, not proven in the target org; the page notes that agent topics are now called subagents.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design"
+      ],
+      "topics": [
+        "agentforce",
+        "subagents",
+        "instructions",
+        "reasoning"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-156",
+      "title": "Trust and Agentforce",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.copilot_trust.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Describes Agentforce integration with the Einstein Trust Layer, AI guardrails, instruction adherence, access controls and trusted URLs.",
+      "limits": "Documentation only, not proven in the target org; pattern-based and field-based data masking is disabled for agents and org guardrail settings are not verified.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "agentforce",
+        "security",
+        "guardrails",
+        "trust-layer",
+        "access-control"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-157",
+      "title": "Agent Script Flow of Control",
+      "url": "https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-flow.html",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Explains Agent Script execution flow from the start_agent router through subagent prompt resolution, reasoning and one-way transitions between subagents.",
+      "limits": "Documentation only, not proven in the target org; behavior described is for Agent Script agents and is not verified in a specific org.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "agentforce",
+        "agent-script",
+        "subagents",
+        "flow-of-control",
+        "transitions"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-158",
+      "title": "Agent Script Reference: After Reasoning",
+      "url": "https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-ref-before-after-reasoning.html",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Describes the after_reasoning and before_reasoning blocks, including their allowed logic, actions and transitions and when after_reasoning does not run.",
+      "limits": "Documentation only, not proven in the target org; allowed blocks and transition syntax must be validated in the target org.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "agentforce",
+        "agent-script",
+        "reasoning",
+        "subagents"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-159",
+      "title": "Agent Script Pattern: Subagent Transitions",
+      "url": "https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-transitions.html",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Explains one-way transitions between subagents, including LLM-selected reasoning transitions, deterministic conditional transitions and transitions chained after actions.",
+      "limits": "Documentation only, not proven in the target org; transition behavior and latency depend on agent configuration and are not verified in the target org.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "agentforce",
+        "agent-script",
+        "transitions",
+        "subagents"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-160",
+      "title": "Create a Custom Action",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_actions_custom.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Shows how to create a custom agent action that calls flows, Apex, prompt templates, external services, MuleSoft APIs or retrievers and configure inputs, outputs and user confirmation.",
+      "limits": "Documentation only, not proven in the target org; action access depends on the permissions, field-level security and sharing of the referenced flow, Apex or other functionality.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "agentforce",
+        "actions",
+        "custom-actions",
+        "confirmation",
+        "flows"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-161",
+      "title": "Agentforce Testing Center",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_testing_center.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Agentforce Testing Center supports batch testing of agents and prompt templates for response accuracy, subagent and action recognition, knowledge retrieval and quality metrics.",
+      "limits": "Documentation only, not proven in the target org; the page warns that testing agents can modify CRM data and recommends using Testing Center only in a sandbox.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "verification",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "agentforce",
+        "testing",
+        "observability",
+        "agents"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-162",
+      "title": "About Agentforce Observability",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.generative_ai_agent_analytics_about.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Agentforce Observability brings together Agent Analytics, session tracing and intent clustering to monitor agent performance across sessions.",
+      "limits": "Documentation only, not proven in the target org; availability depends on edition and add-on licenses and observability data must be enabled.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "verification",
+        "story-authoring"
+      ],
+      "topics": [
+        "agentforce",
+        "observability",
+        "monitoring",
+        "analytics",
+        "session-tracing"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-163",
+      "title": "Understand Agentforce Observability KPIs and Tools",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agentforce_understand_observability_kpis_and_tools.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Maps the observability toolchain across infrastructure, build and test, and post-deployment monitoring tools such as Session Tracing, Testing Center, Agent Analytics and Agent Health.",
+      "limits": "Documentation only, not proven in the target org; reported tools and metrics depend on enabled features and permissions in the target org.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "verification",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "agentforce",
+        "observability",
+        "monitoring",
+        "kpi",
+        "testing"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-164",
+      "title": "Prompt Builder Key Concepts",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.prompt_builder_key_concepts.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Explains Prompt Builder concepts including prompts, prompt design, prompt templates, grounding, prompt instructions and the Einstein Trust Layer.",
+      "limits": "Documentation only, not proven in the target org; available prompt template types and grounding behavior depend on org configuration.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design"
+      ],
+      "topics": [
+        "agentforce",
+        "prompt-builder",
+        "prompt-templates",
+        "grounding"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-165",
+      "title": "Ground Prompt Templates with Salesforce Resources",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.prompt_builder_ground_template.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Shows how Prompt Builder grounds prompt templates with CRM merge fields from record fields, flows, Apex, Data 360 DMOs and related lists.",
+      "limits": "Documentation only, not proven in the target org; flow and Apex inputs must match the prompt template inputs and masking behavior must be verified in the target org.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "agentforce",
+        "prompt-builder",
+        "grounding",
+        "crm-data",
+        "data360"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-166",
+      "title": "Ground with Flow Merge Fields",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.prompt_builder_ground_flows.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Explains how template-triggered prompt flows add complex logic and retrieve unified Data 360 objects through Get Records and Create Prompt Instructions elements.",
+      "limits": "Documentation only, not proven in the target org; the page uses both Data Cloud and Data 360 names after the Data Cloud to Data 360 rename and flow inputs must match.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "agentforce",
+        "prompt-builder",
+        "grounding",
+        "flows",
+        "data360"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-167",
+      "title": "Grounding with Data Graphs",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.prompt_builder_ground_data_graphs.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Explains how Prompt Builder references active data graphs to ground prompts with unified Data 360 data across multiple sources.",
+      "limits": "Documentation only, not proven in the target org; data graphs must be associated with supported object inputs, and DMO inputs, lookup fields and subgraphs are not supported.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "agentforce",
+        "prompt-builder",
+        "grounding",
+        "data360",
+        "data-model"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-168",
+      "title": "Data Streams in Data 360",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_data_streams.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Data streams are the connections and associated data ingested into Data 360, with schedules, refresh modes and data lake object mapping.",
+      "limits": "Documentation only, not proven in the target org; refresh behavior depends on the connector type and data ingestion consumes Data 360 credits.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "data-model"
+      ],
+      "topics": [
+        "data360",
+        "data-ingestion",
+        "data-streams",
+        "data-lake"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-169",
+      "title": "Data Sources in Data 360",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_connectors.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Describes ways to connect data sources to Data 360 using Salesforce connectors, SDKs, the Ingestion API, MuleSoft and third-party integrations.",
+      "limits": "Documentation only, not proven in the target org; the page still uses Data Cloud in places and connector availability depends on org entitlements.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "data-model"
+      ],
+      "topics": [
+        "data360",
+        "data-ingestion",
+        "connectors",
+        "third-party"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-170",
+      "title": "About Identity Resolution",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_identity_resolution.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Identity resolution generates unified profiles from source profile data and processes rulesets as frequently as every 60 minutes to 24 hours depending on the data source.",
+      "limits": "Documentation only, not proven in the target org; unified profiles are not golden records and do not pick winning values or override source data.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "data-model"
+      ],
+      "topics": [
+        "data360",
+        "identity-resolution",
+        "unified-profile",
+        "data-model"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-171",
+      "title": "Data Model Objects (DMOs)",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_data_model_objects.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Data model objects are fundamental to Data 360 and can be viewed, created, edited and related to organize harmonized data for segmentation and activation.",
+      "limits": "Documentation only, not proven in the target org; DMO category changes and relationships are restricted once objects are used in segmentation or activation.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "data-model"
+      ],
+      "topics": [
+        "data360",
+        "data-model",
+        "data-model-objects",
+        "object-model"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-172",
+      "title": "Enhance Data with Insights",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_insights.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Calculated, streaming and real-time insights define and calculate multidimensional metrics on Data 360 data for segmentation, activation and analysis.",
+      "limits": "Documentation only, not proven in the target org; the page notes the Data Cloud to Data 360 rename and streaming insights are not supported in segmentation and activation.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "data-model"
+      ],
+      "topics": [
+        "data360",
+        "calculated-insights",
+        "analytics",
+        "metrics"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-173",
+      "title": "Create Segments in Data 360",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_segments.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Segmentation in Data 360 creates standard, real-time, waterfall and dynamic segments on data model objects and publishes them to activation targets.",
+      "limits": "Documentation only, not proven in the target org; the page notes the Data Cloud to Data 360 rename and segmentation has composite-key and real-time segment limitations.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "data-model",
+        "story-authoring"
+      ],
+      "topics": [
+        "data360",
+        "segmentation",
+        "activation",
+        "analytics"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-174",
+      "title": "Data 360 Connectors and Integrations",
+      "url": "https://developer.salesforce.com/docs/data/data-cloud-int/guide/c360-a-thirdparty-connectors.html",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Lists Data 360 connectors and integrations, including ERP connectors such as Oracle NetSuite, SAP and Epicor, with data direction, data type and method.",
+      "limits": "Documentation only, not proven in the target org; connector availability and release status vary and must be confirmed for the target org.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "data-model"
+      ],
+      "topics": [
+        "data360",
+        "connectors",
+        "erp",
+        "data-ingestion",
+        "integration"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-175",
+      "title": "Create, Connect, and Activate Models",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_ai_create_connect_activate_models.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Explains how to create predictive models with clicks in Data 360, connect external models and activate models to use their inferences.",
+      "limits": "Documentation only, not proven in the target org; the page uses both Einstein Studio and AI Models names after the Einstein Studio to AI Models rename.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "data360",
+        "predictive-ai",
+        "model-builder",
+        "ai-models",
+        "machine-learning"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-176",
+      "title": "Get Predictions, Prescriptions, and Top Predictors",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_ai_utilize.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "After a model is activated, inferences such as predictions, prescriptions and top predictors can be consumed on demand, in batches and in streams through flows, jobs, Apex, REST and agents.",
+      "limits": "Documentation only, not proven in the target org; the page uses both Einstein Studio and AI Models names and model availability depends on activation and permissions.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "data360",
+        "predictive-ai",
+        "predictions",
+        "model-builder",
+        "flows"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-177",
+      "title": "Trigger Flows with Data 360 Data",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_data_cloud.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Data Cloud-triggered flows run when a new or changed record in a mapped DMO, calculated insight object or accelerated external object meets the start conditions.",
+      "limits": "Documentation only, not proven in the target org; the page uses both Data Cloud and Data 360 names and existing records or flow activation do not trigger a run.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "data360",
+        "flows",
+        "triggers",
+        "automation",
+        "data-actions"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-178",
+      "title": "Data Actions in Data 360",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_data_actions_cdp.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Data actions monitor changes in data model objects and calculated insight objects and send change events to Salesforce Platform Event, Marketing Cloud Engagement, Webhook or Amazon Kinesis targets.",
+      "limits": "Documentation only, not proven in the target org; delivery timing and limits depend on target type and Data 360 allocations.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "data360",
+        "data-actions",
+        "triggers",
+        "integration",
+        "platform-events"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-179",
+      "title": "Data Action Targets in Data 360",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_data_action_target_in_customer_data_platform.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Data action targets receive data actions in near real time and support Salesforce Platform Event, Webhook, Marketing Cloud Engagement and Amazon Kinesis.",
+      "limits": "Documentation only, not proven in the target org; targets created by an integration user are read-only and cannot be edited, disabled or deleted.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "capability-catalog",
+        "solution-design"
+      ],
+      "topics": [
+        "data360",
+        "data-actions",
+        "targets",
+        "integration",
+        "platform-events"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-180",
+      "title": "Data Kits",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_data_package_kits.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Data kits package Data 360 metadata for deployment, with standard data kits for customer distribution and DevOps data kits for sandbox-to-production migration.",
+      "limits": "Documentation only, not proven in the target org; deployment sequence and data space matching must be configured correctly and are not verified in the target org.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "data360",
+        "data-kits",
+        "packaging",
+        "deployment"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-181",
+      "title": "Deploy Data Kit Components in Data 360",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_deploy_data_kit_components.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "After installing a managed package with a data kit, you deploy components such as data streams, batch transforms, calculated insights and data graphs in the target org.",
+      "limits": "Documentation only, not proven in the target org; deployment follows publisher-defined order, stops on failure, and requires matching project, database, dataset, schema and table names.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "data360",
+        "data-kits",
+        "deployment",
+        "packaging"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-182",
+      "title": "Data to Decisions: Data 360 and Tableau Next",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_datacloud_tableaunext.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Tableau Next, Tableau Semantics and Data 360 work together, with Tableau Next using Data 360 as its unified data layer and Tableau Semantics as the semantic layer.",
+      "limits": "Documentation only, not proven in the target org; the Tableau Next and Data 360 integration depends on enabled licenses and setup in the target org.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "capability-catalog"
+      ],
+      "topics": [
+        "data360",
+        "tableau-next",
+        "analytics",
+        "semantic-layer"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-183",
+      "title": "Deploy Tableau Next Assets in a Data Kit",
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.tua_deploy_assets_datakit.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Tableau Next assets are deployed from a DevOps data kit in dependency order: semantic models, workspaces, visualizations and dashboards.",
+      "limits": "Documentation only, not proven in the target org; deployment fails if the publishing sequence is not updated, and preview sandbox release version rules apply.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "data360",
+        "tableau-next",
+        "data-kits",
+        "deployment"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-184",
+      "title": "Einstein Trust Layer",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.generative_ai_trust_layer.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "The Einstein Trust Layer is a secure AI architecture that provides zero-data retention, dynamic grounding, prompt defense, data masking, toxicity scoring and audit.",
+      "limits": "Documentation only, not proven in the target org; Trust Layer services and configuration depend on enabled generative AI features and org settings.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "agentforce",
+        "security",
+        "trust-layer",
+        "data-masking",
+        "audit"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-185",
+      "title": "Large Language Model Data Masking",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.generative_ai_mask_data.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "The Einstein Trust Layer masks sensitive data in prompts using pattern-based and field-based methods and demasks the response after the LLM returns it.",
+      "limits": "Documentation only, not proven in the target org; data masking is disabled for agents and pattern-based detection cannot guarantee complete accuracy.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "agentforce",
+        "security",
+        "trust-layer",
+        "data-masking",
+        "pii"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-186",
+      "title": "Data Masking Limitations in Agentforce",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_trust_data_masking.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Pattern-based and field-based data masking is disabled for agents, while zero data retention and other Trust Layer protections remain in effect.",
+      "limits": "Documentation only, not proven in the target org; masking is disabled for agents and for prompt templates invoked through agent actions, so org behavior must be verified.",
+      "category": "Salesforce Agentforce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "agentforce",
+        "security",
+        "trust-layer",
+        "data-masking",
+        "guardrails"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-187",
+      "title": "Data Services Billable Usage Types for Data 360",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_data_usage_types.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Data Services credits for Data 360 are consumed by usage types such as batch data pipeline, batch data transforms, calculated insights, segmentation, activation and queries.",
+      "limits": "Documentation only, not proven in the target org; billing depends on the org's license and contract and credits before and after February 24, 2026 use different models.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "acceptance-criteria",
+        "requirements"
+      ],
+      "topics": [
+        "data360",
+        "billing",
+        "credits",
+        "consumption",
+        "usage-types"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-188",
+      "title": "Flex Credits Billable Usage Types for Data 360",
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_flex_credits_for_data360.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Flex Credits for Data 360 are consumed by usage types such as Data 360 Prep, Unification, Segmentation, Activation, Queries and Streaming Pipeline.",
+      "limits": "Documentation only, not proven in the target org; billing depends on the org's license and contract and Flex Credit multipliers and volume tiers are not verified.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "solution-design",
+        "acceptance-criteria",
+        "requirements"
+      ],
+      "topics": [
+        "data360",
+        "billing",
+        "flex-credits",
+        "consumption",
+        "usage-types"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-189",
+      "title": "Commerce Einstein",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_commerce_einstein.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Commerce Einstein uses AI to automate tasks and personalize shopping experiences, including storefront activity tracking, semantic search and Einstein recommendations.",
+      "limits": "Documentation only, not proven in the target org; deployment can take up to 24 hours and feature availability depends on store configuration.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "b2b-commerce",
+        "einstein",
+        "ai",
+        "storefront",
+        "personalization"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-190",
+      "title": "Add Recommended Products to B2B Store Pages",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_add_recommended_products.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Shows how to add a Carousel component with the Product Recommendations data source to B2B store pages and configure its source, recommender type and minimum product count.",
+      "limits": "Documentation only, not proven in the target org; recommendations rely on shopper activity data and may not appear or may show fallback recommendations when data is insufficient.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "b2b-commerce",
+        "einstein",
+        "product-recommendations",
+        "storefront-components",
+        "personalization"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-191",
+      "title": "Product Recommendation Sources in B2B Stores",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_product_recommendation_sources.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Lists B2B product recommendation sources, intended pages and supported recommenders such as Recently Viewed, Similar Products, Complementary Products, Customers Also Bought and Featured Products.",
+      "limits": "Documentation only, not proven in the target org; available recommenders depend on the selected source and storefront page configuration.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "b2b-commerce",
+        "einstein",
+        "product-recommendations",
+        "storefront",
+        "merchandising"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-192",
+      "title": "Einstein and Data Usage in B2B Commerce",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.admin_einstein_features_data_usage_commerce.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-29",
+      "supports": "Lists the customer data and Salesforce objects used by B2B Commerce Einstein features, including Einstein Product Recommendations, Einstein Semantic Search and Catalog Recommendations.",
+      "limits": "Documentation only, not proven in the target org; Einstein features may use global models trained on customer data and customers can contact Commerce Support to manage data use.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "b2b-commerce",
+        "einstein",
+        "product-recommendations",
+        "data-usage",
+        "ai"
       ],
       "authorityTier": "primary-official",
       "status": "active"
