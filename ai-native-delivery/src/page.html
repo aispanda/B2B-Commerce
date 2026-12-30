@@ -50,6 +50,9 @@
 .security-controls .icon{background:var(--control-tint)}
  .arch .tag b{background:#1a466e;color:#bcf9f6}
 #example article .btn{min-height:47px}
+
+.team-practice{margin:0 0 22px;background:var(--soft);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}.team-practice h3{font-size:19px;margin-bottom:4px}.team-practice a{white-space:nowrap}
+@media(max-width:780px){.team-practice{grid-template-columns:1fr;padding:16px}.team-practice a{white-space:normal}}
 </style>
 <body>
 <script>
@@ -101,6 +104,7 @@ ${['#54f5ff','#c29aff'].map((c,j)=>`<g transform="translate(${82+j*148} 318)" co
 ${[[-43,-22],[39,19],[43,-13],[-34,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?2:1.4}" fill="currentColor"/>`).join('')}</g>`).join('')}
 <g text-anchor="middle"><text x="156" y="383" font-size="24" font-weight="700" fill="white">${n[4]}</text><text x="156" y="407" font-size="19" fill="#d4e5ff">${n[5]}</text></g></svg>
 <figcaption>${d.relay[1]}</figcaption></figure><div class="loops">${join(d.loops,([title,body])=>`<h3>${title}</h3><p>${body}</p>`)}</div></div>
+<div class="team-practice"><div><h3>${d.teamPractice[0]}</h3><p>${d.teamPractice[1]}</p></div>${link(d.teamPractice[2],d.teamPractice[3],'textlink')}</div>
 <div class="relayTitle"><h3>${d.relay[0]}</h3>${link(d.relay[2],'https://github.com/aispanda/agent-relay-kit')}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('right'):''}</li>`)}</ol>`
 const a=d.architecture
 const pinnedInput=url=>url.replace('/blob/main/', `/blob/${a.inputRevision}/`)

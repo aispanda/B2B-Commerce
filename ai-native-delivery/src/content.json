@@ -26,22 +26,22 @@
       "templates"
     ]
   ],
-  "intro": "One CEO led five AI agents across cloud and local tools. The coordinator guided the team as it built a relay system to pass briefs, changes and review findings between agents.",
+  "intro": "People set direction. Agents design, build and review the work. They create automation that runs repeatable tasks, checks results and flags problems.",
   "headline": [
     "People lead.",
-    "Agents design and build.",
-    "Bots watch."
+    "Agents deliver.",
+    "Automation keeps it moving."
   ],
   "tags": [
-    "Decisions",
-    "Design & build",
-    "Monitoring"
+    "Leadership",
+    "Design, build, review",
+    "Run & monitor"
   ],
   "team": [
     "01",
     "The team",
     "One CEO, five agents",
-    "The CEO set priorities and made release decisions. The coordinator role changed hands. Shared trackers, briefs and run reports kept the work visible through the transition."
+    "One CEO set priorities and made release decisions. When the coordinator role changed hands, shared trackers, briefs and run reports kept the work visible."
   ],
   "method": [
     "03",
@@ -578,5 +578,11 @@
       "Approve release",
       "The CEO reviews the evidence and makes the decision."
     ]
+  ],
+  "teamPractice": [
+    "Choose the right model for the job",
+    "Use frontier models for design and review, and lower cost or local models for suitable tasks. Give agents reusable skills, rules and structured templates. Automate the steps that can run the same way each time.",
+    "Browse reusable agent skills",
+    "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/skills"
   ]
 }

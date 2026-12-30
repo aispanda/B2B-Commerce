@@ -50,6 +50,9 @@
 .security-controls .icon{background:var(--control-tint)}
  .arch .tag b{background:#1a466e;color:#bcf9f6}
 #example article .btn{min-height:47px}
+
+.team-practice{margin:0 0 22px;background:var(--soft);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}.team-practice h3{font-size:19px;margin-bottom:4px}.team-practice a{white-space:nowrap}
+@media(max-width:780px){.team-practice{grid-template-columns:1fr;padding:16px}.team-practice a{white-space:normal}}
 </style>
 <body>
 <script>
@@ -81,22 +84,22 @@ const d={
       "templates"
     ]
   ],
-  "intro": "One CEO led five AI agents across cloud and local tools. The coordinator guided the team as it built a relay system to pass briefs, changes and review findings between agents.",
+  "intro": "People set direction. Agents design, build and review the work. They create automation that runs repeatable tasks, checks results and flags problems.",
   "headline": [
     "People lead.",
-    "Agents design and build.",
-    "Bots watch."
+    "Agents deliver.",
+    "Automation keeps it moving."
   ],
   "tags": [
-    "Decisions",
-    "Design & build",
-    "Monitoring"
+    "Leadership",
+    "Design, build, review",
+    "Run & monitor"
   ],
   "team": [
     "01",
     "The team",
     "One CEO, five agents",
-    "The CEO set priorities and made release decisions. The coordinator role changed hands. Shared trackers, briefs and run reports kept the work visible through the transition."
+    "One CEO set priorities and made release decisions. When the coordinator role changed hands, shared trackers, briefs and run reports kept the work visible."
   ],
   "method": [
     "03",
@@ -634,6 +637,12 @@ const d={
       "The CEO reviews the evidence and makes the decision."
     ]
   ],
+  "teamPractice": [
+    "Choose the right model for the job",
+    "Use frontier models for design and review, and lower cost or local models for suitable tasks. Give agents reusable skills, rules and structured templates. Automate the steps that can run the same way each time.",
+    "Browse reusable agent skills",
+    "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/skills"
+  ],
   "files": {
     "sources": [
       "Sources",
@@ -891,6 +900,7 @@ ${['#54f5ff','#c29aff'].map((c,j)=>`<g transform="translate(${82+j*148} 318)" co
 ${[[-43,-22],[39,19],[43,-13],[-34,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?2:1.4}" fill="currentColor"/>`).join('')}</g>`).join('')}
 <g text-anchor="middle"><text x="156" y="383" font-size="24" font-weight="700" fill="white">${n[4]}</text><text x="156" y="407" font-size="19" fill="#d4e5ff">${n[5]}</text></g></svg>
 <figcaption>${d.relay[1]}</figcaption></figure><div class="loops">${join(d.loops,([title,body])=>`<h3>${title}</h3><p>${body}</p>`)}</div></div>
+<div class="team-practice"><div><h3>${d.teamPractice[0]}</h3><p>${d.teamPractice[1]}</p></div>${link(d.teamPractice[2],d.teamPractice[3],'textlink')}</div>
 <div class="relayTitle"><h3>${d.relay[0]}</h3>${link(d.relay[2],'https://github.com/aispanda/agent-relay-kit')}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('right'):''}</li>`)}</ol>`
 const a=d.architecture
 const pinnedInput=url=>url.replace('/blob/main/', `/blob/${a.inputRevision}/`)
@@ -952,8 +962,9 @@ const art=`<svg class="art" viewBox="0 0 580 470" aria-hidden="true" xmlns="http
 <g filter="url(#shadow)"><use href="#tile" y="11" fill="#053ab4"/><use href="#tile" fill="url(#blue)" stroke="#83baff"/></g>
 <path d="M-122 0H122M-79 -20H79M-79 20H79" stroke="#a2ceff" stroke-width="2" stroke-dasharray="4 5"/>
 <g fill="#b4f7ff"><circle cx="-122" r="5"/><circle cx="122" r="5"/><circle cx="-79" cy="-20" r="4"/><circle cx="79" cy="-20" r="4"/><circle cx="-79" cy="20" r="4"/><circle cx="79" cy="20" r="4"/></g>
-<g transform="translate(63 8) scale(1.28)"><use href="#node"/><path transform="translate(-12 -12)" d="${paths.code}" stroke="#144bcc" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g transform="translate(-63 8) scale(1.28)"><use href="#node"/><path transform="translate(-12 -12)" d="M3 20l5-1L21 6l-4-4L4 15zM14 5l4 4M3 20h19" stroke="#144bcc" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(0 8) scale(1.04)"><use href="#node"/><path transform="translate(-12 -12)" d="${paths.code}" stroke="#144bcc" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(63 8) scale(1.04)"><use href="#node"/><path transform="translate(-12 -12)" d="${paths.check}" stroke="#144bcc" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(-63 8) scale(1.04)"><use href="#node"/><path transform="translate(-12 -12)" d="M3 20l5-1L21 6l-4-4L4 15zM14 5l4 4M3 20h19" stroke="#144bcc" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
 </g>
 <g transform="translate(234 84) scale(.84)">
 <g filter="url(#shadow)"><use href="#tile" y="11" fill="#adcaff"/><use href="#tile" fill="url(#ice)" stroke="white" stroke-width="2"/></g>
@@ -962,7 +973,7 @@ const art=`<svg class="art" viewBox="0 0 580 470" aria-hidden="true" xmlns="http
 <ellipse rx="55" ry="28" fill="#a1c4ff" cy="5"/><ellipse rx="55" ry="28" fill="white"/>
 <path d="M-31 10Q-30 -18 0 -18Q30 -18 31 10Q0 31 -31 10" fill="url(#blue)"/><circle cy="-35" r="18" fill="url(#blue)"/>
 </g>
-${join(d.tags,(tag,i)=>`<g transform="translate(404 ${[84,232,344][i]})"><path d="M${i?0:-24} 0H35" stroke="#6286ba"/><circle cx="${i?0:-24}" r="4" fill="#1555dc"/><text x="43" y="5" font-size="16" font-weight="600" fill="#133568">${tag}</text></g>`)}
+${join(d.tags,(tag,i)=>`<g transform="translate(404 ${[84,232,344][i]})"><path d="M${i?0:-24} 0H35" stroke="#6286ba"/><circle cx="${i?0:-24}" r="4" fill="#1555dc"/><text x="43" y="5" font-size="${i===1?13:16}" font-weight="600" fill="#133568">${tag}</text></g>`)}
 </svg>
 `
 document.body.insertAdjacentHTML('beforeend',`

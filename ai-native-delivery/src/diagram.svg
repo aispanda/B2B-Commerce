@@ -22,8 +22,9 @@
 <g filter="url(#shadow)"><use href="#tile" y="11" fill="#053ab4"/><use href="#tile" fill="url(#blue)" stroke="#83baff"/></g>
 <path d="M-122 0H122M-79 -20H79M-79 20H79" stroke="#a2ceff" stroke-width="2" stroke-dasharray="4 5"/>
 <g fill="#b4f7ff"><circle cx="-122" r="5"/><circle cx="122" r="5"/><circle cx="-79" cy="-20" r="4"/><circle cx="79" cy="-20" r="4"/><circle cx="-79" cy="20" r="4"/><circle cx="79" cy="20" r="4"/></g>
-<g transform="translate(63 8) scale(1.28)"><use href="#node"/><path transform="translate(-12 -12)" d="${paths.code}" stroke="#144bcc" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g transform="translate(-63 8) scale(1.28)"><use href="#node"/><path transform="translate(-12 -12)" d="M3 20l5-1L21 6l-4-4L4 15zM14 5l4 4M3 20h19" stroke="#144bcc" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(0 8) scale(1.04)"><use href="#node"/><path transform="translate(-12 -12)" d="${paths.code}" stroke="#144bcc" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(63 8) scale(1.04)"><use href="#node"/><path transform="translate(-12 -12)" d="${paths.check}" stroke="#144bcc" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(-63 8) scale(1.04)"><use href="#node"/><path transform="translate(-12 -12)" d="M3 20l5-1L21 6l-4-4L4 15zM14 5l4 4M3 20h19" stroke="#144bcc" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
 </g>
 <g transform="translate(234 84) scale(.84)">
 <g filter="url(#shadow)"><use href="#tile" y="11" fill="#adcaff"/><use href="#tile" fill="url(#ice)" stroke="white" stroke-width="2"/></g>
@@ -32,5 +33,5 @@
 <ellipse rx="55" ry="28" fill="#a1c4ff" cy="5"/><ellipse rx="55" ry="28" fill="white"/>
 <path d="M-31 10Q-30 -18 0 -18Q30 -18 31 10Q0 31 -31 10" fill="url(#blue)"/><circle cy="-35" r="18" fill="url(#blue)"/>
 </g>
-${join(d.tags,(tag,i)=>`<g transform="translate(404 ${[84,232,344][i]})"><path d="M${i?0:-24} 0H35" stroke="#6286ba"/><circle cx="${i?0:-24}" r="4" fill="#1555dc"/><text x="43" y="5" font-size="16" font-weight="600" fill="#133568">${tag}</text></g>`)}
+${join(d.tags,(tag,i)=>`<g transform="translate(404 ${[84,232,344][i]})"><path d="M${i?0:-24} 0H35" stroke="#6286ba"/><circle cx="${i?0:-24}" r="4" fill="#1555dc"/><text x="43" y="5" font-size="${i===1?13:16}" font-weight="600" fill="#133568">${tag}</text></g>`)}
 </svg>
