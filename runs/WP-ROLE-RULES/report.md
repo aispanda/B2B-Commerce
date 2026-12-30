@@ -1,8 +1,9 @@
 run: WP-ROLE-RULES
-result: done (PR open for coordinator review and owner merge approval)
+result: done
 base: 98a8ea23328f8529340a1f715756f88525b1d8b4
-merged: not merged; pull request 29 open for review
-decisions applied: coordinator reconciliation 20261230T1810Z (canonical Relay public; B2B copy link; brief.merge + green checks; quoted owner_words accepted; narrow direct exchange; A1-A4 confirmed except conflicts; enforcement next brief)
+merged: pull request 29 (merge commit recorded on next status sync)
+decisions applied: owner words quoted 2026-12-30 with agent names masked to role labels (direct: parallel + executor; duet: reviewer; merge: Yes, executor can merge; coordinator_merge: notify after merge) and coordinator reconciliation 20261230T1810Z
+follow_up: WP-ROLE-ENFORCE
 changed:
   AGENTS.md
   DeliveryTemplate/agents/README.md
@@ -25,9 +26,9 @@ checks:
   check_template.py default and --reference DeliveryGuide: PASS
   check_agents.py: PASS (19 skills, 8 roles)
   check_repo_files.py: PASS (468 files)
-  PR proof-gate wait: pending coordinator review; leave open per handoff
-skipped or proposed: check_brief full new-schema enforcement not implemented; next brief; preview docs/PROOF referral untouched
+  PR proof-gate: PASS (run 52810886295)
+skipped or proposed: check_brief full new-schema enforcement deferred to follow-up run WP-ROLE-ENFORCE; preview docs/PROOF referral untouched
 stopped on: none
 mirror: runs/WP-ROLE-RULES/
 
-Proof: B2B-Commerce PR https://github.com/aispanda/B2B-Commerce/pull/29 links the canonical public role rules at https://aispanda.github.io/agent-relay-kit/ (Agent Relay Kit main 127daa42ee829105e4c1f98ce0caa0ece8a9b29f), adds role-gates.md and role-rules-retro.md, and cross-links AGENTS.md, operating-model.md, agents/README.md and proof-gate/README.md. PR left open for coordinator review and owner merge approval. caught_by: none (all local gates passed).
+Proof: B2B-Commerce PR https://github.com/aispanda/B2B-Commerce/pull/29 links the canonical public role rules pinned to Agent Relay Kit commit 127daa42ee829105e4c1f98ce0caa0ece8a9b29f at https://aispanda.github.io/agent-relay-kit/, adds role-gates.md and role-rules-retro.md, and cross-links AGENTS.md, operating-model.md, agents/README.md and proof-gate/README.md. Duet fixes applied: owner words quoted with date 2026-12-30, enforcement follow-up named WP-ROLE-ENFORCE, Relay links pinned to 127daa4. Merged after green checks per owner merge words and coordinator brief; merge notification follows. caught_by: Duet review fixes applied before merge; all required checks passed.

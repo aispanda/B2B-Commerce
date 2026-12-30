@@ -18,8 +18,13 @@ out_of_scope:
   - Do not duplicate the full canonical rules in B2B.
   - Do not edit decisions.csv, product data, scripts or generated outputs.
   - Do not implement check_brief/proof_gate enforcement in this docs run; next brief.
+owner_words_date: "2026-12-30"
 owner_words:
-  COORDINATOR-RECONCILE: "Canonical Relay public, B2B copy link. Merge brief.merge green. Owner_words quoted accepted. Narrow direct. A1-A4 confirm except conflicts above. Enforcement next brief."
+  # Agent names are masked to public role labels in this public repository.
+  direct: "<parallel-role> and <executor-role> are directly talking to each other. So that is permitted."
+  duet: "you can also directly discuss with <reviewer-role> without my approval"
+  merge: "Yes, executor can merge."
+  coordinator_merge: "I authorize you but you if you merge it, you have to tell you have to merge and notify the we have merged."
 edits:
   - file: DeliveryTemplate/role-rules.md
     change: Link to canonical public docs and state project confirmations.
