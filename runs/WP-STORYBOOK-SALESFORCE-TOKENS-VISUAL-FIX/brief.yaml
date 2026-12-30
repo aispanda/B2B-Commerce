@@ -1,0 +1,76 @@
+reviewStatus: COMPLETE
+run: WP-STORYBOOK-SALESFORCE-TOKENS-VISUAL-FIX
+priority: normal
+base: 142d700685f48ada015f7efcbb81514673a9100d
+branch: wp-storybook-salesforce-tokens-visual-fix
+pr_title: WP-STORYBOOK-SALESFORCE-TOKENS-VISUAL-FIX
+run_on:
+  ide: OpenCode
+  thread: "ABC Med delivery agents for business analysis and architecture"
+  model: executor-role-default
+  reasoning: high
+repos:
+  - aispanda/B2B-Commerce (base: main at 142d700685f48ada015f7efcbb81514673a9100d)
+  - aispanda/abc-b2b-storefront-preview (base: main at c3fea4d60743db0e2a1ca21e1166a590903c105d)
+goal: >
+  Fix live Storybook so CMP-107 visibly uses Salesforce standard LWR/SLDS look and feel,
+  not the green team palette. Replace the green preview fallback with verified Salesforce
+  LWR dxp hooks and SLDS values; keep unknown standard values null and labelled.
+owner_words:
+  - "are we using the Salesforce design tokens and all of that that I had provided you earlier? I don't think so, right? This color is not Salesforce color."
+  - "Why don't you do that and give me the link so that I can try again or I can refresh the screen and validate."
+scope:
+  - Replace green preview fallback values in B2B design tokens with verified SLDS 2.264.3 values and source mapping.
+  - Regenerate preview tokens and apply semantic tokens to page, panel, card, input, primary/secondary/disabled buttons and status.
+  - Keep all 37 dxp hooks accounted for and all 24 unknown standard values null and unset.
+  - Update generated preview checks, seeded palette guard and Playwright/axe assertions; publish and verify live Storybook.
+out_of_scope:
+  - No guessed Salesforce LWR standard value for any unknown dxp hook.
+  - No changes to source stories, journeys, acceptance criteria, parallel component briefs or unrelated pages.
+  - No live Salesforce org/runtime claim.
+edits:
+  - DeliveryGuide/design/tokens.json
+  - runs/WP-STORYBOOK-SALESFORCE-TOKENS-VISUAL-FIX/
+  - runs/status.csv
+  - STATE.md
+  - preview token generator, generated tokens, styles and tests in the preview repository
+gates:
+  - proof_gate.py --self-test and --base origin/main pass
+  - preview npm test passes with Playwright and axe
+  - contrast checks pass for semantic palette
+  - grep finds no legacy green palette values in generated or live CSS
+  - live GitHub Pages is HTTP 200 with screenshot and computed-color proof
+acceptance:
+  - Preview uses SLDS 2.264.3 blue/neutral palette with pale information surfaces and no green palette values.
+  - Primary buttons are Salesforce blue with white text; secondary and disabled buttons, inputs and status use semantic tokens with accessible focus outlines.
+  - Unknown LWR dxp hooks remain null/unset; no Salesforce standard value is invented.
+  - All required checks pass and live URL is reported for owner refresh.
+report:
+  - runs/WP-STORYBOOK-SALESFORCE-TOKENS-VISUAL-FIX/report.md
+privacy:
+  - Role labels only; no owner names, secrets, private paths, contact details or RAID detail in public files.
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - Base commit mismatch
+  - A required Salesforce value is unavailable and would need guessing
+  - Required checks fail twice with the same error
