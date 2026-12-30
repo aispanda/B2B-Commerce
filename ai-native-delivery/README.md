@@ -1,6 +1,6 @@
 # AI Native Delivery
 
-This page describes a reusable delivery method. It uses the fictional ABC Med storefront as a worked example. Open [index.html](index.html) in a browser to review it. The page and template downloads work locally. The embedded quantity demo loads the live Storybook and needs internet access.
+This page describes a reusable delivery method. It uses the fictional ABC Med storefront as a worked example. Open [index.html](index.html) in a browser to review it. The page and template downloads work locally. The embedded quantity demo loads the compact preview route and needs internet access.
 
 ## Rebuild
 

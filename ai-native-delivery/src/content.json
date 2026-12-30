@@ -452,7 +452,7 @@
   "quantityDemo": {
     "title": "Try the quantity rule",
     "hint": "Try entering 7, then 10, in the Available state. Select any state to see its Storybook example.",
-    "base": "https://aispanda.github.io/abc-b2b-storefront-preview/iframe.html",
+    "embed": "https://aispanda.github.io/abc-b2b-storefront-preview/embed.html",
     "story": "scr-015-cmp-107-quantity-selector",
     "states": [
       [
@@ -484,7 +484,6 @@
         "price-missing"
       ]
     ],
-    "note": "Live Storybook preview with fictional data.",
     "storybook": "https://aispanda.github.io/abc-b2b-storefront-preview/"
   },
   "relayFlow": [
