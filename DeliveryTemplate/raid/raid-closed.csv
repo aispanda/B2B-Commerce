@@ -1,2 +1,2 @@
-id,type,statement,impact,owner,status,raised,next,closed,closedBy
-EXAMPLE-001,issue,Example closed RAID item.,Example impact.,Owner (TBC),closed,2026-12-30,Example next step.,2026-12-30,DEC-000
+id,type,statement,impact,owner,status,raised,next,closed,closedBy,blockingTask,nextOwner,unblockCondition,linkedWork,decisionNeeded
+EXAMPLE-001,issue,Example closed RAID item.,Example impact.,Owner (TBC),closed,2026-12-30,Example next step.,2026-12-30,DEC-000,Example blocking task.,Coordinator (TBC),Example unblock condition.,EXAMPLE-001,none

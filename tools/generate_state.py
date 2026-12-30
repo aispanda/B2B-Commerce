@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate or check the one-page project state file from repo CSVs.
 
-Sources: runs/status.csv, DeliveryGuide/data/source/decisions.csv, raid/open.csv.
+Sources: runs/status.csv and DeliveryGuide/data/source/decisions.csv.
 Usage:
   python3 tools/generate_state.py            # print generated markdown
   python3 tools/generate_state.py --write    # write STATE.md
@@ -18,7 +18,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATUS = ROOT / "runs" / "status.csv"
 DECISIONS = ROOT / "DeliveryGuide" / "data" / "source" / "decisions.csv"
-RAID_OPEN = ROOT / "raid" / "open.csv"
 STATE = ROOT / "STATE.md"
 
 
@@ -35,12 +34,11 @@ def short(value: str, length: int = 8) -> str:
 def render() -> str:
     status_rows = read_csv(STATUS)
     decision_rows = read_csv(DECISIONS)
-    raid_rows = read_csv(RAID_OPEN)
 
     lines: list[str] = [
         "# Project state",
         "",
-        "Generated view from `runs/status.csv`, `DeliveryGuide/data/source/decisions.csv` and `raid/open.csv`.",
+        "Generated view from `runs/status.csv` and `DeliveryGuide/data/source/decisions.csv`.",
         "Do not edit by hand. This is a view, not status; the source CSVs, GitHub and the open pull request are authoritative.",
         "",
     ]
@@ -86,17 +84,13 @@ def render() -> str:
         lines.append("")
 
     lines.extend([
-        "## Open RAID",
+        "## RAID",
+        "",
+        "Private Google Drive project log; not mirrored in this public repository.",
+        "",
+        "## Next",
         "",
     ])
-    if raid_rows:
-        for row in raid_rows:
-            statement = " ".join((row.get("statement") or "").split())
-            nxt = " ".join((row.get("next") or "").split())
-            lines.append(f"- {row.get('id', '').strip()} ({row.get('type', '').strip()}): {statement} Next: {nxt}")
-    else:
-        lines.append("None.")
-    lines.extend(["", "## Next", ""])
     if open_runs:
         for row in open_runs:
             lines.append(
@@ -105,8 +99,6 @@ def render() -> str:
             )
     else:
         lines.append("- No run is awaiting merge.")
-    if raid_rows:
-        lines.append(f"- Open RAID items: {', '.join(str(row.get('id', '')).strip() for row in raid_rows)}.")
     lines.append("")
     return "\n".join(lines)
 
@@ -129,7 +121,7 @@ def main() -> int:
         if STATE.read_text(encoding="utf-8") != content:
             print("ERROR state_drift STATE.md: generated state differs from the source CSVs | fix: Run python3 tools/generate_state.py --write and commit STATE.md.")
             return 1
-        print("PASS state STATE.md: matches status, decisions and open RAID CSVs")
+        print("PASS state STATE.md: matches status and decisions CSVs")
         return 0
     print(content, end="")
     return 0

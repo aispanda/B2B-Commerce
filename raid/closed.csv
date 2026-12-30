@@ -1,2 +1,0 @@
-id,type,statement,impact,owner,status,raised,next,closed,closedBy
-ISS-002,issue,Mac mirror and STATE.md lag the repo and agents may read stale status.,Repeated work or missed decisions.,Rajeev (BA + SA),closed,2026-12-30,none,2026-12-30,"DEC-039, PR 18"

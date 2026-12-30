@@ -1,0 +1,64 @@
+reviewStatus: COMPLETE
+run: WP-RAID-PRIVATE
+repos:
+  - aispanda/B2B-Commerce (base: main at 68f5abbdef2092d06ee5893f8610dcea1f998604)
+goal: >
+  Move the RAID log source to private Google Drive, remove public RAID CSVs, and
+  update docs, checker, proof gate, templates and generated state so public files
+  contain only sanitized status.
+owner_words:
+  move: "yes move to Google Drive and delete that"
+edits:
+  1:
+    file: raid/open.csv, raid/closed.csv
+    action: Delete both public RAID CSVs; the private Drive project log is the source.
+  2:
+    file: DeliveryTemplate/operating-model.md, DeliveryTemplate/raid/
+    action: >
+      State that the RAID log is private Drive only, never public repo; apply the new
+      blockingTask, nextOwner, unblockCondition, linkedWork and decisionNeeded schema
+      fields to private Drive CSV copies and blank templates. Keep role names only.
+  3:
+    file: DeliveryTemplate/check_raid.py, tools/proof_gate.py, tools/proof-gate/fixtures/
+    action: >
+      Add RAID schema checker and seeded failing fixtures for missing required fields and
+      invalid decisionNeeded; remove proof gate expectations for public RAID files.
+  4:
+    file: tools/generate_state.py, STATE.md, tools/proof-gate/README.md
+    action: >
+      Generate STATE.md from status and decisions only with a sanitized private-RAID
+      pointer; remove public RAID input/references.
+order:
+  - Work on branch wp-raid-private from current main. Do not open a second pull request.
+  - Run gates. Merge only after required checks pass, with no bypass.
+gates:
+  - proof_gate.py --self-test passes with RAID schema fixtures failing as expected
+  - proof_gate.py passes without public RAID files
+  - check_raid.py validates the private Drive CSV copies and blank templates
+  - validate_guide.py and existing checks pass
+  - both public RAID CSV paths are absent on main
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - base commit differs from main
+  - a required check fails twice with the same error
+  - private Drive RAID files cannot be updated or validated
