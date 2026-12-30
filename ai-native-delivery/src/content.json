@@ -290,7 +290,7 @@
       "OpenAI",
       "OpenCode"
     ],
-    "Examples only. Inclusion does not indicate which tools the team used or which integrations the relay supports."
+    "Tools and models are illustrative. The storefront demo shows what the pilot verifies."
   ],
   "architecture": {
     "label": "Delivery architecture",
@@ -587,9 +587,7 @@
   ],
   "modelOptions": {
     "title": "Choose the model for the work",
-    "intro": "Use stronger models for difficult decisions, efficient models for routine work, and local models when the deployment calls for them. Reusable skills, structured files and automated checks give each option the same instructions and evidence to work from.",
-    "label": "Model and evaluation examples",
-    "note": "Examples for comparison. The storefront demo documents the delivery workflow and its test evidence.",
+    "intro": "Use stronger models for complex work, efficient models for routine tasks, and local models when needed. Keep the same skills, inputs and checks.",
     "rows": [
       [
         "anthropic",
@@ -635,9 +633,9 @@
           "Qwen4",
           "Mistral 5 Nano Preview"
         ],
-        "Choose the checkpoint for the available hardware and workload.",
-        "",
-        ""
+        "Match the model to your hardware.",
+        "https://huggingface.co/models",
+        "Browse models on Hugging Face"
       ],
       [
         "book",
@@ -645,7 +643,7 @@
         [
           "Hosted DeepSeek"
         ],
-        "Use hosted research tools on public material within the project’s approved scope.",
+        "Use hosted research tools for public material.",
         "https://api-docs.deepseek.com/",
         "DeepSeek documentation"
       ],
@@ -655,7 +653,7 @@
         [
           "TypeSafe Jev"
         ],
-        "Returns structured judgments for defined questions. Check them against trusted examples.",
+        "Check structured judgments against trusted examples.",
         "https://docs.typesafe.ai/introduction",
         "TypeSafe documentation"
       ]

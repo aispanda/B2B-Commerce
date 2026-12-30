@@ -18,9 +18,9 @@
 @media(max-width:400px){.step-heading{align-items:flex-start;gap:10px}.step-heading h3{font-size:22px}.step-heading .icon{padding:7px}}
 .file .artifact-icon{margin:0;color:#b8dbff;display:flex;flex:none}.file .file-title{min-width:0}.file:hover .artifact-icon{color:white}
 
-.relay-flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:0;padding:24px;border-radius:16px;background:#edf4ff}.relay-flow li{position:relative}.relay-flow li>svg{position:absolute;left:calc(100% - 4px);top:14px;color:#1555dc}.relay-flow .tag{margin:10px 0 4px}.relay-flow h4{margin:0 0 6px;font-size:17px}.relay-flow p{font-size:14px}.relay-flow .icon{width:fit-content}
+.relay-flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:0;padding:24px;border-radius:16px;background:#edf4ff}.relay-flow li{position:relative}.relay-flow li:not(:last-child)::after{content:"";position:absolute;left:55px;right:-11px;top:23px;height:2px;background:#8bafed}.relay-flow li>svg{position:absolute;right:-15px;top:14px;color:var(--action);z-index:1}.relay-flow .tag{margin:10px 0 4px}.relay-flow h4{margin:0 0 6px;font-size:17px}.relay-flow p{font-size:14px}.relay-flow .icon{width:fit-content}
 .quantity-demo{margin:0 0 24px;border-radius:17px;background:#edf4ff;padding:24px}.quantity-demo p{margin:8px 0 14px}.demo-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.demo-controls button{background:white;color:var(--action);border:0;border-radius:8px;padding:7px 13px;font-weight:650}.demo-controls button[aria-pressed=true]{background:var(--action);color:white}.quantity-demo iframe{background:white;width:100%;height:545px;border:0;border-radius:10px;display:block}.demo-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
-@media(max-width:780px){.relay-flow{grid-template-columns:1fr;gap:28px;padding:18px}.relay-flow li>svg{top:auto;left:7px;bottom:-25px;transform:rotate(90deg)}.quantity-demo{padding:12px}.quantity-demo iframe{height:600px}}
+@media(max-width:780px){.relay-flow{grid-template-columns:1fr;gap:28px;padding:18px}.relay-flow li:not(:last-child)::after{left:23px;right:auto;top:auto;bottom:-22px;width:2px;height:16px}.relay-flow li>svg{top:auto;left:14px;right:auto;bottom:-29px;transform:rotate(90deg)}.quantity-demo{padding:12px}.quantity-demo iframe{height:600px}}
 
 .template-library{display:grid;gap:14px}.template-group{--group:#174ab2;--wash:#f0f5ff;background:var(--wash);border-radius:14px;padding:16px}.template-group:nth-child(2){--group:#006059;--wash:#ebf8f4}.template-group:nth-child(3){--group:#713800;--wash:#fff6e3}.template-group:nth-child(4){--group:#523495;--wash:#f5efff}.template-group h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--group)}.template-group h3 .group-icon{display:grid;place-items:center;background:var(--group);color:white;width:33px;height:33px;border-radius:9px}.template-group .file{background:var(--group);color:white;padding-block:9px}.template-group .file .artifact-icon{color:white}.template-group .file b{background:rgb(255 255 255 / 12%);color:white}.template-group .file:hover,.template-group .file:focus-visible{background:color-mix(in srgb,var(--group),black 20%);color:white}
 @media(max-width:780px){.template-group{padding:12px}}
@@ -35,12 +35,12 @@
 .arch-path li>svg{position:absolute;right:-17px;top:23px;color:var(--wire);z-index:1}
 .arch-path h3{font-size:18px}.arch-path p,.arch-checks p{font-size:14px}.arch-path a{color:white;font-size:13px}.arch-path .arch-links{margin-top:auto;display:grid;gap:4px}.arch-path .arch-symbol{display:grid;place-items:center;background:#e5f2ff;color:#174c9a;border-radius:7px;width:37px;height:36px}
 .arch-checks{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-top:19px;padding:12px;background:#102b53;border-radius:10px}.arch-checks>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arch-checks b{font-size:14px}
-.arch-inventory{margin-top:18px;background:#112f60;padding:12px 15px;border-radius:10px}.arch-inventory summary{cursor:pointer;font-weight:650}.arch-inventory summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.inventory-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.inventory-list div{background:#173c6c;padding:10px;border-radius:8px}.inventory-list ul{margin:4px 0 0;padding-left:19px}.inventory-list a{color:#e4f2ff;font:13px ui-monospace,monospace;overflow-wrap:anywhere;text-decoration:underline}
-@media(max-width:980px){.arch-path{grid-template-columns:1fr}.arch-path li>svg{right:auto;left:14px;top:auto;bottom:-17px;transform:rotate(90deg)}.inventory-list{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.system{padding:12px}.inventory-list{grid-template-columns:1fr}.arch-checks .marks-row{justify-content:flex-start}}
+.arch-inventory{margin-top:18px;background:#112f60;padding:12px 15px;border-radius:10px}.arch-inventory summary{cursor:pointer;font-weight:650}.arch-inventory summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.inventory-list{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.inventory-column{display:grid;gap:12px}
+@media(max-width:980px){.arch-path{grid-template-columns:1fr}.arch-path li>svg{right:auto;left:14px;top:auto;bottom:-17px;transform:rotate(90deg)}}
+@media(max-width:560px){.system{padding:12px}.arch-checks .marks-row{justify-content:flex-start}}
 
 .input-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 12px}.input-heading p{font-size:14px;margin-top:3px}.input-heading>a{color:white;font-size:14px}
-.input-panels{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start}.input-panel{padding:14px;background:#173c6c;border-radius:10px}.input-panel:nth-child(2){background:#15515e}.input-panel h4{margin:0 0 8px;font-size:16px}.input-panel h4 svg{color:var(--wire)}.input-panel ul{padding:0;margin:0;list-style:none}.input-panel a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:7px}.input-panel a:hover{background:#ffffff1a}.input-panel b,.input-panel code{display:block}.input-panel b{font-size:14px}.input-panel code{font-size:12px;color:#d6e9f9;overflow-wrap:anywhere}
+.input-panels{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start}.input-panel{padding:14px;background:#173c6c;border-radius:10px}.input-panels:not(.inventory-list) .input-panel:nth-child(2){background:#15515e}.input-panel h4{margin:0 0 8px;font-size:16px}.input-panel h4 svg{color:var(--wire)}.input-panel ul{padding:0;margin:0;list-style:none;display:grid;gap:5px}.input-panel .file{background:#102b53;padding:7px 9px;font-size:14px;gap:8px}.input-panel .file:hover{background:#092e70}.input-panel .file code{display:block;font-size:12px;color:#d6e9f9;overflow-wrap:anywhere}.input-panel .file-type{background:#294e86;color:white}
 @media(max-width:700px){.input-panels{grid-template-columns:1fr}}
 
 .security-controls article{--control-ink:#174ab2;--control-tint:#e6eeff}
@@ -55,7 +55,7 @@
 @media(max-width:780px){.team-practice{grid-template-columns:1fr;padding:16px}.team-practice a{white-space:normal}}
 
 .model-options{margin-top:24px;background:#e0ebfb;padding:20px;border-radius:16px;text-align:left}
-.model-options h3{margin-bottom:6px}.model-options details{margin-top:14px}.model-options summary{width:fit-content;cursor:pointer;color:var(--action);font-weight:700}.model-options summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.model-grid{margin:12px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.model-option{--model-bg:#fce5d9;--model-ink:#793821;background:var(--model-bg);color:var(--model-ink);padding:13px;border-radius:10px}.model-option:nth-child(2){--model-bg:#dbf5ec;--model-ink:#145347}.model-option:nth-child(3){--model-bg:#e0edff;--model-ink:#163e83}.model-option:nth-child(4){--model-bg:#eee4ff;--model-ink:#523495}.model-option:nth-child(5){--model-bg:#fff0cb;--model-ink:#704100}.model-option:nth-child(6){--model-bg:#d9eff7;--model-ink:#07566a}.model-icon{display:grid;place-items:center;width:32px;height:32px;background:#ffffffc9;border-radius:7px}.model-icon img{width:20px;height:20px;object-fit:contain}.model-option ul{padding-left:19px;margin:7px 0;font-size:14px;color:var(--ink)}.model-option p{margin-bottom:6px}.model-option a{font-size:13px;color:var(--model-ink)}
+.model-options h3{margin-bottom:6px}.model-grid{margin:12px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.model-option{--model-bg:#fce5d9;--model-ink:#793821;background:var(--model-bg);color:var(--model-ink);padding:13px;border-radius:10px}.model-option:nth-child(2){--model-bg:#dbf5ec;--model-ink:#145347}.model-option:nth-child(3){--model-bg:#e0edff;--model-ink:#163e83}.model-option:nth-child(4){--model-bg:#eee4ff;--model-ink:#523495}.model-option:nth-child(5){--model-bg:#fff0cb;--model-ink:#704100}.model-option:nth-child(6){--model-bg:#d9eff7;--model-ink:#07566a}.model-icon{display:grid;place-items:center;width:32px;height:32px;background:#ffffffc9;border-radius:7px}.model-icon img{width:20px;height:20px;object-fit:contain}.model-option ul{padding-left:19px;margin:7px 0;font-size:14px;color:var(--ink)}.model-option p{margin-bottom:6px}.model-option a{font-size:13px;color:var(--model-ink)}
 @media(max-width:780px){.model-options{padding:14px}.model-grid{grid-template-columns:1fr}}
 
 .benchmark-preview{margin:16px 0 0;padding:14px;background:white;border-radius:12px}.benchmark-preview h4{margin:0 0 6px}.benchmark-preview p{margin:0 0 8px}.benchmark-preview img{display:block;width:100%;height:auto;max-width:820px;margin:auto}.benchmark-preview figcaption{font-size:13px;color:var(--text);margin-top:8px}
@@ -356,7 +356,7 @@ const d={
       "OpenAI",
       "OpenCode"
     ],
-    "Examples only. Inclusion does not indicate which tools the team used or which integrations the relay supports."
+    "Tools and models are illustrative. The storefront demo shows what the pilot verifies."
   ],
   "architecture": {
     "label": "Delivery architecture",
@@ -653,9 +653,7 @@ const d={
   ],
   "modelOptions": {
     "title": "Choose the model for the work",
-    "intro": "Use stronger models for difficult decisions, efficient models for routine work, and local models when the deployment calls for them. Reusable skills, structured files and automated checks give each option the same instructions and evidence to work from.",
-    "label": "Model and evaluation examples",
-    "note": "Examples for comparison. The storefront demo documents the delivery workflow and its test evidence.",
+    "intro": "Use stronger models for complex work, efficient models for routine tasks, and local models when needed. Keep the same skills, inputs and checks.",
     "rows": [
       [
         "anthropic",
@@ -701,9 +699,9 @@ const d={
           "Qwen4",
           "Mistral 5 Nano Preview"
         ],
-        "Choose the checkpoint for the available hardware and workload.",
-        "",
-        ""
+        "Match the model to your hardware.",
+        "https://huggingface.co/models",
+        "Browse models on Hugging Face"
       ],
       [
         "book",
@@ -711,7 +709,7 @@ const d={
         [
           "Hosted DeepSeek"
         ],
-        "Use hosted research tools on public material within the project’s approved scope.",
+        "Use hosted research tools for public material.",
         "https://api-docs.deepseek.com/",
         "DeepSeek documentation"
       ],
@@ -721,7 +719,7 @@ const d={
         [
           "TypeSafe Jev"
         ],
-        "Returns structured judgments for defined questions. Check them against trusted examples.",
+        "Check structured judgments against trusted examples.",
         "https://docs.typesafe.ai/introduction",
         "TypeSafe documentation"
       ]
@@ -952,7 +950,7 @@ const d={
   ]
 }
 const f=d.files
-const paths={right:'M4 12H20M13 5L20 12L13 19',down:'M12 3V19M5 12L12 19L19 12',menu:'M3 6H21M3 12H21M3 18H21',route:'M6 3v10q0 5 5 5h9m-5-5 5 5-5 5M6 13q0-6 6-6h8m-5-5 5 5-5 5',check:'M5 3h14v18H5zM8 12l3 3 5-6',code:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',eye:'M1 12Q12-4 23 12Q12 28 1 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',box:'M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5m-10 5v10',book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21'}
+const paths={chevron:'M10 7L15 12L10 17',right:'M4 12H20M13 5L20 12L13 19',down:'M12 3V19M5 12L12 19L19 12',menu:'M3 6H21M3 12H21M3 18H21',route:'M6 3v10q0 5 5 5h9m-5-5 5 5-5 5M6 13q0-6 6-6h8m-5-5 5 5-5 5',check:'M5 3h14v18H5zM8 12l3 3 5-6',code:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',eye:'M1 12Q12-4 23 12Q12 28 1 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',box:'M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5m-10 5v10',book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21'}
 const icon=(key,n=19)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24"><path d="${paths[key]}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 const join=(list,fn)=>list.map(fn).join('')
 const link=(label,url,cls='btn')=>`<a class="${cls}" href="${url}">${label}${icon('right')}</a>`
@@ -975,7 +973,15 @@ const methodIcons={sources:'book',stages:'stack',journeys:'route',capabilities:'
  steps:'checklist',components:'box',states:'screen',integration:'route',decisions:'check',
  raid:'rules',project:'table',rules:'lock',review:'checklist',handover:'route',
  receipt:'check',build:'brief',checks:'target'}
-const download=(key,cls='file')=>{const [label,type,body]=f[key];return `<a class="${cls}" download="${key}.${type}" href="data:application/octet-stream;charset=utf-8,${encodeURIComponent(body)}"><span class="artifact-icon">${icon(methodIcons[key],18)}</span><span class="file-title">${label}</span><b>${type.toUpperCase()}</b>${icon('down')}</a>`}
+const fileRow=({key,label,type,href,filename='',downloadName=''})=>`
+<a class="file" href="${href}"${downloadName?` download="${downloadName}"`:''}>
+<span class="artifact-icon">${icon(methodIcons[key],18)}</span>
+<span class="file-title">${label}${filename?`<code>${filename}</code>`:''}</span>
+<b class="file-type">${type.toUpperCase()}</b>${icon(downloadName?'down':'right')}</a>`
+const download=key=>{
+ const [label,type,body]=f[key]
+ return fileRow({key,label,type,href:'data:application/octet-stream;charset=utf-8,'+encodeURIComponent(body),downloadName:`${key}.${type}`})
+}
 const intro=([num,name,title,description])=>`<div class="tag"><b>${num}</b>${name}</div><h2>${title}</h2><p class="lead">${description}</p>`
 const cards=(list)=>`<div class="grid ${list.length===4?'four':''}">${join(list,([id,title,body,cta,url])=>`<article><div class="icon">${icon(id,27)}</div><h3>${title}</h3><p>${body}</p>${url?link(cta,url):cta?`<small>${cta}</small>`:''}</article>`)}</div>`
 const section=(id,inside)=>`<section id="${id}" class="${['method','security'].includes(id)?'wash':''}"><div class="wrap">${intro(d[id])}${inside}</div></section>`
@@ -999,10 +1005,29 @@ ${[[-43,-22],[39,19],[43,-13],[-34,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${
 <g text-anchor="middle"><text x="156" y="383" font-size="24" font-weight="700" fill="white">${n[4]}</text><text x="156" y="407" font-size="19" fill="#d4e5ff">${n[5]}</text></g></svg>
 <figcaption>${d.relay[1]}</figcaption></figure><div class="loops">${join(d.loops,([title,body])=>`<h3>${title}</h3><p>${body}</p>`)}</div></div>
 <div class="team-practice"><div><h3>${d.teamPractice[0]}</h3><p>${d.teamPractice[1]}</p></div>${link(d.teamPractice[2],d.teamPractice[3],'textlink')}</div>
-<div class="relayTitle"><h3>${d.relay[0]}</h3>${link(d.relay[2],'https://github.com/aispanda/agent-relay-kit')}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('right'):''}</li>`)}</ol>`
+<div class="relayTitle"><h3>${d.relay[0]}</h3>${link(d.relay[2],'https://github.com/aispanda/agent-relay-kit')}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('chevron'):''}</li>`)}</ol>`
 const a=d.architecture
 const pinnedInput=url=>url.replace('/blob/main/', `/blob/${a.inputRevision}/`)
 const mark=(id,label,word=false)=>`<span class="mark ${word?'word':''} ${id}"><img src="${d.marks[id]}" alt="${word?label:''}">${word?'':`<em>${label}</em>`}</span>`
+const registerLabels={
+ 'sources.csv':'Source evidence','personas.csv':'Personas','stages.csv':'Journey stages',
+ 'journeys.csv':'Journeys','journey-steps.csv':'Journey steps','capabilities.csv':'Capabilities',
+ 'enablers.csv':'Enablers','stories.csv':'User stories','acceptance-criteria.csv':'Acceptance criteria',
+ 'kpis.csv':'KPIs','dashboards.csv':'Dashboards','decisions.csv':'Decisions',
+ 'om-template-map.csv':'Operating model templates','external-screens.csv':'External screens',
+ 'data-entities.csv':'Data entities'
+}
+const registerKeys={
+ 'personas':'stories','journey-steps':'steps','acceptance-criteria':'acceptance',
+ 'dashboards':'kpis','om-template-map':'rules','external-screens':'screens',
+ 'data-entities':'data','data-points':'data','screen-states':'states',
+ 'ui-copy':'requirements','dxp-hook-inventory':'rules','enablers':'build'
+}
+const inputPanel=(symbol,title,files,labels=[])=>`<section class="input-panel"><h4 class="row">${icon(symbol,20)}${title}</h4><ul>
+${join(files,([filename,href],i)=>{
+ const [stem,type]=filename.split('.')
+ return `<li>${fileRow({key:registerKeys[stem]||stem,label:labels[i]||registerLabels[filename],type,href,filename})}</li>`
+})}</ul></section>`
 const architecture=`<section class="arch" id="architecture"><div class="wrap">
 <div class="tag"><b>${a.sectionNumber}</b>${a.label}</div><h2>${a.title}</h2><p class="lead">${a.intro}</p>
 <figure class="system" aria-label="Sources and templates feed guide CSVs, generation, Storybook and testing">
@@ -1017,15 +1042,14 @@ ${i<a.stages.length-1?icon('right',18):''}</li>`)}</ol>
 </div>
 <div class="input-heading"><div><h3>What the generator reads</h3><p>Six files at the generator input pin.</p></div>${link('Get reusable templates','#templates','textlink')}</div>
 <div class="input-panels">
-${join([
- ['table','Screen registers',a.inventory.at(-1)[1].map(file=>[file,pinnedInput(a.inventoryBase+file)])],
- ['code','Design inputs',a.designInputs.map(([file,url])=>[file,pinnedInput(url)])]
-],([symbol,title,files],group)=>`<section class="input-panel"><h4 class="row">${icon(symbol,20)}${title}</h4><ul>
-${join(files,([file,url],i)=>`<li><a href="${url}"><span><b>${a.inputLabels[group*4+i]}</b><code>${file}</code></span>${icon('right',17)}</a></li>`)}</ul></section>`)}
+${inputPanel('table','Screen registers',a.inventory.at(-1)[1].map(file=>[file,pinnedInput(a.inventoryBase+file)]),a.inputLabels.slice(0,4))}
+${inputPanel('code','Design inputs',a.designInputs.map(([file,url])=>[file,pinnedInput(url)]),a.inputLabels.slice(4))}
 </div>
 <details class="arch-inventory"><summary>Browse the other 15 guide registers</summary>
-<div class="inventory-list">${join(a.inventory.slice(0,-1),([label,files])=>`<div><b>${label}</b><ul>
-${join(files,file=>`<li><a href="${a.inventoryBase+file}">${file}</a></li>`)}</ul></div>`)}
+<div class="input-panels inventory-list">${join([a.inventory.slice(0,2),a.inventory.slice(2,-1)],(column,col)=>`
+<div class="inventory-column">${join(column,([label,files],i)=>inputPanel(
+ ['book','route','chart','screen'][col*2+i],label,files.map(file=>[file,a.inventoryBase+file])
+))}</div>`)}
 </div></details>
 </figure><small>${a.scope}</small></div></section>`
 const demo=d.quantityDemo
@@ -1048,12 +1072,10 @@ ${chartImage}<figcaption>${chart.credit}</figcaption>
 </dialog>`
 const modelOptions=`<div class="model-options" id="model-options">
 <h3>${models.title}</h3><p>${models.intro}</p>
-<details><summary>${models.label}</summary>
 <div class="model-grid">${join(models.rows,([id,title,names,description,url,label])=>`<div class="model-option">
 <div class="row"><span class="model-icon">${d.marks[id]?`<img src="${d.marks[id]}" alt="">`:icon(id,19)}</span><b>${title}</b></div>
 <ul>${join(names,name=>`<li>${name}</li>`)}</ul>
 ${description?`<p>${description}</p>`:''}${url?link(label,url,'textlink'):''}</div>`)}</div>
-<p>${models.note}</p></details>
 ${benchmark}</div>`
 const art=`<svg class="art" viewBox="0 0 580 470" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
