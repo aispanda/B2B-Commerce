@@ -77,7 +77,10 @@ def main() -> int:
     problems: list[str] = []
     for decision_id in sorted(set(cited)):
         if decision_id not in by_id:
-            problems.append(f"{brief_path.name}: {decision_id}: decisions: cited decision is not in decisions.csv")
+            problems.append(
+                f"ERROR decision_not_recorded {brief_path.name}:{decision_id}: "
+                "cited decision is not in decisions.csv | fix: Use an existing decision id or add the decision to decisions.csv."
+            )
     for row in sorted(rows, key=lambda r: str(r.get("id") or "")):
         decision_id = str(row.get("id") or "").strip()
         if (row.get("status") or "").strip().lower() != "accepted":
@@ -86,7 +89,10 @@ def main() -> int:
         if date < args.since:
             continue
         if decision_id not in cited:
-            problems.append(f"{brief_path.name}: {decision_id}: decisions: accepted decision since {args.since} is not cited")
+            problems.append(
+                f"ERROR decision_not_cited {brief_path.name}:{decision_id}: "
+                f"Accepted decision since {args.since} is not cited | fix: Cite {decision_id} in the brief decisions list."
+            )
     for problem in problems:
         print(problem)
     return 1 if problems else 0

@@ -1,8 +1,8 @@
-components.csv: CMP-904: parentIds: unknown parent CMP-999; use a component id or a screen id from external-screens.csv
-components.csv: CMP-902: parentIds: parent cycle CMP-902 -> CMP-903 -> CMP-902; break the cycle
-data-points.csv: DP-902: sourceObject: duplicate of DP-901: same sourceSystem, sourceObject and sourceField; keep one row
-data-points.csv: DP-903: apiSourceId: verified API needs an apiSourceId; add the SRC id of the object reference page
-data-points.csv: DP-904: sourceSystem: sourceSystem must be salesforce, erp, pim, cms, integration, computed or ui-copy
-data-points.csv: DP-905: acIds: unknown acceptance criterion US-902-AC-99; add it to acceptance-criteria.csv or fix the reference
-data-points.csv: DP-906: copyKey: missing copy key item.missing; add it to ui-copy.csv or fix the reference
-data-points.csv: DP-907: shownInStateIds: message rows need at least one shownInStateIds value
+ERROR unknown_parent components.csv:CMP-904: unknown parent CMP-999 | fix: Use a component id or a screen id from external-screens.csv.
+ERROR parent_cycle components.csv:CMP-902: parent cycle CMP-902 -> CMP-903 -> CMP-902 | fix: Break the parent loop so the component chain reaches a screen.
+ERROR duplicate_data_point data-points.csv:DP-902: duplicate of DP-901: same sourceSystem, sourceObject and sourceField | fix: Keep one row for this source field or copyKey.
+ERROR verified_without_source data-points.csv:DP-903: verified API needs an apiSourceId | fix: Add the apiSourceId of the object reference page.
+ERROR invalid_source_system data-points.csv:DP-904: sourceSystem must be salesforce, erp, pim, cms, integration, computed or ui-copy | fix: Use a listed sourceSystem.
+ERROR unknown_ac data-points.csv:DP-905: unknown acceptance criterion US-902-AC-99 | fix: Add the AC to acceptance-criteria.csv or fix the reference.
+ERROR missing_copy_key data-points.csv:DP-906: missing copy key item.missing | fix: Add the key to ui-copy.csv or fix the reference.
+ERROR message_state_missing data-points.csv:DP-907: message rows need at least one shownInStateIds value | fix: Add at least one shownInStateIds value.

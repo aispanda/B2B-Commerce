@@ -169,26 +169,26 @@ def main() -> int:
             source_id = entry.get("sourceId") or ""
             quote = entry.get("quote") or ""
             if not quote.strip():
-                print(f"{spec_path.name}: {ac_id}: UNVERIFIED (quote empty)")
+                print(f"ERROR quote_unverified {spec_path.name}:{ac_id}: quote is empty | fix: Provide a non-empty quote.")
                 failed = True
                 continue
             url = sources.get(source_id)
             if not url:
-                print(f"{spec_path.name}: {ac_id}: UNVERIFIED (source not found)")
+                print(f"ERROR quote_unverified {spec_path.name}:{ac_id}: source not found in sources.csv | fix: Use an existing source id.")
                 failed = True
                 continue
             text, reason = fetch_page(url, cache_dir)
             if text is None:
                 if reason == "source host not allowed":
-                    print(f"{spec_path.name}: {ac_id}: FAIL (not on page)")
+                    print(f"ERROR quote_source_not_allowed {spec_path.name}:{ac_id}: source host is not allowed | fix: Use an allowed official Salesforce host.")
                 else:
-                    print(f"{spec_path.name}: {ac_id}: UNVERIFIED (page could not be fetched or needs a browser to render)")
+                    print(f"ERROR quote_unverified {spec_path.name}:{ac_id}: page could not be fetched or needs a browser to render | fix: Cache the rendered official page or try again.")
                 failed = True
                 continue
             if normalise(quote) in normalise(text):
-                print(f"{spec_path.name}: {ac_id}: PASS")
+                print(f"INFO quote_verified {spec_path.name}:{ac_id}: quote found on official page (PASS) | fix: none")
             else:
-                print(f"{spec_path.name}: {ac_id}: FAIL (not on page)")
+                print(f"ERROR quote_not_on_page {spec_path.name}:{ac_id}: quote is not on the page | fix: Copy the exact wording from the official page or add a gap.")
                 failed = True
     return 1 if failed else 0
 
