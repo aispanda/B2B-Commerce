@@ -35,6 +35,9 @@
 .artifact-preview{margin:0;background:#f1f6ff;border-radius:10px;overflow:hidden}.artifact-preview figcaption{padding:7px 12px;background:#e7effc;font-size:13px;font-weight:700}.artifact-preview dl{margin:0;padding:5px 12px}.artifact-preview .artifact-field{display:grid;grid-template-columns:minmax(74px,1fr) 2fr;gap:10px;padding:5px 0;font-size:13px}.artifact-preview dd{margin:0}.artifact-preview .mock-field{display:inline-block;min-width:85px;border-radius:5px;padding:2px 8px;background:#dce9fd}.artifact-preview .run-status{font-weight:700;color:#7b2c00;background:#ffe8c1;border-radius:4px;padding:2px 6px}
 .security-flow{margin:0 0 22px;background:#112f60;color:white;padding:20px;border-radius:16px;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:27px}.security-flow li{position:relative}.security-flow p{color:#d8e6fc;font-size:14px;margin-top:5px}.security-flow .row>svg{color:#83e4e9}.security-flow li>svg{position:absolute;right:-20px;top:3px;color:#83e4e9}
 @media(max-width:780px){.security-flow{grid-template-columns:1fr;gap:28px}.security-flow li>svg{right:auto;top:auto;left:-2px;bottom:-24px;transform:rotate(90deg)}}
+
+.data-story{margin:0 0 24px;background:#edf4ff;border-radius:16px;padding:22px}.data-story h3{margin:0 0 15px}.data-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}.data-path li{position:relative;background:white;border-radius:10px;padding:15px;display:flex;flex-direction:column;align-items:start;gap:7px}.data-path li>svg{position:absolute;right:-20px;top:18px;color:var(--accent)}.data-path li p,.composition p{font-size:14px}.data-path a{margin-top:auto;font-size:14px}.composition{margin-top:14px;background:#112f60;color:white;border-radius:12px;padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.composition p{color:#dbe8ff}.composition a{color:inherit;font-size:14px}.story-shell,.story-child{background:#ddeaff;color:#102b55;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:650}.story-shell .story-child{margin-top:6px;background:#fff}.story-child .story-child{background:#e5f5f0;color:#154b43}.data-guardrail{margin-top:13px;font-size:14px}
+@media(max-width:780px){.data-story{padding:13px}.data-path,.composition{grid-template-columns:1fr}.data-path li>svg{right:auto;top:auto;bottom:-20px;left:12px;transform:rotate(90deg)}}
 </style>
 <body><script type="application/json" id="content">DATAHERE</script>
 <script>
@@ -110,6 +113,11 @@ const quantityDemo=`<div class="quantity-demo" id="quantity-demo"><h3>${demo.tit
 <iframe id="quantity-frame" src="${storyUrl(demo.states[0][1])}" loading="lazy" title="Interactive Storybook quantity selector" referrerpolicy="no-referrer"></iframe>
 <div class="demo-footer"><small>${demo.note}</small>${link('Open the live story',storyUrl(demo.states[0][1]),'textlink')}</div></div>`
 const securityFlow=`<ol class="security-flow" aria-label="Notification, brief access, and release approval">${join(d.securityFlow,([symbol,title,body],i)=>`<li><div class="row">${icon(symbol,20)}<b>${title}</b></div><p>${body}</p>${i<d.securityFlow.length-1?icon('right'):''}</li>`)}</ol>`
+const flow=d.dataFlow
+const dataStory=`<div class="data-story" id="data-story">
+<h3>${flow.title}</h3><ol class="data-path">${join(flow.steps,([symbol,title,body,label,url],i)=>`<li><div class="row">${icon(symbol,20)}<b>${title}</b></div><p>${body}</p>${link(label,url,'textlink')}${i<flow.steps.length-1?icon('right'):''}</li>`)}</ol>
+<div class="composition"><div class="story-shell">${flow.composition[0]}<div class="story-child">${link(flow.composition[1],flow.storyLink,'textlink')}<div class="story-child">${link(flow.composition[2],flow.componentLink,'textlink')}</div></div></div><p>${flow.composition[3]}</p></div>
+<p class="data-guardrail">${flow.guardrail}</p></div>`
 const art=`ARTHERE`
 document.body.insertAdjacentHTML('beforeend',`
 <header class="wrap"><a class="brand" href="#">${logo}${d.title}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu',25)}</button><nav id="nav">${join(d.nav,([label,id])=>id==='templates'?link(label,'#'+id):`<a href="#${id}">${label}</a>`)}</nav></header>
@@ -117,7 +125,7 @@ document.body.insertAdjacentHTML('beforeend',`
 ${section('team',network)}
 ${architecture}
 ${section('method',`<div class="explore"><div class="steps">${join(d.steps,([name],i)=>`<button aria-controls="detail" aria-pressed="false"><span>${String(i+1).padStart(2,'0')}</span>${name}</button>`)}</div><div class="panel" id="detail" aria-live="polite"></div></div>`)}
-${section('example',quantityDemo+cards(d.proof)+`<div class="pending">${join(d.pending,s=>`<div class="status">${s}<b>Pending</b></div>`)}</div>`)}
+${section('example',dataStory+quantityDemo+cards(d.proof)+`<div class="pending">${join(d.pending,s=>`<div class="status">${s}<b>Pending</b></div>`)}</div>`)}
 ${section('security',securityFlow+cards(d.controls)+`<div class="tools"><h3>${d.ecosystem[0]}</h3><div class="marks">${join(d.ecosystem[1],name=>`<div class="provider"><img src="${d.marks[name.toLowerCase()]}" alt=""><b>${name}</b></div>`)}</div><p>${d.ecosystem[2]}</p></div>`)}
 ${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','table','checklist','code'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note.replace('Pending marks','Marks')}</p></footer>`)

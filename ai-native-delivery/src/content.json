@@ -160,8 +160,8 @@
   "example": [
     "03",
     "Salesforce example",
-    "A buyer chooses a quantity",
-    "The same method works across platforms. In this fictional Salesforce B2B Commerce example, the team used one product detail control to connect requirements, code and browser checks."
+    "From structured requirements to a live component",
+    "The fictional ABC Med pilot follows one quantity rule from the delivery guide into an interactive React component. Storybook shows the same control in seven states."
   ],
   "proof": [
     [
@@ -474,5 +474,40 @@
       "Approve release",
       "The CEO reviews the evidence and makes the decision."
     ]
-  ]
+  ],
+  "dataFlow": {
+    "title": "How this story gets its data",
+    "steps": [
+      [
+        "book",
+        "Source and specify",
+        "Use templates for sources, journeys, requirements and screens. Link the records by ID so agents can carry the decisions forward.",
+        "Browse the templates",
+        "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
+      ],
+      [
+        "table",
+        "Pin the inputs",
+        "Read the component, data point, state and copy CSVs plus design tokens in JSON at one Git commit.",
+        "See the pinned revision",
+        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
+      ],
+      [
+        "code",
+        "Generate and check",
+        "Node.js writes component JSON, seven fixture states and token CSS. Checks detect drift and reject a deliberately invalid fixture.",
+        "Read the generator",
+        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
+      ]
+    ],
+    "composition": [
+      "Storybook preview",
+      "Product purchase story",
+      "Quantity selector",
+      "The story imports generated JSON and fixtures and renders the React quantity selector. Both source files use JSX."
+    ],
+    "storyLink": "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/stories/QuantitySelector.stories.jsx",
+    "componentLink": "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx",
+    "guardrail": "Playwright tests behaviour and axe checks accessibility. The live pilot covers the quantity selector. The same approach can be repeated for other components and pages."
+  }
 }
