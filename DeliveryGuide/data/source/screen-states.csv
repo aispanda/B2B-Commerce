@@ -4,4 +4,5 @@ SCR-015,available,The product is entitled and in stock.,,storefront.pdp.availabl
 SCR-015,out-of-stock,Inventory is zero for the selected variation.,CMP-109;CMP-110,storefront.pdp.outOfStock.message,Review the notice and choose another variation or product. Add to cart and Request quote stay off (DEC-030).,US-015-AC-01
 SCR-015,invalid-quantity,"The entered quantity is not a valid multiple of the increment, below the minimum or above the maximum.",CMP-109,storefront.pdp.invalidQuantity.message,Correct the quantity within the rule range.,US-001-AC-01
 SCR-015,error,The catalog or pricing request failed.,CMP-109;CMP-110,storefront.pdp.error.message,Retry later or contact support.,US-015-AC-01
-SCR-015,unavailable,The buyer is not entitled to the product or the price is missing.,CMP-109;CMP-110,storefront.pdp.unavailable.message,Show the unavailable or missing price message and disable buy actions.,US-015-AC-03
+SCR-015,unavailable,The product is not returned for the buyer.,CMP-109;CMP-110,storefront.pdp.unavailable.message,Show a not found message; no product detail or buy actions.,US-015-AC-03
+SCR-015,price-missing,The price is missing for the selected variation.,CMP-109;CMP-110,storefront.pdp.price.missing,Show the missing price message and disable buy actions. Named gap: no acceptance criterion covers missing price.,

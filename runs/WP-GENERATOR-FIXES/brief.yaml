@@ -1,0 +1,84 @@
+reviewStatus: COMPLETE
+run: WP-GENERATOR-FIXES
+priority: normal
+base: 28dd0a47b1c6143bd5c12c71660f3e787dd45061
+branch: wp-generator-fixes
+pr_title: WP-GENERATOR-FIXES
+repos:
+  - aispanda/B2B-Commerce (base: main at 28dd0a47b1c6143bd5c12c71660f3e787dd45061)
+  - aispanda/abc-b2b-storefront-preview (base: preview main at 02e74559539fb3b8150dda53fad36d100601d373)
+goal: >
+  Apply Duet's fix-first generator review edits to the upstream SCR-015 copy and
+  registers, then update the CMP-107 preview generator, React component, stories and
+  Playwright/axe proof against the new upstream commit.
+scope:
+  - Add ui-copy labels and quantity rule copy with placeholders and no-maximum variant.
+  - Split SCR-015 unavailable into not-found unavailable and price-missing with named gap and no wrong AC.
+  - Update DP-107 state/gap, external screen keyStates, checker gap allowance and generated guide data.
+  - Move preview chrome to the story decorator, read labels from ui-copy, render rule text from DP-110..112 placeholders, hide the available banner, keep request quote enabled on invalid quantity and remove component h1.
+  - Add PriceMissing story, update fixture rule to min 2 max 10 step 2, update tests and negative fixture.
+out_of_scope:
+  - Do not change owner-pending unavailable message wording.
+  - Do not invent an acceptance criterion for missing price.
+  - Do not alter unrelated source research, stories, journeys, KPIs or design tokens.
+owner_words:
+  DEC-030: "When a product is out of stock, the product page turns off both Add to cart and Request quote."
+edits:
+  1:
+    file: DeliveryGuide/data/source/ui-copy.csv
+    action: Add quantity.label, addToCart.label, requestQuote.label, quantity.rule and quantity.ruleNoMax placeholder copy.
+  2:
+    file: DeliveryGuide/data/source/screen-states.csv, data-points.csv, external-screens.csv
+    action: Split unavailable and price-missing; leave price-missing acIds empty with named gap; update DP-107 and keyStates; keep current unavailable message pending owner wording.
+  3:
+    file: DeliveryTemplate/screen-spec/check_screens.py, README.md
+    action: Allow data point acIds empty only when notes start with GAP: and document the named gap rule.
+  4:
+    file: DeliveryGuide/data/delivery-guide-data.json, delivery-guide-data.js
+    action: Regenerate guide data from updated source rows.
+  5:
+    file: preview generation, component, stories, fixtures and tests
+    action: Apply Duet preview edits, min 2 max 10 step 2, PriceMissing story, Playwright and axe proof.
+order:
+  - Update and merge B2B Commerce PR first.
+  - Pin preview upstream to the merged B2B commit and update preview, tests and Storybook.
+acceptance:
+  - B2B validate_guide.py, check_screens.py examples and DeliveryGuide, check_template.py, proof_gate.py and page gate pass.
+  - Preview generate check, generator and quantity unit tests, Storybook build, Playwright tests and axe scans pass.
+  - Seeded negative fixture still fails validation.
+report:
+  - runs/WP-GENERATOR-FIXES/report.md using DeliveryTemplate/run-report-template.md
+  - Handover using DeliveryTemplate/handover-template.md
+privacy:
+  - No owner name, credentials, private paths, removed public RAID paths or live RAID detail; placeholders only.
+gates:
+  - B2B proof_gate.py --self-test PASS
+  - B2B proof_gate.py --since 2026-12-30 --base origin/main PASS
+  - B2B validate_guide.py PASS
+  - B2B check_template.py default and reference PASS
+  - Preview npm test PASS (generate check, unit tests, Storybook build, Playwright and axe)
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - Base commit differs from main.
+  - A required check fails twice with the same error.
+  - Owner wording for unavailable blocks a required test.

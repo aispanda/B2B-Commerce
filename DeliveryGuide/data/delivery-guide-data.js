@@ -13,7 +13,7 @@ window.DELIVERY_GUIDE_DATA = {
       "stories": 70,
       "acceptanceCriteria": 229,
       "screens": 30,
-      "screenStates": 6,
+      "screenStates": 7,
       "components": 14,
       "dataPoints": 22,
       "dataEntities": 186,
@@ -13057,7 +13057,8 @@ window.DELIVERY_GUIDE_DATA = {
         "out-of-stock",
         "invalid-quantity",
         "error",
-        "unavailable"
+        "unavailable",
+        "price-missing"
       ],
       "relatedCapabilityIds": [
         "CAP-016",
@@ -13469,15 +13470,13 @@ window.DELIVERY_GUIDE_DATA = {
           "copyKey": "storefront.pdp.price.missing",
           "helpTextKey": "",
           "shownInStateIds": [
-            "unavailable"
+            "price-missing"
           ],
           "componentIds": [
             "CMP-114"
           ],
-          "acIds": [
-            "US-015-AC-03"
-          ],
-          "notes": "Missing price shows a message and disables buy actions"
+          "acIds": [],
+          "notes": "GAP: no acceptance criterion covers missing price; missing price shows a message and disables buy actions"
         },
         {
           "id": "DP-108",
@@ -13895,16 +13894,28 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-015",
           "stateId": "unavailable",
-          "trigger": "The buyer is not entitled to the product or the price is missing.",
+          "trigger": "The product is not returned for the buyer.",
           "disabledComponentIds": [
             "CMP-109",
             "CMP-110"
           ],
           "messageKey": "storefront.pdp.unavailable.message",
-          "nextAction": "Show the unavailable or missing price message and disable buy actions.",
+          "nextAction": "Show a not found message; no product detail or buy actions.",
           "acIds": [
             "US-015-AC-03"
           ]
+        },
+        {
+          "screenId": "SCR-015",
+          "stateId": "price-missing",
+          "trigger": "The price is missing for the selected variation.",
+          "disabledComponentIds": [
+            "CMP-109",
+            "CMP-110"
+          ],
+          "messageKey": "storefront.pdp.price.missing",
+          "nextAction": "Show the missing price message and disable buy actions. Named gap: no acceptance criterion covers missing price.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
@@ -24083,15 +24094,13 @@ window.DELIVERY_GUIDE_DATA = {
       "copyKey": "storefront.pdp.price.missing",
       "helpTextKey": "",
       "shownInStateIds": [
-        "unavailable"
+        "price-missing"
       ],
       "componentIds": [
         "CMP-114"
       ],
-      "acIds": [
-        "US-015-AC-03"
-      ],
-      "notes": "Missing price shows a message and disables buy actions"
+      "acIds": [],
+      "notes": "GAP: no acceptance criterion covers missing price; missing price shows a message and disables buy actions"
     },
     {
       "id": "DP-108",
@@ -24509,16 +24518,28 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-015",
       "stateId": "unavailable",
-      "trigger": "The buyer is not entitled to the product or the price is missing.",
+      "trigger": "The product is not returned for the buyer.",
       "disabledComponentIds": [
         "CMP-109",
         "CMP-110"
       ],
       "messageKey": "storefront.pdp.unavailable.message",
-      "nextAction": "Show the unavailable or missing price message and disable buy actions.",
+      "nextAction": "Show a not found message; no product detail or buy actions.",
       "acIds": [
         "US-015-AC-03"
       ]
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "price-missing",
+      "trigger": "The price is missing for the selected variation.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.price.missing",
+      "nextAction": "Show the missing price message and disable buy actions. Named gap: no acceptance criterion covers missing price.",
+      "acIds": []
     }
   ],
   "coverage": [
@@ -27187,7 +27208,12 @@ window.DELIVERY_GUIDE_DATA = {
     "storefront.pdp.image.placeholder": "Image placeholder",
     "storefront.pdp.price.help": "Price includes tax",
     "storefront.pdp.price.missing": "Price unavailable for this product",
+    "storefront.pdp.quantity.label": "Quantity",
+    "storefront.pdp.quantity.rule": "Order {min} to {max}, in steps of {step}",
     "storefront.pdp.quantity.help": "Enter a quantity allowed by the purchase rule",
+    "storefront.pdp.quantity.ruleNoMax": "Order {min} or more, in steps of {step}",
+    "storefront.pdp.addToCart.label": "Add to cart",
+    "storefront.pdp.requestQuote.label": "Request quote",
     "storefront.pdp.quote.help": "Enter the quantity and target price for the quote",
     "storefront.pdp.loading.message": "Loading product details",
     "storefront.pdp.available.message": "Product is available",

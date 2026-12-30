@@ -5,7 +5,7 @@ DP-103,Product image reference,image,salesforce,ProductMedia,ElectronicMediaId,v
 DP-104,Product image alt text,accessibilityLabel,ui-copy,,,,,storefront.pdp.image.alt,,available;out-of-stock;unavailable,CMP-101,US-015-AC-01,Alt text for media
 DP-105,Product image placeholder,placeholder,ui-copy,,,,,storefront.pdp.image.placeholder,,loading;error,CMP-101,US-015-AC-01,Placeholder while image loads or fails
 DP-106,Displayed product price,currency,computed,PricebookEntry,UnitPrice,,,,storefront.pdp.price.help,available,CMP-104,US-015-AC-01;US-016-AC-04,computed by Salesforce pricing
-DP-107,Missing price message,message,ui-copy,,,,,storefront.pdp.price.missing,,unavailable,CMP-114,US-015-AC-03,Missing price shows a message and disables buy actions
+DP-107,Missing price message,message,ui-copy,,,,,storefront.pdp.price.missing,,price-missing,CMP-114,,GAP: no acceptance criterion covers missing price; missing price shows a message and disables buy actions
 DP-108,Variation attribute name,text,salesforce,ProductAttribute,Name,verified,SRC-201,,,available;out-of-stock,CMP-106,US-015-AC-02,Variation attribute label
 DP-109,Variation display order,number,salesforce,ProductAttribute,Sequence,verified,SRC-201,,,available,CMP-106,US-015-AC-02,Order of variation attributes
 DP-110,Quantity rule minimum,number,salesforce,PurchaseQuantityRule,Minimum,verified,SRC-048,,,available;out-of-stock;invalid-quantity,CMP-107,US-001-AC-01,Minimum purchase quantity

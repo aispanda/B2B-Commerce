@@ -20,7 +20,7 @@ This folder holds the reusable CSV templates, worked examples and deterministic 
 
 ## Checker rules
 
-The checker verifies unique ids, component and parent references, parent chains that reach a screen, no parent cycles, component source ids, data point source rules, copy and help keys, state ids, message rows, state coverage, acceptance criterion links and duplicate data points. A verified row needs an api source. Custom `__c` names are always proposed. Computed rows explain who computes the value in notes. Message rows are ui-copy rows with shown states.
+The checker verifies unique ids, component and parent references, parent chains that reach a screen, no parent cycles, component source ids, data point source rules, copy and help keys, state ids, message rows, state coverage, acceptance criterion links and duplicate data points. A data point may leave acIds empty only when its notes field starts with GAP: and names the gap. A verified row needs an api source. Custom `__c` names are always proposed. Computed rows explain who computes the value in notes. Message rows are ui-copy rows with shown states.
 
 ## Run the checker
 
