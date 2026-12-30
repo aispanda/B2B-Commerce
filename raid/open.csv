@@ -1,3 +1,4 @@
 id,type,statement,impact,owner,status,raised,next
 ISS-001,issue,No Salesforce sandbox is available yet for build and test runs.,Build specs and end to end scripts cannot run against a live org.,Rajeev (BA + SA),open,2026-12-30,Owner arranges a sandbox; first pilot is JRN-08.
 RSK-001,risk,Access to the current reviewer tool may end.,Coordination could stall if quality lived only in one tool.,Rajeev (BA + SA),open,2026-12-30,Keep rules checks and logs in the repo; test a replacement reviewer on the same brief.
+ISS-003,issue,Screen registers incomplete beyond SCR-015; blocking task is verified register rows for remaining screens before full generation.,Generator can pilot SCR-015 only; other screens cannot be generated faithfully.,muse (coordinator),open,2026-12-30,muse verifies Grok cart/checkout drafts; Duet validates design/source parts; executor adds approved rows by PR; owner decides checkout/payment questions.

@@ -20,6 +20,7 @@ Executors do not talk to each other. Everything they need is in the brief and th
 - Risks, assumptions, issues and questions: raid/open.csv for open items, raid/closed.csv for closed ones. Read only the open file at the start of work. The blank templates are in DeliveryTemplate/raid/.
 - When something comes up in conversation, the reviewer names it in one line and asks the owner whether to log it. Log only on a yes.
 - When an item closes, move its row to raid/closed.csv with the date and what closed it (a pull request, commit or decision id).
+- For RAID items that block work, capture the blocking task and the owner responsible for the next step in the statement or next field.
 
 ## Checks
 Scripts check what can be checked by rule. Where a rule does not fit the case, stop and ask the owner instead of guessing.

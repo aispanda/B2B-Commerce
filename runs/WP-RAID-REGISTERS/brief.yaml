@@ -1,0 +1,53 @@
+reviewStatus: COMPLETE
+run: WP-RAID-REGISTERS
+repos:
+  - aispanda/B2B-Commerce (base: main at 445a3e46f649b036bd0648fb14303f10ff405532)
+goal: >
+  Log incomplete screen registers in the open RAID log and update RAID guidance to
+  capture blocking tasks and responsible next-step owners where relevant.
+owner_words:
+  raid_item: "yes do it. Capture also, what task specifically is blocking the progress. Who is responsible for next step? as a datapoint for the types of raid items where it matters?"
+edits:
+  1:
+    file: raid/open.csv
+    action: >
+      Append ISS-003 (next unused ISS id; ISS-002 is closed): issue, screen registers
+      incomplete beyond SCR-015, impact generator can pilot SCR-015 only, owner muse
+      (coordinator), status open, raised 2026-12-30, and next steps for muse, Duet,
+      executor and owner.
+  2:
+    file: DeliveryTemplate/operating-model.md
+    action: >
+      Add RAID guidance to capture the blocking task and responsible next-step owner in
+      the statement or next fields for items where it matters.
+order:
+  - Do the edits on a branch. Run the gates. Open a pull request.
+  - Merge only after all required checks pass, with no bypass.
+gates:
+  - proof_gate.py --self-test and proof_gate.py pass
+  - raid/open.csv parses and has one new open issue row
+  - existing checks pass
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - base commit differs from main
+  - a required check fails twice with the same error
