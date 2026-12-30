@@ -5735,3 +5735,5 @@ Scenario: No Slack notification for account field updates
 - DEC-027 — Data points use generic sourceSystem, sourceObject, sourceField; Salesforce rows use API names; custom names stay proposed until the sandbox confirms them.
 - DEC-028 — The storefront preview is Storybook with React in the separate public repo abc-b2b-storefront-preview, reading this repo at a pinned commit.
 - DEC-029 — Each brief pushes only when all its checks pass.
+- DEC-030 — When a product is out of stock, the product page turns off both Add to cart and Request quote.
+- DEC-031 — Every change to main passes the required checks through a pull request; admins get no bypass. An exception needs the owner's explicit authorization quoted in the brief.

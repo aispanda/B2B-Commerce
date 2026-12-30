@@ -14,7 +14,7 @@ window.DELIVERY_GUIDE_DATA = {
       "acceptanceCriteria": 229,
       "screens": 30,
       "dataEntities": 186,
-      "decisions": 29,
+      "decisions": 31,
       "sources": 202,
       "inScopeCapabilities": 68,
       "coveredCapabilities": 68,
@@ -13857,7 +13857,7 @@ window.DELIVERY_GUIDE_DATA = {
             "CMP-110"
           ],
           "messageKey": "storefront.pdp.outOfStock.message",
-          "nextAction": "Review the notice and choose another variation or product.",
+          "nextAction": "Review the notice and choose another variation or product. Add to cart and Request quote stay off (DEC-030).",
           "acIds": [
             "US-015-AC-01"
           ]
@@ -18109,6 +18109,22 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "DEC-029",
       "statement": "Each brief pushes only when all its checks pass.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-030",
+      "statement": "When a product is out of stock, the product page turns off both Add to cart and Request quote.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-031",
+      "statement": "Every change to main passes the required checks through a pull request; admins get no bypass. An exception needs the owner's explicit authorization quoted in the brief.",
       "owner": "Rajeev (BA + SA)",
       "date": "2026-12-30",
       "status": "Accepted",

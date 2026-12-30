@@ -28,3 +28,5 @@ DEC-026,"Screens use three registers: data points, components (parentIds, a scre
 DEC-027,"Data points use generic sourceSystem, sourceObject, sourceField; Salesforce rows use API names; custom names stay proposed until the sandbox confirms them.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision
 DEC-028,"The storefront preview is Storybook with React in the separate public repo abc-b2b-storefront-preview, reading this repo at a pinned commit.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision
 DEC-029,Each brief pushes only when all its checks pass.,Rajeev (BA + SA),2026-12-30,Accepted,Owner decision
+DEC-030,"When a product is out of stock, the product page turns off both Add to cart and Request quote.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision
+DEC-031,Every change to main passes the required checks through a pull request; admins get no bypass. An exception needs the owner's explicit authorization quoted in the brief.,Rajeev (BA + SA),2026-12-30,Accepted,Owner decision
