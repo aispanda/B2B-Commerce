@@ -51,6 +51,8 @@ for key,label,fields in [
 data=json.loads((source_dir / 'content.json').read_text(encoding='utf-8'))
 data['files']=files
 data['marks']={p.stem: 'data:image/svg+xml;base64,' + base64.b64encode(p.read_bytes()).decode('ascii') for p in sorted((source_dir / 'marks').glob('*.svg'))}
+chart_file = source_dir / 'assets' / data['modelOptions']['chart']['asset']
+data['modelOptions']['chartImage'] = 'data:image/png;base64,' + base64.b64encode(chart_file.read_bytes()).decode('ascii')
 keys=list(files);keys.remove('rules');keys.insert(19,'rules')
 data['sets']=[[label,keys[a:b]] for label,a,b in [('Plan the product',0,10),('Connect the registers',10,16),('Track and assign work',16,20),('Build and verify',20,len(keys))]]
 html = (

@@ -55,8 +55,12 @@
 @media(max-width:780px){.team-practice{grid-template-columns:1fr;padding:16px}.team-practice a{white-space:normal}}
 
 .model-options{margin-top:24px;background:#e0ebfb;padding:20px;border-radius:16px;text-align:left}
-.model-options h3{margin-bottom:6px}.model-options details{margin-top:14px}.model-options summary{width:fit-content;cursor:pointer;color:var(--action);font-weight:700}.model-options summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.model-grid{margin:12px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.model-option{--model-bg:#fce5d9;--model-ink:#793821;background:var(--model-bg);color:var(--model-ink);padding:13px;border-radius:10px}.model-option:nth-child(2){--model-bg:#dbf5ec;--model-ink:#145347}.model-option:nth-child(3){--model-bg:#e0edff;--model-ink:#163e83}.model-option:nth-child(4){--model-bg:#eee4ff;--model-ink:#523495}.model-option:nth-child(5){--model-bg:#fff0cb;--model-ink:#704100}.model-option:nth-child(6){--model-bg:#d9eff7;--model-ink:#07566a}.model-icon{display:grid;place-items:center;width:32px;height:32px;background:#ffffffc9;border-radius:7px}.model-icon img{width:20px;height:20px;object-fit:contain}.model-option ul{padding-left:19px;margin:7px 0;font-size:14px;color:var(--ink)}.model-option p{margin-bottom:6px}.model-option a{font-size:13px;color:var(--model-ink)}.model-benchmark{margin-top:14px}
+.model-options h3{margin-bottom:6px}.model-options details{margin-top:14px}.model-options summary{width:fit-content;cursor:pointer;color:var(--action);font-weight:700}.model-options summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.model-grid{margin:12px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.model-option{--model-bg:#fce5d9;--model-ink:#793821;background:var(--model-bg);color:var(--model-ink);padding:13px;border-radius:10px}.model-option:nth-child(2){--model-bg:#dbf5ec;--model-ink:#145347}.model-option:nth-child(3){--model-bg:#e0edff;--model-ink:#163e83}.model-option:nth-child(4){--model-bg:#eee4ff;--model-ink:#523495}.model-option:nth-child(5){--model-bg:#fff0cb;--model-ink:#704100}.model-option:nth-child(6){--model-bg:#d9eff7;--model-ink:#07566a}.model-icon{display:grid;place-items:center;width:32px;height:32px;background:#ffffffc9;border-radius:7px}.model-icon img{width:20px;height:20px;object-fit:contain}.model-option ul{padding-left:19px;margin:7px 0;font-size:14px;color:var(--ink)}.model-option p{margin-bottom:6px}.model-option a{font-size:13px;color:var(--model-ink)}
 @media(max-width:780px){.model-options{padding:14px}.model-grid{grid-template-columns:1fr}}
+
+.benchmark-preview{margin:16px 0 0;padding:14px;background:white;border-radius:12px}.benchmark-preview h4{margin:0 0 6px}.benchmark-preview p{margin:0 0 8px}.benchmark-preview img{display:block;width:100%;height:auto;max-width:820px;margin:auto}.benchmark-preview figcaption{font-size:13px;color:var(--text);margin-top:8px}
+.benchmark-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:10px}.benchmark-actions a{font-size:14px}.benchmark-actions button,.benchmark-dialog button{background:var(--action);color:white;padding:8px 13px;border-radius:8px;font-size:14px;font-weight:650}
+.benchmark-dialog{border:0;border-radius:14px;padding:16px;width:min(1100px,94vw);max-width:none;background:white;color:var(--ink)}.benchmark-dialog::backdrop{background:#071d43bf}.benchmark-dialog form{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.benchmark-dialog p{margin-bottom:8px;font-size:14px}.benchmark-scroll{max-height:72vh;overflow:auto}.benchmark-scroll:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}.benchmark-scroll img{display:block;width:max(100%,900px);height:auto}
 </style>
 <body>
 <script>
@@ -147,6 +151,15 @@ const quantityDemo=`<div class="quantity-demo" id="quantity-demo"><h3>${demo.tit
 <div class="demo-footer"><small>${demo.note}</small>${link('Open this state in Storybook',storyPage(demo.states[0][1]),'textlink')}</div></div>`
 const securityFlow=`<ol class="security-flow" aria-label="Notification, brief access, and release approval">${join(d.securityFlow,([symbol,title,body],i)=>`<li><div class="row">${icon(symbol,20)}<b>${title}</b></div><p>${body}</p>${i<d.securityFlow.length-1?icon('right'):''}</li>`)}</ol>`
 const models=d.modelOptions
+const chart=models.chart
+const chartImage=`<img src="${models.chartImage}" width="${chart.width}" height="${chart.height}" alt="${chart.alt}">`
+const benchmark=`<figure class="benchmark-preview"><h4>${chart.title}</h4><p>${chart.caption}</p>
+${chartImage}<figcaption>${chart.credit}</figcaption>
+<div class="benchmark-actions"><button type="button" id="enlarge-chart" aria-haspopup="dialog">Enlarge chart</button>${link(...models.comparison,'textlink')}</div>
+</figure><dialog id="benchmark-dialog" class="benchmark-dialog" aria-label="${chart.title}">
+<form method="dialog"><strong>${chart.title}</strong><button autofocus>Close chart</button></form>
+<p>Scroll sideways on a narrow screen to read the labels.</p><div class="benchmark-scroll" tabindex="0" role="region" aria-label="Full size benchmark chart">${chartImage}</div>
+</dialog>`
 const modelOptions=`<div class="model-options" id="model-options">
 <h3>${models.title}</h3><p>${models.intro}</p>
 <details><summary>${models.label}</summary>
@@ -155,7 +168,7 @@ const modelOptions=`<div class="model-options" id="model-options">
 <ul>${join(names,name=>`<li>${name}</li>`)}</ul>
 ${description?`<p>${description}</p>`:''}${url?link(label,url,'textlink'):''}</div>`)}</div>
 <p>${models.note}</p></details>
-<div class="model-benchmark">${link(...models.comparison,'textlink')}</div></div>`
+${benchmark}</div>`
 const art=`ARTHERE`
 document.body.insertAdjacentHTML('beforeend',`
 <header class="wrap"><a class="brand" href="#">${logo}${d.title}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu',25)}</button><nav id="nav">${join(d.nav,([label,id])=>id==='templates'?link(label,'#'+id):`<a href="#${id}">${label}</a>`)}</nav></header>
@@ -167,6 +180,9 @@ ${section('example',quantityDemo+cards(d.proof)+`<div class="pending">${join(d.p
 ${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`+`<div class="tools"><h3>${d.ecosystem[0]}</h3><div class="marks">${join(d.ecosystem[1],name=>`<div class="provider"><img src="${d.marks[name.toLowerCase()]}" alt=""><b>${name}</b></div>`)}</div><p>${d.ecosystem[2]}</p>${modelOptions}</div>`)}
 ${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','table','checklist','code'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
+document.querySelector('#enlarge-chart').addEventListener('click',()=>{
+ document.querySelector('#benchmark-dialog').showModal()
+})
 const menu=document.querySelector('#menu'),nav=document.querySelector('#nav')
 function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on))}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))

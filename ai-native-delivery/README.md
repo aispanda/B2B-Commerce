@@ -21,3 +21,7 @@ The script uses the Python standard library. Commit the changed sources alongsid
 | [build.py](src/build.py) | Fictional download templates and the page build |
 
 Product marks identify the corresponding tools. The artwork comes from [CodeRabbit](https://www.coderabbit.ai/press-kit), [Greptile](https://www.greptile.com/design), [Gitar](https://gitar.ai), [Muse](https://muse.ai/images/favicon/app-squiggle.svg), [Devicon](https://github.com/devicons/devicon), [Simple Icons](https://github.com/simple-icons/simple-icons) and [Lobe Icons](https://github.com/lobehub/lobe-icons).
+
+## Benchmark preview
+
+The chart is the original public Artificial Analysis export from 30 December 2026. It is stored in `src/assets/` and embedded by the build. Use the [live chart](https://artificialanalysis.ai/models#intelligence-per-task-tabs) to export a newer snapshot. Keep the source credit in the image, update the asset name and capture date in `content.json`, and rebuild.

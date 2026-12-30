@@ -661,8 +661,17 @@
       ]
     ],
     "comparison": [
-      "Compare model benchmarks",
+      "Open the live Artificial Analysis chart",
       "https://artificialanalysis.ai/models#intelligence-per-task-tabs"
-    ]
+    ],
+    "chart": {
+      "asset": "artificial-analysis-intelligence-cost-2026-12-30.png",
+      "title": "Intelligence versus cost per task",
+      "alt": "Artificial Analysis scatter chart of model intelligence scores versus weighted average US dollar cost per benchmark task. The cost axis is logarithmic.",
+      "caption": "At a similar benchmark score, models can cost very different amounts per task.",
+      "credit": "Source: Artificial Analysis · 30 December 2026",
+      "width": 2464,
+      "height": 1184
+    }
   }
 }
