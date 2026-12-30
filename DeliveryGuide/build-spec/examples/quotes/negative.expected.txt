@@ -1,1 +1,1 @@
-negative.yaml: US-000-AC-02: FAIL (not on page)
+ERROR quote_not_on_page negative.yaml:US-000-AC-02: quote is not on the page | fix: Copy the exact wording from the official page or add a gap.

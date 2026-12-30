@@ -38,9 +38,62 @@ class Issues:
             self.rows.append(key)
 
     def emit(self) -> int:
-        for file, ident, prop, fix in self.rows:
-            print(f"{file}: {ident}: {prop}: {fix}")
+        for file, ident, prop, detail in self.rows:
+            code, fix = classify_screen_finding(prop, detail)
+            message = detail.split("; ", 1)[0].strip()
+            print(f"ERROR {code} {file}:{ident}: {message} | fix: {fix}")
         return 1 if self.rows else 0
+
+
+def classify_screen_finding(prop: str, detail: str) -> tuple[str, str]:
+    low = detail.lower()
+    checks = [
+        ("missing component id", "missing_component_id", "Add a CMP id to the component row."),
+        ("duplicate component id", "duplicate_component_id", "Make component ids unique."),
+        ("must be standard, configure, custom or gap", "invalid_disposition", "Use standard, configure, custom or gap."),
+        ("unknown source", "unknown_source", "Add the source to sources.csv or fix the reference."),
+        ("missing component name", "missing_component_name", "Add a reusable part name."),
+        ("unknown parent", "unknown_parent", "Use a component id or a screen id from external-screens.csv."),
+        ("parent cycle", "parent_cycle", "Break the parent loop so the component chain reaches a screen."),
+        ("parent chain reaches no screen", "no_screen_parent", "Add a parent SCR id from external-screens.csv."),
+        ("screenid and stateid are required", "missing_state_id", "Provide both screenId and stateId."),
+        ("duplicate screen state row", "duplicate_state", "Keep one screen-states row per screen and state."),
+        ("screen not found in external-screens.csv", "unknown_screen", "Add the screen row or fix the screen id."),
+        ("unknown component", "unknown_component", "Use a component id from components.csv."),
+        ("missing message key", "missing_message_key", "Use a ui-copy message row copyKey."),
+        ("missing copy key", "missing_copy_key", "Add the key to ui-copy.csv or fix the reference."),
+        ("unknown acceptance criterion", "unknown_ac", "Add the AC to acceptance-criteria.csv or fix the reference."),
+        ("does not list a screen reached by componentids", "ac_screen_mismatch", "Link the AC to the screen reached by the component."),
+        ("does not list", "ac_screen_mismatch", "Link the story to the screen or fix the reference."),
+        ("missing data point id", "missing_data_point_id", "Add a DP id to the data point row."),
+        ("duplicate data point id", "duplicate_data_point_id", "Make data point ids unique."),
+        ("duplicate of", "duplicate_data_point", "Keep one row for this source field or copyKey."),
+        ("kind must be one of", "invalid_kind", "Use a listed data point kind."),
+        ("sourcesystem must be", "invalid_source_system", "Use a listed sourceSystem."),
+        ("rows need sourceobject", "missing_source_object", "Add a sourceObject for this source system."),
+        ("rows need sourcefield", "missing_source_field", "Add a sourceField for this source system."),
+        ("apistatus must be verified or proposed", "invalid_api_status", "Set apiStatus to verified or proposed."),
+        ("verified api needs an apisourceid", "verified_without_source", "Add the apiSourceId of the object reference page."),
+        ("custom __c api names must be proposed", "custom_name_not_proposed", "Set apiStatus to proposed for custom __c names."),
+        ("computed rows need notes", "computed_note_missing", "Add notes naming who computes the value."),
+        ("ui-copy rows need a copykey", "missing_copy_key", "Add a copyKey for the ui-copy row."),
+        ("ui-copy rows have no sourceobject", "ui_copy_has_source", "Leave sourceObject and sourceField blank for ui-copy rows."),
+        ("message rows must use sourcesystem ui-copy", "message_source_not_ui_copy", "Use sourceSystem ui-copy for message rows."),
+        ("message rows need a copykey", "missing_copy_key", "Add a copyKey for the message row."),
+        ("message rows need at least one showninstateids", "message_state_missing", "Add at least one shownInStateIds value."),
+        ("helptextkey must be a ui-copy key", "invalid_help_text_key", "Use a ui-copy key for helpTextKey."),
+        ("missing componentids", "missing_components", "Link the data point to at least one component."),
+        ("missing acids", "missing_acs", "Link the data point to at least one acceptance criterion."),
+        ("unknown state", "unknown_state", "Add a screen-states row or fix the reference."),
+        ("no message data point uses copykey", "message_row_missing", "Add a kind message data point with the matching copyKey."),
+        ("message row does not reach screen", "message_screen_mismatch", "Fix componentIds so the message reaches the screen."),
+        ("must include state", "message_state_mismatch", "Include the state in the message shownInStateIds."),
+        ("missing screen state", "missing_screen_state", "Add a row for the keyState listed in external-screens.csv."),
+    ]
+    for needle, code, fix in checks:
+        if needle in low:
+            return code, fix
+    return "invalid_screen_register", "Correct the reported screen register value."
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:

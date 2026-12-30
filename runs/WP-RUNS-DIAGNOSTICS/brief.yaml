@@ -1,0 +1,87 @@
+reviewStatus: COMPLETE
+run: WP-RUNS-DIAGNOSTICS
+repos:
+  - aispanda/B2B-Commerce (base: main at 125a128)
+goal: >
+  Keep each brief and its run report in the repo, so any later reviewer can see what was done and why.
+  Give the main checkers one output shape, so any model can act on a finding without guessing.
+owner_words:
+  DEC-035 and DEC-036: "Yeah, let's do it." (agreeing to commit each brief and its report to a runs folder, and to one output shape for checkers)
+edits:
+  1:
+    file: DeliveryGuide/data/source/decisions.csv
+    action: append after DEC-034
+    rows:
+      - 'DEC-035,"Each run commits its brief and its run report under runs/<run id>/ in this repo, so the history stays with the work.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision'
+      - 'DEC-036,"Checkers print each finding in one shape: severity, code, target, message and fix.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision'
+    then: run export_delivery_guide.py to rebuild generated outputs
+  2:
+    file: runs/README.md (new, repo root)
+    content: |
+      # Runs
+
+      Each run has a folder named after its run id. It holds brief.yaml (the brief and any addenda, in order) and report.md (the run report, starting with the block in DeliveryTemplate/run-report-template.md).
+      Add the folder in the same pull request as the run's changes.
+      These files hold no local machine paths, no credentials and no tool or model names.
+  3:
+    file: runs/WP-RUNS-DIAGNOSTICS/ (new)
+    content: brief.yaml (this brief, unchanged) and report.md (this run's report)
+  4:
+    file: DeliveryTemplate/run-report-template.md
+    action: add one line under the block notes
+    new: "Commit the brief and this report under runs/<run id>/ in the same pull request."
+  5:
+    files:
+      - DeliveryTemplate/check_brief.py
+      - DeliveryTemplate/screen-spec/check_screens.py
+      - DeliveryGuide/build-spec/check_spec.py
+      - DeliveryGuide/build-spec/verify_quotes.py
+    change: >
+      Print every finding on one line as
+      SEVERITY CODE TARGET: message | fix: one short action
+      SEVERITY is ERROR, WARNING or INFO. CODE is a short snake_case name, one per kind of finding.
+      TARGET is the file plus the id or field. Keep the fix to one sentence; write fix: none when there is no clear fix.
+      Keep exit codes and what counts as a failure exactly as they are today. Change only how findings are printed.
+  6:
+    files: the expected outputs of the example and negative cases those four checkers use (under DeliveryTemplate/examples and the checkers' own examples)
+    change: update the expected text to the new shape only; the same cases must still pass or fail as today
+  7:
+    file: DeliveryTemplate/brief-review-checklist.md
+    section: When the report comes back
+    action: add after item 0
+    new: "0a. The brief and report are committed under runs/<run id>/."
+order:
+  - Do edits 1 to 7 on a branch. Run the gates. Open a pull request.
+  - Merge only after all required checks pass on the pull request, with no bypass.
+  - Write the report in the fixed block. Paste the same report into runs/WP-RUNS-DIAGNOSTICS/report.md before merge, with the merge line left as pending.
+gates:
+  - check_brief.py --brief this file --decisions DeliveryGuide/data/source/decisions.csv --since 2026-12-30 exits 0
+  - each of the four checkers gives the same exit code as before on its positive and negative examples
+  - validate_guide PASS, check_template default and reference PASS, check_repo_files PASS, page gate PASS
+  - check_spec on all build specs gives the same error count as before (166)
+  - pull request checks gitleaks, scorecard, file-check, dependency-review all success or skipped by design, merge state CLEAN, merged without bypass
+  - after merge, workflows on main succeed
+  - grep of new and changed template and runs files finds no tool or model names and no local machine paths
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+stop_and_report_if:
+  - main is not at 125a128 when the run starts and the newer commits touch these files
+  - check_repo_files or the file-check allow list rejects files under runs/ and fixing it needs a change outside the files named here
+  - keeping exit codes the same needs logic changes beyond printing
+  - any required check fails on the pull request

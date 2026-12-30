@@ -5740,3 +5740,5 @@ Scenario: No Slack notification for account field updates
 - DEC-032 — Build spec source quotes: a local model proposes each quote, a script confirms it word for word on the official page, and anything unconfirmed stays an open gap for the owner.
 - DEC-033 — A story reaches READY TO BUILD only when every source quote for its acceptance criteria is verified on the official page; candidate quotes keep it at READY TO DESIGN.
 - DEC-034 — Every run report starts with the same short block from DeliveryTemplate/run-report-template.md, so any reviewer can check any run the same way.
+- DEC-035 — Each run commits its brief and its run report under runs/<run id>/ in this repo, so the history stays with the work.
+- DEC-036 — Checkers print each finding in one shape: severity, code, target, message and fix.
