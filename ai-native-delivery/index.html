@@ -12,15 +12,8 @@
  .arch{--wire:#85e9ee;--muted:#cedbf1;background:#081c3d;color:white}
 .arch .tag{color:var(--wire)}.arch p,.arch small{color:var(--muted)}
 .system{margin-inline:0;padding:28px;background:#102b53;background-image:radial-gradient(#37608c 1px,transparent 1px);background-size:18px 18px;border-radius:18px;margin:30px 0 18px}
-.branch-row,.route-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.branch{position:relative;background:#20416d;border-radius:10px;padding:14px;text-align:center}.branch b{display:block;margin-bottom:8px}.branch p{font-size:13px;margin-top:8px}
-.branch.reviewing{grid-column:1/3}.branch.testing{grid-column:3/5}
-.branch-row .branch::after,.security-branch::before{content:"";width:2px;height:22px;background:var(--wire);position:absolute;left:50%;bottom:-23px}
-.route-line{position:relative;padding:22px 0}
-.route-node{text-align:center;position:relative;background:#102b53;border-top:2px solid var(--wire);padding:13px 4px 6px}.route-node:not(:last-child)::after{content:"";position:absolute;top:-2px;left:100%;width:22px;height:2px;background:var(--wire)}.route-node:not(:last-child)::before{content:"";position:absolute;right:-20px;top:-6px;width:8px;height:8px;transform:rotate(45deg);border-right:2px solid var(--wire);border-top:2px solid var(--wire);z-index:1}.route-node h3{font-size:20px;margin:10px 0 3px}.route-node p{font-size:14px}.route-node a{color:white;margin-top:10px;font-size:14px}
 .marks-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}.mark{display:inline-flex;align-items:center;justify-content:center;background:white;border-radius:7px;padding:7px;min-height:36px}.mark img{width:29px;height:25px;object-fit:contain}.mark.word img{width:100px}.mark.word.gitar img{width:57px}.mark em{font-style:normal;font-size:13px;color:#0b2043;font-weight:680;padding:0 3px}
-.security-branch{margin:auto;width:min(100%,440px)}.security-branch::before{bottom:auto;top:-23px}
-@media(max-width:760px){.system{padding:15px}.branch-row,.route-line{grid-template-columns:1fr;gap:0}.branch.reviewing,.branch.testing{grid-column:auto}.branch-row .branch{margin-bottom:20px}.branch-row .branch::after{height:20px;bottom:-21px}.route-line{padding:0 0 20px}.route-node{border-top:0;border-left:2px solid var(--wire);text-align:left;padding:12px 14px}.route-node .marks-row{justify-content:start}.route-node:not(:last-child)::after{display:none}.route-node:not(:last-child)::before{right:auto;left:-6px;top:auto;bottom:2px;transform:rotate(135deg)}.security-branch::before{left:0;top:-21px;height:20px}}
+
 .step-heading{display:flex;align-items:center;gap:14px}.step-heading .icon{background:var(--soft);color:var(--action);padding:10px;border-radius:10px}.step-heading h3{margin-top:5px}.step-heading .tag{line-height:1.35}
 @media(max-width:400px){.step-heading{align-items:flex-start;gap:10px}.step-heading h3{font-size:22px}.step-heading .icon{padding:7px}}
 .file .artifact-icon{margin:0;color:#b8dbff;display:flex;flex:none}.file .file-title{min-width:0}.file:hover .artifact-icon{color:white}
@@ -36,8 +29,15 @@
 .security-flow{margin:0 0 22px;background:#112f60;color:white;padding:20px;border-radius:16px;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:27px}.security-flow li{position:relative}.security-flow p{color:#d8e6fc;font-size:14px;margin-top:5px}.security-flow .row>svg{color:#83e4e9}.security-flow li>svg{position:absolute;right:-20px;top:3px;color:#83e4e9}
 @media(max-width:780px){.security-flow{grid-template-columns:1fr;gap:28px}.security-flow li>svg{right:auto;top:auto;left:-2px;bottom:-24px;transform:rotate(90deg)}}
 
-.data-story{margin:0 0 24px;background:#edf4ff;border-radius:16px;padding:22px}.data-story h3{margin:0 0 15px}.data-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}.data-path li{position:relative;background:white;border-radius:10px;padding:15px;display:flex;flex-direction:column;align-items:start;gap:7px}.data-path li>svg{position:absolute;right:-20px;top:18px;color:var(--accent)}.data-path li p,.composition p{font-size:14px}.data-path a{margin-top:auto;font-size:14px}.composition{margin-top:14px;background:#112f60;color:white;border-radius:12px;padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.composition p{color:#dbe8ff}.composition a{color:inherit;font-size:14px}.story-shell,.story-child{background:#ddeaff;color:#102b55;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:650}.story-shell .story-child{margin-top:6px;background:#fff}.story-child .story-child{background:#e5f5f0;color:#154b43}.data-guardrail{margin-top:13px;font-size:14px}
-@media(max-width:780px){.data-story{padding:13px}.data-path,.composition{grid-template-columns:1fr}.data-path li>svg{right:auto;top:auto;bottom:-20px;left:12px;transform:rotate(90deg)}}
+
+.arch-path{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:0;margin:0}
+.arch-path li{position:relative;display:flex;flex-direction:column;align-items:start;gap:8px;background:#173c6c;padding:14px;border-radius:10px}
+.arch-path li>svg{position:absolute;right:-17px;top:23px;color:var(--wire);z-index:1}
+.arch-path h3{font-size:18px}.arch-path p,.arch-checks p{font-size:14px}.arch-path a{color:white;font-size:13px}.arch-path .arch-links{margin-top:auto;display:grid;gap:4px}.arch-path .arch-symbol{display:grid;place-items:center;background:#e5f2ff;color:#174c9a;border-radius:7px;width:37px;height:36px}
+.arch-checks{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-top:19px;padding:12px;background:#102b53;border-radius:10px}.arch-checks>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arch-checks b{font-size:14px}
+.arch-inventory{margin-top:18px;background:#112f60;padding:12px 15px;border-radius:10px}.arch-inventory summary{cursor:pointer;font-weight:650}.arch-inventory summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.inventory-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.inventory-list div{background:#173c6c;padding:10px;border-radius:8px}.inventory-list ul{margin:4px 0 0;padding-left:19px}.inventory-list a{color:#e4f2ff;font:13px ui-monospace,monospace;overflow-wrap:anywhere;text-decoration:underline}.inventory-list .pilot-inputs{background:#15515e}
+@media(max-width:980px){.arch-path{grid-template-columns:1fr}.arch-path li>svg{right:auto;left:14px;top:auto;bottom:-17px;transform:rotate(90deg)}.inventory-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.system{padding:12px}.inventory-list{grid-template-columns:1fr}.arch-checks .marks-row{justify-content:flex-start}}
 </style>
 <body><script type="application/json" id="content">{
   "title": "AI Native Delivery",
@@ -45,6 +45,10 @@
     [
       "Team",
       "team"
+    ],
+    [
+      "Architecture",
+      "architecture"
     ],
     [
       "Method",
@@ -329,64 +333,149 @@
     ],
     "Examples only. Inclusion does not indicate which tools the team used or which integrations the relay supports."
   ],
-  "architecture": [
-    "Delivery architecture",
-    "From a screen specification to a live preview",
-    "A fixed revision connects the two repositories. The generator turns screen registers, copy and design tokens into the data used by the component.",
-    [
+  "architecture": {
+    "label": "Delivery architecture",
+    "title": "From source evidence to a tested Storybook component",
+    "intro": "Agents fill structured templates with sourced decisions and stable IDs. Reviewers check the registers. A generator then reads a fixed set of inputs at a pinned Git revision.",
+    "stages": [
+      {
+        "icon": "book",
+        "title": "Capture evidence",
+        "text": "Use sources and reusable templates to record the business goal, behaviour and screen requirements.",
+        "links": [
+          [
+            "Delivery templates",
+            "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
+          ],
+          [
+            "Screen templates",
+            "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/screen-spec/templates"
+          ]
+        ]
+      },
+      {
+        "icon": "table",
+        "title": "Specify in CSV",
+        "text": "Link the guide registers by ID. The quantity pilot reads four CSVs and two design JSON files from a fixed revision.",
+        "links": [
+          [
+            "Guide schema",
+            "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/SCHEMA.md"
+          ],
+          [
+            "Pinned revision",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
+          ]
+        ]
+      },
+      {
+        "mark": "nodejs",
+        "markLabel": "Node.js",
+        "title": "Generate artifacts",
+        "text": "Produce component data and copy in JSON, seven synthetic fixtures, and design tokens in JSON and CSS. Check for drift.",
+        "links": [
+          [
+            "Generator",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
+          ],
+          [
+            "Generated files",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/tree/main/src/generated"
+          ]
+        ]
+      },
+      {
+        "mark": "react",
+        "markLabel": "React",
+        "title": "Compose the story",
+        "text": "The Storybook story combines the generated data and fixtures with a React quantity selector written in JSX.",
+        "links": [
+          [
+            "React component",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
+          ],
+          [
+            "Storybook story",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/stories/QuantitySelector.stories.jsx"
+          ]
+        ]
+      },
+      {
+        "mark": "playwright",
+        "markLabel": "Playwright",
+        "title": "Test and publish",
+        "text": "Exercise the seven states in Storybook. Playwright checks behaviour and axe checks accessibility before publishing.",
+        "links": [
+          [
+            "Proof matrix",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
+          ],
+          [
+            "Try the live example",
+            "#example"
+          ]
+        ]
+      }
+    ],
+    "inventory": [
       [
-        "book",
-        "01",
-        "Delivery guide",
-        "Screen rules and data",
-        "Proof gate",
-        "https://github.com/aispanda/B2B-Commerce/actions/runs/52853797842"
+        "Evidence and people",
+        [
+          "sources.csv",
+          "personas.csv"
+        ]
       ],
       [
-        "code",
-        "02",
-        "Generator",
-        "Node.js and fixtures",
-        "Generator code",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
+        "Journey and requirements",
+        [
+          "stages.csv",
+          "journeys.csv",
+          "journey-steps.csv",
+          "capabilities.csv",
+          "enablers.csv",
+          "stories.csv",
+          "acceptance-criteria.csv"
+        ]
       ],
       [
-        "box",
-        "03",
-        "Component",
-        "React and Storybook",
-        "Test run",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/actions/runs/52831306192"
+        "Measurement and decisions",
+        [
+          "kpis.csv",
+          "dashboards.csv",
+          "decisions.csv",
+          "om-template-map.csv"
+        ]
       ],
       [
-        "eye",
-        "04",
-        "Live preview",
-        "GitHub Pages",
-        "Open Storybook",
-        "https://aispanda.github.io/abc-b2b-storefront-preview/"
+        "Screen scope and data model",
+        [
+          "external-screens.csv",
+          "data-entities.csv"
+        ]
+      ],
+      [
+        "Direct pilot inputs",
+        [
+          "components.csv",
+          "data-points.csv",
+          "screen-states.csv",
+          "ui-copy.csv"
+        ]
       ]
     ],
-    "Checks across the workflow",
-    [
+    "inventoryBase": "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/source/",
+    "designInputs": [
       [
-        "check",
-        "Pull request review",
-        "CodeRabbit, Gitar and Greptile left findings on pull requests."
+        "tokens.json",
+        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/tokens.json"
       ],
       [
-        "eye",
-        "Browser testing",
-        "Playwright exercised the preview with axe accessibility checks."
-      ],
-      [
-        "lock",
-        "Repository security",
-        "Both repositories define Gitleaks, OpenSSF Scorecard and dependency checks."
+        "dxp-hook-inventory.json",
+        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/dxp-hook-inventory.json"
       ]
     ],
-    "GitHub Actions built, tested and published the preview. Salesforce acceptance remains separate."
-  ],
+    "scope": "The complete guide has 19 CSV registers. The current pilot proves one quantity selector, inside the product purchase story. The same process can be applied to more components and pages."
+  },
   "quantityDemo": {
     "title": "Try the quantity rule",
     "hint": "Try entering 7, then 10, in the Available state. Select any state to see its Storybook example.",
@@ -516,41 +605,6 @@
       "The CEO reviews the evidence and makes the decision."
     ]
   ],
-  "dataFlow": {
-    "title": "How this story gets its data",
-    "steps": [
-      [
-        "book",
-        "Source and specify",
-        "Use templates for sources, journeys, requirements and screens. Link the records by ID so agents can carry the decisions forward.",
-        "Browse the templates",
-        "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
-      ],
-      [
-        "table",
-        "Pin the inputs",
-        "Read the component, data point, state and copy CSVs plus design tokens in JSON at one Git commit.",
-        "See the pinned revision",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
-      ],
-      [
-        "code",
-        "Generate and check",
-        "Node.js writes component JSON, seven fixture states and token CSS. Checks detect drift and reject a deliberately invalid fixture.",
-        "Read the generator",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
-      ]
-    ],
-    "composition": [
-      "Storybook preview",
-      "Product purchase story",
-      "Quantity selector",
-      "The story imports generated JSON and fixtures and renders the React quantity selector. Both source files use JSX."
-    ],
-    "storyLink": "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/stories/QuantitySelector.stories.jsx",
-    "componentLink": "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx",
-    "guardrail": "Playwright tests behaviour and axe checks accessibility. The live pilot covers the quantity selector. The same approach can be repeated for other components and pages."
-  },
   "files": {
     "sources": [
       "Sources",
@@ -812,21 +866,23 @@ ${[[-43,-22],[39,19],[43,-13],[-34,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${
 <div class="relayTitle"><h3>${d.relay[0]}</h3>${link(d.relay[2],'https://github.com/aispanda/agent-relay-kit')}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('right'):''}</li>`)}</ol>`
 const a=d.architecture
 const mark=(id,label,word=false)=>`<span class="mark ${word?'word':''} ${id}"><img src="${d.marks[id]}" alt="${word?label:''}">${word?'':`<em>${label}</em>`}</span>`
-const stageMarks=[
-  mark('github','GitHub'),
-  mark('nodejs','Node.js'),
-  mark('react','React')+mark('storybook','Storybook'),
-  mark('github','GitHub Pages')
-]
-const architecture=`<section class="arch" id="architecture"><div class="wrap"><div class="tag">${a[0]}</div><h2>${a[1]}</h2><p class="lead">${a[2]}</p>
-<figure class="system" aria-label="Delivery pipeline with pull request review, browser testing, and repository security">
-<div class="branch-row">
-<div class="branch reviewing"><b>Pull request review</b><div class="marks-row">${mark('coderabbit','CodeRabbit',true)}${mark('gitar','Gitar',true)}${mark('greptile','Greptile')}</div><p>Review findings go back to the builder.</p></div>
-<div class="branch testing"><b>Browser and accessibility checks</b><div class="marks-row">${mark('githubactions','GitHub Actions')}${mark('playwright','Playwright')}<span class="mark"><em>axe</em></span></div><p>The workflow tests the Storybook build before publishing.</p></div>
+const architecture=`<section class="arch" id="architecture"><div class="wrap">
+<div class="tag">${a.label}</div><h2>${a.title}</h2><p class="lead">${a.intro}</p>
+<figure class="system" aria-label="Sources and templates feed guide CSVs, generation, Storybook and testing">
+<ol class="arch-path">${join(a.stages,(stage,i)=>`<li>
+${stage.mark?mark(stage.mark,stage.markLabel):`<span class="arch-symbol">${icon(stage.icon,22)}</span>`}
+<h3>${stage.title}</h3><p>${stage.text}</p><div class="arch-links">
+${join(stage.links,([label,url])=>link(label,url,'textlink'))}</div>
+${i<a.stages.length-1?icon('right',18):''}</li>`)}</ol>
+<div class="arch-checks">
+<div><b>Pull request review</b>${mark('coderabbit','CodeRabbit',true)}${mark('gitar','Gitar',true)}${mark('greptile','Greptile')}</div>
+<div><b>Preview and release</b>${mark('storybook','Storybook')}${mark('githubactions','GitHub Actions')}${mark('github','GitHub Pages')}</div>
 </div>
-<div class="route-line">${join(a[3],([id,num,title,description,label,url],i)=>`<div class="route-node"><div class="marks-row">${stageMarks[i]}</div><h3>${title}</h3><p>${description}</p>${link(label,url,'textlink')}</div>`)}</div>
-<div class="branch security-branch"><b>Security checks in both repositories</b><p>Gitleaks · OpenSSF Scorecard · Dependency review</p></div>
-</figure><small>${a[6]}</small></div></section>`
+<details class="arch-inventory"><summary>19 guide CSVs and the exact pilot inputs</summary>
+<div class="inventory-list">${join(a.inventory,([label,files],i)=>`<div class="${i===a.inventory.length-1?'pilot-inputs':''}"><b>${label}</b><ul>
+${join(files,file=>`<li><a href="${a.inventoryBase+file}">${file}</a></li>`)}</ul></div>`)}
+<div class="pilot-inputs"><b>Direct design inputs</b><ul>${join(a.designInputs,([file,url])=>`<li><a href="${url}">${file}</a></li>`)}</ul></div></div></details>
+</figure><small>${a.scope}</small></div></section>`
 const demo=d.quantityDemo
 const storyUrl=(state)=>`${demo.base}?id=${demo.story}--${state}&viewMode=story`
 const quantityDemo=`<div class="quantity-demo" id="quantity-demo"><h3>${demo.title}</h3><p>${demo.hint}</p>
@@ -834,11 +890,6 @@ const quantityDemo=`<div class="quantity-demo" id="quantity-demo"><h3>${demo.tit
 <iframe id="quantity-frame" src="${storyUrl(demo.states[0][1])}" loading="lazy" title="Interactive Storybook quantity selector" referrerpolicy="no-referrer"></iframe>
 <div class="demo-footer"><small>${demo.note}</small>${link('Open the live story',storyUrl(demo.states[0][1]),'textlink')}</div></div>`
 const securityFlow=`<ol class="security-flow" aria-label="Notification, brief access, and release approval">${join(d.securityFlow,([symbol,title,body],i)=>`<li><div class="row">${icon(symbol,20)}<b>${title}</b></div><p>${body}</p>${i<d.securityFlow.length-1?icon('right'):''}</li>`)}</ol>`
-const flow=d.dataFlow
-const dataStory=`<div class="data-story" id="data-story">
-<h3>${flow.title}</h3><ol class="data-path">${join(flow.steps,([symbol,title,body,label,url],i)=>`<li><div class="row">${icon(symbol,20)}<b>${title}</b></div><p>${body}</p>${link(label,url,'textlink')}${i<flow.steps.length-1?icon('right'):''}</li>`)}</ol>
-<div class="composition"><div class="story-shell">${flow.composition[0]}<div class="story-child">${link(flow.composition[1],flow.storyLink,'textlink')}<div class="story-child">${link(flow.composition[2],flow.componentLink,'textlink')}</div></div></div><p>${flow.composition[3]}</p></div>
-<p class="data-guardrail">${flow.guardrail}</p></div>`
 const art=`<svg class="art" viewBox="0 0 580 470" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#a7c3f4"/></pattern>
@@ -882,7 +933,7 @@ document.body.insertAdjacentHTML('beforeend',`
 ${section('team',network)}
 ${architecture}
 ${section('method',`<div class="explore"><div class="steps">${join(d.steps,([name],i)=>`<button aria-controls="detail" aria-pressed="false"><span>${String(i+1).padStart(2,'0')}</span>${name}</button>`)}</div><div class="panel" id="detail" aria-live="polite"></div></div>`)}
-${section('example',dataStory+quantityDemo+cards(d.proof)+`<div class="pending">${join(d.pending,s=>`<div class="status">${s}<b>Pending</b></div>`)}</div>`)}
+${section('example',quantityDemo+cards(d.proof)+`<div class="pending">${join(d.pending,s=>`<div class="status">${s}<b>Pending</b></div>`)}</div>`)}
 ${section('security',securityFlow+cards(d.controls)+`<div class="tools"><h3>${d.ecosystem[0]}</h3><div class="marks">${join(d.ecosystem[1],name=>`<div class="provider"><img src="${d.marks[name.toLowerCase()]}" alt=""><b>${name}</b></div>`)}</div><p>${d.ecosystem[2]}</p></div>`)}
 ${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','table','checklist','code'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note.replace('Pending marks','Marks')}</p></footer>`)

@@ -6,6 +6,10 @@
       "team"
     ],
     [
+      "Architecture",
+      "architecture"
+    ],
+    [
       "Method",
       "method"
     ],
@@ -288,64 +292,149 @@
     ],
     "Examples only. Inclusion does not indicate which tools the team used or which integrations the relay supports."
   ],
-  "architecture": [
-    "Delivery architecture",
-    "From a screen specification to a live preview",
-    "A fixed revision connects the two repositories. The generator turns screen registers, copy and design tokens into the data used by the component.",
-    [
+  "architecture": {
+    "label": "Delivery architecture",
+    "title": "From source evidence to a tested Storybook component",
+    "intro": "Agents fill structured templates with sourced decisions and stable IDs. Reviewers check the registers. A generator then reads a fixed set of inputs at a pinned Git revision.",
+    "stages": [
+      {
+        "icon": "book",
+        "title": "Capture evidence",
+        "text": "Use sources and reusable templates to record the business goal, behaviour and screen requirements.",
+        "links": [
+          [
+            "Delivery templates",
+            "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
+          ],
+          [
+            "Screen templates",
+            "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/screen-spec/templates"
+          ]
+        ]
+      },
+      {
+        "icon": "table",
+        "title": "Specify in CSV",
+        "text": "Link the guide registers by ID. The quantity pilot reads four CSVs and two design JSON files from a fixed revision.",
+        "links": [
+          [
+            "Guide schema",
+            "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/SCHEMA.md"
+          ],
+          [
+            "Pinned revision",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
+          ]
+        ]
+      },
+      {
+        "mark": "nodejs",
+        "markLabel": "Node.js",
+        "title": "Generate artifacts",
+        "text": "Produce component data and copy in JSON, seven synthetic fixtures, and design tokens in JSON and CSS. Check for drift.",
+        "links": [
+          [
+            "Generator",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
+          ],
+          [
+            "Generated files",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/tree/main/src/generated"
+          ]
+        ]
+      },
+      {
+        "mark": "react",
+        "markLabel": "React",
+        "title": "Compose the story",
+        "text": "The Storybook story combines the generated data and fixtures with a React quantity selector written in JSX.",
+        "links": [
+          [
+            "React component",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
+          ],
+          [
+            "Storybook story",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/stories/QuantitySelector.stories.jsx"
+          ]
+        ]
+      },
+      {
+        "mark": "playwright",
+        "markLabel": "Playwright",
+        "title": "Test and publish",
+        "text": "Exercise the seven states in Storybook. Playwright checks behaviour and axe checks accessibility before publishing.",
+        "links": [
+          [
+            "Proof matrix",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
+          ],
+          [
+            "Try the live example",
+            "#example"
+          ]
+        ]
+      }
+    ],
+    "inventory": [
       [
-        "book",
-        "01",
-        "Delivery guide",
-        "Screen rules and data",
-        "Proof gate",
-        "https://github.com/aispanda/B2B-Commerce/actions/runs/52853797842"
+        "Evidence and people",
+        [
+          "sources.csv",
+          "personas.csv"
+        ]
       ],
       [
-        "code",
-        "02",
-        "Generator",
-        "Node.js and fixtures",
-        "Generator code",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
+        "Journey and requirements",
+        [
+          "stages.csv",
+          "journeys.csv",
+          "journey-steps.csv",
+          "capabilities.csv",
+          "enablers.csv",
+          "stories.csv",
+          "acceptance-criteria.csv"
+        ]
       ],
       [
-        "box",
-        "03",
-        "Component",
-        "React and Storybook",
-        "Test run",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/actions/runs/52831306192"
+        "Measurement and decisions",
+        [
+          "kpis.csv",
+          "dashboards.csv",
+          "decisions.csv",
+          "om-template-map.csv"
+        ]
       ],
       [
-        "eye",
-        "04",
-        "Live preview",
-        "GitHub Pages",
-        "Open Storybook",
-        "https://aispanda.github.io/abc-b2b-storefront-preview/"
+        "Screen scope and data model",
+        [
+          "external-screens.csv",
+          "data-entities.csv"
+        ]
+      ],
+      [
+        "Direct pilot inputs",
+        [
+          "components.csv",
+          "data-points.csv",
+          "screen-states.csv",
+          "ui-copy.csv"
+        ]
       ]
     ],
-    "Checks across the workflow",
-    [
+    "inventoryBase": "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/source/",
+    "designInputs": [
       [
-        "check",
-        "Pull request review",
-        "CodeRabbit, Gitar and Greptile left findings on pull requests."
+        "tokens.json",
+        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/tokens.json"
       ],
       [
-        "eye",
-        "Browser testing",
-        "Playwright exercised the preview with axe accessibility checks."
-      ],
-      [
-        "lock",
-        "Repository security",
-        "Both repositories define Gitleaks, OpenSSF Scorecard and dependency checks."
+        "dxp-hook-inventory.json",
+        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/dxp-hook-inventory.json"
       ]
     ],
-    "GitHub Actions built, tested and published the preview. Salesforce acceptance remains separate."
-  ],
+    "scope": "The complete guide has 19 CSV registers. The current pilot proves one quantity selector, inside the product purchase story. The same process can be applied to more components and pages."
+  },
   "quantityDemo": {
     "title": "Try the quantity rule",
     "hint": "Try entering 7, then 10, in the Available state. Select any state to see its Storybook example.",
@@ -474,40 +563,5 @@
       "Approve release",
       "The CEO reviews the evidence and makes the decision."
     ]
-  ],
-  "dataFlow": {
-    "title": "How this story gets its data",
-    "steps": [
-      [
-        "book",
-        "Source and specify",
-        "Use templates for sources, journeys, requirements and screens. Link the records by ID so agents can carry the decisions forward.",
-        "Browse the templates",
-        "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
-      ],
-      [
-        "table",
-        "Pin the inputs",
-        "Read the component, data point, state and copy CSVs plus design tokens in JSON at one Git commit.",
-        "See the pinned revision",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
-      ],
-      [
-        "code",
-        "Generate and check",
-        "Node.js writes component JSON, seven fixture states and token CSS. Checks detect drift and reject a deliberately invalid fixture.",
-        "Read the generator",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
-      ]
-    ],
-    "composition": [
-      "Storybook preview",
-      "Product purchase story",
-      "Quantity selector",
-      "The story imports generated JSON and fixtures and renders the React quantity selector. Both source files use JSX."
-    ],
-    "storyLink": "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/stories/QuantitySelector.stories.jsx",
-    "componentLink": "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx",
-    "guardrail": "Playwright tests behaviour and axe checks accessibility. The live pilot covers the quantity selector. The same approach can be repeated for other components and pages."
-  }
+  ]
 }
