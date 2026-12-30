@@ -42,6 +42,12 @@
 .input-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 12px}.input-heading p{font-size:14px;margin-top:3px}.input-heading>a{color:white;font-size:14px}
 .input-panels{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start}.input-panel{padding:14px;background:#173c6c;border-radius:10px}.input-panel:nth-child(2){background:#15515e}.input-panel h4{margin:0 0 8px;font-size:16px}.input-panel h4 svg{color:var(--wire)}.input-panel ul{padding:0;margin:0;list-style:none}.input-panel a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:7px}.input-panel a:hover{background:#ffffff1a}.input-panel b,.input-panel code{display:block}.input-panel b{font-size:14px}.input-panel code{font-size:12px;color:#d6e9f9;overflow-wrap:anywhere}
 @media(max-width:700px){.input-panels{grid-template-columns:1fr}}
+
+.security-controls article{--control-ink:#174ab2;--control-tint:#e6eeff}
+.security-controls article:nth-child(2){--control-ink:#794100;--control-tint:#fff0d3}
+.security-controls article:nth-child(3){--control-ink:#006059;--control-tint:#daf4ed}
+.security-controls h3,.security-controls .icon{color:var(--control-ink)}
+.security-controls .icon{background:var(--control-tint)}
 </style>
 <body><script type="application/json" id="content">{
   "title": "AI Native Delivery",
@@ -962,7 +968,7 @@ ${section('team',network)}
 ${architecture}
 ${section('method',`<div class="explore"><div class="steps">${join(d.steps,([name],i)=>`<button aria-controls="detail" aria-pressed="false"><span>${String(i+1).padStart(2,'0')}</span>${name}</button>`)}</div><div class="panel" id="detail" aria-live="polite"></div></div>`)}
 ${section('example',quantityDemo+cards(d.proof)+`<div class="pending">${join(d.pending,s=>`<div class="status">${s}<b>Pending</b></div>`)}</div>`)}
-${section('security',securityFlow+cards(d.controls)+`<div class="tools"><h3>${d.ecosystem[0]}</h3><div class="marks">${join(d.ecosystem[1],name=>`<div class="provider"><img src="${d.marks[name.toLowerCase()]}" alt=""><b>${name}</b></div>`)}</div><p>${d.ecosystem[2]}</p></div>`)}
+${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`+`<div class="tools"><h3>${d.ecosystem[0]}</h3><div class="marks">${join(d.ecosystem[1],name=>`<div class="provider"><img src="${d.marks[name.toLowerCase()]}" alt=""><b>${name}</b></div>`)}</div><p>${d.ecosystem[2]}</p></div>`)}
 ${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','table','checklist','code'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note.replace('Pending marks','Marks')}</p></footer>`)
 const menu=document.querySelector('#menu'),nav=document.querySelector('#nav')
