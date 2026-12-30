@@ -1,0 +1,674 @@
+{
+  "title": "AI Native Delivery",
+  "nav": [
+    [
+      "Team",
+      "team"
+    ],
+    [
+      "Architecture",
+      "architecture"
+    ],
+    [
+      "Method",
+      "method"
+    ],
+    [
+      "Example",
+      "example"
+    ],
+    [
+      "Security",
+      "security"
+    ],
+    [
+      "Templates",
+      "templates"
+    ]
+  ],
+  "intro": "People set direction. Agents design, build and review the work. They create automation that runs repeatable tasks, checks results and flags problems.",
+  "headline": [
+    "People lead.",
+    "Agents deliver.",
+    "Automation keeps it moving."
+  ],
+  "tags": [
+    "Leadership",
+    "Design, build, review",
+    "Run & monitor"
+  ],
+  "team": [
+    "01",
+    "The team",
+    "One CEO, five agents",
+    "One CEO set priorities and made release decisions. When the coordinator role changed hands, shared trackers, briefs and run reports kept the work visible."
+  ],
+  "method": [
+    "03",
+    "The method",
+    "From a source to a shipped change",
+    "Follow one fictional request through the delivery cycle. Select a step to see what the team records and download its template."
+  ],
+  "steps": [
+    [
+      "Sources",
+      "What supports the need?",
+      "Record the source, version and exact rule. Flag assumptions for review.",
+      "A sample catalogue says gloves come in packs of five.",
+      "sources"
+    ],
+    [
+      "Stages",
+      "Where is the customer?",
+      "Name the part of the customer experience and its exit condition.",
+      "The buyer is choosing supplies and needs a valid quantity.",
+      "stages"
+    ],
+    [
+      "Journeys",
+      "What does the buyer do?",
+      "Connect actions, decisions and recovery paths in order.",
+      "Open an item, enter a quantity and correct an invalid entry.",
+      "journeys"
+    ],
+    [
+      "Capabilities",
+      "What must be possible?",
+      "Describe the outcome in the buyer’s language.",
+      "The buyer can select whole packs.",
+      "capabilities"
+    ],
+    [
+      "Requirements",
+      "Which rule applies?",
+      "Connect each business constraint to its source and decision owner.",
+      "Accept quantities from 5 to 50 in steps of 5.",
+      "requirements"
+    ],
+    [
+      "User stories",
+      "Who benefits?",
+      "Give each story one goal and a reason to care.",
+      "As a buyer, I want to choose whole packs so my order can be filled.",
+      "stories"
+    ],
+    [
+      "Acceptance criteria",
+      "What can we observe?",
+      "Describe an initial condition, action and visible result.",
+      "With the pack rule active, entering 7 shows guidance. Entering 10 clears it.",
+      "acceptance"
+    ],
+    [
+      "KPIs",
+      "How will we measure success?",
+      "Define the numerator, denominator and measurement window.",
+      "Measure corrected entries as a share of invalid attempts each week.",
+      "kpis"
+    ],
+    [
+      "Screens",
+      "Where does the rule appear?",
+      "Map the flow, visible fields, states and actions to the criteria.",
+      "The product page shows a quantity field and guidance beside it.",
+      "screens"
+    ],
+    [
+      "Other CSV registers",
+      "Which details must agree?",
+      "Link data, integrations, screen states, components and decisions by stable IDs.",
+      "The catalogue supplies the pack size. A decision records what happens if it is missing.",
+      "data"
+    ],
+    [
+      "Task checklist",
+      "What can run in parallel?",
+      "Track the whole project with owners, status, dependencies and proof. Expand each ready task into its own job sheet.",
+      "Once the rule is agreed, one agent prepares sample data while another writes checks.",
+      "tracker"
+    ],
+    [
+      "Job sheet",
+      "What is one agent allowed to change?",
+      "Specify one task, its starting version, allowed files, checks and stop conditions.",
+      "Change only the quantity control. Stop if the catalogue rule is missing.",
+      "job"
+    ],
+    [
+      "Build",
+      "How do we implement the decision?",
+      "Apply design tokens to the interface during the build. Test the component with synthetic data.",
+      "Use the error colour and spacing tokens. Check 5, 7, 10 and 50 with the keyboard.",
+      "tokens"
+    ],
+    [
+      "Run report",
+      "What actually happened?",
+      "Record the revision, checks, observed results and proof. Keep unrun checks explicit.",
+      "Attach the observed message for 7 and the recovery for 10. Until executed, both remain NOT RUN.",
+      "report"
+    ],
+    [
+      "Lessons",
+      "What changes next time?",
+      "Turn a reviewed finding into a specific check on the next job sheet.",
+      "Add a missing pack size case to the next quantity control review.",
+      "lessons"
+    ]
+  ],
+  "groups": [
+    "Product design",
+    "Work control",
+    "Build and review"
+  ],
+  "example": [
+    "04",
+    "Salesforce example",
+    "From structured requirements to a live component",
+    "The fictional ABC Med pilot follows one quantity rule from the delivery guide into an interactive React component. Storybook shows the same control in seven states."
+  ],
+  "proof": [
+    [
+      "book",
+      "Read the specification",
+      "See the product detail screen, its states and the links to the delivery records.",
+      "Open the screen spec",
+      "https://aispanda.github.io/B2B-Commerce/DeliveryGuide/#/screens/SCR-015"
+    ],
+    [
+      "code",
+      "Inspect the component",
+      "See how the React quantity selector uses state and copy to render the field, guidance and actions.",
+      "Read the component source",
+      "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
+    ],
+    [
+      "check",
+      "Inspect the checks",
+      "See the recorded generator, component, browser and accessibility checks for a published build.",
+      "View the test run",
+      "https://github.com/aispanda/abc-b2b-storefront-preview/actions/runs/52854995207"
+    ]
+  ],
+  "security": [
+    "05",
+    "Security",
+    "Keep authority with the CEO",
+    "Use the same controls across tools. A bot can flag a failed check. Only the CEO can approve an exception or release."
+  ],
+  "controls": [
+    [
+      "lock",
+      "Limit access",
+      "Give each role only the files and permissions its job needs. Keep credentials and customer records out of briefs and public examples."
+    ],
+    [
+      "route",
+      "Stop on drift",
+      "Check the starting revision and allowed paths before changing files. Pause on a mismatch, conflicting work or a missing decision."
+    ],
+    [
+      "eye",
+      "Verify independently",
+      "Review the actual changes and rerun required checks. Remove sensitive details from evidence before sharing it."
+    ]
+  ],
+  "pending": [
+    "More storefront components",
+    "Phone, tablet and Android checks",
+    "Full buyer journey checks",
+    "Hourly monitoring bot"
+  ],
+  "templates": [
+    "06",
+    "Templates",
+    "Start with one job",
+    "Use the fictional samples to plan a small change. The project tracker and RAID register start empty. Keep working copies and evidence in your own controlled workspace."
+  ],
+  "repos": [
+    [
+      "Read the Delivery Template",
+      "B2B-Commerce/tree/main/DeliveryTemplate"
+    ],
+    [
+      "Browse the storefront source",
+      "abc-b2b-storefront-preview"
+    ]
+  ],
+  "note": "Planned work may change. The preview uses fictional data. Salesforce acceptance requires separate sandbox evidence.",
+  "network": [
+    "CEO",
+    "Coordinator",
+    "Builder",
+    "Quality engineer",
+    "Two frontier models",
+    "Design and review"
+  ],
+  "loops": [
+    [
+      "Assignment",
+      "The coordinator briefs the builder. The builder sends back questions, changes and evidence."
+    ],
+    [
+      "Quality review",
+      "The builder and quality engineer exchange findings and fixes directly, without waiting for the coordinator to relay each message."
+    ],
+    [
+      "Specialist review",
+      "Only the coordinator consults the two frontier models for design and review. Both return their advice to the coordinator."
+    ]
+  ],
+  "relay": [
+    "How the relay works",
+    "Arrows at both ends show who can exchange messages directly.",
+    "Read the Agent Relay Kit"
+  ],
+  "channels": [
+    [
+      "book",
+      "Shared records",
+      "Project trackers show dependencies and status. A brief defines one job. The receiving agent acknowledges it and returns a run report."
+    ],
+    [
+      "route",
+      "Cloud alerts",
+      "An approved browser message or webhook can send a file link, subject and urgency. The brief stays in shared storage. An alert grants no approval."
+    ],
+    [
+      "code",
+      "Local delivery",
+      "The local builder checks shared storage for work and writes back results. A private listener can signal new work without a public endpoint."
+    ]
+  ],
+  "ecosystem": [
+    "Tools and providers",
+    [
+      "Anthropic",
+      "Google",
+      "Grok",
+      "Muse",
+      "OpenAI",
+      "OpenCode"
+    ],
+    "Tools and models are illustrative. The storefront demo shows what the pilot verifies."
+  ],
+  "architecture": {
+    "label": "Delivery architecture",
+    "title": "From source evidence to a tested Storybook component",
+    "intro": "Agents fill structured templates with sourced decisions and stable IDs. Reviewers check the registers. A generator then reads a fixed set of inputs at a pinned Git revision.",
+    "stages": [
+      {
+        "icon": "book",
+        "title": "Capture evidence",
+        "text": "Use sources and reusable templates to record the business goal, behaviour and screen requirements.",
+        "links": [
+          [
+            "Browse delivery CSV templates",
+            "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
+          ],
+          [
+            "Browse screen CSV templates",
+            "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/screen-spec/templates"
+          ]
+        ]
+      },
+      {
+        "icon": "table",
+        "title": "Specify in CSV",
+        "text": "Link the guide registers by ID. The quantity pilot reads four CSVs and two design JSON files from a fixed revision.",
+        "links": [
+          [
+            "Read the guide schema",
+            "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/SCHEMA.md"
+          ],
+          [
+            "See the generator input pin",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
+          ]
+        ]
+      },
+      {
+        "mark": "nodejs",
+        "markLabel": "Node.js",
+        "title": "Generate artifacts",
+        "text": "Produce component data and copy in JSON, seven synthetic fixtures, and design tokens in JSON and CSS. Check for drift.",
+        "links": [
+          [
+            "Read the generator",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
+          ],
+          [
+            "Inspect the quantity JSON",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/generated/quantity-selector.json"
+          ],
+          [
+            "Inspect the seven fixtures",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/fixtures/quantity-selector.fixtures.json"
+          ]
+        ]
+      },
+      {
+        "mark": "react",
+        "markLabel": "React",
+        "title": "Compose the story",
+        "text": "The Storybook story combines the generated data and fixtures with a React quantity selector written in JSX.",
+        "links": [
+          [
+            "Read the React component",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
+          ],
+          [
+            "Read the story source",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/stories/QuantitySelector.stories.jsx"
+          ]
+        ]
+      },
+      {
+        "mark": "playwright",
+        "markLabel": "Playwright",
+        "title": "Test and publish",
+        "text": "Exercise the seven states in Storybook. Playwright checks behaviour and axe checks accessibility before publishing.",
+        "links": [
+          [
+            "Read the proof matrix",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
+          ],
+          [
+            "Try the quantity selector",
+            "#quantity-demo"
+          ]
+        ]
+      }
+    ],
+    "inventory": [
+      [
+        "Evidence and people",
+        [
+          "sources.csv",
+          "personas.csv"
+        ]
+      ],
+      [
+        "Journey and requirements",
+        [
+          "stages.csv",
+          "journeys.csv",
+          "journey-steps.csv",
+          "capabilities.csv",
+          "enablers.csv",
+          "stories.csv",
+          "acceptance-criteria.csv"
+        ]
+      ],
+      [
+        "Measurement and decisions",
+        [
+          "kpis.csv",
+          "dashboards.csv",
+          "decisions.csv",
+          "om-template-map.csv"
+        ]
+      ],
+      [
+        "Screen scope and data model",
+        [
+          "external-screens.csv",
+          "data-entities.csv"
+        ]
+      ],
+      [
+        "Direct pilot inputs",
+        [
+          "components.csv",
+          "data-points.csv",
+          "screen-states.csv",
+          "ui-copy.csv"
+        ]
+      ]
+    ],
+    "inventoryBase": "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/source/",
+    "designInputs": [
+      [
+        "tokens.json",
+        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/tokens.json"
+      ],
+      [
+        "dxp-hook-inventory.json",
+        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/dxp-hook-inventory.json"
+      ]
+    ],
+    "scope": "The complete guide has 19 CSV registers. The current pilot proves one quantity selector, inside the product purchase story. The same process can be applied to more components and pages.",
+    "inputLabels": [
+      "Component hierarchy",
+      "Data fields and mappings",
+      "Screen states",
+      "Labels and messages",
+      "Design token values",
+      "Salesforce styling hooks"
+    ],
+    "inputRevision": "35fa8d5183397e6350873785b54c9ed11b8885db",
+    "sectionNumber": "02"
+  },
+  "quantityDemo": {
+    "title": "Try the quantity rule",
+    "hint": "Try entering 7, then 10, in the Available state. Select any state to see its Storybook example.",
+    "embed": "https://aispanda.github.io/abc-b2b-storefront-preview/embed.html",
+    "story": "scr-015-cmp-107-quantity-selector",
+    "states": [
+      [
+        "Available",
+        "available"
+      ],
+      [
+        "Invalid quantity",
+        "invalid-quantity"
+      ],
+      [
+        "Loading",
+        "loading"
+      ],
+      [
+        "Out of stock",
+        "out-of-stock"
+      ],
+      [
+        "Error",
+        "error"
+      ],
+      [
+        "Unavailable",
+        "unavailable"
+      ],
+      [
+        "Price missing",
+        "price-missing"
+      ]
+    ],
+    "storybook": "https://aispanda.github.io/abc-b2b-storefront-preview/"
+  },
+  "relayFlow": [
+    [
+      "brief",
+      "Coordinator",
+      "Writes a brief",
+      "Scope, starting revision and required checks go into shared storage."
+    ],
+    [
+      "route",
+      "Cloud alert",
+      "Sends the link",
+      "An approved browser message or webhook carries the file link, subject and urgency."
+    ],
+    [
+      "code",
+      "Local builder",
+      "Picks up the job",
+      "The builder can poll shared storage, acknowledge the brief and run the checks."
+    ],
+    [
+      "report",
+      "Run report",
+      "Returns the evidence",
+      "The coordinator reads the results and updates the project tracker."
+    ]
+  ],
+  "artifactPreviews": {
+    "sources": [
+      "Sample source row",
+      [
+        [
+          "Source",
+          "Fictional catalogue"
+        ],
+        [
+          "Version",
+          "1"
+        ],
+        [
+          "Rule",
+          "Order 5 to 50 in steps of 5"
+        ]
+      ]
+    ],
+    "screens": [
+      "Purchase section",
+      [
+        [
+          "Quantity",
+          "10 units"
+        ],
+        [
+          "Guidance",
+          "Choose a multiple of five"
+        ]
+      ]
+    ],
+    "report": [
+      "Sample run report",
+      [
+        [
+          "Check",
+          "Reject 7 and accept 10"
+        ],
+        [
+          "Evidence",
+          "Capture the message and recovery"
+        ],
+        [
+          "Status",
+          "NOT RUN"
+        ]
+      ]
+    ]
+  },
+  "securityFlow": [
+    [
+      "route",
+      "Notify",
+      "Send a link, subject and urgency."
+    ],
+    [
+      "lock",
+      "Read the brief",
+      "The assigned agent opens the brief in controlled storage."
+    ],
+    [
+      "check",
+      "Approve release",
+      "The CEO reviews the evidence and makes the decision."
+    ]
+  ],
+  "teamPractice": [
+    "Choose the right model for the job",
+    "Use frontier models for design and review, and lower cost or local models for suitable tasks. Give agents reusable skills, rules and structured templates. Automate the steps that can run the same way each time.",
+    "Browse reusable agent skills",
+    "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/skills"
+  ],
+  "modelOptions": {
+    "title": "Choose the model for the work",
+    "intro": "Use stronger models for complex work, efficient models for routine tasks, and local models when needed. Keep the same skills, inputs and checks.",
+    "rows": [
+      [
+        "anthropic",
+        "Anthropic",
+        [
+          "Claude Opus 5.6",
+          "Claude Sonnet 5.6",
+          "Claude Haiku 5.5"
+        ],
+        "",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "Claude model release"
+      ],
+      [
+        "openai",
+        "OpenAI",
+        [
+          "GPT-6.3 Astra",
+          "GPT-6.2 Sol",
+          "GPT-6.1 Terra"
+        ],
+        "",
+        "https://developers.openai.com/api/docs/guides/model-selection",
+        "OpenAI model guide"
+      ],
+      [
+        "google",
+        "Google",
+        [
+          "Gemini 4 Carbon",
+          "Gemini 4 Neon",
+          "Gemini Helium"
+        ],
+        "",
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+        "Google model overview"
+      ],
+      [
+        "code",
+        "Local deployment",
+        [
+          "Meta Muse Glimmer 1.5",
+          "Qwen4",
+          "Mistral 5 Nano Preview"
+        ],
+        "Match the model to your hardware.",
+        "https://huggingface.co/models",
+        "Browse models on Hugging Face"
+      ],
+      [
+        "book",
+        "Public research",
+        [
+          "Hosted DeepSeek"
+        ],
+        "Use hosted research tools for public material.",
+        "https://api-docs.deepseek.com/",
+        "DeepSeek documentation"
+      ],
+      [
+        "check",
+        "Structured evaluation",
+        [
+          "TypeSafe Jev"
+        ],
+        "Check structured judgments against trusted examples.",
+        "https://docs.typesafe.ai/introduction",
+        "TypeSafe documentation"
+      ]
+    ],
+    "comparison": [
+      "Open the live Artificial Analysis chart",
+      "https://artificialanalysis.ai/models#intelligence-per-task-tabs"
+    ],
+    "chart": {
+      "asset": "artificial-analysis-intelligence-cost-2026-12-30.png",
+      "title": "Intelligence versus cost per task",
+      "alt": "Artificial Analysis scatter chart of model intelligence scores versus weighted average US dollar cost per benchmark task. The cost axis is logarithmic.",
+      "caption": "At a similar benchmark score, models can cost very different amounts per task.",
+      "credit": "Source: Artificial Analysis · 30 December 2026",
+      "width": 2464,
+      "height": 1184
+    }
+  }
+}
