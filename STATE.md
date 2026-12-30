@@ -11,7 +11,7 @@ Cycle time (brief to merge): 14 row(s), average 29.2 min.
 
 | Run | Result | Pull request | Base | Merge commit | Cycle (min) |
 |---|---|---|---|---|---|
-| WP-STORYBOOK-SALESFORCE-TOKENS-VISUAL-FIX | done | <this pull request number> | 142d7006 | pending | - |
+| WP-STORYBOOK-SALESFORCE-TOKENS-VISUAL-FIX | done | 33 | 142d7006 | pending | - |
 | WP-TRACKER-TEMPLATE | done | 32 | dde200eb | 142d7006 | 3.0 |
 | WP-LWR-TOKEN-ALIGNMENT | done | 30 | 933b5658 | 0a9c5faa | 2.2 |
 | WP-ROLE-RULES | done | 29 | 98a8ea23 | 933b5658 | 102.9 |
@@ -44,4 +44,4 @@ Private Google Drive project log; not mirrored in this public repository.
 
 ## Next
 
-- WP-STORYBOOK-SALESFORCE-TOKENS-VISUAL-FIX: pull request <this pull request number> (done), awaiting merge.
+- WP-STORYBOOK-SALESFORCE-TOKENS-VISUAL-FIX: pull request 33 (done), awaiting merge.
