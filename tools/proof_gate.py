@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import re
 import subprocess
 import sys
@@ -34,11 +35,19 @@ CHECK_SPEC = GUIDE / "build-spec" / "check_spec.py"
 VERIFY_QUOTES = GUIDE / "build-spec" / "verify_quotes.py"
 VALIDATE_GUIDE = GUIDE / "validate_guide.py"
 STATE_GENERATOR = ROOT / "tools" / "generate_state.py"
+STATUS_CYCLE = ROOT / "tools" / "status_cycle.py"
 CHECK_REGISTER_VISIBILITY = ROOT / "tools" / "check_register_visibility.py"
 CHECK_RAID = ROOT / "DeliveryTemplate" / "check_raid.py"
 FIXTURES = ROOT / "tools" / "proof-gate" / "fixtures"
 BASELINE = ROOT / "tools" / "proof-gate" / "known_build_spec_issues.txt"
+PRIVACY_BASELINE = ROOT / "tools" / "proof-gate" / "known_privacy_mentions.txt"
 QUOTE_CACHE = GUIDE / "build-spec" / "examples" / "quotes" / "cache"
+OWNER_PRIVACY_RE = re.compile(r"\b(?:ra" + r"jeev|kas" + r"at)\b", re.IGNORECASE)
+REMOVED_RAID_RE = re.compile(r"raid/" + r"(?:open|closed)\.csv", re.IGNORECASE)
+PRIVACY_RULES = (
+    ("privacy_owner_name", OWNER_PRIVACY_RE),
+    ("privacy_removed_raid_path", REMOVED_RAID_RE),
+)
 SPEC_DEPENDENCIES = {
     "DeliveryGuide/data/source/sources.csv",
     "DeliveryGuide/data/source/acceptance-criteria.csv",
@@ -215,6 +224,104 @@ def dedupe(paths: list[Path]) -> list[Path]:
     return sorted(result, key=lambda p: rel(p))
 
 
+def tracked_files() -> list[Path]:
+    proc = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "-z"],
+        capture_output=True,
+    )
+    if proc.returncode != 0:
+        return []
+    paths: list[Path] = []
+    for chunk in proc.stdout.split(b"\0"):
+        if chunk:
+            paths.append(ROOT / chunk.decode("utf-8", "surrogateescape"))
+    return dedupe(paths)
+
+
+def line_digest(line: str) -> str:
+    return hashlib.sha256(line.strip().encode("utf-8")).hexdigest()[:12]
+
+
+def load_privacy_baseline() -> tuple[dict[tuple[str, str, str], int], str | None]:
+    if not PRIVACY_BASELINE.is_file():
+        return {}, finding(
+            "baseline_missing",
+            rel(PRIVACY_BASELINE),
+            "privacy mentions baseline is missing",
+            "Restore tools/proof-gate/known_privacy_mentions.txt.",
+        )
+    baseline: dict[tuple[str, str, str], int] = {}
+    try:
+        for raw in PRIVACY_BASELINE.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("|")
+            if len(parts) != 4:
+                return {}, finding(
+                    "baseline_unreadable",
+                    rel(PRIVACY_BASELINE),
+                    "privacy baseline line must have rule|path|line_hash|count",
+                    "Fix the baseline format or regenerate it.",
+                )
+            rule, path, digest, count_text = parts
+            baseline[(rule, path, digest)] = int(count_text)
+    except (OSError, UnicodeError, ValueError) as exc:
+        return {}, finding(
+            "baseline_unreadable",
+            rel(PRIVACY_BASELINE),
+            f"privacy mentions baseline cannot be read ({exc})",
+            "Restore a valid UTF-8 privacy baseline.",
+        )
+    return baseline, None
+
+
+def privacy_findings(
+    paths: list[Path],
+    baseline: dict[tuple[str, str, str], int] | None = None,
+) -> list[str]:
+    baselined = baseline or {}
+    occurrences: dict[tuple[str, str, str], list[int]] = {}
+    for path in dedupe(paths):
+        if not path.is_file():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            continue
+        path_label = rel(path)
+        for line_no, line in enumerate(text.splitlines(), start=1):
+            for rule, pattern in PRIVACY_RULES:
+                if pattern.search(line):
+                    key = (rule, path_label, line_digest(line))
+                    occurrences.setdefault(key, []).append(line_no)
+    findings: list[str] = []
+    for key in sorted(occurrences):
+        rule, path_label, _ = key
+        line_numbers = occurrences[key]
+        allowed = baselined.get(key, 0)
+        for line_no in line_numbers[allowed:]:
+            if rule == "privacy_owner_name":
+                findings.append(
+                    finding(
+                        rule,
+                        f"{path_label}:{line_no}",
+                        "contains owner name",
+                        "Remove the owner name and use a role label.",
+                    )
+                )
+            else:
+                findings.append(
+                    finding(
+                        rule,
+                        f"{path_label}:{line_no}",
+                        "references a removed public RAID path",
+                        "Do not cite removed public RAID paths; point to the private RAID log without a public file path.",
+                    )
+                )
+    return findings
+
+
 def all_specs() -> list[Path]:
     return sorted((GUIDE / "build-spec" / "build-specs").glob("*.yaml"))
 
@@ -285,6 +392,15 @@ def self_test() -> int:
     rc, out = run_child([CHECK_BRIEF, "--brief", rel(brief), "--decisions", rel(decisions), "--since", since])
     cases.append(("bad-brief", rc, out, "ERROR decision_not_cited"))
 
+    missing_fields = FIXTURES / "brief-missing-fields"
+    rc, out = run_child([
+        CHECK_BRIEF,
+        "--brief", rel(missing_fields / "brief.yaml"),
+        "--decisions", rel(missing_fields / "decisions.csv"),
+        "--since", (missing_fields / "since.txt").read_text(encoding="utf-8").strip(),
+    ])
+    cases.append(("brief-missing-fields", rc, out, "ERROR brief_missing_field"))
+
     csv_file = FIXTURES / "bad-csv" / "broken.csv"
     csv_out = "\n".join(csv_file_findings(csv_file))
     cases.append(("bad-csv", 1 if csv_out else 0, csv_out, "ERROR csv_parse"))
@@ -323,6 +439,16 @@ def self_test() -> int:
         _, status_findings = active_brief_paths(binary_status)
         cases.append(("nonutf8-status", 1 if status_findings else 0, "\n".join(status_findings), "ERROR status_unreadable"))
 
+        owner_leak = Path(tmp) / "owner-leak.md"
+        owner_leak.write_text("Contact " + "Ra" + "jeev " + "Kas" + "at directly.\n", encoding="utf-8")
+        owner_out = "\n".join(privacy_findings([owner_leak], {}))
+        cases.append(("privacy-owner-name", 1 if "ERROR privacy_owner_name" in owner_out else 0, owner_out, "ERROR privacy_owner_name"))
+
+        raid_leak = Path(tmp) / "raid-leak.md"
+        raid_leak.write_text("See raid/" + "open.csv for details.\n", encoding="utf-8")
+        raid_out = "\n".join(privacy_findings([raid_leak], {}))
+        cases.append(("privacy-removed-raid-path", 1 if "ERROR privacy_removed_raid_path" in raid_out else 0, raid_out, "ERROR privacy_removed_raid_path"))
+
     git_message = command_error(" \n\t ", "", "git diff failed without an error message")
     cases.append(("git-empty-error", 1 if git_message.strip() else 0, git_message, "git diff failed without an error message"))
 
@@ -335,6 +461,15 @@ def self_test() -> int:
             print(finding("seeded_fixture_not_caught", name, f"expected nonzero with {expected}; got exit {rc}", "Fix the wrapper or fixture so the seeded fault fails the gate."))
             if out.strip():
                 print(out.rstrip())
+
+    rc, out = run_child([STATUS_CYCLE, "--self-test"])
+    if rc == 0:
+        print("PASS proof_gate status_cycle_self_test")
+    else:
+        failed = True
+        print(finding("status_cycle_self_test_failed", rel(STATUS_CYCLE), "status cycle self-test failed", "Fix tools/status_cycle.py until --self-test passes."))
+        if out.strip():
+            print(out.rstrip())
     print("RESULT: " + ("FAIL" if failed else "PASS"))
     return 1 if failed else 0
 
@@ -369,6 +504,20 @@ def main() -> int:
         results.append(("csv_parse", False, "fail"))
     else:
         results.append(("csv_parse", True, f"{len(targets)} files"))
+
+    # 2. Changed-file privacy scan (all tracked files without --base) with baseline.
+    privacy_targets = changed if args.base else tracked_files()
+    privacy_baseline, privacy_baseline_error = load_privacy_baseline()
+    if privacy_baseline_error:
+        print(privacy_baseline_error)
+        results.append(("privacy", False, "fail"))
+    else:
+        privacy_errors = privacy_findings(privacy_targets, privacy_baseline)
+        if privacy_errors:
+            print("\n".join(privacy_errors))
+            results.append(("privacy", False, "fail"))
+        else:
+            results.append(("privacy", True, f"{len(privacy_targets)} files"))
 
     # 2. Existing checkers.
     rc, output = run_child([CHECK_SCREENS, "--root", "DeliveryGuide", "--mode", "publish"])
@@ -434,6 +583,12 @@ def main() -> int:
                 report_result(f"check_spec:{rel(spec)}", rc == 0, output, rel(spec), results)
             rc, output = run_child([VERIFY_QUOTES, "--specs", *[rel(spec) for spec in specs]])
             report_result("verify_quotes", rc == 0, output, "build specs", results)
+
+    status_args: list[object] = [STATUS_CYCLE, "--check"]
+    if args.base:
+        status_args.append("--freshness")
+    rc, output = run_child(status_args)
+    report_result("status_cycle", rc == 0, output, "runs/status.csv", results)
 
     rc, output = run_child([STATE_GENERATOR, "--check"])
     report_result("state", rc == 0, output, "STATE.md", results)

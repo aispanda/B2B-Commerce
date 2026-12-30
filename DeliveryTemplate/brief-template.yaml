@@ -1,9 +1,17 @@
 reviewStatus: COMPLETE
 run: WP-EXAMPLE
+priority: normal
+base: <full 40-character commit SHA on main>
+branch: wp-example
+pr_title: WP-EXAMPLE
 repos:
-  - owner/repo (base: main at <commit>)
+  - owner/repo
 goal: >
   One or two sentences on what the change achieves.
+scope:
+  - What is in this run.
+out_of_scope:
+  - What is explicitly not in this run.
 owner_words:
   DEC-000: "the owner's own words that approve this"
 edits:
@@ -13,6 +21,13 @@ edits:
 order:
   - Do the edits on a branch. Run the gates. Open a pull request.
   - Merge only after all required checks pass, with no bypass.
+acceptance:
+  - Each command or observable result that proves the change.
+report:
+  - runs/WP-EXAMPLE/report.md using DeliveryTemplate/run-report-template.md
+  - Handover using DeliveryTemplate/handover-template.md
+privacy:
+  - Role names only; no owner name, credentials, private paths, removed RAID paths or RAID detail.
 gates:
   - each check and the result it must give
 decisions:

@@ -50,19 +50,33 @@ def render() -> str:
         and (row.get("result") or "").strip().lower() != "stopped"
     ]
     merged = [row for row in status_rows if (row.get("merge_commit") or "").strip()]
+    cycle_values: list[float] = []
+    for row in status_rows:
+        raw_cycle = (row.get("cycle_minutes") or "").strip()
+        if raw_cycle:
+            try:
+                cycle_values.append(float(raw_cycle))
+            except ValueError:
+                pass
     lines.extend([
         "## Runs",
         "",
         f"{len(status_rows)} run(s): " + ", ".join(f"{key} {value}" for key, value in sorted(results.items())) + f"; {len(merged)} merged, {len(open_runs)} awaiting merge.",
         "",
-        "| Run | Result | Pull request | Base | Merge commit |",
-        "|---|---|---|---|---|",
+    ])
+    if cycle_values:
+        average = sum(cycle_values) / len(cycle_values)
+        lines.extend([f"Cycle time (brief to merge): {len(cycle_values)} row(s), average {average:.1f} min.", ""])
+    lines.extend([
+        "| Run | Result | Pull request | Base | Merge commit | Cycle (min) |",
+        "|---|---|---|---|---|---|",
     ])
     for row in reversed(status_rows):
         lines.append(
             f"| {row.get('run', '').strip()} | {row.get('result', '').strip()} | "
             f"{row.get('pull_request', '').strip() or '-'} | {short(row.get('base', ''))} | "
-            f"{short(row.get('merge_commit', '')) if (row.get('merge_commit') or '').strip() else 'pending'} |"
+            f"{short(row.get('merge_commit', '')) if (row.get('merge_commit') or '').strip() else 'pending'} | "
+            f"{(row.get('cycle_minutes') or '').strip() or '-'} |"
         )
     lines.append("")
 

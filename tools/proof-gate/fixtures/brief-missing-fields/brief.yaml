@@ -1,0 +1,31 @@
+reviewStatus: COMPLETE
+run: EXAMPLE-MISSING-FIELDS
+priority: normal
+base: 0000000000000000000000000000000000000000
+branch: example-missing-fields
+pr_title: EXAMPLE-MISSING-FIELDS
+repos:
+  - example/repo
+goal: Check that a brief with a missing required field fails.
+scope:
+  - Exercise the brief checker.
+out_of_scope:
+  - Product changes.
+owner_words:
+  DEC-002: "example approval"
+edits:
+  1:
+    file: example.txt
+    action: Example only.
+order:
+  - Run check_brief.py.
+acceptance:
+  - check_brief.py reports the missing field.
+report:
+  - Example only; no run report.
+gates:
+  - check_brief.py reports the missing field.
+decisions:
+  - DEC-002
+stop_and_report_if:
+  - A required field is missing.
