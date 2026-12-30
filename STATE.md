@@ -5,18 +5,21 @@ Do not edit by hand. This is a view, not status; the source CSVs, GitHub and the
 
 ## Runs
 
-8 run(s): done 8; 7 merged, 1 awaiting merge.
+9 run(s): done 9; 8 merged, 1 awaiting merge.
 
-| Run | Result | Pull request | Base | Merge commit |
-|---|---|---|---|---|
-| WP-RAID-PRIVATE | done | 24 | 68f5abbd | pending |
-| WP-RAID-REGISTERS | done | 22 | 445a3e46 | 68f5abbd |
-| WP-VISIBILITY-REGISTERS | done | 21 | 61c0861d | 445a3e46 |
-| WP-PROOF-GATE | done | 20 | 97899694 | 61c0861d |
-| WP-RAID-COORDINATION | done | 19 | 3b128b7c | 97899694 |
-| WP-STATUS-LAYOUT | done | 18 | 33c9538a | 3b128b7c |
-| WP-OPERATING-MODEL | done | 17 | 387b3c05 | 33c9538a |
-| WP-RUNS-DIAGNOSTICS | done | 16 | 125a128a | 387b3c05 |
+Cycle time (brief to merge): 8 row(s), average 36.0 min.
+
+| Run | Result | Pull request | Base | Merge commit | Cycle (min) |
+|---|---|---|---|---|---|
+| WP-PIPELINE-FOCUS | done | 25 | dc23b17f | pending | - |
+| WP-RAID-PRIVATE | done | 24 | 68f5abbd | dc23b17f | 1.3 |
+| WP-RAID-REGISTERS | done | 22 | 445a3e46 | 68f5abbd | 1.6 |
+| WP-VISIBILITY-REGISTERS | done | 21 | 61c0861d | 445a3e46 | 1.4 |
+| WP-PROOF-GATE | done | 20 | 97899694 | 61c0861d | 278.2 |
+| WP-RAID-COORDINATION | done | 19 | 3b128b7c | 97899694 | 1.3 |
+| WP-STATUS-LAYOUT | done | 18 | 33c9538a | 3b128b7c | 1.4 |
+| WP-OPERATING-MODEL | done | 17 | 387b3c05 | 33c9538a | 1.6 |
+| WP-RUNS-DIAGNOSTICS | done | 16 | 125a128a | 387b3c05 | 1.4 |
 
 ## Decisions
 
@@ -35,4 +38,4 @@ Private Google Drive project log; not mirrored in this public repository.
 
 ## Next
 
-- WP-RAID-PRIVATE: pull request 24 (done), awaiting merge.
+- WP-PIPELINE-FOCUS: pull request 25 (done), awaiting merge.
