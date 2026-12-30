@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task tracker template · Reusable delivery plan</title>
+<meta name="description" content="A reusable sample task tracker plan with generic roles, dependencies, status and proof fields, plus links to Agent Relay Kit.">
+<style>
+:root {
+  --paper:#f6f5ed; --card:#fbfaf4; --ink:#153532; --muted:#536f69; --line:#cddad1;
+  --accent:#266b56; --accent-ink:#193f36; --soft:#e8eee4; --wand:#e5f0e4; --wline:#a7caa1; --wink:#235c2a;
+  --block:#f8e7df; --bline:#d9a88e; --bink:#6a341e; --open:#e6edf4; --oline:#a9c0d6; --oink:#274e6e;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+* { box-sizing:border-box; }
+html { background:var(--paper); scroll-behavior:smooth; }
+body { margin:0; color:var(--ink); font-family:var(--sans); line-height:1.55; background:linear-gradient(180deg,var(--soft) 0,var(--paper) 420px); }
+a { color:var(--accent-ink); text-underline-offset:.18em; }
+a:hover { color:var(--accent); }
+.wrap { width:min(1120px,calc(100% - 2rem)); margin:0 auto; }
+header { padding:2.5rem 0 1.5rem; border-bottom:1px solid var(--line); }
+.kicker { margin:0 0 .7rem; color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+h1 { margin:0; font:500 clamp(2.4rem,6vw,4.8rem)/.98 var(--serif); letter-spacing:-.04em; max-width:14ch; }
+.lede { margin:1.2rem 0 0; max-width:64ch; color:var(--muted); font-size:1.08rem; }
+.actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.4rem; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; padding:.65rem 1rem; border:1px solid var(--accent-ink); border-radius:3px; background:var(--card); color:var(--accent-ink); font-weight:650; text-decoration:none; }
+.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+.btn:focus-visible { outline:3px solid var(--accent-ink); outline-offset:3px; }
+.meta { display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; margin:1.1rem 0 0; color:var(--muted); font-size:.86rem; }
+main { padding:2rem 0 3.5rem; }
+.grid { display:grid; grid-template-columns:1.2fr .8fr; gap:1.5rem; align-items:start; }
+.grid > * { min-width:0; }
+section { margin-bottom:1.25rem; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1.25rem; }
+.table-wrap { overflow:auto; max-width:100%; }
+h2 { margin:0 0 .75rem; font:500 clamp(1.45rem,3vw,2.1rem)/1.1 var(--serif); letter-spacing:-.02em; }
+p { margin:.6rem 0; }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; margin:0 0 1rem; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:.85rem; }
+.stat strong { display:block; font:500 2rem/1 var(--serif); }
+.stat span { display:block; margin-top:.3rem; color:var(--muted); font-size:.76rem; text-transform:uppercase; letter-spacing:.07em; }
+table { width:100%; border-collapse:collapse; min-width:760px; font-size:.88rem; }
+th, td { padding:.65rem .55rem; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-size:.73rem; text-transform:uppercase; letter-spacing:.07em; }
+code { font-family:var(--mono); font-size:.85em; }
+.status { display:inline-block; padding:.15rem .45rem; border:1px solid var(--line); border-radius:999px; font-size:.75rem; font-weight:700; text-transform:capitalize; }
+.status-done { background:var(--wand); border-color:var(--wline); color:var(--wink); }
+.status-blocked { background:var(--block); border-color:var(--bline); color:var(--bink); }
+.status-open { background:var(--open); border-color:var(--oline); color:var(--oink); }
+.rule-list { margin:.4rem 0; padding-left:1.2rem; }
+.rule-list li { margin:.45rem 0; }
+.pill-list { display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0 0; padding:0; list-style:none; }
+.pill-list li { background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:.2rem .55rem; font-size:.8rem; }
+.note { border-left:4px solid var(--accent); padding:.75rem 1rem; background:var(--card); color:var(--muted); }
+.steps { counter-reset:step; list-style:none; margin:.5rem 0 0; padding:0; }
+.steps li { counter-increment:step; position:relative; padding-left:2.1rem; margin:.7rem 0; }
+.steps li::before { content:counter(step); position:absolute; left:0; top:0; width:1.45rem; height:1.45rem; display:grid; place-items:center; border:1px solid var(--accent-ink); border-radius:50%; font-size:.75rem; font-weight:700; color:var(--accent-ink); }
+footer { border-top:1px solid var(--line); padding:1.25rem 0 2.5rem; color:var(--muted); font-size:.85rem; }
+@media (max-width:820px) { .grid { grid-template-columns:1fr; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } h1 { max-width:100%; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Reusable delivery asset · sample plan</p>
+    <h1>Task tracker template</h1>
+    <p class="lede">A compact task tracker plan for agent-assisted delivery: tasks, generic role owners, dependencies, status, proof and what can run in parallel.</p>
+    <div class="actions">
+      <a class="btn primary" href="tracker.yaml" download>Download tracker.yaml</a>
+      <a class="btn" href="https://github.com/aispanda/agent-relay-kit">Agent Relay Kit repo</a>
+      <a class="btn" href="https://aispanda.github.io/agent-relay-kit/">Role rules page</a>
+    </div>
+    <p class="meta"><span>Updated 2026-12-30</span><span>18 sample tasks</span><span>Placeholders and generic roles only</span></p>
+  </header>
+  <main>
+    <section class="stats" aria-label="Sample task status counts">
+      <div class="stat"><strong>18</strong><span>tasks</span></div>
+      <div class="stat"><strong>4</strong><span>done</span></div>
+      <div class="stat"><strong>5</strong><span>open</span></div>
+      <div class="stat"><strong>9</strong><span>blocked</span></div>
+    </section>
+    <div class="grid">
+      <section class="card" aria-labelledby="sample-heading">
+        <h2 id="sample-heading">Sample plan</h2>
+        <p>A snapshot showing how tasks connect. Replace every task, dependency, status and proof with your own before using it.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Sample task plan table">
+        <table>
+          <thead><tr><th>ID</th><th>Task</th><th>Owner</th><th>Status</th><th>Depends on</th><th>Proof / note</th></tr></thead>
+          <tbody>
+<tr><td><code>T01</code></td><td>storybook pages</td><td>executor</td><td><span class="status status-done">done</span></td><td><code>—</code></td><td>proof: live</td></tr>
+<tr><td><code>T02</code></td><td>cmp104 tokens</td><td>owner</td><td><span class="status status-open">open</span></td><td><code>—</code></td><td>waiting on owner_batch1</td></tr>
+<tr><td><code>T03</code></td><td>border contrast</td><td>executor</td><td><span class="status status-done">done</span></td><td><code>—</code></td><td>proof: PR27_28_live</td></tr>
+<tr><td><code>T04</code></td><td>verify registers</td><td>coordinator</td><td><span class="status status-open">open</span></td><td><code>—</code></td><td>—</td></tr>
+<tr><td><code>T05</code></td><td>design review</td><td>reviewer</td><td><span class="status status-blocked">blocked</span></td><td><code>T02, T04</code></td><td>—</td></tr>
+<tr><td><code>T06</code></td><td>components batch</td><td>executor</td><td><span class="status status-blocked">blocked</span></td><td><code>T02, T04, T05</code></td><td>—</td></tr>
+<tr><td><code>T07</code></td><td>webhook secret</td><td>owner</td><td><span class="status status-blocked">blocked</span></td><td><code>owner_apps_script_access</code></td><td>—</td></tr>
+<tr><td><code>T08</code></td><td>role rules publish install</td><td>executor</td><td><span class="status status-done">done</span></td><td><code>—</code></td><td>—</td></tr>
+<tr><td><code>T09</code></td><td>lwr token alignment</td><td>executor</td><td><span class="status status-open">open</span></td><td><code>T08</code></td><td>—</td></tr>
+<tr><td><code>T10</code></td><td>component contract</td><td>coordinator</td><td><span class="status status-blocked">blocked</span></td><td><code>T02</code></td><td>—</td></tr>
+<tr><td><code>T11</code></td><td>brief template ownership</td><td>coordinator</td><td><span class="status status-open">open</span></td><td><code>—</code></td><td>—</td></tr>
+<tr><td><code>T12</code></td><td>pr gate evidence</td><td>reviewer</td><td><span class="status status-blocked">blocked</span></td><td><code>T11</code></td><td>—</td></tr>
+<tr><td><code>T13</code></td><td>state negative tests</td><td>executor</td><td><span class="status status-blocked">blocked</span></td><td><code>T10, T06</code></td><td>—</td></tr>
+<tr><td><code>T14</code></td><td>webhook contract</td><td>coordinator</td><td><span class="status status-blocked">blocked</span></td><td><code>T07</code></td><td>—</td></tr>
+<tr><td><code>T15</code></td><td>installed proof</td><td>executor</td><td><span class="status status-blocked">blocked</span></td><td><code>T09</code></td><td>—</td></tr>
+<tr><td><code>T16</code></td><td>pin upstream sha</td><td>coordinator</td><td><span class="status status-open">open</span></td><td><code>—</code></td><td>—</td></tr>
+<tr><td><code>T17</code></td><td>extract dxp hooks commerce components</td><td>coordinator</td><td><span class="status status-done">done</span></td><td><code>—</code></td><td>proof: dxp-hook-inventory.json@ba6209b</td></tr>
+<tr><td><code>T18</code></td><td>obtain lwr theme stylesheet values</td><td>executor</td><td><span class="status status-blocked">blocked</span></td><td><code>salesforce_lwr_org_access</code></td><td>—</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+      <aside>
+        <section class="card">
+          <h2>Rules</h2>
+          <ul class="rule-list">
+            <li>Status stays <code>blocked</code> until every task in <code>depends_on</code> is <code>done</code>.</li>
+            <li><code>blocked</code> requires a non-empty <code>depends_on</code>.</li>
+            <li><code>parallel_now</code> lists tasks eligible to run side by side.</li>
+            <li>Keep one active work package per executor; record proof and next action.</li>
+          </ul>
+        </section>
+        <section class="card">
+          <h2>Parallel-ready sample</h2>
+          <p class="note">Tasks marked in <code>parallel_now</code>:</p>
+          <ul class="pill-list"><li><code>T02</code></li><li><code>T04</code></li><li><code>T08</code></li><li><code>T11</code></li><li><code>T16</code></li></ul>
+        </section>
+        <section class="card">
+          <h2>How to use it</h2>
+          <ol class="steps">
+            <li>Download <code>tracker.yaml</code> and replace the sample tasks and owners with your plan.</li>
+            <li>Set dependencies first; mark a task blocked only when it depends on unfinished work.</li>
+            <li>Keep <code>parallel_now</code> short and tied to tasks with all dependencies done.</li>
+            <li>Record evidence in <code>proof</code> and the next action in the brief or handover.</li>
+            <li>Use the reusable <a href="https://github.com/aispanda/agent-relay-kit">Agent Relay Kit</a> for role rules, briefs and gates.</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <p>Sample template only. Roles, task IDs and proof values are generic. Keep secrets, personal names and private paths out of public tracker files. <a href="https://github.com/aispanda/B2B-Commerce/tree/main/tracker-template">Source files</a> · <a href="https://github.com/aispanda/agent-relay-kit">Reusable repository</a></p>
+  </footer>
+</div>
+</body>
+</html>

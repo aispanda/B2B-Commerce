@@ -1,0 +1,136 @@
+updated: '2026-12-30'
+tasks:
+- id: T01
+  task: storybook_pages
+  owner: executor
+  status: done
+  depends_on: []
+  proof: live
+- id: T02
+  task: cmp104_tokens
+  owner: owner
+  status: open
+  depends_on: []
+  waiting_on: owner_batch1
+- id: T03
+  task: border_contrast
+  owner: executor
+  status: done
+  depends_on: []
+  proof: PR27_28_live
+- id: T04
+  task: verify_registers
+  owner: coordinator
+  status: open
+  depends_on: []
+- id: T05
+  task: design_review
+  owner: reviewer
+  status: blocked
+  depends_on:
+  - T02
+  - T04
+- id: T06
+  task: components_batch
+  owner: executor
+  status: blocked
+  depends_on:
+  - T02
+  - T04
+  - T05
+- id: T07
+  task: webhook_secret
+  owner: owner
+  status: blocked
+  depends_on:
+  - owner_apps_script_access
+- id: T08
+  task: role_rules_publish_install
+  owner: executor
+  status: done
+  depends_on: []
+- id: T09
+  task: lwr_token_alignment
+  owner: executor
+  status: open
+  depends_on:
+  - T08
+- id: T10
+  task: component_contract
+  owner: coordinator
+  status: blocked
+  depends_on:
+  - T02
+- id: T11
+  task: brief_template_ownership
+  owner: coordinator
+  status: open
+  depends_on: []
+- id: T12
+  task: pr_gate_evidence
+  owner: reviewer
+  status: blocked
+  depends_on:
+  - T11
+- id: T13
+  task: state_negative_tests
+  owner: executor
+  status: blocked
+  depends_on:
+  - T10
+  - T06
+- id: T14
+  task: webhook_contract
+  owner: coordinator
+  status: blocked
+  depends_on:
+  - T07
+- id: T15
+  task: installed_proof
+  owner: executor
+  status: blocked
+  depends_on:
+  - T09
+- id: T16
+  task: pin_upstream_sha
+  owner: coordinator
+  status: open
+  depends_on: []
+- id: T17
+  task: extract_dxp_hooks_commerce_components
+  owner: coordinator
+  status: done
+  depends_on: []
+  proof: dxp-hook-inventory.json@ba6209b
+- id: T18
+  task: obtain_lwr_theme_stylesheet_values
+  owner: executor
+  status: blocked
+  depends_on:
+  - salesforce_lwr_org_access
+parallel_now:
+- T02
+- T04
+- T08
+- T11
+- T16
+rule: status blocked until all depends_on done
+rule2: blocked requires non-empty depends_on
+decisions_T02_partial:
+- show_price_out_of_stock
+- hide_invalid_quantity_disable_cart
+- ootb_configuration_no_custom_label
+- invalid_or_missing_price_hide_disable_cart
+decision_brand: salesforce_standard_ootb_configurable_not_green
+token_sources:
+- slds_npm
+- slds_figma
+- dxp_hooks_no_b2b_figma
+sources_official:
+- public_lwr_library
+- dxp_branding
+- storefront_apis
+- performance
+- trailhead_composable
+parallel_leaf_components_first: true
+note: Sample snapshot. Replace task names, owners, statuses, dependencies and proof values with your own. Generic roles only.

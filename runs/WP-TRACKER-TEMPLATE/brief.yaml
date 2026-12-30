@@ -1,0 +1,66 @@
+reviewStatus: COMPLETE
+run: WP-TRACKER-TEMPLATE
+priority: normal
+base: dde200eb4f31b416ec7a3bfa95611253dc7f4289
+branch: wp-tracker-template
+pr_title: WP-TRACKER-TEMPLATE
+repos:
+  - aispanda/B2B-Commerce
+goal: >
+  Publish a reusable sample task tracker plan template and a static link page that
+  links to Agent Relay Kit and the downloadable template.
+scope:
+  - Add tracker-template/index.html, tracker-template/tracker-template.yaml and README notes.
+  - Link the reusable Agent Relay Kit repository and role rules page from the page.
+out_of_scope:
+  - No changes to DeliveryGuide, DeliveryTemplate, DataModel, workflows or decisions.
+  - No personal names, secrets, private paths or tool/model names in public files.
+owner_words:
+  tracker: "create sample template task tracking plan tasks reusable repo link page"
+  publish: "just publish it"
+edits:
+  - file: tracker-template/tracker-template.yaml
+    change: Add sample task tracker plan YAML template with generic roles and proof/next fields.
+  - file: tracker-template/index.html
+    change: Add self-contained page explaining the template with download and reusable repo links.
+  - file: tracker-template/README.md
+    change: Add concise maintenance notes for the page and template.
+acceptance:
+  - Page is self-contained, mobile responsive, accessible and links to downloadable YAML and Agent Relay Kit.
+  - YAML parses and has plan, tasks, owner, status, proof and next fields.
+  - proof_gate passes on a full clone and privacy scan passes.
+  - GitHub Pages serves the live page after merge.
+report:
+  - runs/WP-TRACKER-TEMPLATE/report.md
+privacy:
+  - Generic roles and placeholders only; no owner name, secrets, private paths or tool/model names.
+gates:
+  - full clone check false
+  - proof_gate self-test and base PASS
+  - YAML parse PASS
+  - page browser/axe check PASS
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - Base commit mismatch
+  - A public file would contain personal data, secrets or private paths
+  - Required checks fail twice with the same error
