@@ -53,6 +53,10 @@
 
 .team-practice{margin:0 0 22px;background:var(--soft);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}.team-practice h3{font-size:19px;margin-bottom:4px}.team-practice a{white-space:nowrap}
 @media(max-width:780px){.team-practice{grid-template-columns:1fr;padding:16px}.team-practice a{white-space:normal}}
+
+.model-options{margin-top:24px;background:#e0ebfb;padding:20px;border-radius:16px;text-align:left}
+.model-options h3{margin-bottom:6px}.model-options details{margin-top:14px}.model-options summary{width:fit-content;cursor:pointer;color:var(--action);font-weight:700}.model-options summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.model-grid{margin:12px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.model-option{--model-bg:#fce5d9;--model-ink:#793821;background:var(--model-bg);color:var(--model-ink);padding:13px;border-radius:10px}.model-option:nth-child(2){--model-bg:#dbf5ec;--model-ink:#145347}.model-option:nth-child(3){--model-bg:#e0edff;--model-ink:#163e83}.model-option:nth-child(4){--model-bg:#eee4ff;--model-ink:#523495}.model-option:nth-child(5){--model-bg:#fff0cb;--model-ink:#704100}.model-option:nth-child(6){--model-bg:#d9eff7;--model-ink:#07566a}.model-icon{display:grid;place-items:center;width:32px;height:32px;background:#ffffffc9;border-radius:7px}.model-icon img{width:20px;height:20px;object-fit:contain}.model-option ul{padding-left:19px;margin:7px 0;font-size:14px;color:var(--ink)}.model-option p{margin-bottom:6px}.model-option a{font-size:13px;color:var(--model-ink)}.model-benchmark{margin-top:14px}
+@media(max-width:780px){.model-options{padding:14px}.model-grid{grid-template-columns:1fr}}
 </style>
 <body>
 <script>
@@ -643,6 +647,86 @@ const d={
     "Browse reusable agent skills",
     "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/skills"
   ],
+  "modelOptions": {
+    "title": "Choose the model for the work",
+    "intro": "Use stronger models for difficult decisions, efficient models for routine work, and local models when the deployment calls for them. Reusable skills, structured files and automated checks give each option the same instructions and evidence to work from.",
+    "label": "Model and evaluation examples",
+    "note": "Examples for comparison. The storefront demo documents the delivery workflow and its test evidence.",
+    "rows": [
+      [
+        "anthropic",
+        "Anthropic",
+        [
+          "Claude Opus 5.6",
+          "Claude Sonnet 5.6",
+          "Claude Haiku 5.5"
+        ],
+        "",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "Claude model release"
+      ],
+      [
+        "openai",
+        "OpenAI",
+        [
+          "GPT-6.3 Astra",
+          "GPT-6.2 Sol",
+          "GPT-6.1 Terra"
+        ],
+        "",
+        "https://developers.openai.com/api/docs/guides/model-selection",
+        "OpenAI model guide"
+      ],
+      [
+        "google",
+        "Google",
+        [
+          "Gemini 4 Carbon",
+          "Gemini 4 Neon",
+          "Gemini Helium"
+        ],
+        "",
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+        "Google model overview"
+      ],
+      [
+        "code",
+        "Local deployment",
+        [
+          "Meta Muse Glimmer 1.5",
+          "Qwen4",
+          "Mistral 5 Nano Preview"
+        ],
+        "Choose the checkpoint for the available hardware and workload.",
+        "",
+        ""
+      ],
+      [
+        "book",
+        "Public research",
+        [
+          "Hosted DeepSeek"
+        ],
+        "Use hosted research tools on public material within the project’s approved scope.",
+        "https://api-docs.deepseek.com/",
+        "DeepSeek documentation"
+      ],
+      [
+        "check",
+        "Structured evaluation",
+        [
+          "TypeSafe Jev"
+        ],
+        "Returns structured judgments for defined questions. Check them against trusted examples.",
+        "https://docs.typesafe.ai/introduction",
+        "TypeSafe documentation"
+      ]
+    ],
+    "comparison": [
+      "Compare model benchmarks",
+      "https://artificialanalysis.ai/models#intelligence-per-task-tabs"
+    ]
+  },
   "files": {
     "sources": [
       "Sources",
@@ -938,6 +1022,16 @@ const quantityDemo=`<div class="quantity-demo" id="quantity-demo"><h3>${demo.tit
 <iframe id="quantity-frame" src="${storyUrl(demo.states[0][1])}" loading="lazy" title="Interactive Storybook quantity selector" referrerpolicy="no-referrer"></iframe>
 <div class="demo-footer"><small>${demo.note}</small>${link('Open this state in Storybook',storyPage(demo.states[0][1]),'textlink')}</div></div>`
 const securityFlow=`<ol class="security-flow" aria-label="Notification, brief access, and release approval">${join(d.securityFlow,([symbol,title,body],i)=>`<li><div class="row">${icon(symbol,20)}<b>${title}</b></div><p>${body}</p>${i<d.securityFlow.length-1?icon('right'):''}</li>`)}</ol>`
+const models=d.modelOptions
+const modelOptions=`<div class="model-options" id="model-options">
+<h3>${models.title}</h3><p>${models.intro}</p>
+<details><summary>${models.label}</summary>
+<div class="model-grid">${join(models.rows,([id,title,names,description,url,label])=>`<div class="model-option">
+<div class="row"><span class="model-icon">${d.marks[id]?`<img src="${d.marks[id]}" alt="">`:icon(id,19)}</span><b>${title}</b></div>
+<ul>${join(names,name=>`<li>${name}</li>`)}</ul>
+${description?`<p>${description}</p>`:''}${url?link(label,url,'textlink'):''}</div>`)}</div>
+<p>${models.note}</p></details>
+<div class="model-benchmark">${link(...models.comparison,'textlink')}</div></div>`
 const art=`<svg class="art" viewBox="0 0 580 470" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#a7c3f4"/></pattern>
@@ -983,7 +1077,7 @@ ${section('team',network)}
 ${architecture}
 ${section('method',`<div class="explore"><div class="steps">${join(d.steps,([name],i)=>`<button aria-controls="detail" aria-pressed="false"><span>${String(i+1).padStart(2,'0')}</span>${name}</button>`)}</div><div class="panel" id="detail" aria-live="polite"></div></div>`)}
 ${section('example',quantityDemo+cards(d.proof)+`<div class="pending">${join(d.pending,s=>`<div class="status">${s}<b>Pending</b></div>`)}</div>`)}
-${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`+`<div class="tools"><h3>${d.ecosystem[0]}</h3><div class="marks">${join(d.ecosystem[1],name=>`<div class="provider"><img src="${d.marks[name.toLowerCase()]}" alt=""><b>${name}</b></div>`)}</div><p>${d.ecosystem[2]}</p></div>`)}
+${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`+`<div class="tools"><h3>${d.ecosystem[0]}</h3><div class="marks">${join(d.ecosystem[1],name=>`<div class="provider"><img src="${d.marks[name.toLowerCase()]}" alt=""><b>${name}</b></div>`)}</div><p>${d.ecosystem[2]}</p>${modelOptions}</div>`)}
 ${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','table','checklist','code'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
 const menu=document.querySelector('#menu'),nav=document.querySelector('#nav')
