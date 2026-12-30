@@ -5,12 +5,13 @@ Do not edit by hand. This is a view, not status; the source CSVs, GitHub and the
 
 ## Runs
 
-11 run(s): done 11; 11 merged, 0 awaiting merge.
+12 run(s): done 12; 11 merged, 1 awaiting merge.
 
 Cycle time (brief to merge): 11 row(s), average 27.3 min.
 
 | Run | Result | Pull request | Base | Merge commit | Cycle (min) |
 |---|---|---|---|---|---|
+| WP-ROLE-RULES | done | 29 | 98a8ea23 | pending | - |
 | WP-BORDER-CONTRAST | done | 27 | e5db2d2e | cb44f98a | 9.2 |
 | WP-GENERATOR-FIXES | done | 26 | 28dd0a47 | e5db2d2e | 1.5 |
 | WP-PIPELINE-FOCUS | done | 25 | dc23b17f | 28dd0a47 | 1.8 |
@@ -40,4 +41,4 @@ Private Google Drive project log; not mirrored in this public repository.
 
 ## Next
 
-- No run is awaiting merge.
+- WP-ROLE-RULES: pull request 29 (done), awaiting merge.

@@ -1,0 +1,87 @@
+reviewStatus: COMPLETE
+run: WP-ROLE-RULES
+priority: normal
+base: 98a8ea23328f8529340a1f715756f88525b1d8b4
+branch: wp-role-rules
+pr_title: WP-ROLE-RULES
+repos:
+  - aispanda/B2B-Commerce
+goal: >
+  Link the B2B-Commerce repository to the canonical public role rules and add the
+  reconciled role-gate and retro documents, leaving the PR open for coordinator review.
+scope:
+  - Add DeliveryTemplate/role-rules.md as a link to canonical Agent Relay Kit rules.
+  - Add DeliveryTemplate/role-gates.md and DeliveryTemplate/role-rules-retro.md.
+  - Add short cross-links in AGENTS.md, DeliveryTemplate/operating-model.md,
+    DeliveryTemplate/agents/README.md and tools/proof-gate/README.md.
+out_of_scope:
+  - Do not duplicate the full canonical rules in B2B.
+  - Do not edit decisions.csv, product data, scripts or generated outputs.
+  - Do not implement check_brief/proof_gate enforcement in this docs run; next brief.
+owner_words_date: "2026-12-30"
+owner_words:
+  # Agent names are masked to public role labels in this public repository.
+  direct: "<parallel-role> and <executor-role> are directly talking to each other. So that is permitted."
+  duet: "you can also directly discuss with <reviewer-role> without my approval"
+  merge: "Yes, executor can merge."
+  coordinator_merge: "I authorize you but you if you merge it, you have to tell you have to merge and notify the we have merged."
+edits:
+  - file: DeliveryTemplate/role-rules.md
+    change: Link to canonical public docs and state project confirmations.
+  - file: DeliveryTemplate/role-gates.md
+    change: Add B2B executable gate list.
+  - file: DeliveryTemplate/role-rules-retro.md
+    change: Add durable lessons retro.
+  - file: AGENTS.md
+    change: Add link to DeliveryTemplate/role-rules.md.
+  - file: DeliveryTemplate/operating-model.md
+    change: Add short cross-link to role rules and role gates.
+  - file: DeliveryTemplate/agents/README.md
+    change: Map five pipeline roles to existing stage roles without replacing roles.yaml.
+  - file: tools/proof-gate/README.md
+    change: Link to role-gates.md.
+order:
+  - Setup commit with brief, status row and state sync; open PR.
+  - Add linked role-rules, role-gates and retro docs plus cross-links.
+  - Run gates and report; leave PR open for coordinator review.
+acceptance:
+  - Public files contain no model/tool names, owner names, private paths or RAID detail.
+  - Proof gate self-test and base-mode pass; template, agent, repo file, brief and privacy checks pass.
+  - PR left open for coordinator review and owner merge approval.
+report:
+  - runs/WP-ROLE-RULES/report.md
+privacy:
+  - Role names only; no owner name, tool or model names, secrets, private paths or RAID detail.
+gates:
+  - full clone check false
+  - proof_gate self-test and base PASS
+  - check_template default and reference PASS
+  - check_agents PASS
+  - check_repo_files PASS
+  - check_brief PASS
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - Conflict with canonical Relay or reconciliation decision.
+  - Shallow clone.
+  - Any public file contains model/tool names, private paths or RAID detail.
+  - Failing gate.

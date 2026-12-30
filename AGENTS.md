@@ -1,6 +1,7 @@
 # Agents
 
 Start with DeliveryTemplate/operating-model.md. It says how briefs, reports, checks and logs work in this repo, and how to take over coordination.
+For the five pipeline roles and coordination rules, read DeliveryTemplate/role-rules.md, which links the canonical public rules in Agent Relay Kit. Executable B2B gates are in DeliveryTemplate/role-gates.md.
 
 # Lean website maintenance
 
