@@ -438,7 +438,7 @@
       dataTable(
         [t("table.screens.id"), t("table.screens.screen"), t("table.screens.purpose"), t("table.screens.states"), t("table.screens.capabilities"), t("table.screens.entities"), t("table.screens.sources")],
         stageScreens.map((scr) => [
-          '<span class="mono">' + esc(scr.id) + "</span>",
+          scr.hasScreenSpec ? chip(scr.id, "#/screens/" + encodeURIComponent(scr.id)) : '<span class="mono">' + esc(scr.id) + "</span>",
           "<strong>" + esc(scr.title) + '</strong><br><span class="muted mono">' + esc(scr.route) + "</span>",
           esc(scr.purpose),
           (scr.keyStates || []).map((s) => badge(s)).join(" "),
@@ -842,6 +842,98 @@
       )}`;
   }
 
+  function acLink(aid) {
+    const ac = acMap[aid];
+    if (!ac) return '<span class="muted">' + esc(aid) + "</span>";
+    return chip(aid, "#/stories/" + encodeURIComponent(ac.storyId) + "?ac=" + encodeURIComponent(aid), ac.scenario);
+  }
+
+  function componentTreeItem(node) {
+    const children = Array.isArray(node.children) && node.children.length
+      ? '<ul class="component-tree-list">' + node.children.map(componentTreeItem).join("") + "</ul>"
+      : "";
+    const lwr = node.lwrComponent
+      ? '<div class="small">' + esc(t("table.screen.lwr")) + ": " + esc(node.lwrComponent) + (node.lwrSetting ? ' <span class="muted">' + esc(node.lwrSetting) + "</span>" : "") + "</div>"
+      : "";
+    return '<li class="component-tree-item" data-component-id="' + esc(node.id) + '">' +
+      "<div><strong>" + esc(node.name || node.id) + '</strong> <span class="mono">' + esc(node.id) + "</span> " + badge(node.disposition || "") + "</div>" +
+      lwr +
+      (node.notes ? '<div class="muted small">' + esc(node.notes) + "</div>" : "") +
+      (node.sourceIds && node.sourceIds.length ? '<div class="small">' + sourceLinks(node.sourceIds) + "</div>" : "") +
+      children + "</li>";
+  }
+
+  function dataPointValue(dp) {
+    const field = [dp.sourceObject, dp.sourceField].filter(Boolean).join(".");
+    if (field) return '<span class="mono">' + esc(field) + "</span>";
+    if (dp.copyKey) return '<span class="mono">' + esc(dp.copyKey) + '</span><br><span class="muted small">' + esc(t(dp.copyKey)) + "</span>";
+    return '<span class="muted">' + esc(t("trace.dash")) + "</span>";
+  }
+
+  function screenDataPointRow(dp) {
+    const help = dp.helpTextKey ? '<br><span class="muted small">' + esc(t(dp.helpTextKey)) + "</span>" : "";
+    const status = dp.apiStatus
+      ? badge(dp.apiStatus) + (dp.apiSourceId ? '<br><span class="small">' + sourceLinks([dp.apiSourceId]) + "</span>" : "")
+      : badge(dp.kind || "");
+    const acs = (dp.acIds || []).length ? dp.acIds.map(acLink).join(" ") : '<span class="muted">' + esc(t("trace.dash")) + "</span>";
+    return [
+      "<strong>" + esc(dp.name) + '</strong><br><span class="mono small">' + esc(dp.id) + "</span>" + help,
+      esc(dp.sourceSystem || ""),
+      dataPointValue(dp),
+      status,
+      acs
+    ];
+  }
+
+  function renderScreens(id) {
+    const scr = screens[id];
+    if (!scr || !scr.hasScreenSpec) {
+      view.innerHTML = '<a class="back-link" href="#/stages">' + esc(t("back.stages")) + '</a>' + banner({ kind: "gap", strong: t("screen.eyebrow", { id: id || "?" }), text: "" });
+      return;
+    }
+    const stage = stages[scr.primaryStageId];
+    const stageName = stage ? stage.name : scr.primaryStageId;
+    const backHref = "#/stages/" + encodeURIComponent(scr.primaryStageId);
+    const personasHtml = (scr.personaIds || []).map(personaChip).join(" ") || '<span class="muted">' + esc(t("trace.dash")) + "</span>";
+    const tree = scr.componentTree || [];
+    const treeHtml = tree.length
+      ? '<ul class="component-tree-list">' + tree.map(componentTreeItem).join("") + "</ul>"
+      : '<p class="muted">' + esc(t("screen.component.empty")) + "</p>";
+    const dps = scr.dataPoints || [];
+    const dpTable = dps.length
+      ? dataTable(
+          [t("table.screen.name"), t("table.screen.source"), t("table.screen.value"), t("table.screen.status"), t("table.screen.acs")],
+          dps.map(screenDataPointRow)
+        )
+      : '<p class="muted">' + esc(t("screen.dataPoints.empty")) + "</p>";
+    const states = scr.states || [];
+    const stateRows = states.map((st) => [
+      badge(st.stateId),
+      esc(st.trigger || ""),
+      (st.disabledComponentIds || []).length ? st.disabledComponentIds.map((cid) => chip(cid)).join(" ") : '<span class="muted">' + esc(t("trace.dash")) + "</span>",
+      st.messageKey ? esc(t(st.messageKey)) + '<br><span class="mono small">' + esc(st.messageKey) + "</span>" : '<span class="muted">' + esc(t("trace.dash")) + "</span>",
+      esc(st.nextAction || ""),
+      (st.acIds || []).length ? st.acIds.map(acLink).join(" ") : '<span class="muted">' + esc(t("trace.dash")) + "</span>"
+    ]);
+    const stateTable = states.length
+      ? dataTable(
+          [t("table.screen.state"), t("table.screen.trigger"), t("table.screen.disabled"), t("table.screen.message"), t("table.screen.nextAction"), t("table.screen.acs")],
+          stateRows
+        )
+      : '<p class="muted">' + esc(t("screen.states.empty")) + "</p>";
+    view.innerHTML = `
+      <a class="back-link" href="${esc(backHref)}">${esc(t("back.screen", { stage: stageName }))}</a>
+      <div class="story-detail-head">
+        <div class="eyebrow">${esc(t("screen.eyebrow", { id: scr.id }))}</div>
+        <h1>${esc(scr.title)}</h1>
+        <div class="story-meta"><span class="muted small">${esc(t("screen.personas"))}:</span> ${personasHtml}</div>
+      </div>
+      <div class="detail-section"><h2>${esc(t("screen.purpose"))}</h2><p>${esc(scr.purpose)}</p></div>
+      <div class="detail-section"><h2>${esc(t("screen.components.title"))}</h2>${treeHtml}</div>
+      <div class="detail-section"><h2>${esc(t("screen.dataPoints.title"))}</h2>${dpTable}</div>
+      <div class="detail-section"><h2>${esc(t("screen.states.title"))}</h2>${stateTable}</div>`;
+  }
+
   function parseRoute() {
     const raw = (location.hash || "#/overview").replace(/^#\/?/, "");
     const hashParts = raw.split("#");
@@ -855,6 +947,7 @@
   }
 
   function titleFor(r) {
+    if (r.view === "screens") return r.id && screens[r.id] ? screens[r.id].id + " — " + screens[r.id].title : t("screen.eyebrow", { id: r.id || "?" });
     if (r.view === "stages") return r.id && stages[r.id] ? stages[r.id].name : t("nav.stages");
     if (r.view === "journeys") return r.id && journeyById[r.id] ? journeyById[r.id].id + " — " + journeyById[r.id].name : t("nav.journeys");
     if (r.view === "stories") return r.id && stories[r.id] ? stories[r.id].id + " — " + stories[r.id].title : t("nav.stories");
@@ -876,6 +969,7 @@
       tabStrip.scrollLeft = Math.max(0, Math.min(activeTab.offsetLeft - (tabStrip.clientWidth - activeTab.offsetWidth) / 2, tabStrip.scrollWidth - tabStrip.clientWidth));
     }
     if (r.view === "stages") renderStages(r.id, r.anchor);
+    else if (r.view === "screens") renderScreens(r.id);
     else if (r.view === "journeys") renderJourneys(r.id, r.anchor);
     else if (r.view === "kpis") renderKpis(r.id);
     else if (r.view === "personas") renderPersona(r.id);

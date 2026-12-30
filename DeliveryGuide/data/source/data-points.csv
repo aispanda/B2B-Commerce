@@ -1,0 +1,23 @@
+id,name,kind,sourceSystem,sourceObject,sourceField,apiStatus,apiSourceId,copyKey,helpTextKey,shownInStateIds,componentIds,acIds,notes
+DP-101,Product title,text,salesforce,Product2,Name,verified,SRC-198,,,available;out-of-stock;unavailable,CMP-103,US-015-AC-01,Product name shown in title and variation context
+DP-102,Product description,text,salesforce,Product2,Description,verified,SRC-198,,,available;out-of-stock;unavailable,CMP-105,US-015-AC-01,Product details copy
+DP-103,Product image reference,image,salesforce,ProductMedia,ElectronicMediaId,verified,SRC-200,,,available;out-of-stock;loading,CMP-101,US-015-AC-01,Media reference for product imagery
+DP-104,Product image alt text,accessibilityLabel,ui-copy,,,,,storefront.pdp.image.alt,,available;out-of-stock;unavailable,CMP-101,US-015-AC-01,Alt text for media
+DP-105,Product image placeholder,placeholder,ui-copy,,,,,storefront.pdp.image.placeholder,,loading;error,CMP-101,US-015-AC-01,Placeholder while image loads or fails
+DP-106,Displayed product price,currency,computed,PricebookEntry,UnitPrice,,,,storefront.pdp.price.help,available,CMP-104,US-015-AC-01;US-016-AC-04,computed by Salesforce pricing
+DP-107,Missing price message,message,ui-copy,,,,,storefront.pdp.price.missing,,unavailable,CMP-114,US-015-AC-03,Missing price shows a message and disables buy actions
+DP-108,Variation attribute name,text,salesforce,ProductAttribute,Name,verified,SRC-201,,,available;out-of-stock,CMP-106,US-015-AC-02,Variation attribute label
+DP-109,Variation display order,number,salesforce,ProductAttribute,Sequence,verified,SRC-201,,,available,CMP-106,US-015-AC-02,Order of variation attributes
+DP-110,Quantity rule minimum,number,salesforce,PurchaseQuantityRule,Minimum,verified,SRC-048,,,available;out-of-stock;invalid-quantity,CMP-107,US-001-AC-01,Minimum purchase quantity
+DP-111,Quantity rule maximum,number,salesforce,PurchaseQuantityRule,Maximum,verified,SRC-048,,,available;out-of-stock;invalid-quantity,CMP-107,US-001-AC-01,Maximum purchase quantity
+DP-112,Quantity rule increment,number,salesforce,PurchaseQuantityRule,Increment,verified,SRC-048,,,available;out-of-stock;invalid-quantity,CMP-107,US-001-AC-01,Increment between allowed quantities
+DP-113,Allowed quantity result,number,computed,PurchaseQuantityRule,Minimum,,,,storefront.pdp.quantity.help,available;invalid-quantity,CMP-107,US-001-AC-01,computed by Salesforce quantity rule
+DP-114,Bundle child product,link,salesforce,ProductRelatedComponent,ChildProductId,verified,SRC-202,,,available,CMP-112,US-016-AC-01,Child product reference in a bundle
+DP-115,Bundle child quantity,number,salesforce,ProductRelatedComponent,Quantity,verified,SRC-202,,,available,CMP-112,US-016-AC-01,Quantity in a bundle
+DP-116,Quote target price,currency,computed,,,,,,storefront.pdp.quote.help,available,CMP-110,US-023-AC-01,computed by Salesforce quote pricing
+DP-117,Loading state message,message,ui-copy,,,,,storefront.pdp.loading.message,,loading,CMP-114,US-015-AC-01,Loading state copy
+DP-118,Available state message,message,ui-copy,,,,,storefront.pdp.available.message,,available,CMP-114,US-015-AC-01,Available state copy
+DP-119,Out of stock message,message,ui-copy,,,,,storefront.pdp.outOfStock.message,,out-of-stock,CMP-114,US-015-AC-01,Out of stock state copy
+DP-120,Invalid quantity message,message,ui-copy,,,,,storefront.pdp.invalidQuantity.message,,invalid-quantity,CMP-114,US-001-AC-01,Invalid quantity state copy
+DP-121,Error state message,message,ui-copy,,,,,storefront.pdp.error.message,,error,CMP-114,US-015-AC-01,Error state copy
+DP-122,Unavailable state message,message,ui-copy,,,,,storefront.pdp.unavailable.message,,unavailable,CMP-114,US-015-AC-03,Unavailable state copy

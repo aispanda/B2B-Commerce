@@ -1,4 +1,8 @@
-broken.screen.json: item.title: elements.id: duplicate element id; make element ids unique within the screen
-broken.screen.json: US-902-AC-99: acRefs: unknown acceptance criterion; add it to acceptance-criteria.csv or fix the reference
-broken.screen.json: item.missingCopy: labelKey: missing copy key; add it to ui-copy.csv or use an existing key
-broken.screen.json: item.button: tokenRole: alias to missing token color.missing; point the alias at an existing token or add color.missing
+components.csv: CMP-904: parentIds: unknown parent CMP-999; use a component id or a screen id from external-screens.csv
+components.csv: CMP-902: parentIds: parent cycle CMP-902 -> CMP-903 -> CMP-902; break the cycle
+data-points.csv: DP-902: sourceObject: duplicate of DP-901: same sourceSystem, sourceObject and sourceField; keep one row
+data-points.csv: DP-903: apiSourceId: verified API needs an apiSourceId; add the SRC id of the object reference page
+data-points.csv: DP-904: sourceSystem: sourceSystem must be salesforce, erp, pim, cms, integration, computed or ui-copy
+data-points.csv: DP-905: acIds: unknown acceptance criterion US-902-AC-99; add it to acceptance-criteria.csv or fix the reference
+data-points.csv: DP-906: copyKey: missing copy key item.missing; add it to ui-copy.csv or fix the reference
+data-points.csv: DP-907: shownInStateIds: message rows need at least one shownInStateIds value

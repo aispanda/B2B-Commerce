@@ -9,8 +9,10 @@
 ## Source CSVs
 - [acceptance-criteria.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/acceptance-criteria.csv)
 - [capabilities.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/capabilities.csv)
+- [components.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/components.csv)
 - [dashboards.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/dashboards.csv)
 - [data-entities.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/data-entities.csv)
+- [data-points.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/data-points.csv)
 - [decisions.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/decisions.csv)
 - [enablers.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/enablers.csv)
 - [external-screens.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/external-screens.csv)
@@ -19,6 +21,7 @@
 - [kpis.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/kpis.csv)
 - [om-template-map.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/om-template-map.csv)
 - [personas.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/personas.csv)
+- [screen-states.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/screen-states.csv)
 - [sources.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/sources.csv)
 - [stages.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/stages.csv)
 - [stories.csv](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/source/stories.csv)

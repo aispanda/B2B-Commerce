@@ -41,6 +41,7 @@ const ROUTES = [
   { name: "overview", hash: "#/overview" },
   { name: "stages", hash: "#/stages" },
   { name: "stage-detail", hash: "#/stages/STG-CART" },
+  { name: "screen-detail", hash: "#/screens/SCR-015" },
   { name: "journeys", hash: "#/journeys" },
   { name: "journey-detail", hash: "#/journeys/JRN-01" },
   { name: "persona-detail", hash: "#/personas/PER-BUYER" },
@@ -100,7 +101,9 @@ async function checkRoute(page, base, route, viewport, expected) {
           return ar.left >= tr.left - 1 && ar.right <= tr.right + 1;
         })(),
         storyCount: (document.getElementById("storyCount")?.textContent || "").trim(),
-        stagePath: q(".stage-path-item"), legend: q(".legend .badge")
+        stagePath: q(".stage-path-item"), legend: q(".legend .badge"),
+        screenTreeItems: q(".component-tree-item"), screenTables: q(".detail-section .table-wrap"),
+        screenBackHref: document.querySelector("a.back-link")?.getAttribute("href") || ""
       };
     });
     const fail = (msg) => issues.push(msg);
@@ -124,6 +127,13 @@ async function checkRoute(page, base, route, viewport, expected) {
         if (info.capCards < 1) fail("no capability cards");
         if (info.tableWraps < 2) fail(`table wraps ${info.tableWraps} < 2`);
         if (info.storyCards < 1) fail("no stage story cards");
+        break;
+      case "screen-detail":
+        if (info.h1 !== "Product Detail Page (PDP)") fail(`screen detail heading '${info.h1}'`);
+        if (info.screenTreeItems < 1) fail("component tree missing");
+        if (info.screenTables !== 2) fail(`screen tables ${info.screenTables} != 2`);
+        if (info.rows !== expected.screen015Rows) fail(`screen rows ${info.rows} != ${expected.screen015Rows}`);
+        if (!info.screenBackHref.startsWith("#/stages/STG-CATALOG")) fail(`screen back link '${info.screenBackHref}'`);
         break;
       case "journeys":
         if (info.journeyCards !== expected.journeys) fail(`journey cards ${info.journeyCards} != ${expected.journeys}`);
@@ -231,6 +241,24 @@ async function checkDesktopInteractions(browser, base, expected) {
     if (!journey.buttons.includes("Copy journey Markdown")) issues.push("missing Copy journey Markdown");
     if (!journey.link.some((l) => /build-spec\/e2e\/JRN-01\.yaml$/.test(l.href))) issues.push("missing e2e script link");
 
+    // Screen detail page back link and required sections
+    await page.goto(base + "#/screens/SCR-015", { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".component-tree-item", { timeout: 5000 });
+    const screenPage = await page.evaluate(() => ({
+      tables: document.querySelectorAll(".detail-section .table-wrap").length,
+      rows: document.querySelectorAll(".detail-section .table-wrap tbody tr").length,
+      back: document.querySelector("a.back-link")?.getAttribute("href") || "",
+      treeItems: document.querySelectorAll(".component-tree-item").length
+    }));
+    if (screenPage.treeItems < 1) issues.push("screen detail missing component tree");
+    if (screenPage.tables !== 2) issues.push(`screen detail tables ${screenPage.tables} != 2`);
+    if (screenPage.rows !== expected.screen015Rows) issues.push(`screen detail rows ${screenPage.rows} != ${expected.screen015Rows}`);
+    if (screenPage.back !== "#/stages/STG-CATALOG") issues.push(`screen detail back link '${screenPage.back}'`);
+    await page.click("a.back-link");
+    await page.waitForTimeout(150);
+    const backHash = await page.evaluate(() => location.hash);
+    if (!backHash.startsWith("#/stages/STG-CATALOG")) issues.push(`screen detail back link went to '${backHash}'`);
+
     // Generated machine readable files
     for (const p of ["data/delivery-guide-data.json", "delivery-guide.md", "llms.txt", "data/SCHEMA.md", "build-spec/build-specs/US-010.yaml"]) {
       const res = await context.request.get(base + p);
@@ -313,6 +341,10 @@ async function main() {
     cartStories: api.stories.filter((s) => s.stageId === "STG-CART").length,
     cartBuyerStories: api.stories.filter((s) => s.stageId === "STG-CART" && s.personaId === "PER-BUYER").length,
     story010Acs: api.acceptanceCriteria.filter((a) => a.storyId === "US-010").length,
+    screen015Rows: (() => {
+      const scr = api.screens.find((s) => s.id === "SCR-015") || {};
+      return (scr.dataPoints || []).length + (scr.states || []).length;
+    })(),
     kpis: api.kpis ? api.kpis.length : 0,
     publicBase: (api.ui && api.ui["site.baseUrl"]) || ""
   };

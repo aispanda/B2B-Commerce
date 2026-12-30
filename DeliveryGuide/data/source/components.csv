@@ -1,0 +1,15 @@
+id,name,parentIds,lwrComponent,lwrSetting,disposition,sourceIds,notes
+CMP-101,Product media gallery,SCR-015,Product Media Gallery,Media gallery,configure,SRC-004;SRC-068,Media part for SCR-015
+CMP-102,Product summary,SCR-015,Product Detail Summary,Summary block,configure,SRC-004;SRC-068,"Container for title, price and description"
+CMP-103,Product title,CMP-102,Product Title,Title field,standard,SRC-004;SRC-068,Shows product name
+CMP-104,Product price,CMP-102,Product Price,Price display,standard,SRC-004;SRC-068,Shows price or missing price message
+CMP-105,Product description,CMP-102,Product Description,Description field,standard,SRC-004;SRC-068,Shows product details
+CMP-106,Variation selector,CMP-102,Product Variation Selector,Attribute selector,configure,SRC-004;SRC-068,Selects variation attributes
+CMP-107,Quantity selector,CMP-108,Product Quantity Selector,Quantity field,configure,SRC-004;SRC-068;SRC-048,Applies purchase quantity rule
+CMP-108,Purchase options,SCR-015,Product Purchase Options,Purchase block,configure,SRC-004;SRC-068,Container for quantity and purchase actions
+CMP-109,Add to cart action,CMP-108,Add to Cart,Primary action,standard,SRC-004;SRC-068,Disabled when purchase unavailable
+CMP-110,Request quote action,CMP-108,Request Quote for Product,Quote action,configure,SRC-004;SRC-080,Opens quote request from product page
+CMP-111,Bundle and set section,SCR-015,Product Bundle and Set,Configured section,configure,SRC-004;SRC-103,"Shows bundle, set and configurable content"
+CMP-112,Bundle components,CMP-111,Product Bundle Components,Child product list,configure,SRC-004;SRC-103,Shows child products in a bundle
+CMP-113,Product set actions,CMP-111,Product Set Actions,Add selected products,configure,SRC-004;SRC-103,Adds selected products from a set
+CMP-114,Product state notice,SCR-015,Product State Notice,Message panel,configure,SRC-004;SRC-068,Shows state messages and unavailable notice

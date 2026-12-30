@@ -1,2 +1,2 @@
 id,title,route,primaryStageId,personaIds,purpose,keyStates,relatedCapabilityIds,dataEntityIds,sourceIds,status
-SCR-902,Broken item detail,sample route,STG-902,PER-902,Show a broken synthetic item,loading;ready,CAP-902,J902,SRC-902,draft
+SCR-902,Broken item detail,sample route,STG-902,PER-902,Show a broken synthetic item,ready;unavailable,CAP-902,J902,SRC-902,draft

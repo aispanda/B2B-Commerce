@@ -357,6 +357,77 @@ def main():
         cap["screenIds"] = sorted([s["id"] for s in data["screens"] if cap["id"] in s["relatedCapabilityIds"]])
         cap["enablerIds"] = sorted([e["id"] for e in data["enablers"] if cap["id"] in e.get("enablesCapIds", [])])
 
+    # Optional screen registers: components, data points and states.
+    register_files = ("components.csv", "data-points.csv", "screen-states.csv")
+    if any((SRC / name).is_file() for name in register_files):
+        component_rows = read_csv("components.csv") if (SRC / "components.csv").is_file() else []
+        data_point_rows = read_csv("data-points.csv") if (SRC / "data-points.csv").is_file() else []
+        screen_state_rows = read_csv("screen-states.csv") if (SRC / "screen-states.csv").is_file() else []
+        for row in component_rows:
+            for field in ("parentIds", "sourceIds"):
+                row[field] = split_semicolon(row.get(field, ""))
+        for row in data_point_rows:
+            for field in ("shownInStateIds", "componentIds", "acIds"):
+                row[field] = split_semicolon(row.get(field, ""))
+        for row in screen_state_rows:
+            for field in ("disabledComponentIds", "acIds"):
+                row[field] = split_semicolon(row.get(field, ""))
+        comp_by_id = {c["id"]: c for c in component_rows}
+        screen_ids = {s["id"] for s in data["screens"]}
+        reach = {cid: set() for cid in comp_by_id}
+        changed = True
+        while changed:
+            changed = False
+            for cid in sorted(comp_by_id):
+                found = set(reach[cid])
+                for parent in comp_by_id[cid].get("parentIds", []):
+                    if parent in screen_ids:
+                        found.add(parent)
+                    elif parent in comp_by_id:
+                        found |= reach.get(parent, set())
+                if found != reach[cid]:
+                    reach[cid] = found
+                    changed = True
+        children: dict[str, list[str]] = {}
+        screen_roots: dict[str, list[str]] = {}
+        for comp in component_rows:
+            for parent in comp.get("parentIds", []):
+                if parent in comp_by_id:
+                    children.setdefault(parent, []).append(comp["id"])
+                elif parent in screen_ids:
+                    screen_roots.setdefault(parent, []).append(comp["id"])
+
+        def component_tree_node(cid: str, trail: tuple[str, ...]) -> dict:
+            node = {k: v for k, v in comp_by_id[cid].items() if k != "children"}
+            node["children"] = [
+                component_tree_node(child, trail + (cid,))
+                for child in sorted(set(children.get(cid, [])))
+                if child not in trail and child in comp_by_id
+            ]
+            return node
+
+        for scr in data["screens"]:
+            sid = scr["id"]
+            tree = [component_tree_node(cid, ()) for cid in sorted(set(screen_roots.get(sid, [])))]
+            reaching = {cid for cid, screens in reach.items() if sid in screens}
+            dps = [dp for dp in data_point_rows if any(cid in reaching for cid in dp.get("componentIds", []))]
+            states = [st for st in screen_state_rows if st.get("screenId") == sid]
+            if tree or dps or states:
+                ac_refs: list[str] = []
+                for dp in dps:
+                    for aid in dp.get("acIds", []):
+                        if aid not in ac_refs:
+                            ac_refs.append(aid)
+                for st in states:
+                    for aid in st.get("acIds", []):
+                        if aid not in ac_refs:
+                            ac_refs.append(aid)
+                scr["hasScreenSpec"] = True
+                scr["componentTree"] = tree
+                scr["dataPoints"] = dps
+                scr["states"] = states
+                scr["screenAcIds"] = sorted(ac_refs, key=lambda aid: (aid.split("-", 2)[0], int(aid.rsplit("-", 1)[-1]) if aid.rsplit("-", 1)[-1].isdigit() else 0, aid))
+
     coverage = []
     for cap in sorted(data["capabilities"], key=lambda x: x["id"]):
         gaps = []

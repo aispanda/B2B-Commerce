@@ -1,8 +1,4 @@
-id,name
-cmp.title,Content title
-cmp.image,Media panel
-cmp.price,Price field
-cmp.quantity,Quantity field
-cmp.button,Primary button
-cmp.notice,Message panel
-cmp.related,Related list
+id,name,parentIds,lwrComponent,lwrSetting,disposition,sourceIds,notes
+CMP-901,Item detail panel,SCR-901,Item Detail,Detail panel,configure,SRC-901,Top container
+CMP-902,Price block,CMP-901,Item Price,Price field,standard,SRC-901,Price part
+CMP-903,Item notice,SCR-901,Item Notice,Message panel,standard,SRC-901,State messages

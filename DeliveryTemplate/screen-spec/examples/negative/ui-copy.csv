@@ -1,5 +1,5 @@
 key,text,notes
-item.state.loading,Loading item,synthetic negative sample
-item.state.ready,Item ready,synthetic negative sample
-item.heading,Summary,synthetic negative sample
-item.title,Item title,synthetic negative sample
+item.title,Item title,synthetic label
+item.ready,Item ready,synthetic message
+item.unavailable,Item unavailable,synthetic message
+item.orphan,Orphan message,synthetic message

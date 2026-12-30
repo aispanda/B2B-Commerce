@@ -1,5 +1,5 @@
 id,name,narrative,primaryPersonaIds
-STG-ACCESS,Buyer access,"An account is enabled as a buyer, placed in a buyer group and given entitlements that determine the store, products and prices it can see. Buyer administrators manage users and approval access.",PER-BUYER;PER-ADMIN
+STG-ACCESS,Buyer access,"An account is enabled as a buyer, placed in a buyer group and given entitlements that determine the store, products and prices it can see. Buyer administrators manage users and approval access.",PER-BUYER;PER-ADMIN;PER-GUEST
 STG-CATALOG,Store & catalog,"The supplier's B2B store presents a catalog of categories and products. Catalogs, categories, product data and purchase quantity rules determine what buyers can browse and how products may be ordered.",PER-ADMIN;PER-BUYER;PER-INVENTORY
 STG-PRICING,Pricing,"Contract prices come from price books assigned to the store or buyer group, with optional schedules and volume tiers. Entitlements and market setup determine the effective price for the buyer context.",PER-ADMIN;PER-BUYER
 STG-PROMOTIONS,Promotions & coupons,"Optional promotions and coupon codes can reduce eligible prices when buyer, product and threshold conditions are met. Discounts may carry from cart to order and fulfillment.",PER-ADMIN;PER-BUYER

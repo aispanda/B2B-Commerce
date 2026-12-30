@@ -274,3 +274,38 @@ status.readyToBuild,READY TO BUILD,story status label
 status.blocked,BLOCKED,story status label
 status.built,BUILT,story status label
 status.tested,TESTED,story status label
+storefront.pdp.image.alt,Product image,alt text for product media
+storefront.pdp.image.placeholder,Image placeholder,image placeholder label
+storefront.pdp.price.help,Price includes tax,help text for displayed price
+storefront.pdp.price.missing,Price unavailable for this product,message when price is missing
+storefront.pdp.quantity.help,Enter a quantity allowed by the purchase rule,help text for quantity selector
+storefront.pdp.quote.help,Enter the quantity and target price for the quote,help text for quote action
+storefront.pdp.loading.message,Loading product details,state message
+storefront.pdp.available.message,Product is available,state message
+storefront.pdp.outOfStock.message,This product is out of stock,state message
+storefront.pdp.invalidQuantity.message,Enter a quantity that matches the purchase rule,state message
+storefront.pdp.error.message,Product details could not be loaded,state message
+storefront.pdp.unavailable.message,This product is not available for your account,state message
+back.screen,← {stage},back link to stage
+screen.eyebrow,Screen {id},screen detail eyebrow
+screen.purpose,Purpose,screen detail heading
+screen.personas,Personas,screen detail label
+screen.components.title,Component tree,screen detail heading
+screen.dataPoints.title,Data points,screen detail heading
+screen.states.title,States,screen detail heading
+screen.component.empty,No components mapped.,screen detail empty state
+screen.dataPoints.empty,No data points mapped.,screen detail empty state
+screen.states.empty,No states mapped.,screen detail empty state
+table.screen.component,Component,table header
+table.screen.lwr,LWR component,table header
+table.screen.disposition,Disposition,table header
+table.screen.name,Name,table header
+table.screen.source,Source,table header
+table.screen.value,Object field or label,table header
+table.screen.status,Status,table header
+table.screen.acs,Acceptance criteria,table header
+table.screen.state,State,table header
+table.screen.trigger,Trigger,table header
+table.screen.disabled,Disabled components,table header
+table.screen.message,Message,table header
+table.screen.nextAction,Next action,table header

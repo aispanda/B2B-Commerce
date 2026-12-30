@@ -2,7 +2,7 @@
 
 - Version: 0.1 · Snapshot: 2026-12-27
 - ABC Med — fictional illustrative example · Release: unverified
-- Counts: 14 stages, 68 capabilities, 20 enablers, 70 stories, 229 acceptance criteria, 197 sources, 16 KPIs, 5 dashboards
+- Counts: 14 stages, 68 capabilities, 20 enablers, 70 stories, 229 acceptance criteria, 202 sources, 16 KPIs, 5 dashboards
 - Fictional illustrative example — synthetic data; not a real company, not approved requirements, not org-verified.
 
 ## Stages
@@ -143,11 +143,11 @@ Service logs a case for a buyer issue, checks warranty coverage, applies a goodw
 A visitor browses and places an order as a guest, then registers, signs in with the guest cart kept, maintains profile and saved addresses, and requests a password reset.
 - Type: regular
 
-- Step 1: Buyer access · Shop and check out as a guest (US-010) · US-010-AC-01 · Actor Buyer · Handoff guest session
-- Step 2: Buyer access · Shop and check out as a guest (US-010) · US-010-AC-04 · Actor Buyer · Handoff guest order confirmation
+- Step 1: Buyer access · Shop and check out as a guest (US-010) · US-010-AC-01 · Actor Guest buyer · Handoff guest session
+- Step 2: Buyer access · Shop and check out as a guest (US-010) · US-010-AC-04 · Actor Guest buyer · Handoff guest order confirmation
 - Step 3: Buyer access · Register as a buyer from the storefront (US-009) · US-009-AC-01 · Actor Buyer · Handoff new buyer account
 - Step 4: Buyer access · Sign in and recover store access (US-011) · US-011-AC-01 · Actor Buyer · Handoff buyer session
-- Step 5: Buyer access · Shop and check out as a guest (US-010) · US-010-AC-02 · Actor Buyer · Handoff cart kept after sign in
+- Step 5: Buyer access · Shop and check out as a guest (US-010) · US-010-AC-02 · Actor Guest buyer · Handoff cart kept after sign in
 - Step 6: Buyer access · View profile details and change password (US-006) · US-006-AC-01 · Actor Buyer · Handoff profile
 - Step 7: Buyer access · View profile details and change password (US-006) · US-006-AC-02 · Actor Buyer · Handoff new password
 - Step 8: Buyer access · Add and edit saved billing and shipping addresses (US-007) · US-007-AC-01 · Actor Buyer · Handoff saved address
@@ -1522,7 +1522,7 @@ Guest order lookup (owner decision DEC-007); authenticated buyer pricing, saved 
 ### US-010-AC-01 — Positive — Browse the store as a guest
 ```gherkin
 @US-010-AC-01 @positive @opt-cap010-01 @opt-cap010-02 @opt-cap010-03
-As a Buyer
+As a Guest buyer
 Scenario: Browse the store as a guest
   Given guest access is enabled
   And entitlements and price books are assigned to the market
@@ -1535,7 +1535,7 @@ Scenario: Browse the store as a guest
 ### US-010-AC-02 — Positive — Keep a guest cart after sign in
 ```gherkin
 @US-010-AC-02 @positive @opt-cap010-01 @opt-cap010-04
-As a Buyer
+As a Guest buyer
 Scenario: Keep a guest cart after sign in
   Given Preserve Guest Cart is enabled
   And the guest has items in the cart
@@ -1547,7 +1547,7 @@ Scenario: Keep a guest cart after sign in
 ### US-010-AC-03 — Failure — Block guest browsing when guest access is disabled
 ```gherkin
 @US-010-AC-03 @failure @opt-cap010-01
-As a Buyer
+As a Guest buyer
 Scenario: Block guest browsing when guest access is disabled
   Given guest access is disabled for the store
   When an unauthenticated shopper opens the store
@@ -1559,7 +1559,7 @@ Scenario: Block guest browsing when guest access is disabled
 ### US-010-AC-04 — Positive — Place an order as a guest
 ```gherkin
 @US-010-AC-04 @positive @opt-cap010-01 @opt-cap010-04
-As a Buyer
+As a Guest buyer
 Scenario: Place an order as a guest
   Given guest access and guest checkout are enabled
   And the guest has items in the cart
@@ -5698,6 +5698,11 @@ Scenario: No Slack notification for account field updates
 - SRC-195 — Send an Email in a Flow (Send Email action) — https://help.salesforce.com/s/articleView?language=en_US&id=platform.automate_flow_build_send_email_from_a_flow.htm&type=5 (last checked 2026-12-30)
 - SRC-196 — How to Use Data Cloud AI Model Predictions in Flow — https://developer.salesforce.com/blogs/2024/08/how-to-use-data-cloud-ai-model-predictions-in-flow (last checked 2026-12-30)
 - SRC-197 — Using AI Model Output in Data Cloud with Prediction Jobs — https://developer.salesforce.com/blogs/2024/12/using-ai-model-output-in-data-cloud-with-prediction-jobs (last checked 2026-12-30)
+- SRC-198 — Product2 Standard Object Reference — https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-product2.html (last checked 2026-12-30)
+- SRC-199 — PricebookEntry Standard Object Reference — https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-pricebookentry.html (last checked 2026-12-30)
+- SRC-200 — ProductMedia Standard Object Reference — https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-productmedia.html (last checked 2026-12-30)
+- SRC-201 — ProductAttribute Standard Object Reference — https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-productattribute.html (last checked 2026-12-30)
+- SRC-202 — ProductRelatedComponent Standard Object Reference — https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-productrelatedcomponent.html (last checked 2026-12-30)
 
 ## Decisions
 
