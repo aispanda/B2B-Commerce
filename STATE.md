@@ -11,7 +11,7 @@ Cycle time (brief to merge): 12 row(s), average 33.6 min.
 
 | Run | Result | Pull request | Base | Merge commit | Cycle (min) |
 |---|---|---|---|---|---|
-| WP-LWR-TOKEN-ALIGNMENT | done | <this pull request number> | 933b5658 | pending | - |
+| WP-LWR-TOKEN-ALIGNMENT | done | 30 | 933b5658 | pending | - |
 | WP-ROLE-RULES | done | 29 | 98a8ea23 | 933b5658 | 102.9 |
 | WP-BORDER-CONTRAST | done | 27 | e5db2d2e | cb44f98a | 9.2 |
 | WP-GENERATOR-FIXES | done | 26 | 28dd0a47 | e5db2d2e | 1.5 |
@@ -42,4 +42,4 @@ Private Google Drive project log; not mirrored in this public repository.
 
 ## Next
 
-- WP-LWR-TOKEN-ALIGNMENT: pull request <this pull request number> (done), awaiting merge.
+- WP-LWR-TOKEN-ALIGNMENT: pull request 30 (done), awaiting merge.

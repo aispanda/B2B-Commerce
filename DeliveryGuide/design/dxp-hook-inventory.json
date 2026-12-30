@@ -1,0 +1,2102 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repo": "forcedotcom/commerce-on-lightning-components",
+    "commit": "ba6209b2148c2904ea01340082ca8363609bbfc8",
+    "path": "force-app/main/default/lwc",
+    "extractedAt": "2026-12-30"
+  },
+  "qualification": "Public sources identified and inspected so far are exhausted. No claim that no other public Salesforce artifact exists.",
+  "summary": {
+    "hooks": 37,
+    "T1_confirmed_standard": 0,
+    "T2_literal_fallbacks": 6,
+    "T3_variable_dependencies": 7,
+    "U_unknown": 24,
+    "T4_runtime": 0,
+    "standardValuesResolved": 0
+  },
+  "tiers": {
+    "T1": "confirmed standard value; none resolved in this inventory",
+    "T2": "literal fallback present in inspected source; fallback only, not confirmed standard value",
+    "T3": "variable dependency on another dxp hook; standard value unresolved",
+    "U": "unknown standard value; null and unset in preview CSS",
+    "T4": "runtime value; not collected"
+  },
+  "hooks": [
+    {
+      "hook": "--dxp-c-button-brand-transition",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 52,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "transition: var(--ref-c-common-button-primary-transition, var(--dxp-c-button-brand-transition));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 53,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "transition: var(--ref-c-common-link-primary-transition, var(--dxp-c-button-brand-transition));"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-c-button-neutral-transition",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 165,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "transition: var(--ref-c-common-button-tertiary-transition, var(--dxp-c-button-neutral-transition));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 163,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "transition: var(--ref-c-common-link-tertiary-transition, var(--dxp-c-button-neutral-transition));"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-c-button-outline-brand-transition",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 110,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "transition: var(--ref-c-common-button-secondary-transition, var(--dxp-c-button-outline-brand-transition));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 108,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "transition: var(--ref-c-common-link-secondary-transition, var(--dxp-c-button-outline-brand-transition));"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-c-number-input-height",
+      "tier": "T2",
+      "standardValue": null,
+      "fallback": "2.5rem",
+      "fallbackLiterals": [
+        "2.5rem"
+      ],
+      "dependencies": [],
+      "cssValue": "2.5rem",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 3,
+          "count": 1,
+          "fallbacks": [
+            "2.5rem"
+          ],
+          "snippet": "--ref-c-common-number-input-height: var(--dxp-c-number-input-height, 2.5rem);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-c-number-input-width",
+      "tier": "T2",
+      "standardValue": null,
+      "fallback": "5.5rem",
+      "fallbackLiterals": [
+        "5.5rem"
+      ],
+      "dependencies": [],
+      "cssValue": "5.5rem",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 2,
+          "count": 1,
+          "fallbacks": [
+            "5.5rem"
+          ],
+          "snippet": "--ref-c-common-number-input-width: var(--dxp-c-number-input-width, 5.5rem);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-c-strong-text-weight",
+      "tier": "T2",
+      "standardValue": null,
+      "fallback": "700",
+      "fallbackLiterals": [
+        "400",
+        "700"
+      ],
+      "dependencies": [],
+      "cssValue": "700",
+      "note": "700 occurs 4 times; 400 occurs once for the category-item rule",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/productPricing/productPricing.scoped.css",
+          "line": 15,
+          "count": 1,
+          "fallbacks": [
+            "700"
+          ],
+          "snippet": "font-weight: var(--ref-c-product-pricing-price-label-font-weight, var(--dxp-c-strong-text-weight, 700));"
+        },
+        {
+          "file": "force-app/main/default/lwc/productPricingTiers/productPricingTiers.scoped.css",
+          "line": 9,
+          "count": 1,
+          "fallbacks": [
+            "700"
+          ],
+          "snippet": "font-weight: var(--dxp-c-strong-text-weight, 700);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchCategoryTree/searchCategoryTree.scoped.css",
+          "line": 2,
+          "count": 1,
+          "fallbacks": [
+            "700"
+          ],
+          "snippet": "font-weight: var(--dxp-c-strong-text-weight, 700);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchCategoryTree/searchCategoryTree.scoped.css",
+          "line": 7,
+          "count": 1,
+          "fallbacks": [
+            "400"
+          ],
+          "snippet": "font-weight: var(--dxp-c-strong-text-weight, 400);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchFiltersPanel/searchFiltersPanel.scoped.css",
+          "line": 15,
+          "count": 1,
+          "fallbacks": [
+            "700"
+          ],
+          "snippet": "font-weight: var(--dxp-c-strong-text-weight, 700);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-brand",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 42,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-background, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 46,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 108,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 43,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-background, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 47,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 106,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchInputFacet/searchInputFacet.scoped.css",
+          "line": 3,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "text-decoration-color: var(--dxp-g-brand);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-brand-1",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 12,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "color: var(--ref-c-common-button-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 15,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "color: var(--ref-c-common-button-color-focus, var(--dxp-s-button-color-focus, var(--dxp-g-brand-1)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 18,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "color: var(--ref-c-common-button-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 58,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-background-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 62,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 72,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-background-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 76,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 120,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 124,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 134,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 138,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 179,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 193,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 13,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "color: var(--ref-c-common-link-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 16,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "color: var(--ref-c-common-link-color-focus, var(--dxp-s-button-color-focus, var(--dxp-g-brand-1)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 19,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "color: var(--ref-c-common-link-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 59,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-background-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 63,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 73,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-background-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 77,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 118,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 122,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 132,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 136,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 177,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 191,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-brand-contrast",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 50,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color, var(--dxp-s-button-color-contrast, var(--dxp-g-brand-contrast)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 98,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-disabled, var(--dxp-s-button-color-contrast, var(--dxp-g-brand-contrast)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 51,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color, var(--dxp-s-button-color-contrast, var(--dxp-g-brand-contrast)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 96,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-disabled, var(--dxp-s-button-color-contrast, var(--dxp-g-brand-contrast)))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-brand-contrast-1",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 66,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-hover, var(--dxp-s-button-color-hover-contrast, var(--dxp-g-brand-contrast-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 82,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--dxp-s-button-color-active-contrast, var(--dxp-g-brand-contrast-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 67,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-hover, var(--dxp-s-button-color-hover-contrast, var(--dxp-g-brand-contrast-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 81,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-active, var(--dxp-s-button-color-active-contrast, var(--dxp-g-brand-contrast-1)))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-default",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 8,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "color: var(--ref-c-common-button-color, var(--dxp-s-button-color, var(--dxp-g-default)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 8,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "color: var(--ref-c-common-link-color, var(--dxp-s-button-color, var(--dxp-g-default)));"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-destructive",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 25,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "border: var(--dxp-s-form-element-width-border, 1px) solid var(--dxp-g-destructive);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-neutral",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 56,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "--sds-c-icon-color-foreground-default: var(--dxp-g-neutral);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchFiltersPanel/searchFiltersPanel.scoped.css",
+          "line": 6,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "border-color: var(--dxp-g-neutral);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchResults/constants.js",
+          "line": 18,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "* @property {string} [cardDividerColor = 'var(--dxp-g-neutral)']"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchResults/constants.js",
+          "line": 45,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "cardDividerColor: 'var(--dxp-g-neutral)',"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-neutral-1",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 24,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "color: var(--ref-c-common-button-color-disabled, var(--dxp-g-neutral-1));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 90,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-background-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 94,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 149,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 153,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 163,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 204,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 208,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 25,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "color: var(--ref-c-common-link-color-disabled, var(--dxp-g-neutral-1));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 88,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-background-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 92,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 147,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 151,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 161,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 202,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 206,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-disabled, var(--dxp-g-neutral-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 21,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "border: var(--dxp-s-form-element-width-border, 1px) solid var(--dxp-g-neutral-1);"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 34,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "border-right: var(--dxp-s-form-element-width-border, 1px) solid var(--dxp-g-neutral-1);"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 41,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "border-left: var(--dxp-s-form-element-width-border, 1px) solid var(--dxp-g-neutral-1);"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 53,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "--slds-c-input-shadow: 0 0 3px var(--dxp-g-neutral-1);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-neutral-2",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 175,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-hover, var(--dxp-g-neutral-2))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 189,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-active, var(--dxp-g-neutral-2))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 173,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-hover, var(--dxp-g-neutral-2))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 187,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-active, var(--dxp-g-neutral-2))"
+        },
+        {
+          "file": "force-app/main/default/lwc/productPricingTiers/productPricingTiers.scoped.css",
+          "line": 26,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "border-left: 1px solid var(--dxp-g-neutral-2);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-root",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 104,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-background, var(--dxp-g-root))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 159,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-background, var(--dxp-g-root))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 102,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-background, var(--dxp-g-root))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 157,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-background, var(--dxp-g-root))"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchResults/constants.js",
+          "line": 12,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "* @property {string} [cardBackgroundColor = 'var(--dxp-g-root)']"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchResults/constants.js",
+          "line": 14,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "* @property {string} [cardBorderColor = 'var(--dxp-g-root)']"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchResults/constants.js",
+          "line": 42,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "cardBackgroundColor: 'var(--dxp-g-root)',"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchResults/constants.js",
+          "line": 43,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "cardBorderColor: 'var(--dxp-g-root)',"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-root-1",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 116,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-background-hover, var(--dxp-g-root-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 130,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-background-active, var(--dxp-g-root-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 171,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-background-hover, var(--dxp-g-root-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 185,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-color-background-active, var(--dxp-g-root-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 114,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-background-hover, var(--dxp-g-root-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 128,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-background-active, var(--dxp-g-root-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 169,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-background-hover, var(--dxp-g-root-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 183,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-color-background-active, var(--dxp-g-root-1))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-root-contrast",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 48,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "--sds-c-icon-color-foreground-default: var(--dxp-g-root-contrast);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchResults/constants.js",
+          "line": 29,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "* @property {string} [negotiatedPriceTextColor = 'var(--dxp-g-root-contrast)']"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchResults/constants.js",
+          "line": 33,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "* @property {string} [originalPriceTextColor = 'var(--dxp-g-root-contrast)']"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchResults/constants.js",
+          "line": 50,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "negotiatedPriceTextColor: 'var(--dxp-g-root-contrast)',"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchResults/constants.js",
+          "line": 52,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "originalPriceTextColor: 'var(--dxp-g-root-contrast)',"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-spacing-medium",
+      "tier": "T2",
+      "standardValue": null,
+      "fallback": "1rem",
+      "fallbackLiterals": [
+        "1rem"
+      ],
+      "dependencies": [],
+      "cssValue": "1rem",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/productQuantityAdd/productQuantityAdd.scoped.css",
+          "line": 19,
+          "count": 1,
+          "fallbacks": [
+            "1rem"
+          ],
+          "snippet": "margin-bottom: var(--dxp-g-spacing-medium, 1rem);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchFacetItem/searchFacetItem.scoped.css",
+          "line": 3,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "grid-template-columns: var(--dxp-g-spacing-medium) auto;"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-spacing-small",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/builderProductPurchaseOptions/builderProductPurchaseOptions.scoped.css",
+          "line": 9,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-right: var(--dxp-g-spacing-small);"
+        },
+        {
+          "file": "force-app/main/default/lwc/productAttachments/productAttachments.scoped.css",
+          "line": 5,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "padding-right: var(--ref-c-product-attachments-spacing, var(--dxp-g-spacing-small));"
+        },
+        {
+          "file": "force-app/main/default/lwc/productQuantityAdd/productQuantityAdd.scoped.css",
+          "line": 8,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-right: var(--dxp-g-spacing-small);"
+        },
+        {
+          "file": "force-app/main/default/lwc/productQuantityAdd/productQuantityAdd.scoped.css",
+          "line": 11,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-right: var(--dxp-g-spacing-small);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchFacetItem/searchFacetItem.scoped.css",
+          "line": 4,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "grid-column-gap: var(--dxp-g-spacing-small);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-spacing-xsmall",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/searchProductCard/searchProductCard.scoped.css",
+          "line": 83,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-top: var(--dxp-g-spacing-xsmall);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchProductCard/searchProductCard.scoped.css",
+          "line": 84,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-bottom: var(--dxp-g-spacing-xsmall);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchProductCard/searchProductCard.scoped.css",
+          "line": 90,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-bottom: var(--dxp-g-spacing-xsmall);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchProductCard/searchProductCard.scoped.css",
+          "line": 150,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-top: var(--dxp-g-spacing-xsmall);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchProductCard/searchProductCard.scoped.css",
+          "line": 151,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-bottom: var(--dxp-g-spacing-xsmall);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchProductCard/searchProductCard.scoped.css",
+          "line": 155,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-bottom: var(--dxp-g-spacing-xsmall);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchProductCard/searchProductCard.scoped.css",
+          "line": 189,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-left: var(--dxp-g-spacing-xsmall);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchProductCard/searchProductCard.scoped.css",
+          "line": 197,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-left: var(--dxp-g-spacing-xsmall);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-g-spacing-xxsmall",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/productVariantSelector/productVariantSelector.scoped.css",
+          "line": 5,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "margin-bottom: var(--dxp-g-spacing-xxsmall);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-body-font-weight",
+      "tier": "T2",
+      "standardValue": null,
+      "fallback": "300",
+      "fallbackLiterals": [
+        "300"
+      ],
+      "dependencies": [],
+      "cssValue": "300",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/productPricing/productPricing.scoped.css",
+          "line": 12,
+          "count": 1,
+          "fallbacks": [
+            "300"
+          ],
+          "snippet": "font-weight: var(--dxp-s-body-font-weight, 300);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-button-color",
+      "tier": "T3",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [
+        "--dxp-g-brand",
+        "--dxp-g-default"
+      ],
+      "cssValue": "var(--dxp-g-brand)",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 8,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-default)"
+          ],
+          "snippet": "color: var(--ref-c-common-button-color, var(--dxp-s-button-color, var(--dxp-g-default)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 42,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-background, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 46,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-border, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 108,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-border, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 8,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-default)"
+          ],
+          "snippet": "color: var(--ref-c-common-link-color, var(--dxp-s-button-color, var(--dxp-g-default)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 43,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-background, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 47,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-border, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 106,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-border, var(--dxp-s-button-color, var(--dxp-g-brand)))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-button-color-active",
+      "tier": "T3",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [
+        "--dxp-g-brand-1"
+      ],
+      "cssValue": "var(--dxp-g-brand-1)",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 18,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "color: var(--ref-c-common-button-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 72,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-background-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 76,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 134,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 138,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 193,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 19,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "color: var(--ref-c-common-link-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 73,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-background-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 77,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 132,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 136,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 191,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-active, var(--dxp-s-button-color-active, var(--dxp-g-brand-1)))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-button-color-active-contrast",
+      "tier": "T3",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [
+        "--dxp-g-brand-contrast-1"
+      ],
+      "cssValue": "var(--dxp-g-brand-contrast-1)",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 82,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-contrast-1)"
+          ],
+          "snippet": "var(--dxp-s-button-color-active-contrast, var(--dxp-g-brand-contrast-1))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 81,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-contrast-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-active, var(--dxp-s-button-color-active-contrast, var(--dxp-g-brand-contrast-1)))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-button-color-contrast",
+      "tier": "T3",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [
+        "--dxp-g-brand-contrast"
+      ],
+      "cssValue": "var(--dxp-g-brand-contrast)",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 50,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-contrast)"
+          ],
+          "snippet": "var(--ref-c-common-button-color, var(--dxp-s-button-color-contrast, var(--dxp-g-brand-contrast)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 98,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-contrast)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-disabled, var(--dxp-s-button-color-contrast, var(--dxp-g-brand-contrast)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 51,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-contrast)"
+          ],
+          "snippet": "var(--ref-c-common-link-color, var(--dxp-s-button-color-contrast, var(--dxp-g-brand-contrast)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 96,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-contrast)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-disabled, var(--dxp-s-button-color-contrast, var(--dxp-g-brand-contrast)))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-button-color-focus",
+      "tier": "T3",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [
+        "--dxp-g-brand-1"
+      ],
+      "cssValue": "var(--dxp-g-brand-1)",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 15,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "color: var(--ref-c-common-button-color-focus, var(--dxp-s-button-color-focus, var(--dxp-g-brand-1)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 16,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "color: var(--ref-c-common-link-color-focus, var(--dxp-s-button-color-focus, var(--dxp-g-brand-1)));"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-button-color-hover",
+      "tier": "T3",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [
+        "--dxp-g-brand-1"
+      ],
+      "cssValue": "var(--dxp-g-brand-1)",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 12,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "color: var(--ref-c-common-button-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 58,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-background-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 62,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 120,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-border-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 124,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 179,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 13,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "color: var(--ref-c-common-link-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 59,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-background-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 63,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 118,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-border-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 122,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 177,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-button-color-hover-contrast",
+      "tier": "T3",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [
+        "--dxp-g-brand-contrast-1"
+      ],
+      "cssValue": "var(--dxp-g-brand-contrast-1)",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 66,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-contrast-1)"
+          ],
+          "snippet": "var(--ref-c-common-button-color-hover, var(--dxp-s-button-color-hover-contrast, var(--dxp-g-brand-contrast-1)))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 67,
+          "count": 1,
+          "fallbacks": [
+            "var(--dxp-g-brand-contrast-1)"
+          ],
+          "snippet": "var(--ref-c-common-link-color-hover, var(--dxp-s-button-color-hover-contrast, var(--dxp-g-brand-contrast-1)))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-button-large-radius-border",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 220,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-radius-border, var(--dxp-s-button-large-radius-border))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 218,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-radius-border, var(--dxp-s-button-large-radius-border))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-button-radius-border",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 7,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "border-radius: var(--ref-c-common-button-radius-border, var(--dxp-s-button-radius-border));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 7,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "border-radius: var(--ref-c-common-link-radius-border, var(--dxp-s-button-radius-border));"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-button-small-radius-border",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonButton/commonButton.scoped.css",
+          "line": 214,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-button-radius-border, var(--dxp-s-button-small-radius-border))"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonLink/commonLink.scoped.css",
+          "line": 212,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "var(--ref-c-common-link-radius-border, var(--dxp-s-button-small-radius-border))"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-form-element-width-border",
+      "tier": "T2",
+      "standardValue": null,
+      "fallback": "1px",
+      "fallbackLiterals": [
+        "1px"
+      ],
+      "dependencies": [],
+      "cssValue": "1px",
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 21,
+          "count": 1,
+          "fallbacks": [
+            "1px"
+          ],
+          "snippet": "border: var(--dxp-s-form-element-width-border, 1px) solid var(--dxp-g-neutral-1);"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 25,
+          "count": 1,
+          "fallbacks": [
+            "1px"
+          ],
+          "snippet": "border: var(--dxp-s-form-element-width-border, 1px) solid var(--dxp-g-destructive);"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 29,
+          "count": 1,
+          "fallbacks": [
+            "1px"
+          ],
+          "snippet": "height: calc(var(--ref-c-common-number-input-height) - 2 * var(--dxp-s-form-element-width-border, 1px));"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 34,
+          "count": 1,
+          "fallbacks": [
+            "1px"
+          ],
+          "snippet": "border-right: var(--dxp-s-form-element-width-border, 1px) solid var(--dxp-g-neutral-1);"
+        },
+        {
+          "file": "force-app/main/default/lwc/commonNumberInput/commonNumberInput.scoped.css",
+          "line": 41,
+          "count": 1,
+          "fallbacks": [
+            "1px"
+          ],
+          "snippet": "border-left: var(--dxp-s-form-element-width-border, 1px) solid var(--dxp-g-neutral-1);"
+        },
+        {
+          "file": "force-app/main/default/lwc/productPricingTiers/productPricingTiers.scoped.css",
+          "line": 33,
+          "count": 1,
+          "fallbacks": [
+            "1px"
+          ],
+          "snippet": "border-width: var(--dxp-s-form-element-width-border, 1px);"
+        },
+        {
+          "file": "force-app/main/default/lwc/searchFiltersPanel/searchFiltersPanel.scoped.css",
+          "line": 7,
+          "count": 1,
+          "fallbacks": [
+            "1px"
+          ],
+          "snippet": "border-width: var(--dxp-s-form-element-width-border, 1px);"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-text-heading-large-font-size",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/builderProductPricing/builderProductPricing.js",
+          "line": 15,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "['large', 'var(--dxp-s-text-heading-large-font-size)'],"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-text-heading-medium-font-size",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/builderProductPricing/builderProductPricing.js",
+          "line": 14,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "['medium', 'var(--dxp-s-text-heading-medium-font-size)'],"
+        }
+      ]
+    },
+    {
+      "hook": "--dxp-s-text-heading-small-font-size",
+      "tier": "U",
+      "standardValue": null,
+      "fallback": null,
+      "fallbackLiterals": [],
+      "dependencies": [],
+      "cssValue": null,
+      "occurrences": [
+        {
+          "file": "force-app/main/default/lwc/builderProductPricing/builderProductPricing.js",
+          "line": 13,
+          "count": 1,
+          "fallbacks": [
+            null
+          ],
+          "snippet": "['small', 'var(--dxp-s-text-heading-small-font-size)'],"
+        }
+      ]
+    }
+  ]
+}
