@@ -35,9 +35,13 @@
 .arch-path li>svg{position:absolute;right:-17px;top:23px;color:var(--wire);z-index:1}
 .arch-path h3{font-size:18px}.arch-path p,.arch-checks p{font-size:14px}.arch-path a{color:white;font-size:13px}.arch-path .arch-links{margin-top:auto;display:grid;gap:4px}.arch-path .arch-symbol{display:grid;place-items:center;background:#e5f2ff;color:#174c9a;border-radius:7px;width:37px;height:36px}
 .arch-checks{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-top:19px;padding:12px;background:#102b53;border-radius:10px}.arch-checks>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arch-checks b{font-size:14px}
-.arch-inventory{margin-top:18px;background:#112f60;padding:12px 15px;border-radius:10px}.arch-inventory summary{cursor:pointer;font-weight:650}.arch-inventory summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.inventory-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.inventory-list div{background:#173c6c;padding:10px;border-radius:8px}.inventory-list ul{margin:4px 0 0;padding-left:19px}.inventory-list a{color:#e4f2ff;font:13px ui-monospace,monospace;overflow-wrap:anywhere;text-decoration:underline}.inventory-list .pilot-inputs{background:#15515e}
+.arch-inventory{margin-top:18px;background:#112f60;padding:12px 15px;border-radius:10px}.arch-inventory summary{cursor:pointer;font-weight:650}.arch-inventory summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.inventory-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.inventory-list div{background:#173c6c;padding:10px;border-radius:8px}.inventory-list ul{margin:4px 0 0;padding-left:19px}.inventory-list a{color:#e4f2ff;font:13px ui-monospace,monospace;overflow-wrap:anywhere;text-decoration:underline}
 @media(max-width:980px){.arch-path{grid-template-columns:1fr}.arch-path li>svg{right:auto;left:14px;top:auto;bottom:-17px;transform:rotate(90deg)}.inventory-list{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.system{padding:12px}.inventory-list{grid-template-columns:1fr}.arch-checks .marks-row{justify-content:flex-start}}
+
+.input-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 12px}.input-heading p{font-size:14px;margin-top:3px}.input-heading>a{color:white;font-size:14px}
+.input-panels{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start}.input-panel{padding:14px;background:#173c6c;border-radius:10px}.input-panel:nth-child(2){background:#15515e}.input-panel h4{margin:0 0 8px;font-size:16px}.input-panel h4 svg{color:var(--wire)}.input-panel ul{padding:0;margin:0;list-style:none}.input-panel a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:7px}.input-panel a:hover{background:#ffffff1a}.input-panel b,.input-panel code{display:block}.input-panel b{font-size:14px}.input-panel code{font-size:12px;color:#d6e9f9;overflow-wrap:anywhere}
+@media(max-width:700px){.input-panels{grid-template-columns:1fr}}
 </style>
 <body><script type="application/json" id="content">{
   "title": "AI Native Delivery",
@@ -474,7 +478,15 @@
         "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/dxp-hook-inventory.json"
       ]
     ],
-    "scope": "The complete guide has 19 CSV registers. The current pilot proves one quantity selector, inside the product purchase story. The same process can be applied to more components and pages."
+    "scope": "The complete guide has 19 CSV registers. The current pilot proves one quantity selector, inside the product purchase story. The same process can be applied to more components and pages.",
+    "inputLabels": [
+      "Component hierarchy",
+      "Data fields and mappings",
+      "Screen states",
+      "Labels and messages",
+      "Design token values",
+      "Salesforce styling hooks"
+    ]
   },
   "quantityDemo": {
     "title": "Try the quantity rule",
@@ -878,10 +890,18 @@ ${i<a.stages.length-1?icon('right',18):''}</li>`)}</ol>
 <div><b>Pull request review</b>${mark('coderabbit','CodeRabbit',true)}${mark('gitar','Gitar',true)}${mark('greptile','Greptile')}</div>
 <div><b>Preview and release</b>${mark('storybook','Storybook')}${mark('githubactions','GitHub Actions')}${mark('github','GitHub Pages')}</div>
 </div>
-<details class="arch-inventory"><summary>19 guide CSVs and the exact pilot inputs</summary>
-<div class="inventory-list">${join(a.inventory,([label,files],i)=>`<div class="${i===a.inventory.length-1?'pilot-inputs':''}"><b>${label}</b><ul>
+<div class="input-heading"><div><h3>What the generator reads</h3><p>Six files from the pinned guide revision.</p></div>${link('Get reusable templates','#templates','textlink')}</div>
+<div class="input-panels">
+${join([
+ ['table','Screen registers',a.inventory.at(-1)[1].map(file=>[file,a.inventoryBase+file])],
+ ['code','Design inputs',a.designInputs]
+],([symbol,title,files],group)=>`<section class="input-panel"><h4 class="row">${icon(symbol,20)}${title}</h4><ul>
+${join(files,([file,url],i)=>`<li><a href="${url}"><span><b>${a.inputLabels[group*4+i]}</b><code>${file}</code></span>${icon('right',17)}</a></li>`)}</ul></section>`)}
+</div>
+<details class="arch-inventory"><summary>Browse the other 15 guide registers</summary>
+<div class="inventory-list">${join(a.inventory.slice(0,-1),([label,files])=>`<div><b>${label}</b><ul>
 ${join(files,file=>`<li><a href="${a.inventoryBase+file}">${file}</a></li>`)}</ul></div>`)}
-<div class="pilot-inputs"><b>Direct design inputs</b><ul>${join(a.designInputs,([file,url])=>`<li><a href="${url}">${file}</a></li>`)}</ul></div></div></details>
+</div></details>
 </figure><small>${a.scope}</small></div></section>`
 const demo=d.quantityDemo
 const storyUrl=(state)=>`${demo.base}?id=${demo.story}--${state}&viewMode=story`

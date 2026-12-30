@@ -433,7 +433,15 @@
         "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/dxp-hook-inventory.json"
       ]
     ],
-    "scope": "The complete guide has 19 CSV registers. The current pilot proves one quantity selector, inside the product purchase story. The same process can be applied to more components and pages."
+    "scope": "The complete guide has 19 CSV registers. The current pilot proves one quantity selector, inside the product purchase story. The same process can be applied to more components and pages.",
+    "inputLabels": [
+      "Component hierarchy",
+      "Data fields and mappings",
+      "Screen states",
+      "Labels and messages",
+      "Design token values",
+      "Salesforce styling hooks"
+    ]
   },
   "quantityDemo": {
     "title": "Try the quantity rule",
