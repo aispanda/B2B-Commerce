@@ -313,3 +313,40 @@ table.screen.trigger,Trigger,table header
 table.screen.disabled,Disabled components,table header
 table.screen.message,Message,table header
 table.screen.nextAction,Next action,table header
+nav.screenStates,Screen states,tab label
+nav.components,Components,tab label
+nav.dataPoints,Data points,tab label
+screenStates.eyebrow,Screen states,screen states list eyebrow
+screenStates.title,Screen states,screen states list heading
+screenStates.lead,States registered for external storefront screens.,screen states list lead
+screenStates.empty,No screen states registered.,screen states empty state
+components.eyebrow,Components,components list eyebrow
+components.title,Components,components list heading
+components.lead,Reusable components registered for external storefront screens.,components list lead
+components.empty,No components registered.,components empty state
+dataPoints.eyebrow,Data points,data points list eyebrow
+dataPoints.title,Data points,data points list heading
+dataPoints.lead,Data points mapped to storefront components and states.,data points list lead
+dataPoints.empty,No data points registered.,data points empty state
+table.screenStates.screen,Screen,table header
+table.screenStates.state,State,table header
+table.screenStates.trigger,Trigger,table header
+table.screenStates.disabled,Disabled components,table header
+table.screenStates.message,Message,table header
+table.screenStates.nextAction,Next action,table header
+table.screenStates.acs,Acceptance criteria,table header
+table.components.id,ID,table header
+table.components.name,Component,table header
+table.components.parents,Parents,table header
+table.components.disposition,Disposition,table header
+table.components.lwr,LWR component,table header
+table.components.sources,Sources,table header
+table.components.notes,Notes,table header
+table.dataPoints.name,Data point,table header
+table.dataPoints.source,Source,table header
+table.dataPoints.value,Value / copy,table header
+table.dataPoints.status,Status,table header
+table.dataPoints.states,Shown in states,table header
+table.dataPoints.components,Components,table header
+table.dataPoints.acs,Acceptance criteria,table header
+table.dataPoints.notes,Notes,table header

@@ -13,6 +13,9 @@
       "stories": 70,
       "acceptanceCriteria": 229,
       "screens": 30,
+      "screenStates": 6,
+      "components": 14,
+      "dataPoints": 22,
       "dataEntities": 186,
       "decisions": 39,
       "sources": 202,
@@ -23712,6 +23715,812 @@
       ]
     }
   ],
+  "components": [
+    {
+      "id": "CMP-101",
+      "name": "Product media gallery",
+      "parentIds": [
+        "SCR-015"
+      ],
+      "lwrComponent": "Product Media Gallery",
+      "lwrSetting": "Media gallery",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Media part for SCR-015"
+    },
+    {
+      "id": "CMP-102",
+      "name": "Product summary",
+      "parentIds": [
+        "SCR-015"
+      ],
+      "lwrComponent": "Product Detail Summary",
+      "lwrSetting": "Summary block",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Container for title, price and description"
+    },
+    {
+      "id": "CMP-103",
+      "name": "Product title",
+      "parentIds": [
+        "CMP-102"
+      ],
+      "lwrComponent": "Product Title",
+      "lwrSetting": "Title field",
+      "disposition": "standard",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Shows product name"
+    },
+    {
+      "id": "CMP-104",
+      "name": "Product price",
+      "parentIds": [
+        "CMP-102"
+      ],
+      "lwrComponent": "Product Price",
+      "lwrSetting": "Price display",
+      "disposition": "standard",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Shows price or missing price message"
+    },
+    {
+      "id": "CMP-105",
+      "name": "Product description",
+      "parentIds": [
+        "CMP-102"
+      ],
+      "lwrComponent": "Product Description",
+      "lwrSetting": "Description field",
+      "disposition": "standard",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Shows product details"
+    },
+    {
+      "id": "CMP-106",
+      "name": "Variation selector",
+      "parentIds": [
+        "CMP-102"
+      ],
+      "lwrComponent": "Product Variation Selector",
+      "lwrSetting": "Attribute selector",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Selects variation attributes"
+    },
+    {
+      "id": "CMP-107",
+      "name": "Quantity selector",
+      "parentIds": [
+        "CMP-108"
+      ],
+      "lwrComponent": "Product Quantity Selector",
+      "lwrSetting": "Quantity field",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068",
+        "SRC-048"
+      ],
+      "notes": "Applies purchase quantity rule"
+    },
+    {
+      "id": "CMP-108",
+      "name": "Purchase options",
+      "parentIds": [
+        "SCR-015"
+      ],
+      "lwrComponent": "Product Purchase Options",
+      "lwrSetting": "Purchase block",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Container for quantity and purchase actions"
+    },
+    {
+      "id": "CMP-109",
+      "name": "Add to cart action",
+      "parentIds": [
+        "CMP-108"
+      ],
+      "lwrComponent": "Add to Cart",
+      "lwrSetting": "Primary action",
+      "disposition": "standard",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Disabled when purchase unavailable"
+    },
+    {
+      "id": "CMP-110",
+      "name": "Request quote action",
+      "parentIds": [
+        "CMP-108"
+      ],
+      "lwrComponent": "Request Quote for Product",
+      "lwrSetting": "Quote action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Opens quote request from product page"
+    },
+    {
+      "id": "CMP-111",
+      "name": "Bundle and set section",
+      "parentIds": [
+        "SCR-015"
+      ],
+      "lwrComponent": "Product Bundle and Set",
+      "lwrSetting": "Configured section",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-103"
+      ],
+      "notes": "Shows bundle, set and configurable content"
+    },
+    {
+      "id": "CMP-112",
+      "name": "Bundle components",
+      "parentIds": [
+        "CMP-111"
+      ],
+      "lwrComponent": "Product Bundle Components",
+      "lwrSetting": "Child product list",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-103"
+      ],
+      "notes": "Shows child products in a bundle"
+    },
+    {
+      "id": "CMP-113",
+      "name": "Product set actions",
+      "parentIds": [
+        "CMP-111"
+      ],
+      "lwrComponent": "Product Set Actions",
+      "lwrSetting": "Add selected products",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-103"
+      ],
+      "notes": "Adds selected products from a set"
+    },
+    {
+      "id": "CMP-114",
+      "name": "Product state notice",
+      "parentIds": [
+        "SCR-015"
+      ],
+      "lwrComponent": "Product State Notice",
+      "lwrSetting": "Message panel",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Shows state messages and unavailable notice"
+    }
+  ],
+  "dataPoints": [
+    {
+      "id": "DP-101",
+      "name": "Product title",
+      "kind": "text",
+      "sourceSystem": "salesforce",
+      "sourceObject": "Product2",
+      "sourceField": "Name",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-198",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available",
+        "out-of-stock",
+        "unavailable"
+      ],
+      "componentIds": [
+        "CMP-103"
+      ],
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "notes": "Product name shown in title and variation context"
+    },
+    {
+      "id": "DP-102",
+      "name": "Product description",
+      "kind": "text",
+      "sourceSystem": "salesforce",
+      "sourceObject": "Product2",
+      "sourceField": "Description",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-198",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available",
+        "out-of-stock",
+        "unavailable"
+      ],
+      "componentIds": [
+        "CMP-105"
+      ],
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "notes": "Product details copy"
+    },
+    {
+      "id": "DP-103",
+      "name": "Product image reference",
+      "kind": "image",
+      "sourceSystem": "salesforce",
+      "sourceObject": "ProductMedia",
+      "sourceField": "ElectronicMediaId",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-200",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available",
+        "out-of-stock",
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-101"
+      ],
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "notes": "Media reference for product imagery"
+    },
+    {
+      "id": "DP-104",
+      "name": "Product image alt text",
+      "kind": "accessibilityLabel",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.pdp.image.alt",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available",
+        "out-of-stock",
+        "unavailable"
+      ],
+      "componentIds": [
+        "CMP-101"
+      ],
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "notes": "Alt text for media"
+    },
+    {
+      "id": "DP-105",
+      "name": "Product image placeholder",
+      "kind": "placeholder",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.pdp.image.placeholder",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-101"
+      ],
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "notes": "Placeholder while image loads or fails"
+    },
+    {
+      "id": "DP-106",
+      "name": "Displayed product price",
+      "kind": "currency",
+      "sourceSystem": "computed",
+      "sourceObject": "PricebookEntry",
+      "sourceField": "UnitPrice",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "storefront.pdp.price.help",
+      "shownInStateIds": [
+        "available"
+      ],
+      "componentIds": [
+        "CMP-104"
+      ],
+      "acIds": [
+        "US-015-AC-01",
+        "US-016-AC-04"
+      ],
+      "notes": "computed by Salesforce pricing"
+    },
+    {
+      "id": "DP-107",
+      "name": "Missing price message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.pdp.price.missing",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "unavailable"
+      ],
+      "componentIds": [
+        "CMP-114"
+      ],
+      "acIds": [
+        "US-015-AC-03"
+      ],
+      "notes": "Missing price shows a message and disables buy actions"
+    },
+    {
+      "id": "DP-108",
+      "name": "Variation attribute name",
+      "kind": "text",
+      "sourceSystem": "salesforce",
+      "sourceObject": "ProductAttribute",
+      "sourceField": "Name",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-201",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available",
+        "out-of-stock"
+      ],
+      "componentIds": [
+        "CMP-106"
+      ],
+      "acIds": [
+        "US-015-AC-02"
+      ],
+      "notes": "Variation attribute label"
+    },
+    {
+      "id": "DP-109",
+      "name": "Variation display order",
+      "kind": "number",
+      "sourceSystem": "salesforce",
+      "sourceObject": "ProductAttribute",
+      "sourceField": "Sequence",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-201",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available"
+      ],
+      "componentIds": [
+        "CMP-106"
+      ],
+      "acIds": [
+        "US-015-AC-02"
+      ],
+      "notes": "Order of variation attributes"
+    },
+    {
+      "id": "DP-110",
+      "name": "Quantity rule minimum",
+      "kind": "number",
+      "sourceSystem": "salesforce",
+      "sourceObject": "PurchaseQuantityRule",
+      "sourceField": "Minimum",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-048",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available",
+        "out-of-stock",
+        "invalid-quantity"
+      ],
+      "componentIds": [
+        "CMP-107"
+      ],
+      "acIds": [
+        "US-001-AC-01"
+      ],
+      "notes": "Minimum purchase quantity"
+    },
+    {
+      "id": "DP-111",
+      "name": "Quantity rule maximum",
+      "kind": "number",
+      "sourceSystem": "salesforce",
+      "sourceObject": "PurchaseQuantityRule",
+      "sourceField": "Maximum",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-048",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available",
+        "out-of-stock",
+        "invalid-quantity"
+      ],
+      "componentIds": [
+        "CMP-107"
+      ],
+      "acIds": [
+        "US-001-AC-01"
+      ],
+      "notes": "Maximum purchase quantity"
+    },
+    {
+      "id": "DP-112",
+      "name": "Quantity rule increment",
+      "kind": "number",
+      "sourceSystem": "salesforce",
+      "sourceObject": "PurchaseQuantityRule",
+      "sourceField": "Increment",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-048",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available",
+        "out-of-stock",
+        "invalid-quantity"
+      ],
+      "componentIds": [
+        "CMP-107"
+      ],
+      "acIds": [
+        "US-001-AC-01"
+      ],
+      "notes": "Increment between allowed quantities"
+    },
+    {
+      "id": "DP-113",
+      "name": "Allowed quantity result",
+      "kind": "number",
+      "sourceSystem": "computed",
+      "sourceObject": "PurchaseQuantityRule",
+      "sourceField": "Minimum",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "storefront.pdp.quantity.help",
+      "shownInStateIds": [
+        "available",
+        "invalid-quantity"
+      ],
+      "componentIds": [
+        "CMP-107"
+      ],
+      "acIds": [
+        "US-001-AC-01"
+      ],
+      "notes": "computed by Salesforce quantity rule"
+    },
+    {
+      "id": "DP-114",
+      "name": "Bundle child product",
+      "kind": "link",
+      "sourceSystem": "salesforce",
+      "sourceObject": "ProductRelatedComponent",
+      "sourceField": "ChildProductId",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-202",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available"
+      ],
+      "componentIds": [
+        "CMP-112"
+      ],
+      "acIds": [
+        "US-016-AC-01"
+      ],
+      "notes": "Child product reference in a bundle"
+    },
+    {
+      "id": "DP-115",
+      "name": "Bundle child quantity",
+      "kind": "number",
+      "sourceSystem": "salesforce",
+      "sourceObject": "ProductRelatedComponent",
+      "sourceField": "Quantity",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-202",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available"
+      ],
+      "componentIds": [
+        "CMP-112"
+      ],
+      "acIds": [
+        "US-016-AC-01"
+      ],
+      "notes": "Quantity in a bundle"
+    },
+    {
+      "id": "DP-116",
+      "name": "Quote target price",
+      "kind": "currency",
+      "sourceSystem": "computed",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "storefront.pdp.quote.help",
+      "shownInStateIds": [
+        "available"
+      ],
+      "componentIds": [
+        "CMP-110"
+      ],
+      "acIds": [
+        "US-023-AC-01"
+      ],
+      "notes": "computed by Salesforce quote pricing"
+    },
+    {
+      "id": "DP-117",
+      "name": "Loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.pdp.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-114"
+      ],
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "notes": "Loading state copy"
+    },
+    {
+      "id": "DP-118",
+      "name": "Available state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.pdp.available.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available"
+      ],
+      "componentIds": [
+        "CMP-114"
+      ],
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "notes": "Available state copy"
+    },
+    {
+      "id": "DP-119",
+      "name": "Out of stock message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.pdp.outOfStock.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "out-of-stock"
+      ],
+      "componentIds": [
+        "CMP-114"
+      ],
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "notes": "Out of stock state copy"
+    },
+    {
+      "id": "DP-120",
+      "name": "Invalid quantity message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.pdp.invalidQuantity.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "invalid-quantity"
+      ],
+      "componentIds": [
+        "CMP-114"
+      ],
+      "acIds": [
+        "US-001-AC-01"
+      ],
+      "notes": "Invalid quantity state copy"
+    },
+    {
+      "id": "DP-121",
+      "name": "Error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.pdp.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-114"
+      ],
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "notes": "Error state copy"
+    },
+    {
+      "id": "DP-122",
+      "name": "Unavailable state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.pdp.unavailable.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "unavailable"
+      ],
+      "componentIds": [
+        "CMP-114"
+      ],
+      "acIds": [
+        "US-015-AC-03"
+      ],
+      "notes": "Unavailable state copy"
+    }
+  ],
+  "screenStates": [
+    {
+      "screenId": "SCR-015",
+      "stateId": "loading",
+      "trigger": "The page is fetching the product detail.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.loading.message",
+      "nextAction": "Wait for the product detail.",
+      "acIds": [
+        "US-015-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "available",
+      "trigger": "The product is entitled and in stock.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.pdp.available.message",
+      "nextAction": "Select a variation or quantity, then add to cart or request a quote.",
+      "acIds": [
+        "US-001-AC-01",
+        "US-015-AC-01",
+        "US-015-AC-02",
+        "US-016-AC-01",
+        "US-016-AC-04",
+        "US-023-AC-01",
+        "US-016-AC-02",
+        "US-016-AC-03"
+      ]
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "out-of-stock",
+      "trigger": "Inventory is zero for the selected variation.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.outOfStock.message",
+      "nextAction": "Review the notice and choose another variation or product. Add to cart and Request quote stay off (DEC-030).",
+      "acIds": [
+        "US-015-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "invalid-quantity",
+      "trigger": "The entered quantity is not a valid multiple of the increment, below the minimum or above the maximum.",
+      "disabledComponentIds": [
+        "CMP-109"
+      ],
+      "messageKey": "storefront.pdp.invalidQuantity.message",
+      "nextAction": "Correct the quantity within the rule range.",
+      "acIds": [
+        "US-001-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "error",
+      "trigger": "The catalog or pricing request failed.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.error.message",
+      "nextAction": "Retry later or contact support.",
+      "acIds": [
+        "US-015-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "unavailable",
+      "trigger": "The buyer is not entitled to the product or the price is missing.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.unavailable.message",
+      "nextAction": "Show the unavailable or missing price message and disable buy actions.",
+      "acIds": [
+        "US-015-AC-03"
+      ]
+    }
+  ],
   "coverage": [
     {
       "capabilityId": "CAP-005",
@@ -26409,6 +27218,43 @@
     "table.screen.trigger": "Trigger",
     "table.screen.disabled": "Disabled components",
     "table.screen.message": "Message",
-    "table.screen.nextAction": "Next action"
+    "table.screen.nextAction": "Next action",
+    "nav.screenStates": "Screen states",
+    "nav.components": "Components",
+    "nav.dataPoints": "Data points",
+    "screenStates.eyebrow": "Screen states",
+    "screenStates.title": "Screen states",
+    "screenStates.lead": "States registered for external storefront screens.",
+    "screenStates.empty": "No screen states registered.",
+    "components.eyebrow": "Components",
+    "components.title": "Components",
+    "components.lead": "Reusable components registered for external storefront screens.",
+    "components.empty": "No components registered.",
+    "dataPoints.eyebrow": "Data points",
+    "dataPoints.title": "Data points",
+    "dataPoints.lead": "Data points mapped to storefront components and states.",
+    "dataPoints.empty": "No data points registered.",
+    "table.screenStates.screen": "Screen",
+    "table.screenStates.state": "State",
+    "table.screenStates.trigger": "Trigger",
+    "table.screenStates.disabled": "Disabled components",
+    "table.screenStates.message": "Message",
+    "table.screenStates.nextAction": "Next action",
+    "table.screenStates.acs": "Acceptance criteria",
+    "table.components.id": "ID",
+    "table.components.name": "Component",
+    "table.components.parents": "Parents",
+    "table.components.disposition": "Disposition",
+    "table.components.lwr": "LWR component",
+    "table.components.sources": "Sources",
+    "table.components.notes": "Notes",
+    "table.dataPoints.name": "Data point",
+    "table.dataPoints.source": "Source",
+    "table.dataPoints.value": "Value / copy",
+    "table.dataPoints.status": "Status",
+    "table.dataPoints.states": "Shown in states",
+    "table.dataPoints.components": "Components",
+    "table.dataPoints.acs": "Acceptance criteria",
+    "table.dataPoints.notes": "Notes"
   }
 }

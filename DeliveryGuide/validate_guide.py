@@ -702,6 +702,14 @@ def main():
             check(meta_counts.get("enablers") == len(tables["enablers"]), "generated JSON enabler count matches")
             check(meta_counts.get("acceptanceCriteria") == len(tables["acceptanceCriteria"]), "generated JSON AC count matches")
             check(meta_counts.get("screens") == len(tables["screens"]), "generated JSON screen count matches")
+            for key, filename in (("screenStates", "screen-states.csv"), ("components", "components.csv"), ("dataPoints", "data-points.csv")):
+                register_path = SRC / filename
+                csv_rows = []
+                if register_path.is_file():
+                    with register_path.open(encoding="utf-8", newline="") as handle:
+                        csv_rows = list(csv.DictReader(handle))
+                check(isinstance(payload.get(key), list) and len(payload.get(key)) == len(csv_rows), f"generated JSON {key} array matches {filename}")
+                check(meta_counts.get(key) == len(csv_rows), f"generated JSON {key} count matches")
             check(meta_counts.get("dataEntities") == len(tables["dataEntities"]), "generated JSON data entity count matches")
             check(meta_counts.get("kpis") == len(tables["kpis"]), "generated JSON KPI count matches")
             check(meta_counts.get("dashboards") == len(tables["dashboards"]), "generated JSON dashboard count matches")
