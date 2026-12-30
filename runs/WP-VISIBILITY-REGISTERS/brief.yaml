@@ -1,0 +1,62 @@
+reviewStatus: COMPLETE
+run: WP-VISIBILITY-REGISTERS
+repos:
+  - aispanda/B2B-Commerce (base: main at 61c0861d4cadfe3c3eaa6b038e0be36139fef0d8)
+goal: >
+  Add top-level DeliveryGuide visibility for screen states, components and data points
+  in addition to the Screens tab, without changing sources, quotes, stories or design.
+owner_words:
+  visibility: "Yeah, so I want all those things also. visible."
+edits:
+  1:
+    file: DeliveryGuide/export_delivery_guide.py
+    action: >
+      Emit top-level arrays screenStates, components and dataPoints from the CSV
+      registers, including empty arrays when register files are absent; add meta counts.
+  2:
+    file: DeliveryGuide/guide.js, DeliveryGuide/index.html and DeliveryGuide/data/source/ui-copy.csv
+    action: >
+      Add tabs and routes for #/screen-states, #/components and #/data-points with tables,
+      labels and empty states. Keep the existing Screens tab and stage screen tables.
+  3:
+    file: DeliveryGuide/data/SCHEMA.md and DeliveryGuide/validate_guide.py
+    action: Document and validate the new top-level arrays and count fields.
+  4:
+    file: tools/check_register_visibility.py, tools/proof_gate.py and tools/page-gate/check_pages.mjs
+    action: >
+      Add register visibility and missing-register fixture checks, wire them into the proof
+      gate, and cover the new views and row counts in the page gate.
+order:
+  - Do the edits on a branch. Run the gates. Open a pull request.
+  - Merge only after all required checks pass, with no bypass.
+gates:
+  - proof_gate.py --self-test and proof_gate.py pass
+  - check_register_visibility.py passes for complete, partial and missing register fixtures
+  - validate_guide.py passes
+  - page gate covers all three new views and row counts
+  - existing checks pass
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - base commit differs from main
+  - a required check fails twice with the same error
+  - the change would require source, quote, story or design edits

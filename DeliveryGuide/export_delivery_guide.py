@@ -359,19 +359,22 @@ def main():
 
     # Optional screen registers: components, data points and states.
     register_files = ("components.csv", "data-points.csv", "screen-states.csv")
+    component_rows = read_csv("components.csv") if (SRC / "components.csv").is_file() else []
+    data_point_rows = read_csv("data-points.csv") if (SRC / "data-points.csv").is_file() else []
+    screen_state_rows = read_csv("screen-states.csv") if (SRC / "screen-states.csv").is_file() else []
+    for row in component_rows:
+        for field in ("parentIds", "sourceIds"):
+            row[field] = split_semicolon(row.get(field, ""))
+    for row in data_point_rows:
+        for field in ("shownInStateIds", "componentIds", "acIds"):
+            row[field] = split_semicolon(row.get(field, ""))
+    for row in screen_state_rows:
+        for field in ("disabledComponentIds", "acIds"):
+            row[field] = split_semicolon(row.get(field, ""))
+    data["components"] = component_rows
+    data["dataPoints"] = data_point_rows
+    data["screenStates"] = screen_state_rows
     if any((SRC / name).is_file() for name in register_files):
-        component_rows = read_csv("components.csv") if (SRC / "components.csv").is_file() else []
-        data_point_rows = read_csv("data-points.csv") if (SRC / "data-points.csv").is_file() else []
-        screen_state_rows = read_csv("screen-states.csv") if (SRC / "screen-states.csv").is_file() else []
-        for row in component_rows:
-            for field in ("parentIds", "sourceIds"):
-                row[field] = split_semicolon(row.get(field, ""))
-        for row in data_point_rows:
-            for field in ("shownInStateIds", "componentIds", "acIds"):
-                row[field] = split_semicolon(row.get(field, ""))
-        for row in screen_state_rows:
-            for field in ("disabledComponentIds", "acIds"):
-                row[field] = split_semicolon(row.get(field, ""))
         comp_by_id = {c["id"]: c for c in component_rows}
         screen_ids = {s["id"] for s in data["screens"]}
         reach = {cid: set() for cid in comp_by_id}
@@ -496,6 +499,9 @@ def main():
                 "stories": len(data["stories"]),
                 "acceptanceCriteria": len(data["acceptanceCriteria"]),
                 "screens": len(data["screens"]),
+                "screenStates": len(screen_state_rows),
+                "components": len(component_rows),
+                "dataPoints": len(data_point_rows),
                 "dataEntities": len(data["dataEntities"]),
                 "decisions": len(data["decisions"]),
                 "sources": len(data["sources"]),

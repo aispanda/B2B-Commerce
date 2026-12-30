@@ -5,11 +5,12 @@ Do not edit by hand. This is a view, not status; the source CSVs, GitHub and the
 
 ## Runs
 
-5 run(s): done 5; 4 merged, 1 awaiting merge.
+6 run(s): done 6; 5 merged, 1 awaiting merge.
 
 | Run | Result | Pull request | Base | Merge commit |
 |---|---|---|---|---|
-| WP-PROOF-GATE | done | 20 | 97899694 | pending |
+| WP-VISIBILITY-REGISTERS | done | 21 | 61c0861d | pending |
+| WP-PROOF-GATE | done | 20 | 97899694 | 61c0861d |
 | WP-RAID-COORDINATION | done | 19 | 3b128b7c | 97899694 |
 | WP-STATUS-LAYOUT | done | 18 | 33c9538a | 3b128b7c |
 | WP-OPERATING-MODEL | done | 17 | 387b3c05 | 33c9538a |
@@ -33,5 +34,5 @@ Latest decisions:
 
 ## Next
 
-- WP-PROOF-GATE: pull request 20 (done), awaiting merge.
+- WP-VISIBILITY-REGISTERS: pull request 21 (done), awaiting merge.
 - Open RAID items: ISS-001, RSK-001.

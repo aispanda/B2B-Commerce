@@ -45,6 +45,9 @@
   const capabilities = byId(DATA.capabilities);
   const stories = byId(DATA.stories);
   const screens = byId(DATA.screens || []);
+  const screenStates = DATA.screenStates || [];
+  const components = DATA.components || [];
+  const dataPoints = DATA.dataPoints || [];
   const dataEntities = byId(DATA.dataEntities || []);
   const sources = byId(DATA.sources);
   const decisions = byId(DATA.decisions);
@@ -955,6 +958,74 @@
       <div class="detail-section"><h2>${esc(t("screen.states.title"))}</h2>${stateTable}</div>`;
   }
 
+  function dashCell() {
+    return '<span class="muted">' + esc(t("trace.dash")) + "</span>";
+  }
+
+  function renderScreenStates() {
+    const rows = screenStates.map((st) => {
+      const sid = st.screenId || "";
+      const scr = screens[sid];
+      const screenCell = scr ? chip(sid, "#/screens/" + encodeURIComponent(sid), scr.title) : '<span class="mono">' + esc(sid) + "</span>";
+      const disabled = (st.disabledComponentIds || []).length ? st.disabledComponentIds.map((cid) => chip(cid)).join(" ") : dashCell();
+      const message = st.messageKey ? esc(t(st.messageKey)) + '<br><span class="mono small">' + esc(st.messageKey) + "</span>" : dashCell();
+      const acs = (st.acIds || []).length ? st.acIds.map(acLink).join(" ") : dashCell();
+      return [screenCell, badge(st.stateId || ""), esc(st.trigger || ""), disabled, message, esc(st.nextAction || ""), acs];
+    });
+    view.innerHTML = `
+      <a class="back-link" href="#/overview">${esc(t("back.overview"))}</a>
+      ${sectionHead({ eyebrow: t("screenStates.eyebrow"), title: t("screenStates.title"), lead: t("screenStates.lead") })}
+      ${screenStates.length ? dataTable(
+        [t("table.screenStates.screen"), t("table.screenStates.state"), t("table.screenStates.trigger"), t("table.screenStates.disabled"), t("table.screenStates.message"), t("table.screenStates.nextAction"), t("table.screenStates.acs")],
+        rows
+      ) : emptyState({ message: t("screenStates.empty") })}`;
+  }
+
+  function renderComponents() {
+    const rows = components.map((comp) => {
+      const parents = (comp.parentIds || []).length ? comp.parentIds.map((pid) => chip(pid, (screens[pid] ? "#/screens/" + encodeURIComponent(pid) : null), screens[pid] ? screens[pid].title : pid)).join(" ") : dashCell();
+      const lwr = comp.lwrComponent ? esc(comp.lwrComponent) + (comp.lwrSetting ? '<br><span class="muted small">' + esc(comp.lwrSetting) + "</span>" : "") : dashCell();
+      const notes = comp.notes ? esc(comp.notes) : dashCell();
+      return [
+        '<span class="mono">' + esc(comp.id || "") + "</span>",
+        "<strong>" + esc(comp.name || "") + "</strong>",
+        parents,
+        badge(comp.disposition || ""),
+        lwr,
+        sourceLinks(comp.sourceIds),
+        notes
+      ];
+    });
+    view.innerHTML = `
+      <a class="back-link" href="#/overview">${esc(t("back.overview"))}</a>
+      ${sectionHead({ eyebrow: t("components.eyebrow"), title: t("components.title"), lead: t("components.lead") })}
+      ${components.length ? dataTable(
+        [t("table.components.id"), t("table.components.name"), t("table.components.parents"), t("table.components.disposition"), t("table.components.lwr"), t("table.components.sources"), t("table.components.notes")],
+        rows
+      ) : emptyState({ message: t("components.empty") })}`;
+  }
+
+  function renderDataPoints() {
+    const rows = dataPoints.map((dp) => {
+      const name = "<strong>" + esc(dp.name || "") + '</strong><br><span class="mono small">' + esc(dp.id || "") + "</span>" + (dp.kind ? " " + badge(dp.kind) : "");
+      const source = esc(dp.sourceSystem || "") || dashCell();
+      const value = dataPointValue(dp);
+      const status = dp.apiStatus ? badge(dp.apiStatus) + (dp.apiSourceId ? '<br><span class="small">' + sourceLinks([dp.apiSourceId]) + "</span>" : "") : badge(dp.kind || "");
+      const states = (dp.shownInStateIds || []).length ? dp.shownInStateIds.map((s) => badge(s)).join(" ") : dashCell();
+      const comps = (dp.componentIds || []).length ? dp.componentIds.map((cid) => chip(cid)).join(" ") : dashCell();
+      const acs = (dp.acIds || []).length ? dp.acIds.map(acLink).join(" ") : dashCell();
+      const notes = dp.notes ? esc(dp.notes) : dashCell();
+      return [name, source, value, status, states, comps, acs, notes];
+    });
+    view.innerHTML = `
+      <a class="back-link" href="#/overview">${esc(t("back.overview"))}</a>
+      ${sectionHead({ eyebrow: t("dataPoints.eyebrow"), title: t("dataPoints.title"), lead: t("dataPoints.lead") })}
+      ${dataPoints.length ? dataTable(
+        [t("table.dataPoints.name"), t("table.dataPoints.source"), t("table.dataPoints.value"), t("table.dataPoints.status"), t("table.dataPoints.states"), t("table.dataPoints.components"), t("table.dataPoints.acs"), t("table.dataPoints.notes")],
+        rows
+      ) : emptyState({ message: t("dataPoints.empty") })}`;
+  }
+
   function parseRoute() {
     const raw = (location.hash || "#/overview").replace(/^#\/?/, "");
     const hashParts = raw.split("#");
@@ -969,6 +1040,9 @@
 
   function titleFor(r) {
     if (r.view === "screens") return r.id ? (screens[r.id] ? screens[r.id].id + " — " + screens[r.id].title : t("screen.eyebrow", { id: r.id })) : t("nav.screens");
+    if (r.view === "screen-states") return t("nav.screenStates");
+    if (r.view === "components") return t("nav.components");
+    if (r.view === "data-points") return t("nav.dataPoints");
     if (r.view === "stages") return r.id && stages[r.id] ? stages[r.id].name : t("nav.stages");
     if (r.view === "journeys") return r.id && journeyById[r.id] ? journeyById[r.id].id + " — " + journeyById[r.id].name : t("nav.journeys");
     if (r.view === "stories") return r.id && stories[r.id] ? stories[r.id].id + " — " + stories[r.id].title : t("nav.stories");
@@ -991,6 +1065,9 @@
     }
     if (r.view === "stages") renderStages(r.id, r.anchor);
     else if (r.view === "screens") renderScreens(r.id);
+    else if (r.view === "screen-states") renderScreenStates();
+    else if (r.view === "components") renderComponents();
+    else if (r.view === "data-points") renderDataPoints();
     else if (r.view === "journeys") renderJourneys(r.id, r.anchor);
     else if (r.view === "kpis") renderKpis(r.id);
     else if (r.view === "personas") renderPersona(r.id);

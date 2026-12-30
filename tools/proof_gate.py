@@ -34,6 +34,7 @@ CHECK_SPEC = GUIDE / "build-spec" / "check_spec.py"
 VERIFY_QUOTES = GUIDE / "build-spec" / "verify_quotes.py"
 VALIDATE_GUIDE = GUIDE / "validate_guide.py"
 STATE_GENERATOR = ROOT / "tools" / "generate_state.py"
+CHECK_REGISTER_VISIBILITY = ROOT / "tools" / "check_register_visibility.py"
 FIXTURES = ROOT / "tools" / "proof-gate" / "fixtures"
 BASELINE = ROOT / "tools" / "proof-gate" / "known_build_spec_issues.txt"
 QUOTE_CACHE = GUIDE / "build-spec" / "examples" / "quotes" / "cache"
@@ -362,6 +363,9 @@ def main() -> int:
 
     rc, output = run_child([VALIDATE_GUIDE])
     report_result("validate_guide", rc == 0, output, "DeliveryGuide", results)
+
+    rc, output = run_child([CHECK_REGISTER_VISIBILITY])
+    report_result("register_visibility", rc == 0, output, "DeliveryGuide registers", results)
 
     briefs: list[Path] = []
     if args.brief:

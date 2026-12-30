@@ -6,7 +6,7 @@
 
 `meta`: title, version, snapshotDate, company, release, counts, sourceFileNames.
 `ui`: key to text map from `ui-copy.csv` used for page copy.
-Collections: `stages`, `personas`, `capabilities`, `enablers`, `stories`, `acceptanceCriteria`, `screens`, `dataEntities`, `decisions`, `sources`, `coverage`, `journeys`, `journeySteps`, `kpis`, `dashboards`.
+Collections: `stages`, `personas`, `capabilities`, `enablers`, `stories`, `acceptanceCriteria`, `screens`, `screenStates`, `components`, `dataPoints`, `dataEntities`, `decisions`, `sources`, `coverage`, `journeys`, `journeySteps`, `kpis`, `dashboards`.
 
 ## Collections
 
@@ -49,6 +49,15 @@ Business wording check: capability `name` and story `title`, `iWant` and `soThat
 
 ### screens
 `id` (SCR-NNN), `title`, `route`, `primaryStageId` -> stages, `personaIds` -> personas, `purpose`, `keyStates`, `relatedCapabilityIds` -> capabilities, `dataEntityIds` -> dataEntities, `sourceIds` -> sources, `status`, `storyIds` -> stories.
+
+### screenStates
+Top-level register from `screen-states.csv` (empty array when absent). `screenId` -> screens, `stateId`, `trigger`, `disabledComponentIds` -> components, `messageKey` -> ui-copy, `nextAction`, `acIds` -> acceptanceCriteria.
+
+### components
+Top-level register from `components.csv` (empty array when absent). `id` (CMP-NNN), `name`, `parentIds` -> components or screens, `lwrComponent`, `lwrSetting`, `disposition`, `sourceIds` -> sources, `notes`.
+
+### dataPoints
+Top-level register from `data-points.csv` (empty array when absent). `id` (DP-NNN), `name`, `kind`, `sourceSystem`, `sourceObject`, `sourceField`, `apiStatus`, `apiSourceId` -> sources, `copyKey` -> ui-copy, `helpTextKey` -> ui-copy, `shownInStateIds`, `componentIds` -> components, `acIds` -> acceptanceCriteria, `notes`.
 
 ### journeys
 `id` (JRN-NN), `name`, `personaId` -> personas, `narrative`, `storyIds` -> stories (ordered array), `demoScenario` (optional demo narrative), `journeyType` (regular, ai), `trigger`, `predictionSource`, `thresholdOwner`, `humanCheck`, `fallback`, `feedbackMeasure`, `stepCount`, `stageIds` (ordered unique stage ids).

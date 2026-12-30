@@ -41,6 +41,9 @@ const ROUTES = [
   { name: "overview", hash: "#/overview" },
   { name: "stages", hash: "#/stages" },
   { name: "screens", hash: "#/screens" },
+  { name: "screen-states", hash: "#/screen-states" },
+  { name: "components", hash: "#/components" },
+  { name: "data-points", hash: "#/data-points" },
   { name: "stage-detail", hash: "#/stages/STG-CART" },
   { name: "screen-detail", hash: "#/screens/SCR-015" },
   { name: "journeys", hash: "#/journeys" },
@@ -128,6 +131,21 @@ async function checkRoute(page, base, route, viewport, expected) {
       case "screens":
         if (info.rows !== expected.screens) fail(`screen list rows ${info.rows} != ${expected.screens}`);
         if (info.screenListLinks !== expected.screens) fail(`screen list links ${info.screenListLinks} != ${expected.screens}`);
+        break;
+      case "screen-states":
+        if (info.rows !== expected.screenStates) fail(`screen-state rows ${info.rows} != ${expected.screenStates}`);
+        if (info.tableWraps !== 1) fail(`screen-state tables ${info.tableWraps} != 1`);
+        if (info.h1 !== "Screen states") fail(`screen-state heading '${info.h1}'`);
+        break;
+      case "components":
+        if (info.rows !== expected.components) fail(`component rows ${info.rows} != ${expected.components}`);
+        if (info.tableWraps !== 1) fail(`component tables ${info.tableWraps} != 1`);
+        if (info.h1 !== "Components") fail(`component heading '${info.h1}'`);
+        break;
+      case "data-points":
+        if (info.rows !== expected.dataPoints) fail(`data-point rows ${info.rows} != ${expected.dataPoints}`);
+        if (info.tableWraps !== 1) fail(`data-point tables ${info.tableWraps} != 1`);
+        if (info.h1 !== "Data points") fail(`data-point heading '${info.h1}'`);
         break;
       case "stage-detail":
         if (info.capCards < 1) fail("no capability cards");
@@ -362,6 +380,9 @@ async function main() {
     keyStats: 4,
     stages: api.meta.counts.stages,
     screens: api.screens.length,
+    screenStates: (api.screenStates || []).length,
+    components: (api.components || []).length,
+    dataPoints: (api.dataPoints || []).length,
     journeys: api.meta.counts.journeys,
     stories: api.meta.counts.stories,
     coverageRows: api.coverage.length,
