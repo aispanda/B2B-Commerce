@@ -1,0 +1,47 @@
+reviewStatus: COMPLETE
+run: WP-RAID-COORDINATION
+repos:
+  - aispanda/B2B-Commerce (base: main at 3b128b7c010d2084a5ba8ba704a66260dac11db4)
+goal: >
+  Record the coordination findings: one closed RAID row and one operating model line, nothing left open.
+owner_words:
+  DEC-000: "log these issues and provide your recommendation over there and then pass them on to the reviewer so that the reviewer can actually also evaluate what you are recommending"
+edits:
+  1:
+    file: raid/closed.csv
+    action: >
+      Append one row. ISS-002 issue: Mac mirror and STATE.md lag the repo and agents may read stale status. Impact: repeated work or missed decisions. Owner Rajeev (BA + SA). Status closed. Raised 2026-12-30. Next: none. Closed 2026-12-30. ClosedBy DEC-039, PR 18.
+  2:
+    file: DeliveryTemplate/operating-model.md
+    action: >
+      Add one line near the status section: The executor clones fresh for each run. No standing local clone is required, and no local service is required for coordination.
+order:
+  - Do the edits on a branch. Run the gates. Open a pull request.
+  - Merge only after all required checks pass, with no bypass.
+gates:
+  - python DeliveryGuide/validate_guide.py passes
+  - raid/closed.csv parses as CSV with one data row
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - raid/closed.csv already contains ISS-002
+  - base commit differs from main

@@ -27,6 +27,7 @@ Checkers print each finding as: SEVERITY CODE TARGET: message | fix: one short a
 
 ## Status
 GitHub and this repo are the only sources of status. An open pull request titled with a run id is a run in progress; merged is done; closed without merging is stopped. runs/status.csv records every run with its merge commit. Local mirrors, state files and chat messages are not status.
+The executor clones fresh for each run. No standing local clone is required, and no local service is required for coordination.
 
 ## Handoff folder
 Briefs, reports and handovers pass through one shared folder per project with four subfolders: inbox (waiting to be handled), done (one folder per UTC day), handover (packs and documents) and archive (superseded files).
