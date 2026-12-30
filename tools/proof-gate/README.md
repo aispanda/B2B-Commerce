@@ -1,5 +1,7 @@
 # Proof gate
 
+Executable B2B gate commands and full-history prerequisites are listed in [`DeliveryTemplate/role-gates.md`](../../DeliveryTemplate/role-gates.md). The generic gate contract is in the canonical Agent Relay Kit `templates/GATES.md`; this page describes the implementation of this repository's proof gate.
+
 `tools/proof_gate.py` wraps the existing checkers in one read-only command:
 
 - strict CSV parsing for `DeliveryGuide/data/source/*.csv` and `runs/status.csv`

@@ -2,6 +2,18 @@
 
 One model neutral set for every product run, from intake to deploy. Roles are in `roles.yaml`; how each role does its work is in `../skills/<name>/SKILL.md`; scripts decide pass or fail.
 
+## Pipeline roles and stage roles
+
+The five pipeline roles are defined by the canonical rules linked from [`../role-rules.md`](../role-rules.md). `roles.yaml` remains the single source for delivery stage roles and assignments. Map the pipeline roles to the existing stage roles as follows:
+
+| Pipeline role | Existing stage role mapping |
+|---|---|
+| owner | Human owner; no stage role |
+| coordinator | `orch` for run planning and dispatch; `reviewer` for content review at brief stage |
+| reviewer | `reviewer` |
+| executor | `author`, `spec-author` and `builder` when executing assigned run work; open a PR as executor |
+| parallel | Any stage author or reviewer assigned report-only draft, audit, second opinion or PR findings |
+
 ## Layout
 
 | Path | What it is |

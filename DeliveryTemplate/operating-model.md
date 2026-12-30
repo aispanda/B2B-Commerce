@@ -2,6 +2,8 @@
 
 This page says how work moves between the owner, the reviewer and the executor. Any agent can take a role by reading this page and the files it links.
 
+For multi-agent coordination, the five pipeline roles are owner, coordinator, reviewer, executor and parallel; read [role-rules.md](role-rules.md), which links the canonical public rules in Agent Relay Kit. Delivery stage roles remain in `agents/roles.yaml`. Executable B2B gate commands are in [role-gates.md](role-gates.md).
+
 ## Roles
 - Owner: makes every decision. Talks with the reviewer; does not need to read briefs before they run.
 - Reviewer: turns what the owner agreed into a brief, checks each report against the repo, and keeps the logs current.
