@@ -5,13 +5,14 @@ Do not edit by hand. This is a view, not status; the source CSVs, GitHub and the
 
 ## Runs
 
-14 run(s): done 14; 13 merged, 1 awaiting merge.
+15 run(s): done 15; 14 merged, 1 awaiting merge.
 
-Cycle time (brief to merge): 13 row(s), average 31.2 min.
+Cycle time (brief to merge): 14 row(s), average 29.2 min.
 
 | Run | Result | Pull request | Base | Merge commit | Cycle (min) |
 |---|---|---|---|---|---|
-| WP-TRACKER-TEMPLATE | done | 32 | dde200eb | pending | - |
+| WP-STORYBOOK-SALESFORCE-TOKENS-VISUAL-FIX | done | <this pull request number> | 142d7006 | pending | - |
+| WP-TRACKER-TEMPLATE | done | 32 | dde200eb | 142d7006 | 3.0 |
 | WP-LWR-TOKEN-ALIGNMENT | done | 30 | 933b5658 | 0a9c5faa | 2.2 |
 | WP-ROLE-RULES | done | 29 | 98a8ea23 | 933b5658 | 102.9 |
 | WP-BORDER-CONTRAST | done | 27 | e5db2d2e | cb44f98a | 9.2 |
@@ -43,4 +44,4 @@ Private Google Drive project log; not mirrored in this public repository.
 
 ## Next
 
-- WP-TRACKER-TEMPLATE: pull request 32 (done), awaiting merge.
+- WP-STORYBOOK-SALESFORCE-TOKENS-VISUAL-FIX: pull request <this pull request number> (done), awaiting merge.
