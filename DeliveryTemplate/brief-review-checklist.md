@@ -14,6 +14,7 @@ Use this before a brief goes to the executor, and again when its report comes ba
 8. Public safety: no credentials, no private paths, no tool or model names in template files.
 
 ## When the report comes back
+0. The report starts with the block in run-report-template.md. If it does not, ask for it before reviewing.
 1. Read the changed files themselves, not only the report.
 2. Every decision listed before sending is visible in the result.
 3. Counts in the report match the files.

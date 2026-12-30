@@ -14,7 +14,7 @@ window.DELIVERY_GUIDE_DATA = {
       "acceptanceCriteria": 229,
       "screens": 30,
       "dataEntities": 186,
-      "decisions": 33,
+      "decisions": 34,
       "sources": 202,
       "inScopeCapabilities": 68,
       "coveredCapabilities": 68,
@@ -18141,6 +18141,14 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "DEC-033",
       "statement": "A story reaches READY TO BUILD only when every source quote for its acceptance criteria is verified on the official page; candidate quotes keep it at READY TO DESIGN.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-034",
+      "statement": "Every run report starts with the same short block from DeliveryTemplate/run-report-template.md, so any reviewer can check any run the same way.",
       "owner": "Rajeev (BA + SA)",
       "date": "2026-12-30",
       "status": "Accepted",
