@@ -1,0 +1,73 @@
+reviewStatus: COMPLETE
+run: WP-PROOF-GATE
+repos:
+  - aispanda/B2B-Commerce (base: main at 978996941ada67fe987e2d88ee76c8bf1aa1e33b)
+goal: >
+  Add a proof gate wrapper over the existing checkers, a required CI check, seeded
+  failure fixtures, and a generated state file from status, decisions and open RAID CSVs.
+owner_words: >
+  "Drive trigger cheaper/faster than screen; real work only; coordinator, reviewer and
+  executor autonomous till done; morning pack ready"
+edits:
+  1:
+    file: tools/proof_gate.py
+    action: >
+      Add a read-only wrapper over check_brief, check_screens, check_spec, verify_quotes
+      and validate_guide. Include strict CSV parsing, changed-spec targeting, active
+      brief detection, a self-test mode, and the state drift check.
+  2:
+    file: .github/workflows/proof-gate.yml
+    action: >
+      Add the proof-gate workflow for pull requests and main pushes. Run the seeded
+      fixture self-test and the repository gate. Add the proof-gate context to the main
+      branch ruleset as a required check.
+  3:
+    file: tools/proof-gate/fixtures/
+    action: >
+      Seed failure fixtures for a bad brief, a malformed CSV row, a missing copy key,
+      an invalid build spec and a missing source quote. The self-test must reject each.
+  4:
+    file: tools/generate_state.py
+    action: >
+      Generate STATE.md from runs/status.csv, DeliveryGuide/data/source/decisions.csv
+      and raid/open.csv. Support --write and --check; the proof gate checks for drift.
+  5:
+    file: STATE.md
+    action: Commit the generated state file. It is a view, not authoritative status.
+  6:
+    file: DeliveryGuide/data/source/ui-copy.csv
+    action: >
+      Quote the stories.lead row containing a comma so the CSV parses with the header
+      width; regenerate DeliveryGuide outputs.
+order:
+  - Do the edits on a branch. Run the gates. Open a pull request.
+  - Do not merge main in this run; leave the pull request for review with no bypass.
+gates:
+  - python3 tools/proof_gate.py --self-test exits 0 and all seeded fixtures fail the gate
+  - python3 tools/proof_gate.py --since 2026-12-30 exits 0
+  - existing checkers used by the gate pass on the selected inputs
+  - PR checks pass, no bypass
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - repository identity is unclear
+  - a decision only the owner can make is required

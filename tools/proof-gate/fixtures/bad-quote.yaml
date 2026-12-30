@@ -1,0 +1,7 @@
+# Seeded invalid quote for the proof gate self-test.
+storyId: SEEDED-QUOTE
+sourceQuotes:
+  - acId: US-999-AC-01
+    sourceId: SRC-001
+    section: Purchase quantity rules
+    quote: "This sentence is not present on the official page."

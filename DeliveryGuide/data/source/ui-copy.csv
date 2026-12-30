@@ -94,7 +94,7 @@ journeys.scriptPath,build-spec/e2e/{id}.yaml,journey script path shown in link
 journeys.persona,Persona: {persona},journey detail meta
 stories.eyebrow,Story catalogue,stories list eyebrow
 stories.title,Stories,stories list heading
-stories.lead,Stories carry a lifecycle status and a short reason, with requirement sources and Gherkin acceptance criteria.,stories list lead
+stories.lead,"Stories carry a lifecycle status and a short reason, with requirement sources and Gherkin acceptance criteria.",stories list lead
 stories.search.label,Search stories,search input aria label
 stories.search.placeholder,"Search story, actor, capability...",search placeholder
 stories.filter.stage,Stage,filter label

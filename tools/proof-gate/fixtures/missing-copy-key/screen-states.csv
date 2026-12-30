@@ -1,0 +1,5 @@
+screenId,stateId,trigger,disabledComponentIds,messageKey,nextAction,acIds
+SCR-901,loading,Item is loading,CMP-902,item.message.loading,Wait for the item,US-901-AC-01
+SCR-901,ready,Item is ready,,item.message.ready,View price,US-901-AC-01;US-901-AC-02
+SCR-901,unavailable,Item is unavailable,CMP-902,item.message.unavailable,Show the notice,US-901-AC-03
+SCR-901,error,Item failed to load,CMP-902,item.message.error,Retry later,US-901-AC-01

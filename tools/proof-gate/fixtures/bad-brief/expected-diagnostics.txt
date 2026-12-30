@@ -1,0 +1,2 @@
+ERROR decision_not_recorded brief.yaml:DEC-999: cited decision is not in decisions.csv | fix: Use an existing decision id or add the decision to decisions.csv.
+ERROR decision_not_cited brief.yaml:DEC-005: Accepted decision since 2026-12-30 is not cited | fix: Cite DEC-005 in the brief decisions list.

@@ -26191,7 +26191,7 @@
     "journeys.persona": "Persona: {persona}",
     "stories.eyebrow": "Story catalogue",
     "stories.title": "Stories",
-    "stories.lead": "Stories carry a lifecycle status and a short reason",
+    "stories.lead": "Stories carry a lifecycle status and a short reason, with requirement sources and Gherkin acceptance criteria.",
     "stories.search.label": "Search stories",
     "stories.search.placeholder": "Search story, actor, capability...",
     "stories.filter.stage": "Stage",

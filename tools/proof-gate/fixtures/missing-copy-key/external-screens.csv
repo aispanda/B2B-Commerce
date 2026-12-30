@@ -1,0 +1,2 @@
+id,title,route,primaryStageId,personaIds,purpose,keyStates,relatedCapabilityIds,dataEntityIds,sourceIds,status
+SCR-901,Item detail,sample route,STG-901,PER-901,Show a synthetic item,loading;ready;unavailable;error,CAP-901,J901,SRC-901,draft
