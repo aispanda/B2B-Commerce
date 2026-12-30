@@ -46,7 +46,11 @@ def render() -> str:
     ]
 
     results = Counter((row.get("result") or "").strip() or "unknown" for row in status_rows)
-    open_runs = [row for row in status_rows if not (row.get("merge_commit") or "").strip()]
+    open_runs = [
+        row for row in status_rows
+        if not (row.get("merge_commit") or "").strip()
+        and (row.get("result") or "").strip().lower() != "stopped"
+    ]
     merged = [row for row in status_rows if (row.get("merge_commit") or "").strip()]
     lines.extend([
         "## Runs",

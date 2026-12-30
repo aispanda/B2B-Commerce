@@ -886,9 +886,30 @@
   }
 
   function renderScreens(id) {
+    if (!id) {
+      const list = DATA.screens || [];
+      const stageName = (scr) => stages[scr.primaryStageId] ? stages[scr.primaryStageId].name : scr.primaryStageId;
+      view.innerHTML = `
+        <a class="back-link" href="#/overview">${esc(t("back.overview"))}</a>
+        ${sectionHead({ eyebrow: t("nav.screens"), title: t("stage.screens.title"), lead: t("stage.screens.note") })}
+        ${dataTable(
+          [t("table.screens.id"), t("table.screens.screen"), t("table.screens.stage"), t("table.screens.purpose"), t("table.screens.states"), t("table.screens.capabilities"), t("table.screens.entities"), t("table.screens.sources")],
+          list.map((scr) => [
+            chip(scr.id, "#/screens/" + encodeURIComponent(scr.id)),
+            "<strong>" + esc(scr.title) + '</strong><br><span class="muted mono">' + esc(scr.route) + "</span>",
+            stages[scr.primaryStageId] ? chip(scr.primaryStageId, "#/stages/" + encodeURIComponent(scr.primaryStageId), stageName(scr)) : esc(stageName(scr)),
+            esc(scr.purpose),
+            (scr.keyStates || []).map((s) => badge(s)).join(" "),
+            (scr.relatedCapabilityIds || []).map((cid) => chip(cid, null, capabilities[cid] ? capabilities[cid].name : cid)).join(" "),
+            (scr.dataEntityIds || []).map((eid) => chip(eid, null, dataEntities[eid] ? dataEntities[eid].name : eid)).join(" "),
+            sourceLinks(scr.sourceIds)
+          ])
+        )}`;
+      return;
+    }
     const scr = screens[id];
     if (!scr || !scr.hasScreenSpec) {
-      view.innerHTML = '<a class="back-link" href="#/stages">' + esc(t("back.stages")) + '</a>' + banner({ kind: "gap", strong: t("screen.eyebrow", { id: id || "?" }), text: "" });
+      view.innerHTML = '<a class="back-link" href="#/screens">' + esc(t("back.screens")) + '</a>' + banner({ kind: "gap", strong: t("screen.eyebrow", { id: id || "?" }), text: t("screen.spec.missing") });
       return;
     }
     const stage = stages[scr.primaryStageId];
@@ -947,7 +968,7 @@
   }
 
   function titleFor(r) {
-    if (r.view === "screens") return r.id && screens[r.id] ? screens[r.id].id + " — " + screens[r.id].title : t("screen.eyebrow", { id: r.id || "?" });
+    if (r.view === "screens") return r.id ? (screens[r.id] ? screens[r.id].id + " — " + screens[r.id].title : t("screen.eyebrow", { id: r.id })) : t("nav.screens");
     if (r.view === "stages") return r.id && stages[r.id] ? stages[r.id].name : t("nav.stages");
     if (r.view === "journeys") return r.id && journeyById[r.id] ? journeyById[r.id].id + " — " + journeyById[r.id].name : t("nav.journeys");
     if (r.view === "stories") return r.id && stories[r.id] ? stories[r.id].id + " — " + stories[r.id].title : t("nav.stories");
