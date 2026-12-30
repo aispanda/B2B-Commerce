@@ -1,2 +1,33 @@
+reviewStatus: COMPLETE
 run: EXAMPLE-POSITIVE
-decisions: [DEC-002]
+priority: normal
+base: 0000000000000000000000000000000000000000
+branch: example-positive
+pr_title: EXAMPLE-POSITIVE
+repos:
+  - example/repo
+goal: Check brief decision references.
+scope:
+  - Exercise the brief checker with a valid brief.
+out_of_scope:
+  - Product changes.
+owner_words:
+  DEC-002: "example approval"
+edits:
+  1:
+    file: example.txt
+    action: Example only.
+order:
+  - Run check_brief.py.
+acceptance:
+  - check_brief.py exits 0 for this example.
+report:
+  - Example only; no run report.
+privacy:
+  - Role names only; no private data.
+gates:
+  - check_brief.py PASS.
+decisions:
+  - DEC-002
+stop_and_report_if:
+  - A required field is missing.

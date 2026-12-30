@@ -1,0 +1,86 @@
+reviewStatus: COMPLETE
+run: WP-PIPELINE-FOCUS
+priority: normal
+base: dc23b17fda7fa473f10635e45146e3b7f0bac2bf
+branch: wp-pipeline-focus
+pr_title: WP-PIPELINE-FOCUS
+repos:
+  - aispanda/B2B-Commerce (base: main at dc23b17fda7fa473f10635e45146e3b7f0bac2bf)
+goal: >
+  Make the delivery loop faster and safer with one active work package per
+  executor, complete brief fields, a changed-file privacy gate, cycle-time and
+  post-merge freshness checks, and a fixed handover template.
+scope:
+  - Update the operating model so only one work package is active per executor, with explicit stop/supersede handling.
+  - Extend the brief template and checker to require base SHA, branch, PR title, priority, scope, out-of-scope, acceptance, report and privacy.
+  - Add a proof-gate changed-file privacy scan for owner names and removed public RAID paths, backed by a hashed baseline.
+  - Add brief-to-merge cycle-time fields, a status sync script, and post-merge freshness checks.
+  - Add a fixed handover template and update docs, fixtures and self-tests.
+out_of_scope:
+  - No private Drive RAID row edits, no public RAID detail, and no rewrite of history.
+  - No changes to source research, stories, acceptance criteria, guide data or build specs.
+  - No new external tools or services.
+owner_words:
+  DEC-039: "Run status comes only from GitHub and the repo."
+edits:
+  1:
+    file: DeliveryTemplate/operating-model.md
+    action: Add one-active-work-package stop/supersede rule, brief field list, privacy scan, status cycle freshness and handover template pointer.
+  2:
+    file: DeliveryTemplate/brief-template.yaml, DeliveryTemplate/check_brief.py
+    action: Require base SHA, branch, pr_title, priority, scope, out_of_scope, acceptance, report and privacy; keep decision checks.
+  3:
+    file: tools/proof_gate.py, tools/proof-gate/known_privacy_mentions.txt
+    action: Scan changed files for owner names and removed public RAID paths against a hashed baseline; fail new matches.
+  4:
+    file: runs/status.csv, tools/status_cycle.py, tools/generate_state.py
+    action: Add brief_at, merged_at and cycle_minutes; sync from git history and check post-merge freshness.
+  5:
+    file: DeliveryTemplate/handover-template.md, docs, fixtures
+    action: Add the fixed handover block, update docs, and add failing fixtures for missing fields and privacy leaks.
+order:
+  - Open the pull request titled WP-PIPELINE-FOCUS with the status row first.
+  - Apply the edits on the branch, run the gates, and merge only after all required checks pass.
+acceptance:
+  - proof_gate.py --self-test catches missing brief fields and seeded privacy leaks.
+  - check_brief.py enforces all required brief fields and existing decision checks pass.
+  - status_cycle.py --self-test passes and proof_gate reports cycle time and freshness checks.
+  - validate_guide.py, check_template.py, check_repo_files.py and the page gate pass.
+report:
+  - runs/WP-PIPELINE-FOCUS/report.md using DeliveryTemplate/run-report-template.md
+  - Handover using DeliveryTemplate/handover-template.md
+privacy:
+  - Role names only; no owner name, credentials, private paths, removed public RAID paths or live RAID detail in changed public files.
+gates:
+  - proof_gate.py --self-test PASS with missing-field and privacy-leak fixtures
+  - proof_gate.py --since 2026-12-30 --base origin/main PASS
+  - check_brief.py PASS on the run brief and positive/negative examples
+  - validate_guide.py PASS
+  - check_template.py default and --reference ../DeliveryGuide PASS
+  - check_repo_files.py PASS
+  - page gate PASS
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - Base commit differs from main.
+  - A required check fails twice with the same error.
+  - A privacy match appears outside the accepted baseline.

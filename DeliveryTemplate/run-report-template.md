@@ -18,4 +18,4 @@ mirror: <folder with the run record>
 
 Notes go after the block, only for something the block cannot hold.
 
-Commit the brief and this report under runs/<run id>/ in the same pull request.
+Commit the brief and this report under runs/<run id>/ in the same pull request. Return the handover using the fixed block in handover-template.md.

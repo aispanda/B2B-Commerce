@@ -44,6 +44,7 @@ REQUIRED_FILES = [
     "pipeline.yaml",
     "rules.md",
     "sources-step.md",
+    "handover-template.md",
     "check_template.py",
 ]
 REPO_SETUP_FILES = [
