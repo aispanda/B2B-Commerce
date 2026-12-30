@@ -1,0 +1,478 @@
+{
+  "title": "AI Native Delivery",
+  "nav": [
+    [
+      "Team",
+      "team"
+    ],
+    [
+      "Method",
+      "method"
+    ],
+    [
+      "Example",
+      "example"
+    ],
+    [
+      "Security",
+      "security"
+    ],
+    [
+      "Templates",
+      "templates"
+    ]
+  ],
+  "intro": "One CEO led five AI agents across cloud and local tools. The coordinator guided the team as it built a relay system to pass briefs, changes and review findings between agents.",
+  "headline": [
+    "People lead.",
+    "Agents design and build.",
+    "Bots watch."
+  ],
+  "tags": [
+    "Decisions",
+    "Design & build",
+    "Monitoring"
+  ],
+  "team": [
+    "01",
+    "The team",
+    "One CEO, five agents",
+    "The CEO set priorities and made release decisions. The coordinator role changed hands. Shared trackers, briefs and run reports kept the work visible through the transition."
+  ],
+  "method": [
+    "02",
+    "The method",
+    "From a source to a shipped change",
+    "Follow one fictional request through the delivery cycle. Select a step to see what the team records and download its template."
+  ],
+  "steps": [
+    [
+      "Sources",
+      "What supports the need?",
+      "Record the source, version and exact rule. Flag assumptions for review.",
+      "A sample catalogue says gloves come in packs of five.",
+      "sources"
+    ],
+    [
+      "Stages",
+      "Where is the customer?",
+      "Name the part of the customer experience and its exit condition.",
+      "The buyer is choosing supplies and needs a valid quantity.",
+      "stages"
+    ],
+    [
+      "Journeys",
+      "What does the buyer do?",
+      "Connect actions, decisions and recovery paths in order.",
+      "Open an item, enter a quantity and correct an invalid entry.",
+      "journeys"
+    ],
+    [
+      "Capabilities",
+      "What must be possible?",
+      "Describe the outcome in the buyer’s language.",
+      "The buyer can select whole packs.",
+      "capabilities"
+    ],
+    [
+      "Requirements",
+      "Which rule applies?",
+      "Connect each business constraint to its source and decision owner.",
+      "Accept quantities from 5 to 50 in steps of 5.",
+      "requirements"
+    ],
+    [
+      "User stories",
+      "Who benefits?",
+      "Give each story one goal and a reason to care.",
+      "As a buyer, I want to choose whole packs so my order can be filled.",
+      "stories"
+    ],
+    [
+      "Acceptance criteria",
+      "What can we observe?",
+      "Describe an initial condition, action and visible result.",
+      "With the pack rule active, entering 7 shows guidance. Entering 10 clears it.",
+      "acceptance"
+    ],
+    [
+      "KPIs",
+      "How will we measure success?",
+      "Define the numerator, denominator and measurement window.",
+      "Measure corrected entries as a share of invalid attempts each week.",
+      "kpis"
+    ],
+    [
+      "Screens",
+      "Where does the rule appear?",
+      "Map the flow, visible fields, states and actions to the criteria.",
+      "The product page shows a quantity field and guidance beside it.",
+      "screens"
+    ],
+    [
+      "Other CSV registers",
+      "Which details must agree?",
+      "Link data, integrations, screen states, components and decisions by stable IDs.",
+      "The catalogue supplies the pack size. A decision records what happens if it is missing.",
+      "data"
+    ],
+    [
+      "Task checklist",
+      "What can run in parallel?",
+      "Track the whole project with owners, status, dependencies and proof. Expand each ready task into its own job sheet.",
+      "Once the rule is agreed, one agent prepares sample data while another writes checks.",
+      "tracker"
+    ],
+    [
+      "Job sheet",
+      "What is one agent allowed to change?",
+      "Specify one task, its starting version, allowed files, checks and stop conditions.",
+      "Change only the quantity control. Stop if the catalogue rule is missing.",
+      "job"
+    ],
+    [
+      "Build",
+      "How do we implement the decision?",
+      "Apply design tokens to the interface during the build. Test the component with synthetic data.",
+      "Use the error colour and spacing tokens. Check 5, 7, 10 and 50 with the keyboard.",
+      "tokens"
+    ],
+    [
+      "Run report",
+      "What actually happened?",
+      "Record the revision, checks, observed results and proof. Keep unrun checks explicit.",
+      "Attach the observed message for 7 and the recovery for 10. Until executed, both remain NOT RUN.",
+      "report"
+    ],
+    [
+      "Lessons",
+      "What changes next time?",
+      "Turn a reviewed finding into a specific check on the next job sheet.",
+      "Add a missing pack size case to the next quantity control review.",
+      "lessons"
+    ]
+  ],
+  "groups": [
+    "Product design",
+    "Work control",
+    "Build and review"
+  ],
+  "example": [
+    "03",
+    "Salesforce example",
+    "A buyer chooses a quantity",
+    "The same method works across platforms. In this fictional Salesforce B2B Commerce example, the team used one product detail control to connect requirements, code and browser checks."
+  ],
+  "proof": [
+    [
+      "book",
+      "Read the specification",
+      "Start with the product detail page. Follow the quantity selector to its data points, states and labels.",
+      "Delivery guide",
+      "https://aispanda.github.io/B2B-Commerce/DeliveryGuide/"
+    ],
+    [
+      "box",
+      "Try the component",
+      "Explore the quantity control with synthetic data. The preview reads a fixed revision of the guide inputs.",
+      "Live Storybook",
+      "https://aispanda.github.io/abc-b2b-storefront-preview/"
+    ],
+    [
+      "check",
+      "Inspect the checks",
+      "See which generator, interaction, accessibility and browser checks the team requires before merging.",
+      "Proof matrix",
+      "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
+    ]
+  ],
+  "security": [
+    "04",
+    "Security",
+    "Keep authority with the CEO",
+    "Use the same controls across tools. A bot can flag a failed check. Only the CEO can approve an exception or release."
+  ],
+  "controls": [
+    [
+      "lock",
+      "Limit access",
+      "Give each role only the files and permissions its job needs. Keep credentials and customer records out of briefs and public examples."
+    ],
+    [
+      "route",
+      "Stop on drift",
+      "Check the starting revision and allowed paths before changing files. Pause on a mismatch, conflicting work or a missing decision."
+    ],
+    [
+      "eye",
+      "Verify independently",
+      "Review the actual changes and rerun required checks. Remove sensitive details from evidence before sharing it."
+    ]
+  ],
+  "pending": [
+    "More storefront components",
+    "Phone, tablet and Android checks",
+    "Full buyer journey checks",
+    "Hourly monitoring bot"
+  ],
+  "templates": [
+    "05",
+    "Templates",
+    "Start with one job",
+    "Use the fictional samples to plan a small change. The project tracker and RAID register start empty. Keep working copies and evidence in your own controlled workspace."
+  ],
+  "repos": [
+    [
+      "Delivery method",
+      "B2B-Commerce/tree/main/DeliveryTemplate"
+    ],
+    [
+      "Storefront code",
+      "abc-b2b-storefront-preview"
+    ]
+  ],
+  "note": "Pending marks planned work. Scope can change. The preview uses fictional data and does not establish Salesforce acceptance.",
+  "network": [
+    "CEO",
+    "Coordinator",
+    "Builder",
+    "Quality engineer",
+    "Two frontier models",
+    "Design and review"
+  ],
+  "loops": [
+    [
+      "Assignment",
+      "The coordinator briefs the builder. The builder sends back questions, changes and evidence."
+    ],
+    [
+      "Quality review",
+      "The builder and quality engineer exchange findings and fixes directly, without waiting for the coordinator to relay each message."
+    ],
+    [
+      "Specialist review",
+      "Only the coordinator consults the two frontier models for design and review. Both return their advice to the coordinator."
+    ]
+  ],
+  "relay": [
+    "How the relay works",
+    "Arrows at both ends show who can exchange messages directly.",
+    "Open the relay kit"
+  ],
+  "channels": [
+    [
+      "book",
+      "Shared records",
+      "Project trackers show dependencies and status. A brief defines one job. The receiving agent acknowledges it and returns a run report."
+    ],
+    [
+      "route",
+      "Cloud alerts",
+      "An approved browser message or webhook can send a file link, subject and urgency. The brief stays in shared storage. An alert grants no approval."
+    ],
+    [
+      "code",
+      "Local delivery",
+      "The local builder checks shared storage for work and writes back results. A private listener can signal new work without a public endpoint."
+    ]
+  ],
+  "ecosystem": [
+    "Tools and providers",
+    [
+      "Anthropic",
+      "Google",
+      "Grok",
+      "Muse",
+      "OpenAI",
+      "OpenCode"
+    ],
+    "Examples only. Inclusion does not indicate which tools the team used or which integrations the relay supports."
+  ],
+  "architecture": [
+    "Delivery architecture",
+    "From a screen specification to a live preview",
+    "A fixed revision connects the two repositories. The generator turns screen registers, copy and design tokens into the data used by the component.",
+    [
+      [
+        "book",
+        "01",
+        "Delivery guide",
+        "Screen rules and data",
+        "Proof gate",
+        "https://github.com/aispanda/B2B-Commerce/actions/runs/52853797842"
+      ],
+      [
+        "code",
+        "02",
+        "Generator",
+        "Node.js and fixtures",
+        "Generator code",
+        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
+      ],
+      [
+        "box",
+        "03",
+        "Component",
+        "React and Storybook",
+        "Test run",
+        "https://github.com/aispanda/abc-b2b-storefront-preview/actions/runs/52831306192"
+      ],
+      [
+        "eye",
+        "04",
+        "Live preview",
+        "GitHub Pages",
+        "Open Storybook",
+        "https://aispanda.github.io/abc-b2b-storefront-preview/"
+      ]
+    ],
+    "Checks across the workflow",
+    [
+      [
+        "check",
+        "Pull request review",
+        "CodeRabbit, Gitar and Greptile left findings on pull requests."
+      ],
+      [
+        "eye",
+        "Browser testing",
+        "Playwright exercised the preview with axe accessibility checks."
+      ],
+      [
+        "lock",
+        "Repository security",
+        "Both repositories define Gitleaks, OpenSSF Scorecard and dependency checks."
+      ]
+    ],
+    "GitHub Actions built, tested and published the preview. Salesforce acceptance remains separate."
+  ],
+  "quantityDemo": {
+    "title": "Try the quantity rule",
+    "hint": "Try entering 7, then 10, in the Available state. Select any state to see its Storybook example.",
+    "base": "https://aispanda.github.io/abc-b2b-storefront-preview/iframe.html",
+    "story": "scr-015-cmp-107-quantity-selector",
+    "states": [
+      [
+        "Available",
+        "available"
+      ],
+      [
+        "Invalid quantity",
+        "invalid-quantity"
+      ],
+      [
+        "Loading",
+        "loading"
+      ],
+      [
+        "Out of stock",
+        "out-of-stock"
+      ],
+      [
+        "Error",
+        "error"
+      ],
+      [
+        "Unavailable",
+        "unavailable"
+      ],
+      [
+        "Price missing",
+        "price-missing"
+      ]
+    ],
+    "note": "Live Storybook preview with fictional data."
+  },
+  "relayFlow": [
+    [
+      "brief",
+      "Coordinator",
+      "Writes a brief",
+      "Scope, starting revision and required checks go into shared storage."
+    ],
+    [
+      "route",
+      "Cloud alert",
+      "Sends the link",
+      "An approved browser message or webhook carries the file link, subject and urgency."
+    ],
+    [
+      "code",
+      "Local builder",
+      "Picks up the job",
+      "The builder can poll shared storage, acknowledge the brief and run the checks."
+    ],
+    [
+      "report",
+      "Run report",
+      "Returns the evidence",
+      "The coordinator reads the results and updates the project tracker."
+    ]
+  ],
+  "artifactPreviews": {
+    "sources": [
+      "Sample source row",
+      [
+        [
+          "Source",
+          "Fictional catalogue"
+        ],
+        [
+          "Version",
+          "1"
+        ],
+        [
+          "Rule",
+          "Order 5 to 50 in steps of 5"
+        ]
+      ]
+    ],
+    "screens": [
+      "Purchase section",
+      [
+        [
+          "Quantity",
+          "10 units"
+        ],
+        [
+          "Guidance",
+          "Choose a multiple of five"
+        ]
+      ]
+    ],
+    "report": [
+      "Sample run report",
+      [
+        [
+          "Check",
+          "Reject 7 and accept 10"
+        ],
+        [
+          "Evidence",
+          "Capture the message and recovery"
+        ],
+        [
+          "Status",
+          "NOT RUN"
+        ]
+      ]
+    ]
+  },
+  "securityFlow": [
+    [
+      "route",
+      "Notify",
+      "Send a link, subject and urgency."
+    ],
+    [
+      "lock",
+      "Read the brief",
+      "The assigned agent opens the brief in controlled storage."
+    ],
+    [
+      "check",
+      "Approve release",
+      "The CEO reviews the evidence and makes the decision."
+    ]
+  ]
+}
