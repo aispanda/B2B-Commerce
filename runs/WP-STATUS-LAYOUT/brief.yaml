@@ -1,0 +1,95 @@
+reviewStatus: COMPLETE
+run: WP-STATUS-LAYOUT
+repos:
+  - aispanda/B2B-Commerce (base: main 33c9538a204ee8353dd81a3e3fd0fcbf3a7bdfb5)
+goal: >
+  Status lives in one place that never lags: GitHub shows what is running, and runs/status.csv
+  records each finished run with its merge commit. The shared handoff folder layout and file
+  naming are recorded, so any agent knows where to read and write and which files are for it.
+owner_words:
+  DEC-038: >-
+    "organize this folder as well as fix a naming convention that is most meaningful for both humans and agents, but primarily for agentic AI" and "when you post something, you should actually be very specific who is it for. So others don't read it if it's not for them. And if you want everyone to read it, then you specify ... this is for everyone ... maybe it's in the title itself"
+  DEC-039: >-
+    "one status line per run, written at start and finish, in the repo. Then any agent ... knows what is running" and "yeah, send that brief and implement this"
+edits:
+  1:
+    file: DeliveryGuide/data/source/decisions.csv
+    action: append after DEC-037, then run export_delivery_guide.py to rebuild generated outputs
+    rows:
+      - 'DEC-038,"Handoff files live in one shared folder per project with inbox, done (one folder per UTC day), handover and archive. File names are <UTC time>_<from>-to-<to>_<subject>, using roles. An agent opens only files addressed to its role or to any-agent, and moves a file to done once it has handled it.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision'
+      - 'DEC-039,"Run status comes only from GitHub and the repo. A run opens its pull request first, titled with the run id, so an open pull request means running. runs/status.csv records each run with its result, pull request and merge commit, and each run fills in the previous run merge commit as its first edit. Local mirrors and state files are not status.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision'
+  2:
+    file: runs/status.csv (new)
+    content: |
+      run,result,pull_request,base,merge_commit
+      WP-RUNS-DIAGNOSTICS,done,16,125a128a1d49a5c32a26678745fde966548133f6,387b3c058a6174c2db001848019060f69cc47b35
+      WP-OPERATING-MODEL,done,17,387b3c058a6174c2db001848019060f69cc47b35,33c9538a204ee8353dd81a3e3fd0fcbf3a7bdfb5
+      WP-STATUS-LAYOUT,done,<this pull request number>,33c9538a204ee8353dd81a3e3fd0fcbf3a7bdfb5,
+    note: leave merge_commit empty on the last row; the next run fills it in
+  3:
+    file: runs/README.md
+    action: append these lines at the end
+    text: |
+      runs/status.csv has one row per run: run, result (done or stopped), pull_request, base and merge_commit.
+      A run's first commit adds its own row with merge_commit empty and fills in the previous row's merge_commit.
+      While a run is in progress, its open pull request titled with the run id is the status. Nothing outside GitHub and this repo is status.
+  4:
+    file: runs/WP-RUNS-DIAGNOSTICS/report.md and runs/WP-OPERATING-MODEL/report.md
+    action: 'replace the line "merged: pending" with "merged: see runs/status.csv"'
+  5:
+    file: DeliveryTemplate/run-report-template.md
+    action: 'replace the line "merged: <commit and pull request, or not merged>"'
+    with: "merged: pull request <number>, or not merged. The merge commit is recorded in runs/status.csv by the next run."
+  6:
+    file: DeliveryTemplate/operating-model.md
+    action: in The loop, replace step 3 with the text below; then add the two sections below after the Checks section
+    step_3: "3. The executor opens a pull request titled with the run id as its first step, runs the brief on that branch, and merges only when all required checks pass, with no bypass. An open pull request means the run is in progress."
+    sections: |
+      ## Status
+      GitHub and this repo are the only sources of status. An open pull request titled with a run id is a run in progress; merged is done; closed without merging is stopped. runs/status.csv records every run with its merge commit. Local mirrors, state files and chat messages are not status.
+
+      ## Handoff folder
+      Briefs, reports and handovers pass through one shared folder per project with four subfolders: inbox (waiting to be handled), done (one folder per UTC day), handover (packs and documents) and archive (superseded files).
+      File names are <UTC time>_<from>-to-<to>_<subject>, with roles, never tool names. Example: 20261230T0545Z_reviewer-to-executor_wp-operating-model.yaml. Use any-agent as the receiver when everyone should read it.
+      Read only file names first. Open a file only when it is addressed to your role or to any-agent, and move it to done once you have handled it, so the inbox only ever holds unhandled work.
+  7:
+    file: DeliveryTemplate/operating-model.md
+    action: in Taking over, change the reading order to the text below
+    text: "Read in this order: this page, raid/open.csv, runs/status.csv and any open pull request, the last three folders under runs/, then decisions.csv from the newest row back."
+order:
+  - Start from main 33c9538. Create a branch, make a first commit with edit 2, and open a pull request titled WP-STATUS-LAYOUT before any other edit.
+  - Do edits 1 and 3 to 7 on that branch. Fill in the pull request number in runs/status.csv. Run the gates.
+  - Merge only after all required checks pass, with no bypass.
+  - Commit this brief and the report under runs/WP-STATUS-LAYOUT/ in the same pull request.
+  - After merge, move this brief in the handoff folder from inbox to done/2026-12-30.
+gates:
+  - check_brief.py --brief this file --decisions DeliveryGuide/data/source/decisions.csv --since 2026-12-30 exits 0 once DEC-038 and DEC-039 are appended
+  - validate_guide PASS, check_template default and reference PASS, check_repo_files PASS, page gate PASS
+  - pull request checks all success or skipped by design, merge state CLEAN, merged without bypass
+  - after merge, workflows on main succeed
+  - grep of new and changed template and runs files finds no tool or model names, no local machine paths and no dashes in new prose
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - main is not at 33c9538
+  - check_repo_files or check_template rejects runs/status.csv and fixing it needs a change outside the files named here
+  - any required check fails on the pull request

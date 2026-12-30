@@ -110,7 +110,7 @@ URL_RE = re.compile(r"https?://[^\s,;]+")
 API_RE = re.compile(r"[A-Za-z0-9_]+__c")
 GLOBAL_CLAIM_RE = re.compile(r"\bOrg-verified\b|Client-specific", re.I)
 PASSED_RE = re.compile(r"\bPassed\b", re.I)
-PLACEHOLDER_RE = re.compile(r"\.\.\.|\bTBD\b|<(?!run id>)[^>]+>", re.I)
+PLACEHOLDER_RE = re.compile(r"\.\.\.|\bTBD\b|<(?!(?:run id|UTC time|from|to|subject)>)[^>]+>", re.I)
 NUMBER_RE = re.compile(r"(?<![A-Za-z0-9-])\d[\d,]*(?:\.\d+)?(?![A-Za-z0-9])")
 
 def number_set(text):

@@ -1,7 +1,7 @@
 run: WP-OPERATING-MODEL
 result: done
 base: 387b3c058a6174c2db001848019060f69cc47b35
-merged: pending
+merged: see runs/status.csv
 decisions applied: DEC-037
 changed:
   AGENTS.md

@@ -11,7 +11,7 @@ Executors do not talk to each other. Everything they need is in the brief and th
 ## The loop
 1. The owner and reviewer agree a change in conversation. That conversation is the review.
 2. The reviewer writes a brief from brief-template.yaml and checks it with check_brief.py and brief-review-checklist.md.
-3. The executor runs it on a branch, opens a pull request and merges only when all required checks pass, with no bypass.
+3. The executor opens a pull request titled with the run id as its first step, runs the brief on that branch, and merges only when all required checks pass, with no bypass. An open pull request means the run is in progress.
 4. The executor commits the brief and report under runs/<run id>/ and starts the report with the block in run-report-template.md.
 5. The reviewer reads the changed files, not only the report, and tells the owner the result.
 
@@ -25,5 +25,14 @@ Executors do not talk to each other. Everything they need is in the brief and th
 Scripts check what can be checked by rule. Where a rule does not fit the case, stop and ask the owner instead of guessing.
 Checkers print each finding as: SEVERITY CODE TARGET: message | fix: one short action.
 
+## Status
+GitHub and this repo are the only sources of status. An open pull request titled with a run id is a run in progress; merged is done; closed without merging is stopped. runs/status.csv records every run with its merge commit. Local mirrors, state files and chat messages are not status.
+
+## Handoff folder
+Briefs, reports and handovers pass through one shared folder per project with four subfolders: inbox (waiting to be handled), done (one folder per UTC day), handover (packs and documents) and archive (superseded files).
+File names are <UTC time>_<from>-to-<to>_<subject>, with roles, never tool names. Example: 20261230T0545Z_reviewer-to-executor_wp-operating-model.yaml. Use any-agent as the receiver when everyone should read it.
+Read only file names first. Open a file only when it is addressed to your role or to any-agent, and move it to done once you have handled it, so the inbox only ever holds unhandled work.
+
+
 ## Taking over
-Read in this order: this page, raid/open.csv, the last three folders under runs/, then decisions.csv from the newest row back.
+Read in this order: this page, raid/open.csv, runs/status.csv and any open pull request, the last three folders under runs/, then decisions.csv from the newest row back.

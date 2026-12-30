@@ -6,7 +6,7 @@ Start every run report with this block. Keep each value to one line. Write none 
 run: <brief id, and any addenda applied>
 result: done | blocked | stopped
 base: <commit the run started from>
-merged: <commit and pull request, or not merged>
+merged: pull request <number>, or not merged. The merge commit is recorded in runs/status.csv by the next run.
 decisions applied: <DEC ids>
 changed: <files, one per line>
 counts: <before and after for anything the brief counts>
