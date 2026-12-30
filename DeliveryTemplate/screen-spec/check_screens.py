@@ -338,8 +338,9 @@ def main() -> int:
             else:
                 reached |= reached_screens(component_id)
         ac_refs = split_semicolon(row.get("acIds"))
-        if not ac_refs:
-            issues.add(rel["data-points"], did, "acIds", "missing acIds; link the data point to at least one acceptance criterion")
+        notes = str(row.get("notes") or "").strip()
+        if not ac_refs and not notes.upper().startswith("GAP:"):
+            issues.add(rel["data-points"], did, "acIds", "missing acIds; link the data point to at least one acceptance criterion or start notes with GAP:")
         for ac_id in ac_refs:
             ac = acs.get(ac_id)
             if ac is None:
