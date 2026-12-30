@@ -51,7 +51,9 @@
  .arch .tag b{background:#1a466e;color:#bcf9f6}
 #example article .btn{min-height:47px}
 </style>
-<body><script type="application/json" id="content">{
+<body>
+<script>
+const d={
   "title": "AI Native Delivery",
   "nav": [
     [
@@ -841,9 +843,8 @@
       ]
     ]
   ]
-}</script>
-<script>
-const d=JSON.parse(document.querySelector('#content').textContent),f=d.files
+}
+const f=d.files
 const paths={right:'M4 12H20M13 5L20 12L13 19',down:'M12 3V19M5 12L12 19L19 12',menu:'M3 6H21M3 12H21M3 18H21',route:'M6 3v10q0 5 5 5h9m-5-5 5 5-5 5M6 13q0-6 6-6h8m-5-5 5 5-5 5',check:'M5 3h14v18H5zM8 12l3 3 5-6',code:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',eye:'M1 12Q12-4 23 12Q12 28 1 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',box:'M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5m-10 5v10',book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21'}
 const icon=(key,n=19)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24"><path d="${paths[key]}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 const join=(list,fn)=>list.map(fn).join('')
@@ -979,12 +980,13 @@ function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expa
 menu.onclick=()=>toggle(!nav.classList.contains('open'))
 nav.onclick=()=>toggle(false)
 const demoButtons=[...document.querySelectorAll('[data-demo-state]')]
-demoButtons.forEach(button=>button.addEventListener('click',()=>{
+demoButtons.forEach((button,index)=>button.addEventListener('click',()=>{
  if(button.getAttribute('aria-pressed')==='true')return
  demoButtons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)))
- const url=storyUrl(button.dataset.demoState)
+ const state=demo.states[index][1]
+ const url=storyUrl(state)
  document.querySelector('#quantity-frame').src=url
- document.querySelector('.demo-footer a').href=storyPage(button.dataset.demoState)
+ document.querySelector('.demo-footer a').href=storyPage(state)
 }))
 const buttons=[...document.querySelectorAll('.steps button')],detail=document.querySelector('#detail')
 function artifactPreview(key){
