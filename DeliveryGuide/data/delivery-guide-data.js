@@ -14,7 +14,7 @@ window.DELIVERY_GUIDE_DATA = {
       "acceptanceCriteria": 229,
       "screens": 30,
       "dataEntities": 186,
-      "decisions": 24,
+      "decisions": 29,
       "sources": 202,
       "inScopeCapabilities": 68,
       "coveredCapabilities": 68,
@@ -18070,6 +18070,46 @@ window.DELIVERY_GUIDE_DATA = {
       "id": "DEC-024",
       "statement": "Fold persona-split stories into their parent story as acceptance criteria with their own persona. US-055 merged into US-024 (US-055-AC-01 -> US-024-AC-05, US-055-AC-02 -> US-024-AC-06, PER-ADMIN); US-056 merged into US-039 (US-056-AC-01 -> US-039-AC-05, PER-BUYER; US-056-AC-02 dropped as repeating US-039-AC-03); US-053 merged into US-029 (US-053-AC-01 -> US-029-AC-05, US-053-AC-02 -> US-029-AC-06, PER-BUYER); US-054 merged into US-043 (US-054-AC-01 -> US-043-AC-06, PER-BUYER, replacing US-043-AC-01; US-054-AC-02 dropped as repeating US-042-AC-02); US-023-AC-03 dropped as repeating US-022-AC-03. Deleted IDs are not reused: US-053, US-054, US-055, US-056, US-053-AC-01, US-053-AC-02, US-054-AC-01, US-054-AC-02, US-055-AC-01, US-055-AC-02, US-056-AC-01, US-056-AC-02, US-043-AC-01, US-023-AC-03.",
       "owner": "Rajeev",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-025",
+      "statement": "Screen content comes only from CSV (registers people edit) or JSON (fixtures, tokens); nothing typed into a component or page file.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-026",
+      "statement": "Screens use three registers: data points, components (parentIds, a screen is the top parent), screen states. No layout JSON, no actions file.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-027",
+      "statement": "Data points use generic sourceSystem, sourceObject, sourceField; Salesforce rows use API names; custom names stay proposed until the sandbox confirms them.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-028",
+      "statement": "The storefront preview is Storybook with React in the separate public repo abc-b2b-storefront-preview, reading this repo at a pinned commit.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-029",
+      "statement": "Each brief pushes only when all its checks pass.",
+      "owner": "Rajeev (BA + SA)",
       "date": "2026-12-30",
       "status": "Accepted",
       "authority": "Owner decision"

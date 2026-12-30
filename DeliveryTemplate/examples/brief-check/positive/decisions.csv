@@ -1,0 +1,5 @@
+id,statement,owner,date,status,authority
+DEC-001,Older accepted decision stays out of scope.,Rajeev,2026-12-29,Accepted,Owner decision
+DEC-002,New accepted decision is covered by the example brief.,Rajeev,2026-12-30,Accepted,Owner decision
+DEC-003,Open decision is not required in the brief.,Owner (TBC),2026-12-30,Open,Owner decision
+DEC-004,Superseded decision is not required in the brief.,Rajeev,2026-12-30,Superseded by DEC-002,Owner decision

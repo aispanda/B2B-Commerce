@@ -11,6 +11,7 @@ Stories carry a lifecycle status (`DRAFT`, `READY TO DESIGN`, `READY TO BUILD`, 
 3. Keep the example rows in [templates](templates/) unchanged. Use the headers to create product files under `DeliveryGuide/data/source/`. Keep the guide exporter, validator, page files and design assets with the new guide. Adapt the page labels in `ui-copy.csv` and regenerate the published files from the new data.
 4. Choose a [platform profile](profiles/) and copy the [build kit](build-kit/) into `build-spec/` in the new repository. The [worked example](../DeliveryGuide/build-spec/) contains the specification and journey templates, checkers, runner and examples. Replace example requirements with the new product's requirements.
 5. Run the [template check](check_template.py) before source research and after template changes. A run ID of `TODO` selects template mode. Set the run ID for a product run. Use `--reference` with a guide directory when comparing against a specific reference.
+brief-review-checklist.md: checks a brief against agreed decisions before it is sent and after its report returns.
 
 ## Stage order and review
 

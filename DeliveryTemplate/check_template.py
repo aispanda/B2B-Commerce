@@ -404,6 +404,36 @@ def main() -> int:
         if not ok:
             failures.append(f"screen-spec negative mismatch: exit {proc.returncode}; output {actual[:500]}")
 
+    # Brief decision check examples.
+    brief_tool = BASE / "check_brief.py"
+    brief_examples = BASE / "examples" / "brief-check"
+    brief_positive = brief_examples / "positive"
+    brief_negative = brief_examples / "negative"
+    check(brief_tool.is_file(), "brief decision checker exists: check_brief.py")
+    check(brief_positive.is_dir(), "brief decision positive example exists")
+    check(brief_negative.is_dir(), "brief decision negative example exists")
+    if brief_tool.is_file() and brief_positive.is_dir():
+        since = (brief_positive / "since.txt").read_text(encoding="utf-8").strip()
+        proc = subprocess.run(
+            [sys.executable, str(brief_tool), "--brief", str(brief_positive / "brief.yaml"), "--decisions", str(brief_positive / "decisions.csv"), "--since", since],
+            capture_output=True, text=True,
+        )
+        ok = proc.returncode == 0 and not (proc.stdout or "").strip() and not (proc.stderr or "").strip()
+        check(ok, "brief decision positive example passes check_brief.py")
+        if not ok:
+            failures.append(f"brief decision positive example output: {(proc.stdout or proc.stderr).strip()[:500]}")
+    brief_expected = brief_negative / "expected-diagnostics.txt"
+    if brief_tool.is_file() and brief_negative.is_dir() and brief_expected.is_file():
+        since = (brief_negative / "since.txt").read_text(encoding="utf-8").strip()
+        proc = subprocess.run(
+            [sys.executable, str(brief_tool), "--brief", str(brief_negative / "brief.yaml"), "--decisions", str(brief_negative / "decisions.csv"), "--since", since],
+            capture_output=True, text=True,
+        )
+        ok = proc.returncode == 1 and (proc.stdout or "").strip() == brief_expected.read_text(encoding="utf-8").strip() and not (proc.stderr or "").strip()
+        check(ok, "brief decision negative example matches expected diagnostics exactly")
+        if not ok:
+            failures.append(f"brief decision negative mismatch: exit {proc.returncode}; output {(proc.stdout or '').strip()[:500]}")
+
     # Forbidden names and hygiene on this folder.
     scanned = 0
     bad = []
