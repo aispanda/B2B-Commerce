@@ -22,7 +22,7 @@
 .quantity-demo{margin:0 0 24px;border-radius:17px;background:#edf4ff;padding:24px}.quantity-demo p{margin:8px 0 14px}.demo-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.demo-controls button{background:white;color:var(--action);border:0;border-radius:8px;padding:7px 13px;font-weight:650}.demo-controls button[aria-pressed=true]{background:var(--action);color:white}.quantity-demo iframe{background:white;width:100%;height:545px;border:0;border-radius:10px;display:block}.demo-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
 @media(max-width:780px){.relay-flow{grid-template-columns:1fr;gap:28px;padding:18px}.relay-flow li>svg{top:auto;left:7px;bottom:-25px;transform:rotate(90deg)}.quantity-demo{padding:12px}.quantity-demo iframe{height:600px}}
 
-.template-library{display:grid;gap:14px}.template-group{--group:#174ab2;--tile:#dbe8ff;--wash:#f0f5ff;background:var(--wash);border-radius:14px;padding:16px}.template-group:nth-child(2){--group:#006059;--tile:#c7eee3;--wash:#ebf8f4}.template-group:nth-child(3){--group:#713800;--tile:#ffe3ad;--wash:#fff6e3}.template-group:nth-child(4){--group:#523495;--tile:#e8dbff;--wash:#f5efff}.template-group h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--group)}.template-group h3 .group-icon{display:grid;place-items:center;background:var(--group);color:white;width:33px;height:33px;border-radius:9px}.template-group .file{background:var(--tile);color:var(--group);padding-block:9px}.template-group .file .artifact-icon{color:inherit}.template-group .file b{background:var(--wash);color:inherit}.template-group .file:hover,.template-group .file:focus-visible{background:var(--group);color:white}.template-group .file:hover b,.template-group .file:focus-visible b{color:var(--group)}
+.template-library{display:grid;gap:14px}.template-group{--group:#174ab2;--wash:#f0f5ff;background:var(--wash);border-radius:14px;padding:16px}.template-group:nth-child(2){--group:#006059;--wash:#ebf8f4}.template-group:nth-child(3){--group:#713800;--wash:#fff6e3}.template-group:nth-child(4){--group:#523495;--wash:#f5efff}.template-group h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--group)}.template-group h3 .group-icon{display:grid;place-items:center;background:var(--group);color:white;width:33px;height:33px;border-radius:9px}.template-group .file{background:var(--action);color:white;padding-block:9px}.template-group .file .artifact-icon{color:white}.template-group .file b{background:#294e86;color:white}.template-group .file:hover,.template-group .file:focus-visible{background:#1248b3;color:white}
 @media(max-width:780px){.template-group{padding:12px}}
 
 .artifact-preview{margin:0;background:#f1f6ff;border-radius:10px;overflow:hidden}.artifact-preview figcaption{padding:7px 12px;background:#e7effc;font-size:13px;font-weight:700}.artifact-preview dl{margin:0;padding:5px 12px}.artifact-preview .artifact-field{display:grid;grid-template-columns:minmax(74px,1fr) 2fr;gap:10px;padding:5px 0;font-size:13px}.artifact-preview dd{margin:0}.artifact-preview .mock-field{display:inline-block;min-width:85px;border-radius:5px;padding:2px 8px;background:#dce9fd}.artifact-preview .run-status{font-weight:700;color:#7b2c00;background:#ffe8c1;border-radius:4px;padding:2px 6px}
@@ -94,6 +94,7 @@ ${[[-43,-22],[39,19],[43,-13],[-34,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${
 <figcaption>${d.relay[1]}</figcaption></figure><div class="loops">${join(d.loops,([title,body])=>`<h3>${title}</h3><p>${body}</p>`)}</div></div>
 <div class="relayTitle"><h3>${d.relay[0]}</h3>${link(d.relay[2],'https://github.com/aispanda/agent-relay-kit')}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('right'):''}</li>`)}</ol>`
 const a=d.architecture
+const pinnedInput=url=>url.replace('/blob/main/', `/blob/${a.inputRevision}/`)
 const mark=(id,label,word=false)=>`<span class="mark ${word?'word':''} ${id}"><img src="${d.marks[id]}" alt="${word?label:''}">${word?'':`<em>${label}</em>`}</span>`
 const architecture=`<section class="arch" id="architecture"><div class="wrap">
 <div class="tag">${a.label}</div><h2>${a.title}</h2><p class="lead">${a.intro}</p>
@@ -107,11 +108,11 @@ ${i<a.stages.length-1?icon('right',18):''}</li>`)}</ol>
 <div><b>Pull request review</b>${mark('coderabbit','CodeRabbit',true)}${mark('gitar','Gitar',true)}${mark('greptile','Greptile')}</div>
 <div><b>Preview and release</b>${mark('storybook','Storybook')}${mark('githubactions','GitHub Actions')}${mark('github','GitHub Pages')}</div>
 </div>
-<div class="input-heading"><div><h3>What the generator reads</h3><p>Six files from the pinned guide revision.</p></div>${link('Get reusable templates','#templates','textlink')}</div>
+<div class="input-heading"><div><h3>What the generator reads</h3><p>Six files at the generator input pin.</p></div>${link('Get reusable templates','#templates','textlink')}</div>
 <div class="input-panels">
 ${join([
- ['table','Screen registers',a.inventory.at(-1)[1].map(file=>[file,a.inventoryBase+file])],
- ['code','Design inputs',a.designInputs]
+ ['table','Screen registers',a.inventory.at(-1)[1].map(file=>[file,pinnedInput(a.inventoryBase+file)])],
+ ['code','Design inputs',a.designInputs.map(([file,url])=>[file,pinnedInput(url)])]
 ],([symbol,title,files],group)=>`<section class="input-panel"><h4 class="row">${icon(symbol,20)}${title}</h4><ul>
 ${join(files,([file,url],i)=>`<li><a href="${url}"><span><b>${a.inputLabels[group*4+i]}</b><code>${file}</code></span>${icon('right',17)}</a></li>`)}</ul></section>`)}
 </div>
@@ -122,15 +123,16 @@ ${join(files,file=>`<li><a href="${a.inventoryBase+file}">${file}</a></li>`)}</u
 </figure><small>${a.scope}</small></div></section>`
 const demo=d.quantityDemo
 const storyUrl=(state)=>`${demo.base}?id=${demo.story}--${state}&viewMode=story`
+const storyPage=(state)=>`${demo.storybook}?path=/story/${demo.story}--${state}`
 const quantityDemo=`<div class="quantity-demo" id="quantity-demo"><h3>${demo.title}</h3><p>${demo.hint}</p>
 <div class="demo-controls" role="group" aria-label="Quantity preview states">${join(demo.states,([label,state],i)=>`<button type="button" data-demo-state="${state}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
 <iframe id="quantity-frame" src="${storyUrl(demo.states[0][1])}" loading="lazy" title="Interactive Storybook quantity selector" referrerpolicy="no-referrer"></iframe>
-<div class="demo-footer"><small>${demo.note}</small>${link('Open the live story',storyUrl(demo.states[0][1]),'textlink')}</div></div>`
+<div class="demo-footer"><small>${demo.note}</small>${link('Open this state in Storybook',storyPage(demo.states[0][1]),'textlink')}</div></div>`
 const securityFlow=`<ol class="security-flow" aria-label="Notification, brief access, and release approval">${join(d.securityFlow,([symbol,title,body],i)=>`<li><div class="row">${icon(symbol,20)}<b>${title}</b></div><p>${body}</p>${i<d.securityFlow.length-1?icon('right'):''}</li>`)}</ol>`
 const art=`ARTHERE`
 document.body.insertAdjacentHTML('beforeend',`
 <header class="wrap"><a class="brand" href="#">${logo}${d.title}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu',25)}</button><nav id="nav">${join(d.nav,([label,id])=>id==='templates'?link(label,'#'+id):`<a href="#${id}">${label}</a>`)}</nav></header>
-<main><div class="hero"><div class="wrap"><div><div class="tag">Our vision for software delivery</div><h1>${d.headline[0]}<br><span>${d.headline[1]}</span><br>${d.headline[2]}</h1><p>${d.intro}</p><div class="row">${link('Explore the method','#method')}${link('See the example','#example','textlink')}</div></div>${art}</div></div>
+<main><div class="hero"><div class="wrap"><div><div class="tag">Our vision for software delivery</div><h1>${d.headline[0]}<br><span>${d.headline[1]}</span><br>${d.headline[2]}</h1><p>${d.intro}</p><div class="row">${link('Explore the method','#method')}${link('Try the quantity selector','#quantity-demo','textlink')}</div></div>${art}</div></div>
 ${section('team',network)}
 ${architecture}
 ${section('method',`<div class="explore"><div class="steps">${join(d.steps,([name],i)=>`<button aria-controls="detail" aria-pressed="false"><span>${String(i+1).padStart(2,'0')}</span>${name}</button>`)}</div><div class="panel" id="detail" aria-live="polite"></div></div>`)}
@@ -148,7 +150,7 @@ demoButtons.forEach(button=>button.addEventListener('click',()=>{
  demoButtons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)))
  const url=storyUrl(button.dataset.demoState)
  document.querySelector('#quantity-frame').src=url
- document.querySelector('.demo-footer a').href=url
+ document.querySelector('.demo-footer a').href=storyPage(button.dataset.demoState)
 }))
 const buttons=[...document.querySelectorAll('.steps button')],detail=document.querySelector('#detail')
 function artifactPreview(key){

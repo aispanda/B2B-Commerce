@@ -171,23 +171,23 @@
     [
       "book",
       "Read the specification",
-      "Start with the product detail page. Follow the quantity selector to its data points, states and labels.",
-      "Delivery guide",
-      "https://aispanda.github.io/B2B-Commerce/DeliveryGuide/"
+      "See the product detail screen, its states and the links to the delivery records.",
+      "Open the product detail specification",
+      "https://aispanda.github.io/B2B-Commerce/DeliveryGuide/#/screens/SCR-015"
     ],
     [
       "box",
       "Try the component",
-      "Explore the quantity control with synthetic data. The preview reads a fixed revision of the guide inputs.",
-      "Live Storybook",
-      "https://aispanda.github.io/abc-b2b-storefront-preview/"
+      "Open the quantity selector in Storybook to browse all seven states.",
+      "Explore quantity states in Storybook",
+      "https://aispanda.github.io/abc-b2b-storefront-preview/?path=/story/scr-015-cmp-107-quantity-selector--available"
     ],
     [
       "check",
       "Inspect the checks",
-      "See which generator, interaction, accessibility and browser checks the team requires before merging.",
-      "Proof matrix",
-      "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
+      "See the recorded generator, component, browser and accessibility checks for a published build.",
+      "See the published test run",
+      "https://github.com/aispanda/abc-b2b-storefront-preview/actions/runs/52854995207"
     ]
   ],
   "security": [
@@ -227,11 +227,11 @@
   ],
   "repos": [
     [
-      "Delivery method",
+      "Read the Delivery Template",
       "B2B-Commerce/tree/main/DeliveryTemplate"
     ],
     [
-      "Storefront code",
+      "Browse the storefront source",
       "abc-b2b-storefront-preview"
     ]
   ],
@@ -261,7 +261,7 @@
   "relay": [
     "How the relay works",
     "Arrows at both ends show who can exchange messages directly.",
-    "Open the relay kit"
+    "Read the Agent Relay Kit"
   ],
   "channels": [
     [
@@ -303,11 +303,11 @@
         "text": "Use sources and reusable templates to record the business goal, behaviour and screen requirements.",
         "links": [
           [
-            "Delivery templates",
+            "Browse delivery CSV templates",
             "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
           ],
           [
-            "Screen templates",
+            "Browse screen CSV templates",
             "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/screen-spec/templates"
           ]
         ]
@@ -318,11 +318,11 @@
         "text": "Link the guide registers by ID. The quantity pilot reads four CSVs and two design JSON files from a fixed revision.",
         "links": [
           [
-            "Guide schema",
+            "Read the guide schema",
             "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/SCHEMA.md"
           ],
           [
-            "Pinned revision",
+            "See the generator input pin",
             "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
           ]
         ]
@@ -334,12 +334,16 @@
         "text": "Produce component data and copy in JSON, seven synthetic fixtures, and design tokens in JSON and CSS. Check for drift.",
         "links": [
           [
-            "Generator",
+            "Read the generator",
             "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
           ],
           [
-            "Generated files",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/tree/main/src/generated"
+            "Inspect the quantity JSON",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/generated/quantity-selector.json"
+          ],
+          [
+            "Inspect the seven fixtures",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/fixtures/quantity-selector.fixtures.json"
           ]
         ]
       },
@@ -350,11 +354,11 @@
         "text": "The Storybook story combines the generated data and fixtures with a React quantity selector written in JSX.",
         "links": [
           [
-            "React component",
+            "Read the React component",
             "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
           ],
           [
-            "Storybook story",
+            "Read the story source",
             "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/stories/QuantitySelector.stories.jsx"
           ]
         ]
@@ -366,12 +370,12 @@
         "text": "Exercise the seven states in Storybook. Playwright checks behaviour and axe checks accessibility before publishing.",
         "links": [
           [
-            "Proof matrix",
+            "Read the proof matrix",
             "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
           ],
           [
-            "Try the live example",
-            "#example"
+            "Try the quantity selector",
+            "#quantity-demo"
           ]
         ]
       }
@@ -441,7 +445,8 @@
       "Labels and messages",
       "Design token values",
       "Salesforce styling hooks"
-    ]
+    ],
+    "inputRevision": "35fa8d5183397e6350873785b54c9ed11b8885db"
   },
   "quantityDemo": {
     "title": "Try the quantity rule",
@@ -478,7 +483,8 @@
         "price-missing"
       ]
     ],
-    "note": "Live Storybook preview with fictional data."
+    "note": "Live Storybook preview with fictional data.",
+    "storybook": "https://aispanda.github.io/abc-b2b-storefront-preview/"
   },
   "relayFlow": [
     [
