@@ -5742,3 +5742,4 @@ Scenario: No Slack notification for account field updates
 - DEC-034 — Every run report starts with the same short block from DeliveryTemplate/run-report-template.md, so any reviewer can check any run the same way.
 - DEC-035 — Each run commits its brief and its run report under runs/<run id>/ in this repo, so the history stays with the work.
 - DEC-036 — Checkers print each finding in one shape: severity, code, target, message and fix.
+- DEC-037 — The operating model, brief template and RAID log live in the repo, so any agent can take over coordination from the repo alone.

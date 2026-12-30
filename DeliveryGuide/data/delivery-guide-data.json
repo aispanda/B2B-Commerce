@@ -14,7 +14,7 @@
       "acceptanceCriteria": 229,
       "screens": 30,
       "dataEntities": 186,
-      "decisions": 36,
+      "decisions": 37,
       "sources": 202,
       "inScopeCapabilities": 68,
       "coveredCapabilities": 68,
@@ -18165,6 +18165,14 @@
     {
       "id": "DEC-036",
       "statement": "Checkers print each finding in one shape: severity, code, target, message and fix.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-037",
+      "statement": "The operating model, brief template and RAID log live in the repo, so any agent can take over coordination from the repo alone.",
       "owner": "Rajeev (BA + SA)",
       "date": "2026-12-30",
       "status": "Accepted",

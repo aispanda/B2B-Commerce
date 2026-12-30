@@ -1,0 +1,21 @@
+reviewStatus: COMPLETE
+run: WP-EXAMPLE
+repos:
+  - owner/repo (base: main at <commit>)
+goal: >
+  One or two sentences on what the change achieves.
+owner_words:
+  DEC-000: "the owner's own words that approve this"
+edits:
+  1:
+    file: path/to/file
+    action: what to change, exactly
+order:
+  - Do the edits on a branch. Run the gates. Open a pull request.
+  - Merge only after all required checks pass, with no bypass.
+gates:
+  - each check and the result it must give
+decisions:
+  - DEC-000
+stop_and_report_if:
+  - each case where the executor stops and reports instead of guessing

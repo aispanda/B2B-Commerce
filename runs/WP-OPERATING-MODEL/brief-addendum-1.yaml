@@ -1,0 +1,29 @@
+reviewStatus: COMPLETE
+run: WP-OPERATING-MODEL (addendum 1)
+applies_to: wp-operating-model.yaml
+reason: >
+  The run stopped correctly. RAID files in DeliveryTemplate/templates/ break the fixed template set,
+  and RAID files in DeliveryGuide/data/source/ would be published to the site. Move both out of those folders.
+replace_edits:
+  4:
+    files:
+      - DeliveryTemplate/raid/raid-open.csv (new)
+      - DeliveryTemplate/raid/raid-closed.csv (new)
+    content: >
+      raid-open.csv: header id,type,statement,impact,owner,status,raised,next plus one row starting EXAMPLE.
+      raid-closed.csv: same columns plus closed,closedBy, plus one row starting EXAMPLE.
+      type is one of risk, assumption, issue, question.
+  5:
+    files:
+      - raid/open.csv (new, repo root)
+      - raid/closed.csv (new, repo root, header only)
+    rows_for_open: same two rows as the original edit 5 (ISS-001, RSK-001), with the same header
+    note: these files sit outside DeliveryGuide/data/source, so the exporter does not publish them
+other_changes:
+  - In edit 2 (operating-model.md), the Logs section names raid/open.csv and raid/closed.csv at the repo root, and DeliveryTemplate/raid/ for the templates. Replace every raid-open.csv / raid-closed.csv mention accordingly.
+  - In edit 2, Taking over reads raid/open.csv.
+  - Remove the gate line about validate_guide failing on raid files in data/source.
+  - Commit this addendum next to the brief as runs/WP-OPERATING-MODEL/brief-addendum-1.yaml.
+stop_and_report_if:
+  - check_template or check_repo_files rejects DeliveryTemplate/raid/ or the root raid/ folder and fixing it needs a change outside the files named in the brief and this addendum
+  - the exporter or the page gate picks up the root raid/ files

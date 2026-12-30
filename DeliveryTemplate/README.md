@@ -12,6 +12,7 @@ Stories carry a lifecycle status (`DRAFT`, `READY TO DESIGN`, `READY TO BUILD`, 
 4. Choose a [platform profile](profiles/) and copy the [build kit](build-kit/) into `build-spec/` in the new repository. The [worked example](../DeliveryGuide/build-spec/) contains the specification and journey templates, checkers, runner and examples. Replace example requirements with the new product's requirements.
 5. Run the [template check](check_template.py) before source research and after template changes. A run ID of `TODO` selects template mode. Set the run ID for a product run. Use `--reference` with a guide directory when comparing against a specific reference.
 brief-review-checklist.md: checks a brief against agreed decisions before it is sent and after its report returns.
+operating-model.md: roles, the brief and report loop, the logs and how an agent takes over coordination. Briefs start from brief-template.yaml.
 
 ## Stage order and review
 
