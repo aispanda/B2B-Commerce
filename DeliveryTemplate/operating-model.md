@@ -17,10 +17,10 @@ Executors do not talk to each other. Everything they need is in the brief and th
 
 ## Logs
 - Decisions: DeliveryGuide/data/source/decisions.csv. Only the owner's words create a decision.
-- Risks, assumptions, issues and questions: raid/open.csv for open items, raid/closed.csv for closed ones. Read only the open file at the start of work. The blank templates are in DeliveryTemplate/raid/.
+- Risks, assumptions, issues and questions: the private Google Drive project RAID log (`raid-open-private.csv` and `raid-closed-private.csv`). Do not commit the RAID log to this public repo; public files and reports may contain only sanitized status. The blank schema templates are in DeliveryTemplate/raid/.
 - When something comes up in conversation, the reviewer names it in one line and asks the owner whether to log it. Log only on a yes.
-- When an item closes, move its row to raid/closed.csv with the date and what closed it (a pull request, commit or decision id).
-- For RAID items that block work, capture the blocking task and the owner responsible for the next step in the statement or next field.
+- When an item closes, move its row in the private Drive closed CSV with the date and what closed it (a pull request, commit or decision id).
+- For issue and risk rows in the private Drive log, fill blockingTask, nextOwner, unblockCondition and linkedWork. Set decisionNeeded to none or owner decision: ... . Capture the blocking task and responsible next-step owner in those fields where it matters.
 
 ## Checks
 Scripts check what can be checked by rule. Where a rule does not fit the case, stop and ask the owner instead of guessing.
@@ -37,5 +37,5 @@ Read only file names first. Open a file only when it is addressed to your role o
 
 
 ## Taking over
-Read STATE.md first as a generated view of status, decisions and open RAID. The source CSVs, the open pull request and this repo remain authoritative.
-Read in this order: this page, raid/open.csv, runs/status.csv and any open pull request, the last three folders under runs/, then decisions.csv from the newest row back.
+Read STATE.md first as a generated view of status and decisions. The source CSVs, the open pull request and this repo remain authoritative; the private Google Drive project RAID log is not mirrored here.
+Read in this order: this page, the private Drive RAID open log, runs/status.csv and any open pull request, the last three folders under runs/, then decisions.csv from the newest row back.

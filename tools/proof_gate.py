@@ -35,6 +35,7 @@ VERIFY_QUOTES = GUIDE / "build-spec" / "verify_quotes.py"
 VALIDATE_GUIDE = GUIDE / "validate_guide.py"
 STATE_GENERATOR = ROOT / "tools" / "generate_state.py"
 CHECK_REGISTER_VISIBILITY = ROOT / "tools" / "check_register_visibility.py"
+CHECK_RAID = ROOT / "DeliveryTemplate" / "check_raid.py"
 FIXTURES = ROOT / "tools" / "proof-gate" / "fixtures"
 BASELINE = ROOT / "tools" / "proof-gate" / "known_build_spec_issues.txt"
 QUOTE_CACHE = GUIDE / "build-spec" / "examples" / "quotes" / "cache"
@@ -147,7 +148,7 @@ def csv_file_findings(path: Path) -> list[str]:
 
 def csv_targets() -> list[Path]:
     paths: list[Path] = []
-    for directory in (DATA_SOURCE, ROOT / "raid"):
+    for directory in (DATA_SOURCE,):
         if directory.is_dir():
             paths.extend(sorted(directory.glob("*.csv")))
     status = ROOT / "runs" / "status.csv"
@@ -300,6 +301,18 @@ def self_test() -> int:
     rc, out = run_child([VERIFY_QUOTES, "--specs", rel(bad_quote), "--cache", rel(QUOTE_CACHE)])
     cases.append(("bad-quote", rc, out, "ERROR quote_not_on_page"))
 
+    for fixture_name, expected in (
+        ("raid-missing-fields", "ERROR raid_missing_field"),
+        ("raid-decision-needed", "ERROR raid_decision_needed"),
+    ):
+        fixture_dir = FIXTURES / fixture_name
+        rc, out = run_child([
+            CHECK_RAID,
+            "--open", rel(fixture_dir / "open.csv"),
+            "--closed", rel(fixture_dir / "closed.csv"),
+        ])
+        cases.append((fixture_name, rc, out, expected))
+
     with tempfile.TemporaryDirectory() as tmp:
         bad_status = Path(tmp) / "malformed.csv"
         bad_status.write_text('run,result,merge_commit\n"unclosed,row\n', encoding="utf-8")
@@ -346,7 +359,7 @@ def main() -> int:
             return 1
         changed = changed_result
 
-    # 1. Strict CSV parse gate on source registers, RAID and run status.
+    # 1. Strict CSV parse gate on source registers and run status.
     csv_errors: list[str] = []
     targets = csv_targets()
     for path in targets:
@@ -366,6 +379,13 @@ def main() -> int:
 
     rc, output = run_child([CHECK_REGISTER_VISIBILITY])
     report_result("register_visibility", rc == 0, output, "DeliveryGuide registers", results)
+
+    rc, output = run_child([
+        CHECK_RAID,
+        "--open", "DeliveryTemplate/raid/raid-open.csv",
+        "--closed", "DeliveryTemplate/raid/raid-closed.csv",
+    ])
+    report_result("check_raid_templates", rc == 0, output, "DeliveryTemplate/raid", results)
 
     briefs: list[Path] = []
     if args.brief:

@@ -1,0 +1,2 @@
+id,type,statement,impact,owner,status,raised,next,blockingTask,nextOwner,unblockCondition,linkedWork,decisionNeeded
+RSK-900,risk,Example risk with invalid decision field.,Example impact.,Owner (TBC),open,2026-12-30,Example next.,Example blocking task.,Coordinator (TBC),Example unblock condition.,EXAMPLE-001,later
