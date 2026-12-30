@@ -5,11 +5,12 @@ Do not edit by hand. This is a view, not status; the source CSVs, GitHub and the
 
 ## Runs
 
-6 run(s): done 6; 5 merged, 1 awaiting merge.
+7 run(s): done 7; 6 merged, 1 awaiting merge.
 
 | Run | Result | Pull request | Base | Merge commit |
 |---|---|---|---|---|
-| WP-VISIBILITY-REGISTERS | done | 21 | 61c0861d | pending |
+| WP-RAID-REGISTERS | done | 22 | 445a3e46 | pending |
+| WP-VISIBILITY-REGISTERS | done | 21 | 61c0861d | 445a3e46 |
 | WP-PROOF-GATE | done | 20 | 97899694 | 61c0861d |
 | WP-RAID-COORDINATION | done | 19 | 3b128b7c | 97899694 |
 | WP-STATUS-LAYOUT | done | 18 | 33c9538a | 3b128b7c |
@@ -31,8 +32,9 @@ Latest decisions:
 
 - ISS-001 (issue): No Salesforce sandbox is available yet for build and test runs. Next: Owner arranges a sandbox; first pilot is JRN-08.
 - RSK-001 (risk): Access to the current reviewer tool may end. Next: Keep rules checks and logs in the repo; test a replacement reviewer on the same brief.
+- ISS-003 (issue): Screen registers incomplete beyond SCR-015; blocking task is verified register rows for remaining screens before full generation. Next: muse verifies Grok cart/checkout drafts; Duet validates design/source parts; executor adds approved rows by PR; owner decides checkout/payment questions.
 
 ## Next
 
-- WP-VISIBILITY-REGISTERS: pull request 21 (done), awaiting merge.
-- Open RAID items: ISS-001, RSK-001.
+- WP-RAID-REGISTERS: pull request 22 (done), awaiting merge.
+- Open RAID items: ISS-001, RSK-001, ISS-003.
