@@ -48,6 +48,8 @@
 .security-controls article:nth-child(3){--control-ink:#006059;--control-tint:#daf4ed}
 .security-controls h3,.security-controls .icon{color:var(--control-ink)}
 .security-controls .icon{background:var(--control-tint)}
+ .arch .tag b{background:#1a466e;color:#bcf9f6}
+#example article .btn{min-height:47px}
 </style>
 <body><script type="application/json" id="content">{
   "title": "AI Native Delivery",
@@ -95,7 +97,7 @@
     "The CEO set priorities and made release decisions. The coordinator role changed hands. Shared trackers, briefs and run reports kept the work visible through the transition."
   ],
   "method": [
-    "02",
+    "03",
     "The method",
     "From a source to a shipped change",
     "Follow one fictional request through the delivery cycle. Select a step to see what the team records and download its template."
@@ -213,7 +215,7 @@
     "Build and review"
   ],
   "example": [
-    "03",
+    "04",
     "Salesforce example",
     "From structured requirements to a live component",
     "The fictional ABC Med pilot follows one quantity rule from the delivery guide into an interactive React component. Storybook shows the same control in seven states."
@@ -223,26 +225,26 @@
       "book",
       "Read the specification",
       "See the product detail screen, its states and the links to the delivery records.",
-      "Open the product detail specification",
+      "Open the screen spec",
       "https://aispanda.github.io/B2B-Commerce/DeliveryGuide/#/screens/SCR-015"
     ],
     [
-      "box",
-      "Try the component",
-      "Open the quantity selector in Storybook to browse all seven states.",
-      "Explore quantity states in Storybook",
-      "https://aispanda.github.io/abc-b2b-storefront-preview/?path=/story/scr-015-cmp-107-quantity-selector--available"
+      "code",
+      "Inspect the component",
+      "See how the React quantity selector uses state and copy to render the field, guidance and actions.",
+      "Read the component source",
+      "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
     ],
     [
       "check",
       "Inspect the checks",
       "See the recorded generator, component, browser and accessibility checks for a published build.",
-      "See the published test run",
+      "View the test run",
       "https://github.com/aispanda/abc-b2b-storefront-preview/actions/runs/52854995207"
     ]
   ],
   "security": [
-    "04",
+    "05",
     "Security",
     "Keep authority with the CEO",
     "Use the same controls across tools. A bot can flag a failed check. Only the CEO can approve an exception or release."
@@ -271,7 +273,7 @@
     "Hourly monitoring bot"
   ],
   "templates": [
-    "05",
+    "06",
     "Templates",
     "Start with one job",
     "Use the fictional samples to plan a small change. The project tracker and RAID register start empty. Keep working copies and evidence in your own controlled workspace."
@@ -286,7 +288,7 @@
       "abc-b2b-storefront-preview"
     ]
   ],
-  "note": "Pending marks planned work. Scope can change. The preview uses fictional data and does not establish Salesforce acceptance.",
+  "note": "Planned work may change. The preview uses fictional data. Salesforce acceptance requires separate sandbox evidence.",
   "network": [
     "CEO",
     "Coordinator",
@@ -497,7 +499,8 @@
       "Design token values",
       "Salesforce styling hooks"
     ],
-    "inputRevision": "35fa8d5183397e6350873785b54c9ed11b8885db"
+    "inputRevision": "35fa8d5183397e6350873785b54c9ed11b8885db",
+    "sectionNumber": "02"
   },
   "quantityDemo": {
     "title": "Try the quantity rule",
@@ -892,7 +895,7 @@ const a=d.architecture
 const pinnedInput=url=>url.replace('/blob/main/', `/blob/${a.inputRevision}/`)
 const mark=(id,label,word=false)=>`<span class="mark ${word?'word':''} ${id}"><img src="${d.marks[id]}" alt="${word?label:''}">${word?'':`<em>${label}</em>`}</span>`
 const architecture=`<section class="arch" id="architecture"><div class="wrap">
-<div class="tag">${a.label}</div><h2>${a.title}</h2><p class="lead">${a.intro}</p>
+<div class="tag"><b>${a.sectionNumber}</b>${a.label}</div><h2>${a.title}</h2><p class="lead">${a.intro}</p>
 <figure class="system" aria-label="Sources and templates feed guide CSVs, generation, Storybook and testing">
 <ol class="arch-path">${join(a.stages,(stage,i)=>`<li>
 ${stage.mark?mark(stage.mark,stage.markLabel):`<span class="arch-symbol">${icon(stage.icon,22)}</span>`}
@@ -970,7 +973,7 @@ ${section('method',`<div class="explore"><div class="steps">${join(d.steps,([nam
 ${section('example',quantityDemo+cards(d.proof)+`<div class="pending">${join(d.pending,s=>`<div class="status">${s}<b>Pending</b></div>`)}</div>`)}
 ${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`+`<div class="tools"><h3>${d.ecosystem[0]}</h3><div class="marks">${join(d.ecosystem[1],name=>`<div class="provider"><img src="${d.marks[name.toLowerCase()]}" alt=""><b>${name}</b></div>`)}</div><p>${d.ecosystem[2]}</p></div>`)}
 ${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','table','checklist','code'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
-</main><footer><p class="wrap"><b>Pending</b> · ${d.note.replace('Pending marks','Marks')}</p></footer>`)
+</main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
 const menu=document.querySelector('#menu'),nav=document.querySelector('#nav')
 function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on))}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))

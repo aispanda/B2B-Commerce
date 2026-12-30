@@ -48,6 +48,8 @@
 .security-controls article:nth-child(3){--control-ink:#006059;--control-tint:#daf4ed}
 .security-controls h3,.security-controls .icon{color:var(--control-ink)}
 .security-controls .icon{background:var(--control-tint)}
+ .arch .tag b{background:#1a466e;color:#bcf9f6}
+#example article .btn{min-height:47px}
 </style>
 <body><script type="application/json" id="content">DATAHERE</script>
 <script>
@@ -103,7 +105,7 @@ const a=d.architecture
 const pinnedInput=url=>url.replace('/blob/main/', `/blob/${a.inputRevision}/`)
 const mark=(id,label,word=false)=>`<span class="mark ${word?'word':''} ${id}"><img src="${d.marks[id]}" alt="${word?label:''}">${word?'':`<em>${label}</em>`}</span>`
 const architecture=`<section class="arch" id="architecture"><div class="wrap">
-<div class="tag">${a.label}</div><h2>${a.title}</h2><p class="lead">${a.intro}</p>
+<div class="tag"><b>${a.sectionNumber}</b>${a.label}</div><h2>${a.title}</h2><p class="lead">${a.intro}</p>
 <figure class="system" aria-label="Sources and templates feed guide CSVs, generation, Storybook and testing">
 <ol class="arch-path">${join(a.stages,(stage,i)=>`<li>
 ${stage.mark?mark(stage.mark,stage.markLabel):`<span class="arch-symbol">${icon(stage.icon,22)}</span>`}
@@ -145,7 +147,7 @@ ${section('method',`<div class="explore"><div class="steps">${join(d.steps,([nam
 ${section('example',quantityDemo+cards(d.proof)+`<div class="pending">${join(d.pending,s=>`<div class="status">${s}<b>Pending</b></div>`)}</div>`)}
 ${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`+`<div class="tools"><h3>${d.ecosystem[0]}</h3><div class="marks">${join(d.ecosystem[1],name=>`<div class="provider"><img src="${d.marks[name.toLowerCase()]}" alt=""><b>${name}</b></div>`)}</div><p>${d.ecosystem[2]}</p></div>`)}
 ${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','table','checklist','code'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
-</main><footer><p class="wrap"><b>Pending</b> · ${d.note.replace('Pending marks','Marks')}</p></footer>`)
+</main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
 const menu=document.querySelector('#menu'),nav=document.querySelector('#nav')
 function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on))}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))
