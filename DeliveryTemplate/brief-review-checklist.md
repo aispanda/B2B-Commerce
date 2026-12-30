@@ -9,7 +9,7 @@ Use this before a brief goes to the executor, and again when its report comes ba
 3. Exact edits: every change names the file, the row or column, the old value, the new value and the source.
 4. Scope: only what was agreed. Anything extra is marked optional or removed.
 5. IDs: every story, acceptance criterion, screen, source and decision ID in the brief exists at the pinned commit.
-6. Gates: the brief names the checks that must pass and says to push only when all of them pass.
+6. Gates: the brief names the checks that must pass. Changes land on main only through a pull request after all required checks pass. Any exception needs the owner's explicit authorization, quoted in the brief.
 7. Stop conditions: the brief says what makes the executor stop and report instead of guessing.
 8. Public safety: no credentials, no private paths, no tool or model names in template files.
 
