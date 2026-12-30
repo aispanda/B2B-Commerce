@@ -10,12 +10,14 @@ site.separator,·,separator between inline facts
 nav.label,Guide views,navigation landmark label
 nav.overview,Overview,tab label
 nav.stages,Stages,tab label
+nav.screens,Screens,tab label
 nav.journeys,Journeys,tab label
 nav.stories,Stories,tab label
 nav.coverage,Coverage,tab label
 nav.sources,Sources,tab label
 back.overview,← Overview,back link
 back.stages,← All stages,back link
+back.screens,← Screens,back link
 back.stories,← All stories,back link
 back.journeys,← All journeys,back link
 export.button,Use with AI,export disclosure button
@@ -94,7 +96,7 @@ journeys.scriptPath,build-spec/e2e/{id}.yaml,journey script path shown in link
 journeys.persona,Persona: {persona},journey detail meta
 stories.eyebrow,Story catalogue,stories list eyebrow
 stories.title,Stories,stories list heading
-stories.lead,Stories carry a lifecycle status and a short reason, with requirement sources and Gherkin acceptance criteria.,stories list lead
+stories.lead,"Stories carry a lifecycle status and a short reason, with requirement sources and Gherkin acceptance criteria.",stories list lead
 stories.search.label,Search stories,search input aria label
 stories.search.placeholder,"Search story, actor, capability...",search placeholder
 stories.filter.stage,Stage,filter label
@@ -163,6 +165,7 @@ table.coverage.decision,Decision / reason,table header
 table.coverage.gap,Gap,table header
 table.screens.id,ID,table header
 table.screens.screen,Screen / route,table header
+table.screens.stage,Stage,table header
 table.screens.purpose,Purpose,table header
 table.screens.states,Key states,table header
 table.screens.capabilities,Capabilities,table header
@@ -296,6 +299,7 @@ screen.states.title,States,screen detail heading
 screen.component.empty,No components mapped.,screen detail empty state
 screen.dataPoints.empty,No data points mapped.,screen detail empty state
 screen.states.empty,No states mapped.,screen detail empty state
+screen.spec.missing,No screen specification is available for this screen yet.,screen gap banner
 table.screen.component,Component,table header
 table.screen.lwr,LWR component,table header
 table.screen.disposition,Disposition,table header

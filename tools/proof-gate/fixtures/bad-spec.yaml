@@ -1,0 +1,26 @@
+# Seeded invalid build spec for the proof gate self-test.
+specVersion: 0.2
+profile: ../../../DeliveryGuide/build-spec/build-profile.yaml
+storyId: US-999
+capabilityIds: [CAP-000]
+title: Seeded invalid build spec
+status: DRAFT
+requires: []
+dependsOn: []
+devDocs: []
+components:
+  - id: C-01
+    type: Product2
+    apiName: TODO
+    action: create
+    tool: bad-tool
+    sourceIds: []
+testData: {}
+steps:
+  - id: S-01
+    do: Seeded step
+    tool: cli
+    expect: seeded
+checks: []
+knownPitfalls: []
+openQuestions: [Seeded fixture only.]

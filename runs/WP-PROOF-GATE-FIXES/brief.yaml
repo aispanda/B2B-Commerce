@@ -1,0 +1,76 @@
+reviewStatus: COMPLETE
+run: WP-PROOF-GATE-FIXES
+repos:
+  - aispanda/B2B-Commerce (base: main at 978996941ada67fe987e2d88ee76c8bf1aa1e33b, branch proof-gate, pull request 20 at cf9ff16)
+goal: >
+  Fix every agreed review finding on the proof gate in PR 20 and add a Screens tab to the
+  delivery guide top navigation. Merge PR 20 only after all required checks pass.
+owner_words:
+  screens_tab: "Yes"
+  autonomous_continuation: "So, what happened after the automated review and these things? Like you stopped. We were not working autonomously."
+edits:
+  1:
+    file: tools/proof_gate.py
+    action: >
+      Use diff filter ACMR so renamed build specs and other files are checked.
+      Run full build-spec and quote checks when source, acceptance-criteria or decision
+      files change, comparing against the known-issues baseline so only new failures block.
+  2:
+    file: tools/proof_gate.py and .github/workflows/proof-gate.yml
+    action: >
+      Use a fixed per-run decision cutoff from the brief's git commit date instead of the
+      execution date; keep --since as an explicit test override.
+  3:
+    file: tools/generate_state.py and tools/proof_gate.py
+    action: Exclude stopped runs from awaiting merge and active brief selection.
+  4:
+    file: tools/proof_gate.py and tools/proof-gate/
+    action: >
+      Seed bad-brief asserts decision_not_cited; missing bad-csv fixture fails the self-test.
+      Harden malformed/non-UTF-8 status CSV and empty git error output; add seeded baseline,
+      requirements pin and self-test coverage.
+  5:
+    file: tools/proof-gate/requirements.txt and .github/workflows/proof-gate.yml
+    action: Upgrade PyYAML pin from 6.0.2 to 6.0.5 to address CVE-2026-142207.
+  6:
+    file: DeliveryGuide/index.html, DeliveryGuide/guide.js and DeliveryGuide/data/source/ui-copy.csv
+    action: >
+      Add a Screens tab and screen list with links for all external screens; spec screens open
+      their detail page and no-spec screens show the gap banner. Keep stage screen tables working.
+order:
+  - Work on the existing proof-gate branch for PR 20. Do not open a second pull request.
+  - Do the edits. Run the gates. Push only when checks pass.
+  - Merge PR 20 only after all required checks pass, with no bypass.
+  - Commit this brief and the run report under runs/WP-PROOF-GATE-FIXES/.
+gates:
+  - Proof gate self test passes and every seeded fixture fails as expected.
+  - Full proof gate passes on the branch.
+  - DeliveryGuide validate_guide.py passes.
+  - Screens tab renders and each listed screen link opens its detail page or shows the gap banner.
+  - All required GitHub checks pass on PR 20 before merge.
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - The proof-gate branch or PR 20 head is not cf9ff16 or has moved in a way this brief does not cover.
+  - The PyYAML upgrade breaks any check.
+  - The Screens tab needs new screen data that is not in the CSV files.
+  - Any required check fails twice with the same error.

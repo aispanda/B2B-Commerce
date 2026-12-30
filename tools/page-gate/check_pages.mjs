@@ -40,6 +40,7 @@ async function startServer(root) {
 const ROUTES = [
   { name: "overview", hash: "#/overview" },
   { name: "stages", hash: "#/stages" },
+  { name: "screens", hash: "#/screens" },
   { name: "stage-detail", hash: "#/stages/STG-CART" },
   { name: "screen-detail", hash: "#/screens/SCR-015" },
   { name: "journeys", hash: "#/journeys" },
@@ -103,6 +104,7 @@ async function checkRoute(page, base, route, viewport, expected) {
         storyCount: (document.getElementById("storyCount")?.textContent || "").trim(),
         stagePath: q(".stage-path-item"), legend: q(".legend .badge"),
         screenTreeItems: q(".component-tree-item"), screenTables: q(".detail-section .table-wrap"),
+        screenListLinks: q("#view a[href^='#/screens/']"), gapBanners: q(".gap-banner"),
         screenBackHref: document.querySelector("a.back-link")?.getAttribute("href") || ""
       };
     });
@@ -122,6 +124,10 @@ async function checkRoute(page, base, route, viewport, expected) {
         break;
       case "stages":
         if (info.stageCards !== expected.stages) fail(`stage cards ${info.stageCards} != ${expected.stages}`);
+        break;
+      case "screens":
+        if (info.rows !== expected.screens) fail(`screen list rows ${info.rows} != ${expected.screens}`);
+        if (info.screenListLinks !== expected.screens) fail(`screen list links ${info.screenListLinks} != ${expected.screens}`);
         break;
       case "stage-detail":
         if (info.capCards < 1) fail("no capability cards");
@@ -259,6 +265,28 @@ async function checkDesktopInteractions(browser, base, expected) {
     const backHash = await page.evaluate(() => location.hash);
     if (!backHash.startsWith("#/stages/STG-CATALOG")) issues.push(`screen detail back link went to '${backHash}'`);
 
+    // Screens list: every external screen links, spec opens detail, no-spec shows gap
+    await page.goto(base + "#/screens", { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#view .table-wrap tbody tr", { timeout: 5000 });
+    const screenList = await page.evaluate(() => ({
+      rows: document.querySelectorAll("#view .table-wrap tbody tr").length,
+      links: [...document.querySelectorAll("#view a[href^='#/screens/']")].map((a) => a.getAttribute("href"))
+    }));
+    if (screenList.rows !== expected.screens) issues.push(`screens list rows ${screenList.rows} != ${expected.screens}`);
+    if (screenList.links.length !== expected.screens) issues.push(`screens list links ${screenList.links.length} != ${expected.screens}`);
+    for (const href of ["#/screens/SCR-015", "#/screens/SCR-001"]) {
+      if (!screenList.links.includes(href)) issues.push(`screens list missing link ${href}`);
+    }
+    await page.goto(base + "#/screens/SCR-015", { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".component-tree-item", { timeout: 5000 });
+    const listDetail = await page.evaluate(() => ({ h1: document.querySelector("#view h1, #view h2")?.textContent || "", tree: document.querySelectorAll(".component-tree-item").length }));
+    if (listDetail.h1 !== "Product Detail Page (PDP)" || listDetail.tree < 1) issues.push("screens list SCR-015 link did not open its detail page");
+    await page.goto(base + "#/screens/SCR-001", { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".gap-banner", { timeout: 5000 });
+    const gap = await page.evaluate(() => ({ text: document.querySelector(".gap-banner")?.textContent || "", back: document.querySelector("a.back-link")?.getAttribute("href") || "" }));
+    if (!gap.text.includes("SCR-001") || !gap.text.includes("No screen specification")) issues.push("screens list no-spec link did not show the gap banner");
+    if (gap.back !== "#/screens") issues.push(`screen gap back link '${gap.back}' != #/screens`);
+
     // Generated machine readable files
     for (const p of ["data/delivery-guide-data.json", "delivery-guide.md", "llms.txt", "data/SCHEMA.md", "build-spec/build-specs/US-010.yaml"]) {
       const res = await context.request.get(base + p);
@@ -333,6 +361,7 @@ async function main() {
   const expected = {
     keyStats: 4,
     stages: api.meta.counts.stages,
+    screens: api.screens.length,
     journeys: api.meta.counts.journeys,
     stories: api.meta.counts.stories,
     coverageRows: api.coverage.length,

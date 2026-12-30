@@ -1,0 +1,4 @@
+run: EXAMPLE-NEGATIVE
+decisions:
+  - DEC-002
+  - DEC-999

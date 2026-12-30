@@ -36,4 +36,5 @@ Read only file names first. Open a file only when it is addressed to your role o
 
 
 ## Taking over
+Read STATE.md first as a generated view of status, decisions and open RAID. The source CSVs, the open pull request and this repo remain authoritative.
 Read in this order: this page, raid/open.csv, runs/status.csv and any open pull request, the last three folders under runs/, then decisions.csv from the newest row back.
