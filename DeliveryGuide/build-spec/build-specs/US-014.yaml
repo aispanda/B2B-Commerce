@@ -92,6 +92,24 @@ checks:
     asUser: buyer_a
     expect: Search Results page shows the no results state for an unmatched term
 
+sourceQuotes:
+  - acId: US-014-AC-01
+    sourceId: SRC-004
+    section: "LWR Store Components"
+    quote: "Shows products in a category that you specify."
+  - acId: US-014-AC-02
+    sourceId: SRC-004
+    section: "LWR Store Components"
+    quote: "For example, you can configure the Filters, Sort Menu, and Results components within the Results Layout component."
+  - acId: US-014-AC-03
+    sourceId: SRC-004
+    section: "LWR Store Components"
+    quote: "The Results component only supports up to 4 product fields."
+  - acId: US-014-AC-04
+    sourceId: SRC-004
+    section: "LWR Store Components"
+    quote: "No Results Layout Shows a layout with no results on the search page."
+
 knownPitfalls:
   - The Results component supports up to 4 product fields.
   - Search index, facets and field security require setup and verification; entitlement filtering can change visible results.

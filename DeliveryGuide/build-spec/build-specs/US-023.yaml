@@ -85,6 +85,12 @@ checks:
     command: sf data query --query "SELECT Id FROM QuoteLineItem WHERE QuoteId='<quoteId>'" --json
     expect: quote line item count equals the cart item count for the cart quote request
 
+sourceQuotes:
+  - acId: US-023-AC-01
+    sourceId: SRC-080
+    section: "Set Up Quotes in B2B Stores"
+    quote: "Drag the Request Quote for Product component so that buyers can request quotes from the Product Details page."
+
 knownPitfalls:
   - Quote submission fields and Quote Confirmation page states are not in excerpts; confirm in the sandbox.
   - Quotes setup depends on Salesforce Quotes and Revenue Cloud configuration.

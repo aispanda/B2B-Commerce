@@ -434,6 +434,33 @@ def main() -> int:
         if not ok:
             failures.append(f"brief decision negative mismatch: exit {proc.returncode}; output {(proc.stdout or '').strip()[:500]}")
 
+    # Quote verifier examples (offline local html cache).
+    quote_tool = BASE.parent / "DeliveryGuide" / "build-spec" / "verify_quotes.py"
+    quote_examples = BASE.parent / "DeliveryGuide" / "build-spec" / "examples" / "quotes"
+    quote_cache = quote_examples / "cache"
+    check(quote_tool.is_file(), "quote verifier exists: DeliveryGuide/build-spec/verify_quotes.py")
+    check((quote_examples / "positive.yaml").is_file(), "quote verifier positive example exists")
+    check((quote_examples / "negative.yaml").is_file(), "quote verifier negative example exists")
+    if quote_tool.is_file() and quote_examples.is_dir():
+        proc = subprocess.run(
+            [sys.executable, str(quote_tool), "--specs", str(quote_examples / "positive.yaml"), "--cache", str(quote_cache)],
+            capture_output=True, text=True,
+        )
+        ok = proc.returncode == 0 and "PASS" in (proc.stdout or "") and not (proc.stderr or "").strip()
+        check(ok, "quote verifier positive example passes")
+        if not ok:
+            failures.append(f"quote verifier positive output: {(proc.stdout or proc.stderr).strip()[:500]}")
+        expected_path = quote_examples / "negative.expected.txt"
+        if expected_path.is_file():
+            proc = subprocess.run(
+                [sys.executable, str(quote_tool), "--specs", str(quote_examples / "negative.yaml"), "--cache", str(quote_cache)],
+                capture_output=True, text=True,
+            )
+            ok = proc.returncode == 1 and (proc.stdout or "").strip() == expected_path.read_text(encoding="utf-8").strip() and not (proc.stderr or "").strip()
+            check(ok, "quote verifier negative example matches expected output")
+            if not ok:
+                failures.append(f"quote verifier negative mismatch: exit {proc.returncode}; output {(proc.stdout or '').strip()[:500]}")
+
     # Forbidden names and hygiene on this folder.
     scanned = 0
     bad = []

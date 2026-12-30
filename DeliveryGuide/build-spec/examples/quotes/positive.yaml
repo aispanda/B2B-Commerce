@@ -1,0 +1,6 @@
+storyId: EXAMPLE-1
+sourceQuotes:
+  - acId: US-000-AC-01
+    sourceId: SRC-001
+    section: Purchase quantity rules
+    quote: "Purchase quantity rules set the minimum, maximum, and increment quantities that buyers can select for a product."

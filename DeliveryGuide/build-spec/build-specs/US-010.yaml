@@ -123,6 +123,24 @@ checks:
     asUser: guest
     expect: guest order is created and the order confirmation page shows for the guest session
 
+sourceQuotes:
+  - acId: US-010-AC-01
+    sourceId: SRC-084
+    section: "Manage Guest Access to a B2B Store"
+    quote: "A guest is someone who isn’t logged in to your store as an authenticated customer. Depending on the level of access that you provide, guests can browse your store, add products to their cart, and place orders."
+  - acId: US-010-AC-02
+    sourceId: SRC-084
+    section: "Manage Guest Access to a B2B Store"
+    quote: "To let a guest log in as an authenticated user without emptying their cart, enable Preserve Guest Cart."
+  - acId: US-010-AC-03
+    sourceId: SRC-084
+    section: "Manage Guest Access to a B2B Store"
+    quote: "To prevent unauthenticated guests from browsing your store and seeing your catalog and products, you can disable guest access. Disabling guest access unassigns buyer groups from the guest buyer profile."
+  - acId: US-010-AC-04
+    sourceId: SRC-084
+    section: "Manage Guest Access to a B2B Store"
+    quote: "Depending on the level of access that you provide, guests can browse your store, add products to their cart, and place orders."
+
 knownPitfalls:
   - Guest visibility and checkout depend on store, market, entitlement and field-security configuration.
   - Preserve Guest Cart must be enabled before testing cart retention across sign in.

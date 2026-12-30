@@ -87,6 +87,20 @@ checks:
     asUser: buyer_a
     expect: unentitled product is not returned when opening its Product Detail page
 
+sourceQuotes:
+  - acId: US-015-AC-01
+    sourceId: SRC-012
+    section: "Salesforce Product and Category APIs"
+    quote: "For the Product Detail representation of a specific product, make a GET request to the Commerce Webstore Product resource."
+  - acId: US-015-AC-02
+    sourceId: SRC-004
+    section: "LWR Store Components"
+    quote: "Product Variations Shows the variation selector dropdown, swatch, or pill to select a variation of the parent product."
+  - acId: US-015-AC-03
+    sourceId: SRC-012
+    section: "Salesforce Product and Category APIs"
+    quote: "These resources respect buyer View Product entitlements, so only users entitled to product data can access it."
+
 knownPitfalls:
   - Variation attributes and media must be configured on the product; SRC-012 documents variation products, not the exact storefront display.
   - Product not entitled to buyer_a should remain hidden; verify entitlement setup before asserting the negative case.

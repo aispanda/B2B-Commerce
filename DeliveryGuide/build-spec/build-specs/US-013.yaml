@@ -105,6 +105,20 @@ checks:
     asUser: buyer_a
     expect: storefront category page excludes product from the unassigned catalog
 
+sourceQuotes:
+  - acId: US-013-AC-01
+    sourceId: SRC-010
+    section: "Salesforce B2B Commerce Data Model"
+    quote: "Add product catalogs to provision your stores."
+  - acId: US-013-AC-02
+    sourceId: SRC-012
+    section: "Salesforce Product and Category APIs"
+    quote: "Add a product to your store and associate it with the specified category and media records."
+  - acId: US-013-AC-03
+    sourceId: SRC-012
+    section: "Salesforce Product and Category APIs"
+    quote: "To retrieve information about products, you can use one of three resources that support GET requests. These resources respect buyer View Product entitlements, so only users entitled to product data can access it."
+
 knownPitfalls:
   - Entitlement filtering can hide assigned products from a buyer; distinguish catalog assignment from buyer visibility.
   - Category depth and product count limits are out of scope; confirm target-org behavior if the fixture is large.
