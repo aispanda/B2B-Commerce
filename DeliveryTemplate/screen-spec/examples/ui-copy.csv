@@ -1,0 +1,15 @@
+key,text,notes
+item.state.loading,Loading item,synthetic sample
+item.state.ready,Item ready,synthetic sample
+item.state.unavailable,Item unavailable,synthetic sample
+item.state.error,Item error,synthetic sample
+item.heading.summary,Summary,synthetic sample
+item.heading.purchase,Purchase,synthetic sample
+item.heading.related,Related items,synthetic sample
+item.title,Item title,synthetic sample
+item.image,Item image,synthetic sample
+item.price,Item price,synthetic sample
+item.quantity,Quantity,synthetic sample
+item.actions.primary,Add to basket,synthetic sample
+item.notice,This item is unavailable,synthetic sample
+item.related,Related items,synthetic sample

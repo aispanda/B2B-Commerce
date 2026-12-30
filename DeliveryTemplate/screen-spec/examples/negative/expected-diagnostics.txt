@@ -1,0 +1,4 @@
+broken.screen.json: item.title: elements.id: duplicate element id; make element ids unique within the screen
+broken.screen.json: US-902-AC-99: acRefs: unknown acceptance criterion; add it to acceptance-criteria.csv or fix the reference
+broken.screen.json: item.missingCopy: labelKey: missing copy key; add it to ui-copy.csv or use an existing key
+broken.screen.json: item.button: tokenRole: alias to missing token color.missing; point the alias at an existing token or add color.missing

@@ -1,0 +1,2 @@
+id,title,stageId,capabilityIds,screenIds,personaId,asA,iWant,soThat,scope,outOfScope,route,requirementSource,applicability,evidenceStatus,verificationStatus,status,statusReason
+US-901,View an item,STG-901,CAP-901,SCR-901,PER-901,visitor,view item details,understand the item,Synthetic scope,Synthetic out of scope,Configurable,DEC-901,Industry,Documented,NOT RUN,READY TO DESIGN,Source quotes not added

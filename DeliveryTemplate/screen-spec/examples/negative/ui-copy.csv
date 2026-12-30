@@ -1,0 +1,5 @@
+key,text,notes
+item.state.loading,Loading item,synthetic negative sample
+item.state.ready,Item ready,synthetic negative sample
+item.heading,Summary,synthetic negative sample
+item.title,Item title,synthetic negative sample

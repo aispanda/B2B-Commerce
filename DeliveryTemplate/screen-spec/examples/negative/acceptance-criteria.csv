@@ -1,0 +1,2 @@
+id,storyId,personaId,type,tags,scenario,given,when,then,expectedResult,sourceIds,verificationStatus,status
+US-902-AC-01,US-902,PER-902,Positive,@US-902-AC-01,View item details,an item exists,the visitor opens the item page,item details are shown,Item details shown,SRC-902,NOT RUN,draft

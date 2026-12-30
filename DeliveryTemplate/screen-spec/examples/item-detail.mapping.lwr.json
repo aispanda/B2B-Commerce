@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "screenId": "SCR-901",
+  "platform": "lwr",
+  "entries": [
+    {
+      "elementId": "item.title",
+      "disposition": "standard",
+      "component": "Content title",
+      "setting": "Title text",
+      "sourceIds": ["SRC-901"],
+      "note": ""
+    },
+    {
+      "elementId": "item.image",
+      "disposition": "configure",
+      "component": "Media panel",
+      "setting": "Main item image",
+      "sourceIds": ["SRC-901"],
+      "note": ""
+    },
+    {
+      "elementId": "item.price",
+      "disposition": "configure",
+      "component": "Price field",
+      "setting": "Displayed price",
+      "sourceIds": ["SRC-901"],
+      "note": ""
+    },
+    {
+      "elementId": "item.quantity",
+      "disposition": "configure",
+      "component": "Quantity field",
+      "setting": "Numeric quantity input",
+      "sourceIds": ["SRC-901"],
+      "note": ""
+    },
+    {
+      "elementId": "item.actions.primary",
+      "disposition": "standard",
+      "component": "Primary button",
+      "setting": "Primary action",
+      "sourceIds": ["SRC-901"],
+      "note": ""
+    },
+    {
+      "elementId": "item.notice",
+      "disposition": "standard",
+      "component": "Message panel",
+      "setting": "Unavailable notice",
+      "sourceIds": ["SRC-901"],
+      "note": ""
+    },
+    {
+      "elementId": "item.related",
+      "disposition": "standard",
+      "component": "Related list",
+      "setting": "Related items",
+      "sourceIds": ["SRC-901"],
+      "note": ""
+    }
+  ]
+}

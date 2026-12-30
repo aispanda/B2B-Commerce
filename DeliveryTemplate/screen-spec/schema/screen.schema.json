@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/screen.schema.json",
+  "title": "Shared screen specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "screenId", "title", "states", "sections", "gaps"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "screenId": {"type": "string", "pattern": "^SCR-\\d{3}$"},
+    "title": {"type": "string"},
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "labelKey", "acRefs"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "labelKey": {"type": "string", "minLength": 1},
+          "acRefs": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^US-\\d{3}-AC-\\d{2}$"}
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "order", "mobileOrder", "headingKey", "elements"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "order": {"type": "integer", "minimum": 0},
+          "mobileOrder": {"type": "integer", "minimum": 0},
+          "headingKey": {"type": "string", "minLength": 1},
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "kind", "labelKey", "required", "componentId", "tokenRole", "states", "acRefs"],
+              "properties": {
+                "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9]+)*$"},
+                "kind": {"enum": ["field", "action", "media", "message", "list"]},
+                "labelKey": {"type": "string", "minLength": 1},
+                "required": {"enum": [true, false, "conditional"]},
+                "requiredWhen": {"type": "string", "minLength": 1},
+                "componentId": {"type": "string", "minLength": 1},
+                "tokenRole": {"type": "string", "minLength": 1},
+                "states": {
+                  "type": "array",
+                  "items": {"type": "string", "minLength": 1}
+                },
+                "acRefs": {
+                  "type": "array",
+                  "items": {"type": "string", "pattern": "^US-\\d{3}-AC-\\d{2}$"}
+                },
+                "action": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["destination"],
+                  "properties": {
+                    "destination": {"type": "string", "pattern": "^SCR-\\d{3}(/[a-z][a-z0-9]*(\\.[a-z0-9]+)*)?$"}
+                  }
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {"required": {"const": "conditional"}},
+                    "required": ["required"]
+                  },
+                  "then": {"required": ["requiredWhen"]},
+                  "else": {"not": {"required": ["requiredWhen"]}}
+                },
+                {
+                  "if": {
+                    "properties": {"kind": {"const": "action"}},
+                    "required": ["kind"]
+                  },
+                  "then": {"required": ["action"]}
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text", "owner"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "text": {"type": "string", "minLength": 1},
+          "owner": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

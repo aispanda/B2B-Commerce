@@ -1,0 +1,4 @@
+id,storyId,personaId,type,tags,scenario,given,when,then,expectedResult,sourceIds,verificationStatus,status
+US-901-AC-01,US-901,PER-901,Positive,@US-901-AC-01,View item details,an item exists,the visitor opens the item page,item details are shown,Item details shown,SRC-901,NOT RUN,draft
+US-901-AC-02,US-901,PER-901,Positive,@US-901-AC-02,Choose a quantity,an item can be purchased,the visitor sets a quantity,the chosen quantity is accepted,Quantity accepted,SRC-901,NOT RUN,draft
+US-901-AC-03,US-901,PER-901,Negative,@US-901-AC-03,Handle an unavailable item,an item is unavailable,the visitor opens the item page,an unavailable notice is shown,Unavailable notice shown,SRC-901,NOT RUN,draft

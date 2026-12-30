@@ -1,0 +1,8 @@
+id,name
+cmp.title,Content title
+cmp.image,Media panel
+cmp.price,Price field
+cmp.quantity,Quantity field
+cmp.button,Primary button
+cmp.notice,Message panel
+cmp.related,Related list

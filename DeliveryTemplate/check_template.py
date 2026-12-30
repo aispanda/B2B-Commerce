@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import csv
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -372,6 +373,36 @@ def main() -> int:
     check("team size" in rules_text, "rules.md has public content rule")
     checklist_text = (BASE / "repo-setup/CHECKLIST.md").read_text(encoding="utf-8").lower()
     check("scorecard" in checklist_text and "fuzzing" in checklist_text, "repo-setup/CHECKLIST.md has Scorecard expectation note")
+
+    # Screen spec examples and negative diagnostics.
+    screens_tool = BASE / "screen-spec" / "check_screens.py"
+    screens_positive = BASE / "screen-spec" / "examples"
+    screens_negative = screens_positive / "negative"
+    screens_expected = screens_negative / "expected-diagnostics.txt"
+    check(screens_tool.is_file(), "screen-spec checker exists: screen-spec/check_screens.py")
+    check(screens_positive.is_dir(), "screen-spec examples exist")
+    check(screens_negative.is_dir(), "screen-spec negative example exists")
+    check(screens_expected.is_file(), "screen-spec negative expected diagnostics exist")
+    if screens_tool.is_file() and screens_positive.is_dir():
+        proc = subprocess.run(
+            [sys.executable, str(screens_tool), "--root", str(screens_positive), "--mode", "publish"],
+            capture_output=True, text=True,
+        )
+        ok = proc.returncode == 0 and not (proc.stdout or "").strip() and not (proc.stderr or "").strip()
+        check(ok, "screen-spec examples pass check_screens.py")
+        if not ok:
+            failures.append(f"screen-spec examples output: {(proc.stdout or proc.stderr).strip()[:500]}")
+    if screens_tool.is_file() and screens_negative.is_dir() and screens_expected.is_file():
+        proc = subprocess.run(
+            [sys.executable, str(screens_tool), "--root", str(screens_negative), "--mode", "publish"],
+            capture_output=True, text=True,
+        )
+        expected = screens_expected.read_text(encoding="utf-8").strip()
+        actual = (proc.stdout or "").strip()
+        ok = proc.returncode == 1 and actual == expected and not (proc.stderr or "").strip()
+        check(ok, "screen-spec negative example matches expected diagnostics exactly")
+        if not ok:
+            failures.append(f"screen-spec negative mismatch: exit {proc.returncode}; output {actual[:500]}")
 
     # Forbidden names and hygiene on this folder.
     scanned = 0

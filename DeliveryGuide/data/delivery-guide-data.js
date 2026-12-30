@@ -13040,7 +13040,8 @@ window.DELIVERY_GUIDE_DATA = {
         "available",
         "out-of-stock",
         "invalid-quantity",
-        "error"
+        "error",
+        "unavailable"
       ],
       "relatedCapabilityIds": [
         "CAP-016",

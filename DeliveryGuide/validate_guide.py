@@ -833,6 +833,27 @@ def main():
     else:
         check(False, "design/tokens.json, design/tokens.css and guide.css exist")
 
+    # Screen specs: run the reusable checker only when a guide has screens.
+    screens_dir = SRC / "screens"
+    if screens_dir.is_dir():
+        screen_checker = BASE.parent / "DeliveryTemplate" / "screen-spec" / "check_screens.py"
+        if not screen_checker.is_file():
+            failures.append("screen-spec: missing DeliveryTemplate/screen-spec/check_screens.py")
+            check(False, "screen-spec: publish check passes when data/source/screens exists")
+        else:
+            proc = subprocess.run(
+                [sys.executable, str(screen_checker), "--root", str(BASE), "--mode", "publish"],
+                capture_output=True, text=True,
+            )
+            ok = proc.returncode == 0
+            if not ok:
+                for line in (proc.stdout or "").splitlines():
+                    if line.strip():
+                        failures.append("screen-spec: " + line.strip())
+                if (proc.stderr or "").strip():
+                    failures.append("screen-spec: " + proc.stderr.strip().splitlines()[0])
+            check(ok, "screen-spec: publish check passes when data/source/screens exists")
+
     for line in warnings:
         print("WARN: " + line)
     for line in checks:
