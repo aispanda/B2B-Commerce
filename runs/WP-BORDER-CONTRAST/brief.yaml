@@ -1,0 +1,79 @@
+reviewStatus: COMPLETE
+run: WP-BORDER-CONTRAST
+priority: normal
+base: e5db2d2e3ee012b4211800b0a46f064e1e3a3ae4
+branch: wp-border-contrast
+pr_title: WP-BORDER-CONTRAST
+repos:
+  - aispanda/B2B-Commerce (base: main at e5db2d2e3ee012b4211800b0a46f064e1e3a3ae4)
+  - aispanda/abc-b2b-storefront-preview (base: preview main d4dca55f99cb23bad1f85ddc71bc1fdd9b0bf094)
+goal: >
+  Meet WCAG AA for targeted control borders, focus outlines, diagram strokes and
+  the synthetic-data notice without changing shared tokens or decorative dividers.
+scope:
+  - B2B-Commerce: DeliveryGuide/guide.css, DataModel/index.html, DataModel/erd.css, ui-copy.csv and regenerated guide data.
+  - Add storefront.preview.synthetic.notice copy key and export it for preview.
+out_of_scope:
+  - No shared token changes; no darkening of cards, stats, chips or links listed in brief v2 section 2.1.
+  - No Pages workflow changes, no CMP-104 changes, no AAA redesign.
+owner_words:
+  DEC-030: "When a product is out of stock, the product page turns off both Add to cart and Request quote."
+edits:
+  1:
+    file: DeliveryGuide/guide.css
+    action: Apply targeted control border and focus outline changes, add a.btn border override.
+  2:
+    file: DataModel/index.html
+    action: Update search, button and map-edge target colours.
+  3:
+    file: DataModel/erd.css
+    action: Update ERD button/node/edge/hint colours and preserve tool link borders.
+  4:
+    file: DeliveryGuide/data/source/ui-copy.csv
+    action: Add storefront.preview.synthetic.notice copy content.
+  5:
+    file: DeliveryGuide/data/delivery-guide-data.json, delivery-guide-data.js
+    action: Regenerate guide data from source.
+order:
+  - Run full-clone proof gate and contrast/axe verification; merge B2B PR green.
+  - Bump preview pin to merged B2B commit, add preview banner and contrast changes, run preview proof, merge and verify live.
+acceptance:
+  - Targeted active borders, invalid indicator/ring and diagram strokes >= 3:1; erd-hint and banner text >= 4.5:1.
+  - B2B proof gate --base e5db2d2e passes, validate_guide passes, targeted files only changed, shared tokens unchanged.
+  - Preview npm test passes with banner on all stories and Pages workflow unchanged.
+report:
+  - runs/WP-BORDER-CONTRAST/report.md using DeliveryTemplate/run-report-template.md
+  - Handover using DeliveryTemplate/handover-template.md
+privacy:
+  - No owner name, secrets, private paths, removed public RAID paths or live RAID detail.
+gates:
+  - Full clone check false
+  - proof_gate.py --since 2026-12-30 --base origin/main PASS
+  - validate_guide.py PASS
+  - check_template.py default/reference PASS
+  - preview npm test PASS
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+stop_and_report_if:
+  - Shallow clone detected.
+  - Shared tokens changed or out-of-scope selector darkened.
+  - Any gate fails twice or preview pin is not on merged main.
