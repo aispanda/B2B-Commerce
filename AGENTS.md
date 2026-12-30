@@ -1,3 +1,7 @@
+# Agents
+
+Start with DeliveryTemplate/operating-model.md. It says how briefs, reports, checks and logs work in this repo, and how to take over coordination.
+
 # Lean website maintenance
 
 - Read `DataModel/README.md` for context, sources, preview and deployment steps.

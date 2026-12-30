@@ -1,0 +1,134 @@
+reviewStatus: COMPLETE
+run: WP-OPERATING-MODEL
+repos:
+  - aispanda/B2B-Commerce (base: main after WP-RUNS-DIAGNOSTICS is merged)
+goal: >
+  Any agent given this repo tomorrow can coordinate the work: it knows the roles, the loop,
+  the brief format, where decisions, risks, issues and questions live, and what is open now.
+owner_words:
+  DEC-037: "we need a page ... for this communication protocol. Or log, or even this raid log and everything" and "we have to push that onto GitHub" and "tomorrow, if I give it to any agent, they should be able to coordinate."
+edits:
+  1:
+    file: DeliveryGuide/data/source/decisions.csv
+    action: append after DEC-036
+    row: 'DEC-037,"The operating model, brief template and RAID log live in the repo, so any agent can take over coordination from the repo alone.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision'
+    then: run export_delivery_guide.py to rebuild generated outputs
+  2:
+    file: DeliveryTemplate/operating-model.md (new)
+    content: |
+      # Operating model
+
+      This page says how work moves between the owner, the reviewer and the executor. Any agent can take a role by reading this page and the files it links.
+
+      ## Roles
+      - Owner: makes every decision. Talks with the reviewer; does not need to read briefs before they run.
+      - Reviewer: turns what the owner agreed into a brief, checks each report against the repo, and keeps the logs current.
+      - Executor: runs one brief, opens a pull request, merges only after all required checks pass, and returns a report.
+      Executors do not talk to each other. Everything they need is in the brief and the repo.
+
+      ## The loop
+      1. The owner and reviewer agree a change in conversation. That conversation is the review.
+      2. The reviewer writes a brief from brief-template.yaml and checks it with check_brief.py and brief-review-checklist.md.
+      3. The executor runs it on a branch, opens a pull request and merges only when all required checks pass, with no bypass.
+      4. The executor commits the brief and report under runs/<run id>/ and starts the report with the block in run-report-template.md.
+      5. The reviewer reads the changed files, not only the report, and tells the owner the result.
+
+      ## Logs
+      - Decisions: DeliveryGuide/data/source/decisions.csv. Only the owner's words create a decision.
+      - Risks, assumptions, issues and questions: raid-open.csv for open items, raid-closed.csv for closed ones. Read only the open file at the start of work.
+      - When something comes up in conversation, the reviewer names it in one line and asks the owner whether to log it. Log only on a yes.
+      - When an item closes, move its row to raid-closed.csv with the date and what closed it (a pull request, commit or decision id).
+
+      ## Checks
+      Scripts check what can be checked by rule. Where a rule does not fit the case, stop and ask the owner instead of guessing.
+      Checkers print each finding as: SEVERITY CODE TARGET: message | fix: one short action.
+
+      ## Taking over
+      Read in this order: this page, raid-open.csv, the last three folders under runs/, then decisions.csv from the newest row back.
+  3:
+    file: DeliveryTemplate/brief-template.yaml (new)
+    content: |
+      reviewStatus: COMPLETE
+      run: WP-EXAMPLE
+      repos:
+        - owner/repo (base: main at <commit>)
+      goal: >
+        One or two sentences on what the change achieves.
+      owner_words:
+        DEC-000: "the owner's own words that approve this"
+      edits:
+        1:
+          file: path/to/file
+          action: what to change, exactly
+      order:
+        - Do the edits on a branch. Run the gates. Open a pull request.
+        - Merge only after all required checks pass, with no bypass.
+      gates:
+        - each check and the result it must give
+      decisions:
+        - DEC-000
+      stop_and_report_if:
+        - each case where the executor stops and reports instead of guessing
+  4:
+    files:
+      - DeliveryTemplate/templates/raid-open.csv (new)
+      - DeliveryTemplate/templates/raid-closed.csv (new)
+    content: >
+      Header row only for raid-open.csv: id,type,statement,impact,owner,status,raised,next.
+      raid-closed.csv has the same columns plus closed,closedBy. type is one of risk, assumption, issue, question.
+  5:
+    files:
+      - DeliveryGuide/data/source/raid-open.csv (new)
+      - DeliveryGuide/data/source/raid-closed.csv (new, header only)
+    rows_for_raid-open: |
+      id,type,statement,impact,owner,status,raised,next
+      ISS-001,issue,No Salesforce sandbox is available yet for build and test runs.,Build specs and end to end scripts cannot run against a live org.,Rajeev (BA + SA),open,2026-12-30,Owner arranges a sandbox; first pilot is JRN-08.
+      RSK-001,risk,Access to the current reviewer tool may end.,Coordination could stall if quality lived only in one tool.,Rajeev (BA + SA),open,2026-12-30,Keep rules checks and logs in the repo; test a replacement reviewer on the same brief.
+    note: do not add rows beyond these two; do not export raid files to the published site in this run
+  6:
+    file: DeliveryTemplate/README.md
+    action: add one line after the brief-review-checklist.md line under Start a product run
+    new: "operating-model.md: roles, the brief and report loop, the logs and how an agent takes over coordination. Briefs start from brief-template.yaml."
+  7:
+    file: AGENTS.md (repo root)
+    action: add at the top, above the existing list
+    new: |
+      # Agents
+
+      Start with DeliveryTemplate/operating-model.md. It says how briefs, reports, checks and logs work in this repo, and how to take over coordination.
+order:
+  - Confirm WP-RUNS-DIAGNOSTICS is merged on main; start from that commit.
+  - Do edits 1 to 7 on a branch. Run the gates. Open a pull request.
+  - Merge only after all required checks pass, with no bypass.
+  - Commit this brief and the report under runs/WP-OPERATING-MODEL/ in the same pull request.
+gates:
+  - check_brief.py --brief this file --decisions DeliveryGuide/data/source/decisions.csv --since 2026-12-30 exits 0
+  - check_brief.py passes on DeliveryTemplate/brief-template.yaml when DEC-000 is accepted as a placeholder, or the report says what it flags
+  - validate_guide PASS, check_template default and reference PASS, check_repo_files PASS, page gate PASS
+  - pull request checks all success or skipped by design, merge state CLEAN, merged without bypass
+  - after merge, workflows on main succeed
+  - grep of new and changed template, runs and raid files finds no tool or model names, no local machine paths and no dashes in the new prose
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+stop_and_report_if:
+  - WP-RUNS-DIAGNOSTICS is not merged on main
+  - check_template or check_repo_files rejects the new files and fixing it needs a change outside the files named here
+  - validate_guide fails because of the new raid files in data/source
+  - any required check fails on the pull request

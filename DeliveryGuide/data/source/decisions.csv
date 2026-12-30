@@ -35,3 +35,4 @@ DEC-033,A story reaches READY TO BUILD only when every source quote for its acce
 DEC-034,"Every run report starts with the same short block from DeliveryTemplate/run-report-template.md, so any reviewer can check any run the same way.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision
 DEC-035,"Each run commits its brief and its run report under runs/<run id>/ in this repo, so the history stays with the work.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision
 DEC-036,"Checkers print each finding in one shape: severity, code, target, message and fix.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision
+DEC-037,"The operating model, brief template and RAID log live in the repo, so any agent can take over coordination from the repo alone.",Rajeev (BA + SA),2026-12-30,Accepted,Owner decision
