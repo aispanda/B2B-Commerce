@@ -14,7 +14,7 @@ window.DELIVERY_GUIDE_DATA = {
       "acceptanceCriteria": 229,
       "screens": 30,
       "dataEntities": 186,
-      "decisions": 31,
+      "decisions": 33,
       "sources": 202,
       "inScopeCapabilities": 68,
       "coveredCapabilities": 68,
@@ -18125,6 +18125,22 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "DEC-031",
       "statement": "Every change to main passes the required checks through a pull request; admins get no bypass. An exception needs the owner's explicit authorization quoted in the brief.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-032",
+      "statement": "Build spec source quotes: a local model proposes each quote, a script confirms it word for word on the official page, and anything unconfirmed stays an open gap for the owner.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-033",
+      "statement": "A story reaches READY TO BUILD only when every source quote for its acceptance criteria is verified on the official page; candidate quotes keep it at READY TO DESIGN.",
       "owner": "Rajeev (BA + SA)",
       "date": "2026-12-30",
       "status": "Accepted",

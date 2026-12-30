@@ -1,0 +1,6 @@
+storyId: EXAMPLE-2
+sourceQuotes:
+  - acId: US-000-AC-02
+    sourceId: SRC-001
+    section: Purchase quantity rules
+    quote: "This sentence is not present on the official page."

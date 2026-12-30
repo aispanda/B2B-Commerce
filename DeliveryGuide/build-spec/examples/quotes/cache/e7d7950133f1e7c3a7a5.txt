@@ -1,0 +1,1 @@
+<!doctype html><html><body><h1>Purchase Quantity Rules for a B2B Store</h1><p>Purchase quantity rules set the minimum, maximum, and increment quantities that buyers can select for a product.</p></body></html>

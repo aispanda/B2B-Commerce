@@ -84,6 +84,12 @@ checks:
     command: sf data query --query "SELECT Quantity FROM CartItem WHERE CartId='<cartId>' AND Product2Id='<productId>'" --json
     expect: Quantity remains a permitted multiple of 5 between 5 and 50 after the invalid attempt
 
+sourceQuotes:
+  - acId: US-001-AC-01
+    sourceId: SRC-001
+    section: "Purchase Quantity Rules for a B2B Store"
+    quote: "The components also show the minimum, increment, and maximum in whole numbers and fractional quantities."
+
 knownPitfalls:
   - Confirm the quantity rule is enabled for display on the product page; SRC-001 documents rule values, not the exact display property.
   - PurchaseQuantityRule minimum and maximum must be multiples of the increment.

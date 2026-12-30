@@ -107,6 +107,24 @@ checks:
     asUser: buyer_a
     expect: total price changes from the fixture base total to the fixture expected total for the chosen attributes (both read from .run-state.json)
 
+sourceQuotes:
+  - acId: US-016-AC-01
+    sourceId: SRC-004
+    section: "LWR Store Components"
+    quote: "Product Bundle Shows an expandable section to display a product bundle's child products."
+  - acId: US-016-AC-02
+    sourceId: SRC-103
+    section: "Product Bundles and Sets for B2B Stores"
+    quote: "A shopper can add all the products to the cart in a single operation or selectively add individual products."
+  - acId: US-016-AC-03
+    sourceId: SRC-104
+    section: "Configurable Products and Bundles for B2B Stores"
+    quote: "To ensure your bundle is configurable, avoid adding subscriptions, nested bundles, variation parents, or product sets."
+  - acId: US-016-AC-04
+    sourceId: SRC-104
+    section: "Configurable Products and Bundles for B2B Stores"
+    quote: "Offer configurable products and bundles so that buyers can customize their purchase to their exact specifications. The total price of the product or bundle updates dynamically based on the buyer’s selections."
+
 knownPitfalls:
   - Configurable bundles work only with standard products; subscriptions, nested bundles, variation parents and product sets are not supported.
   - Bundle and set display require the Child Components related list and product relationship types.

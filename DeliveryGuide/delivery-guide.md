@@ -5737,3 +5737,5 @@ Scenario: No Slack notification for account field updates
 - DEC-029 — Each brief pushes only when all its checks pass.
 - DEC-030 — When a product is out of stock, the product page turns off both Add to cart and Request quote.
 - DEC-031 — Every change to main passes the required checks through a pull request; admins get no bypass. An exception needs the owner's explicit authorization quoted in the brief.
+- DEC-032 — Build spec source quotes: a local model proposes each quote, a script confirms it word for word on the official page, and anything unconfirmed stays an open gap for the owner.
+- DEC-033 — A story reaches READY TO BUILD only when every source quote for its acceptance criteria is verified on the official page; candidate quotes keep it at READY TO DESIGN.
