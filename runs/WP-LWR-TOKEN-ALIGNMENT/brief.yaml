@@ -1,0 +1,100 @@
+reviewStatus: COMPLETE
+run: WP-LWR-TOKEN-ALIGNMENT
+priority: normal
+base: 933b56587fb8bdea93a140c6df787d9940b87960
+branch: wp-lwr-token-alignment
+pr_title: WP-LWR-TOKEN-ALIGNMENT
+run_on:
+  ide: OpenCode
+  thread: "ABC Med delivery agents for business analysis and architecture"
+  model: executor-role-default
+  reasoning: high
+repos:
+  - aispanda/B2B-Commerce (base: main at 933b56587fb8bdea93a140c6df787d9940b87960)
+  - aispanda/abc-b2b-storefront-preview (base: main at c4651df1e4b4b1ceee2847cb19d5eefa07f92f6d)
+goal: >
+  Align preview tokens to Salesforce standard out of the box configurable LWR hooks.
+  Use the verified 37 hook inventory. Keep 24 unknown standard values null.
+  Do not retain green brand tokens and do not guess Salesforce values.
+scope:
+  - Map candidate tokens to dxp hooks and record tiers and null standard values where unknown.
+  - Add the verified 37-hook inventory with occurrences, tiers, fallbacks and null unknowns.
+  - Emit preview dxp hook variables from T2 fallbacks and T3 dependencies only; unknown hooks stay unset.
+out_of_scope:
+  - No invented Salesforce standard values for unknown hooks.
+  - No org/runtime values claimed as verified.
+  - No parallel component implementation while the token hold is active.
+owner_words:
+  brand: "We should switch to the Salesforce whatever Salesforce using the standard or the out of the box or configurable look and feel, right?"
+  revise: "Revise T09 brief with this inventory, unknowns null"
+inventory:
+  source: forcedotcom/commerce-on-lightning-components
+  commit: ba6209b2148c2904ea01340082ca8363609bbfc8
+  hooks: 37
+  literal_fallbacks_T2: 6
+  variable_dependencies_T3: 7
+  unknown_U: 24
+  confirmed_standard_T1: 0
+  runtime_T4: 0
+edits:
+  1:
+    file: DeliveryGuide/design/tokens.json
+    action: Map candidate tokens to dxp hook names. Record tier and null standard value where unknown.
+  2:
+    file: abc-b2b-storefront-preview/src/styles/tokens.generated.css
+    action: Emit dxp hook variables. Use only T2 fallbacks and T3 dependencies. Unknowns stay unset or null in source data.
+  3:
+    file: DeliveryGuide/design/dxp-hook-inventory.json
+    action: Add verified inventory with occurrences, tiers, fallbacks, and null unknowns.
+order:
+  - Ack pickup with actual run_on before work. Stop on mismatch.
+  - Work on a branch. Open pull request first, titled with run id.
+  - Run gates. Merge only after required checks pass, no bypass.
+  - Commit brief and report under runs/WP-LWR-TOKEN-ALIGNMENT/.
+gates:
+  - check_brief exits 0
+  - preview npm test passes
+  - no green brand token remains as Salesforce standard
+  - no invented value for any U hook
+  - contrast and axe checks pass or report NOT RUN with reason
+decisions:
+  - DEC-020
+  - DEC-021
+  - DEC-022
+  - DEC-023
+  - DEC-024
+  - DEC-025
+  - DEC-026
+  - DEC-027
+  - DEC-028
+  - DEC-029
+  - DEC-030
+  - DEC-031
+  - DEC-032
+  - DEC-033
+  - DEC-034
+  - DEC-035
+  - DEC-036
+  - DEC-037
+  - DEC-038
+  - DEC-039
+acceptance:
+  - Verified inventory has 37 hooks with 6 T2, 7 T3 and 24 U; all standardValue fields are null.
+  - Preview CSS emits only T2 literal fallbacks and T3 dxp dependencies; U hooks are not set.
+  - No green brand value is mapped as a Salesforce standard token.
+  - check_brief and proof gate pass; preview npm test, axe and scripted contrast checks pass or are explicitly NOT RUN with reason.
+report:
+  - runs/WP-LWR-TOKEN-ALIGNMENT/report.md
+privacy:
+  - Role names only; no owner names, tool or model names, secrets, private paths or RAID detail in public files.
+stop_and_report_if:
+  - Base commit mismatch
+  - A value would need guessing
+  - Org stylesheet or runtime proof is required to proceed
+  - Required checks fail twice with same error
+qualification: Public sources identified and inspected so far are exhausted. No claim that no other public Salesforce artifact exists.
+layers:
+  salesforce_standard: verified values only, unresolved null
+  abcmed_brand: independent configurable design decisions
+  preview_fallback: explicitly temporary rendering values
+proceed_without_T18: true
