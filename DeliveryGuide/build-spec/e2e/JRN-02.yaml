@@ -100,8 +100,8 @@ steps:
   carries: []
   evidence: Cart page promotion discount screenshot
 - stepNo: 9
-  storyId: US-053
-  acId: US-053-AC-01
+  storyId: US-029
+  acId: US-029-AC-05
   actor: buyer_a
   uses:
   - cart

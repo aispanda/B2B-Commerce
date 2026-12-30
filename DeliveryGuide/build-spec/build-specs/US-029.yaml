@@ -1,19 +1,19 @@
-# Build spec: shipping profiles, rates and split shipment. No earlier run observed; all org values are TODO.
+# Build spec: shipping profiles, rates, split shipment and checkout delivery choice. No earlier run observed; all org values are TODO.
 specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-029
 capabilityIds: [CAP-033]
-title: Configure shipping profiles, rates and split shipment
+title: Configure shipping profiles and choose delivery at checkout
 status: DRAFT
 requires:                      # story-specific features from CAP-033 prerequisites
   - Shipping providers or native shipping setup
   - locations and shipping profiles
   - split shipping enabled where needed
 
-dependsOn: [US-004, US-011, US-005]    # buyer, login and store/buyer group context
+dependsOn: [US-003, US-004, US-005, US-011, US-013]    # checkout, buyer, login, store and catalog context
 
 devDocs:
-  - {sourceId: SRC-004, use: shipping and split shipment components, section: TODO}
+  - {sourceId: SRC-004, use: Shipping Address and Shipping Method components and split shipment components, section: TODO}
   - {sourceId: SRC-082, use: split shipping setup, shipping to multiple addresses and unsupported products, section: TODO}
   - {sourceId: SRC-095, use: native shipping setup, general shipping profile and ship to countries, section: TODO}
   - {sourceId: SRC-097, use: shipping zones and rates configuration, section: TODO}
@@ -41,6 +41,20 @@ components:
     source: data plan in scripts/fixture.py
     sourceIds: [SRC-095, SRC-097]
     observed: false
+  - id: C-04
+    type: LWR Shipping Address and Shipping Method components
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-004, SRC-082]
+    observed: false
+  - id: C-05
+    type: Native shipping profile, zone and rates
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-095, SRC-097]
+    observed: false
 
 testData:
   create: scripts/fixture.py --story US-029
@@ -49,6 +63,7 @@ testData:
     - store with shipping provider or native shipping setup, location and general shipping profile
     - shipping zone with rate and configured ship to countries
     - buyer_a cart with shippable product and a second cart with a subscription product
+    - buyer_a cart with a valid delivery address and configured delivery methods for checkout
     - store configuration variant with no ship to countries for the validation failure check
   users:
     - alias: commerce_admin
@@ -88,6 +103,18 @@ steps:
     asUser: buyer_a
     expect: address validation fails
     maxAttempts: 2
+  - id: S-06
+    do: Enter shipping address and select an available delivery method at checkout as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: selected delivery method is shown with delivery cost and checkout total updates
+    maxAttempts: 2
+  - id: S-07
+    do: Open delivery method choices at checkout as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: configured delivery methods available for the address and cart are shown
+    maxAttempts: 2
 
 checks:
   - acId: US-029-AC-01
@@ -106,6 +133,14 @@ checks:
     tool: browser
     asUser: buyer_a
     expect: address validation fails when no ship to countries are selected
+  - acId: US-029-AC-05
+    tool: browser
+    asUser: buyer_a
+    expect: selected shipping address and delivery method are shown with delivery cost and updated checkout total
+  - acId: US-029-AC-06
+    tool: browser
+    asUser: buyer_a
+    expect: checkout lists configured delivery methods available for the entered shipping address
 
 knownPitfalls:
   - Split shipping doesn't work with legacy checkout components; enable shipping to multiple addresses first.
@@ -113,8 +148,11 @@ knownPitfalls:
   - If no ship to countries are selected, address validation fails; confirm configuration steps in target org.
   - Unsupported product page response is inferred; confirm in storefront.
   - Run S-05 last and restore ship to countries in reset.py; clearing them breaks checkout for all other stories on the store.
+  - Live carrier rates and delivery method availability require target-org verification.
+  - Keep the buyer cart to a shippable product for the delivery method choice.
 
 openQuestions:
   - Sandbox store, shipping provider/native shipping setup, locations, general shipping profile and ship to countries.
   - Exact ShippingConfigurationSet, zone, rate, LocationShippingCarrierMethod and OrderDeliveryMethod query fields.
   - Fixture values for zone/rate and how to toggle shipping to multiple addresses/ship to countries.
+  - Exact Shipping Address and Shipping Method component names, buyer permission sets and expected delivery cost values.

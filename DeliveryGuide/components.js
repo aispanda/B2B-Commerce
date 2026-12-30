@@ -34,6 +34,30 @@
     return badge(route, "badge-route");
   }
 
+  function statusLabel(status) {
+    if (status === "DRAFT") return t("status.draft");
+    if (status === "READY TO DESIGN") return t("status.readyToDesign");
+    if (status === "READY TO BUILD") return t("status.readyToBuild");
+    if (status === "BLOCKED") return t("status.blocked");
+    if (status === "BUILT") return t("status.built");
+    if (status === "TESTED") return t("status.tested");
+    return status;
+  }
+
+  function statusClass(status) {
+    if (status === "DRAFT") return "badge-status-draft";
+    if (status === "READY TO DESIGN") return "badge-status-ready-to-design";
+    if (status === "READY TO BUILD") return "badge-status-ready-to-build";
+    if (status === "BLOCKED") return "badge-status-blocked";
+    if (status === "BUILT") return "badge-status-built";
+    if (status === "TESTED") return "badge-status-tested";
+    return "badge-status-draft";
+  }
+
+  function statusBadge(status, text) {
+    return badge(text == null ? statusLabel(status) : text, "badge-status " + statusClass(status));
+  }
+
   function chip(label, href, title, cls) {
     const clsAttr = "chip" + (cls ? " " + cls : "");
     if (href) {
@@ -94,7 +118,7 @@
     }
     return '<article class="ac-card" id="' + esc(p.id) + '">' +
       '<div class="ac-head"><strong>' + esc(p.id) + "</strong>" + badge(p.type, typeClass) + badge(p.verification || "", "badge-notrun") + "</div>" +
-      '<div class="ac-body"><h4 class="ac-title">' + esc(p.scenario) + "</h4>" +
+      '<div class="ac-body">' + (p.asA ? '<p class="ac-actor muted small">' + esc(p.asA) + "</p>" : "") + '<h4 class="ac-title">' + esc(p.scenario) + "</h4>" +
       '<dl class="ac-rows">' + row(t("ac.given"), p.given) + row(t("ac.when"), p.when) + row(t("ac.then"), p.then) + "</dl>" +
       '<details class="gherkin-toggle"><summary>' + esc(t("ac.showGherkin")) + '</summary><pre class="gherkin">' + esc(p.gherkin) + "</pre></details>" +
       "</div></article>";
@@ -137,5 +161,5 @@
     return "<" + tag + attrsToString(attrs) + ">" + esc(p.label || "") + "</" + tag + ">";
   }
 
-  window.UIC = { esc: esc, t: t, plural: plural, badge: badge, routeBadge: routeBadge, chip: chip, card: card, statTile: statTile, sectionHead: sectionHead, kv: kv, acCard: acCard, journeyStep: journeyStep, emptyState: emptyState, banner: banner, button: button };
+  window.UIC = { esc: esc, t: t, plural: plural, badge: badge, routeBadge: routeBadge, statusLabel: statusLabel, statusClass: statusClass, statusBadge: statusBadge, chip: chip, card: card, statTile: statTile, sectionHead: sectionHead, kv: kv, acCard: acCard, journeyStep: journeyStep, emptyState: emptyState, banner: banner, button: button };
 })();

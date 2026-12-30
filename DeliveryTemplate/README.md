@@ -2,6 +2,8 @@
 
 Use this template to plan a product delivery from source research through independent testing. The [ABC Med guide](../DeliveryGuide/README.md) shows how the team applied the method to a fictional business.
 
+Stories carry a lifecycle status (`DRAFT`, `READY TO DESIGN`, `READY TO BUILD`, `BLOCKED`, `BUILT`, `TESTED`) and a short `statusReason`. An acceptance criterion reads As a / Given / When / Then and has its own persona. The acceptance criterion column formerly called `evidence` is `expectedResult`.
+
 ## Start a product run
 
 1. Create a separate repository for the product. Copy this directory and complete [run.yaml](run.yaml), including the run ID, product, release, fictional company, sandbox needs, source mode, allowed domains and platform profile. Set the initial status to `DRAFT`.

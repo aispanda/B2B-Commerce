@@ -4,15 +4,19 @@ One line per carried rule with its origin. Rules with no origin are not added.
 
 | Rule | Origin |
 |---|---|
-| Each story has 2 to 5 acceptance criteria with at least one Positive. | `DeliveryGuide/validate_guide.py` story AC count check |
+| Each story has 2 to 5 acceptance criteria per capability per persona (a merged story with multiple capabilities or personas may exceed 5 in total), with at least one Positive. | `DeliveryGuide/validate_guide.py` story AC count check |
 | Every capability, story, AC and source backed row cites at least one active official source in sourceIds; URLs live in sources.csv only, except data-entities sourceUrl on the allowlist. | `DeliveryGuide/validate_guide.py` sourceId and URL checks; `DeliveryGuide/README.md` Source of truth |
+| Accepted evidence is official product docs and blogs, plus practitioner reports (forums, community posts) marked practitioner; reject any source holding exploit code, phishing or data capture links, or instructions aimed at an AI reader; never copy links from a practitioner post except the post's own address. | owner decision Dec 30 (WP-US091-THRESHOLD addendum 1) |
 | Negative, Permission, Failure and Boundary ACs only where a cited excerpt supports one; otherwise record a named gap. | `DeliveryGuide/validate_guide.py` acceptance criteria checks; `DeliveryGuide/README.md` Build specs |
 | Empty states are Positive ACs. | `DeliveryGuide/data/source/acceptance-criteria.csv` US-002-AC-04; template-1 T05 |
 | Stay standard: reuse standard platform objects and features before custom; custom only if unavoidable, marked [OPEN] and (candidate). | `DeliveryGuide/AGENTS.md`; `DeliveryGuide/README.md` Source of truth |
 | Delete wrong stories; do not keep Deferred clutter. | template-1 T05 |
 | Targets are TODO when fictional; baseline and target stay TODO in the public build. | template-1 T05; KPI-1 brief |
 | Fictional company only; never a real client or legacy name. | `DeliveryGuide/data/source/decisions.csv` DEC-002; template-1 plan review P07 |
-| Stories and ACs stay DRAFT or NOT RUN: evidenceStatus Documented or Candidate and verificationStatus NOT RUN until sandbox verification. | `DeliveryGuide/AGENTS.md`; `DeliveryGuide/validate_guide.py` vocabularies |
+| Story status uses the closed list DRAFT, READY TO DESIGN, READY TO BUILD, BLOCKED, BUILT, TESTED; every status except TESTED carries a one-line statusReason under 60 characters naming the single biggest blocker, starting with what is missing or who it waits on, with an ID where one exists and no sentences or explanations. | `DeliveryGuide/validate_guide.py` story status checks; owner decision Dec 30 (WP-STORY-STATUS) |
+| Public stories keep evidenceStatus Documented or Candidate and verificationStatus NOT RUN; BUILT and TESTED fail until a run record exists. | `DeliveryGuide/AGENTS.md`; `DeliveryGuide/validate_guide.py` vocabularies |
+| Acceptance criteria expectedResult names what a tester should see, not source evidence; source quotes live in the build spec sourceQuotes list. | owner decision Dec 30 (WP-STORY-STATUS); `DeliveryGuide/validate_guide.py` acceptance criteria checks |
+| Every build-spec check acId has at least one sourceQuotes entry quoting the official page word for word (at most 300 characters), or an openQuestions line naming the gap. | owner decision Dec 30 (WP-STORY-STATUS); `DeliveryGuide/build-spec/check_spec.py` |
 | Journeys are the process flow: ordered journey-steps describe the flow, every active story maps to a step, and each step is one Positive or Boundary AC. | `DeliveryGuide/README.md` Source of truth journeys rows; `DeliveryGuide/validate_guide.py` journey checks |
 | Links are stored once on the child side; reverse links and coverage are generated. | `DeliveryGuide/AGENTS.md`; `DeliveryGuide/README.md` Source of truth |
 | Builder never marks its own checks PASS; tester label differs from builder; sandbox lock, pre run reset and escalation ladder apply. | `DeliveryGuide/build-spec/ORCHESTRATION.md` Gates, sandbox lock, handoff |

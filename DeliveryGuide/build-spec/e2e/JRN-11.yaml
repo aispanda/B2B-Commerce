@@ -6,8 +6,12 @@ status: DRAFT
 prerequisiteStories:
 - US-003
 - US-004
+- US-005
 - US-013
 - US-029
+- US-030
+- US-040
+- US-041
 - US-042
 users:
 - alias: buyer_a
@@ -42,8 +46,8 @@ steps:
   carries: []
   evidence: Cart page screenshot and CartItem query result
 - stepNo: 3
-  storyId: US-053
-  acId: US-053-AC-01
+  storyId: US-029
+  acId: US-029-AC-05
   actor: buyer_a
   uses:
   - cart
@@ -51,8 +55,8 @@ steps:
   - deliveryAddressAndMethod
   evidence: checkout delivery address and method screenshot with updated total
 - stepNo: 4
-  storyId: US-054
-  acId: US-054-AC-02
+  storyId: US-042
+  acId: US-042-AC-02
   actor: buyer_a
   uses:
   - cart
@@ -61,8 +65,8 @@ steps:
   - cardPaymentOption
   evidence: checkout card payment option screenshot
 - stepNo: 5
-  storyId: US-054
-  acId: US-054-AC-01
+  storyId: US-043
+  acId: US-043-AC-06
   actor: buyer_a
   uses:
   - cardPaymentOption

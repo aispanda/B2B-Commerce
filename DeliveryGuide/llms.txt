@@ -1,5 +1,5 @@
 # ABC Med B2B Commerce Delivery Guide
-> Fictional ABC Med worked example for the B2B Commerce Delivery Guide. All stories are DRAFT and verification is NOT RUN.
+> Fictional ABC Med worked example for the B2B Commerce Delivery Guide. Stories carry a lifecycle status and verification is NOT RUN.
 
 ## Data
 - [JSON](https://aispanda.github.io/B2B-Commerce/DeliveryGuide/data/delivery-guide-data.json): full guide data, read by the page

@@ -16,7 +16,7 @@ Rules for the builder:
 
 - `HANDOFF.md` — authoring handoff for the remaining stories and batch order.
 - `build-profile.yaml` — shared target, preflight, tool order, escalation and safety rules.
-- `build-spec.template.yaml` — required structure; keep keys and order.
+- `build-spec.template.yaml` — required structure, including `sourceQuotes` for official page wording per checked `acId`; keep keys and order.
 - `skill/SKILL.md` — how an agent writes one spec.
 - `check_spec.py` — structural checker (`python3 -m pip install pyyaml` or `uv run --with pyyaml python3 check_spec.py ...`).
 - `examples/` — two worked examples: `US-002.yaml` (cart) and `US-039.yaml` (managed RMA returns). Examples are frozen teaching copies; `build-specs/` is the source of truth.
@@ -43,7 +43,7 @@ python3 DeliveryGuide/build-spec/check_e2e.py \
   DeliveryGuide/data/source
 ```
 
-The two examples also pass with 0 errors and 0 warnings. Checker rules include required keys, profile-relative checks, valid source IDs, one check per AC, and browser `asUser` requirements. End to end scripts may use keys carried by earlier steps or listed in `setup.provides`; the checker warns on carried keys no later step uses and on unused setup provides.
+Checker rules include required keys, profile-relative checks, valid source IDs, one check per AC, at least one `sourceQuotes` entry per checked `acId` (or an `openQuestions` gap line), and browser `asUser` requirements. Existing specs fail until their source quotes are added. End to end scripts may use keys carried by earlier steps or listed in `setup.provides`; the checker warns on carried keys no later step uses and on unused setup provides.
 
 ## Safety boundary
 

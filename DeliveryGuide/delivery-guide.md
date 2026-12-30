@@ -2,7 +2,7 @@
 
 - Version: 0.1 · Snapshot: 2026-12-27
 - ABC Med — fictional illustrative example · Release: unverified
-- Counts: 14 stages, 68 capabilities, 19 enablers, 76 stories, 231 acceptance criteria, 192 sources, 16 KPIs, 5 dashboards
+- Counts: 14 stages, 68 capabilities, 20 enablers, 70 stories, 229 acceptance criteria, 197 sources, 16 KPIs, 5 dashboards
 - Fictional illustrative example — synthetic data; not a real company, not approved requirements, not org-verified.
 
 ## Stages
@@ -66,7 +66,7 @@ An administrator enables the buyer account, links the buyer group to the store, 
 - Step 8: Pricing · Apply tiered price adjustments (US-019) · US-019-AC-01 · Actor Buyer · Handoff tier adjustment
 - Step 9: Pricing · Apply contract based buyer pricing (US-020) · US-020-AC-01 · Actor Buyer · Handoff contract price
 - Step 10: Promotions & coupons · Create promotions and apply eligible cart discounts (US-021) · US-021-AC-01 · Actor Admin · Handoff promotion
-- Step 11: Cart & checkout · Configure shipping profiles, rates and split shipment (US-029) · US-029-AC-01 · Actor Admin · Handoff shipping profile
+- Step 11: Cart & checkout · Configure shipping profiles and choose delivery at checkout (US-029) · US-029-AC-01 · Actor Admin · Handoff shipping profile
 - Step 12: Tax · Calculate estimated tax in cart and checkout (US-036) · US-036-AC-01 · Actor Buyer · Handoff tax calculation
 - Step 13: Payments & refunds · Configure payment gateways and methods at checkout (US-042) · US-042-AC-01 · Actor Admin · Handoff payment gateway
 
@@ -83,7 +83,7 @@ A signed in buyer finds a product, builds a cart with a coupon, submits checkout
 - Step 6: Cart & checkout · Review, update and remove cart lines (US-002) · US-002-AC-01 · Actor Buyer · Handoff cart
 - Step 7: Promotions & coupons · Apply a coupon code in the cart (US-022) · US-022-AC-01 · Actor Buyer · Handoff coupon adjustment
 - Step 8: Promotions & coupons · Create promotions and apply eligible cart discounts (US-021) · US-021-AC-02 · Actor Buyer · Handoff promotion discount
-- Step 9: Cart & checkout · Choose shipping address and delivery method at checkout (US-053) · US-053-AC-01 · Actor Buyer · Handoff delivery address and method
+- Step 9: Cart & checkout · Configure shipping profiles and choose delivery at checkout (US-029) · US-029-AC-05 · Actor Buyer · Handoff delivery address and method
 - Step 10: Tax · Calculate estimated tax in cart and checkout (US-036) · US-036-AC-02 · Actor Buyer · Handoff cart tax
 - Step 11: Payments & refunds · Configure payment gateways and methods at checkout (US-042) · US-042-AC-02 · Actor Buyer · Handoff payment method choice
 - Step 12: Cart & checkout · Submit a purchase order checkout (US-003) · US-003-AC-01 · Actor Buyer · Handoff order number
@@ -103,8 +103,8 @@ A buyer requests a quote from the cart, reviews it once approved, accepts it int
 - Demo scenario: A buyer requests a quote from the cart, the seller reviews and approves the quote, and the buyer reviews the quote details, requests renegotiation or accepts the approved quote into the cart at approved prices before submitting a purchase-order checkout and creating an order summary.
 
 - Step 1: Quotes · Request a quote for products and quantities (US-023) · US-023-AC-02 · Actor Buyer · Handoff quote id
-- Step 2: Quotes · Seller reviews and approves a buyer quote (US-055) · US-055-AC-01 · Actor Admin · Handoff approved quote
-- Step 3: Quotes · Review quote details, line items and notes (US-024) · US-024-AC-02 · Actor Buyer · Handoff quote detail
+- Step 2: Quotes · Review quote details and approve buyer quotes (US-024) · US-024-AC-05 · Actor Admin · Handoff approved quote
+- Step 3: Quotes · Review quote details and approve buyer quotes (US-024) · US-024-AC-02 · Actor Buyer · Handoff quote detail
 - Step 4: Quotes · Accept, renegotiate or decline an approved quote (US-025) · US-025-AC-01 · Actor Buyer · Handoff cart at approved prices
 - Step 5: Cart & checkout · Submit a purchase order checkout (US-003) · US-003-AC-01 · Actor Buyer · Handoff order number
 - Step 6: Order capture · Maintain order summaries after checkout (US-030) · US-030-AC-01 · Actor Admin · Handoff order summary id
@@ -116,7 +116,7 @@ Service cancels an unshipped item, then returns a delivered item; finance issues
 
 - Step 1: Cancel or return · Cancel eligible order items before shipment (US-038) · US-038-AC-01 · Actor Service · Handoff change order
 - Step 2: Tax · Record tax on orders, fulfillment and returns (US-037) · US-037-AC-04 · Actor Finance · Handoff tax reversal
-- Step 3: Cancel or return · Buyer starts a return from order history (US-056) · US-056-AC-01 · Actor Buyer · Handoff return request
+- Step 3: Cancel or return · Create and manage return orders for delivered products (US-039) · US-039-AC-05 · Actor Buyer · Handoff return request
 - Step 4: Cancel or return · Create and manage return orders for delivered products (US-039) · US-039-AC-01 · Actor Service · Handoff return order id
 - Step 5: Cancel or return · Create and manage return orders for delivered products (US-039) · US-039-AC-04 · Actor Service · Handoff closed return
 - Step 6: Invoices & credits · Issue credit memos for managed returns and view credit details (US-041) · US-041-AC-01 · Actor Finance · Handoff credit memo id
@@ -207,9 +207,9 @@ A signed-in buyer builds a cart, chooses a shipping address and delivery method,
 
 - Step 1: Buyer access · Sign in and recover store access (US-011) · US-011-AC-01 · Actor Buyer · Handoff buyer session
 - Step 2: Cart & checkout · Review, update and remove cart lines (US-002) · US-002-AC-01 · Actor Buyer · Handoff cart
-- Step 3: Cart & checkout · Choose shipping address and delivery method at checkout (US-053) · US-053-AC-01 · Actor Buyer · Handoff delivery address and method
-- Step 4: Payments & refunds · Pay by card at checkout (US-054) · US-054-AC-02 · Actor Buyer · Handoff card payment option
-- Step 5: Payments & refunds · Pay by card at checkout (US-054) · US-054-AC-01 · Actor Buyer · Handoff card payment
+- Step 3: Cart & checkout · Configure shipping profiles and choose delivery at checkout (US-029) · US-029-AC-05 · Actor Buyer · Handoff delivery address and method
+- Step 4: Payments & refunds · Configure payment gateways and methods at checkout (US-042) · US-042-AC-02 · Actor Buyer · Handoff card payment option
+- Step 5: Payments & refunds · Accept payments and ensure funds and refunds (US-043) · US-043-AC-06 · Actor Buyer · Handoff card payment
 - Step 6: Order capture · Maintain order summaries after checkout (US-030) · US-030-AC-01 · Actor Admin · Handoff order summary id
 
 ### JRN-12 — Monitor commerce performance
@@ -273,7 +273,7 @@ A buyer reports an order problem to the Guided Shopping Agent, confirms the prop
 - Prediction source: none
 - Threshold owner: none
 - Human check: buyer confirms before the case is created
-- Fallback: GAP: buyer response after case creation pending DEC-020
+- Fallback: Buyer sees case number in the agent reply and gets a confirmation email (DEC-020)
 - Feedback measure: KPI-012
 - Demo scenario: A fictional clinic buyer at ABC Med reports a damaged product to the agent, confirms the proposed action, and the agent creates a case linked to the buyer and order.
 
@@ -309,19 +309,19 @@ A sales manager reviews territory exceptions in a dashboard built on Data 360 ac
 - Step 1: Operations & audit · Review territory exceptions on a dashboard (US-072) · US-072-AC-01 · Actor Sales manager · Handoff territory exceptions dashboard
 
 ### JRN-19 — Predicted reorder
-An account rep sees accounts flagged as likely due to reorder, receives a drafted follow-up note and cart for a flagged account, and confirms before the agent changes anything.
+An account rep sees accounts flagged as likely due to reorder and confirms before the agent changes anything.
 - Type: ai
 - Trigger: an account is flagged as likely due to reorder
 - Prediction source: Data 360 predictive model (US-073)
-- Threshold owner: DEC-021
-- Human check: rep confirms before any record change (US-076)
+- Threshold owner: Sales manager (DEC-021)
+- Human check: rep confirms before any record change (US-073)
 - Fallback: GAP: cited sources do not describe a fallback when no account is flagged as likely due to reorder
 - Feedback measure: GAP: no KPI measures follow-up results yet
 - Demo scenario: At ABC Med, an account rep sees a hospital account flagged as likely due to reorder, reviews the flagged account, and confirms before the agent changes anything.
 
-- Step 1: Operations & audit · Flag accounts likely due to reorder (US-073) · US-073-AC-01 · Actor Account rep · Handoff accounts flagged as likely due to reorder
-- Step 2: Operations & audit · Receive a drafted follow-up note and cart for a flagged account (US-075) · US-075-AC-01 · Actor Account rep · Handoff flagged account follow-up
-- Step 3: Operations & audit · Confirm before the agent changes anything (US-076) · US-076-AC-02 · Actor Account rep · Handoff confirmed record change
+- Step 1: Operations & audit · Flag accounts likely due to reorder (US-073) · US-073-AC-06 · Actor Sales manager · Handoff reorder threshold set
+- Step 2: Operations & audit · Flag accounts likely due to reorder (US-073) · US-073-AC-01 · Actor Account rep · Handoff accounts flagged as likely due to reorder
+- Step 3: Operations & audit · Flag accounts likely due to reorder (US-073) · US-073-AC-04 · Actor Account rep · Handoff confirmed record change
 
 ## KPIs
 
@@ -765,7 +765,7 @@ Track catalog readiness, buyer data protection and measurement trust for commerc
 - Stage: STG-OPERATIONS · Route: Configurable · Disposition: In scope
 - Shows an account rep which accounts are likely due to reorder from a Data 360 predictive model.
 - Prerequisites: A predictive model is active and its predictions are available for accounts.
-- Limits: Documentation only; who owns the reorder prediction threshold and what counts as past due is a named gap (DEC-021); model availability depends on activation and permissions; model monitoring and accuracy; prediction write-back to Data 360; Data 360 credits consumed by inference.
+- Limits: Documentation only; threshold and past due rule owned by the sales manager (DEC-021); model availability depends on activation and permissions; model monitoring and accuracy; prediction write-back to Data 360; Data 360 credits consumed by inference.
 
 ### CAP-086 — Review territory exceptions on a dashboard
 - Stage: STG-OPERATIONS · Route: License-gated · Disposition: In scope
@@ -801,7 +801,7 @@ Track catalog readiness, buyer data protection and measurement trust for commerc
 - Stage: STG-SERVICE · Route: Build workflow · Disposition: In scope
 - Lets a buyer report an order problem to the store agent in the conversation, confirm the proposed action, and receive a case linked to the buyer and order context.
 - Prerequisites: The buyer is identified in the conversation and has order context; the store agent offers an action that creates a case.
-- Limits: Documentation only; what the buyer sees after the case is created, including whether a case number is returned, is a named gap (DEC-020); availability depends on org entitlements and configuration; case setup and buyer access must be configured.
+- Limits: Documentation only; availability depends on org entitlements and configuration; case setup and buyer access must be configured; the buyer sees the case number and confirmation email (DEC-020).
 
 ## Enablers
 
@@ -900,6 +900,11 @@ Track catalog readiness, buyer data protection and measurement trust for commerc
 - Mechanism: Enables Commerce Einstein so merchandisers can turn on storefront activity tracking, turn on semantic search and configure Einstein recommendations. Setup: Commerce Einstein enabled; Content Security Policy trusted site added for the Commerce Einstein domain before turning on storefront activity tracking and semantic search; shopper cookies and session storage allowed as required.
 - Limits: Documentation only; deployment can take up to 24 hours; catalog changes are sent to Commerce Einstein every 7 days by default and manual reindexing can take up to 24 hours; storefront activity tracking uses cookies and session storage; functionality and data use must be verified in the target org. Turning on storefront activity tracking and semantic search requires the Commerce Einstein domain as a Content Security Policy trusted site and shopper cookies and session storage allowed.
 
+### ENB-020 — Send a case confirmation email with an auto-response rule or record-triggered flow
+- Type: enabler · Enables: CAP-094 · Status: active
+- Mechanism: Sends a case confirmation email with the case number using an auto-response rule or a record-triggered flow with an email template and email alert. Setup: Case object; email template and email alert; active auto-response rule or record-triggered flow with a Send Email action; verified sender domain and user email.
+- Limits: Documentation only; not proven in the target org; auto-response rules need an active rule with matching entries and an email template; the Send Email action requires domain-level and user-level email verification and email delivery fails if either is unverified.
+
 ## Stories
 
 # US-001 — Choose a permitted product quantity
@@ -912,7 +917,8 @@ Track catalog readiness, buyer data protection and measurement trust for commerc
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to select a permitted product quantity, so that I can prepare a valid order.
@@ -928,23 +934,25 @@ Unit conversion, clinical limits, cross order quota, custom or headless cart enf
 ### US-001-AC-01 — Positive — Quantity rule is shown and applied
 ```gherkin
 @US-001-AC-01 @positive @opt-cap005-01 @opt-cap005-02 @opt-cap005-04
+As a Buyer
 Scenario: Quantity rule is shown and applied
   Given an authorized buyer opens a product with a configured purchase quantity rule
   And the rule display is enabled with minimum 5, maximum 50 and increment 5
   When selects a quantity allowed by the rule
   Then minimum 5, maximum 50 and increment 5 are shown and the selected quantity is accepted
-  # Evidence: Product page quantity display and accepted cart quantity; rule display on the product page from screen map, SRC-001 documents rule values only  Verification: NOT RUN
+  # Expected result: Product page quantity display and accepted cart quantity; rule display on the product page from screen map, SRC-001 documents rule values only  Verification: NOT RUN
 ```
 
 ### US-001-AC-02 — Negative — Reject or correct an invalid quantity
 ```gherkin
 @US-001-AC-02 @negative @opt-cap005-01 @opt-cap005-08
+As a Buyer
 Scenario: Reject or correct an invalid quantity
   Given a cart line with a valid quantity
   And the configured rule is minimum 5, maximum 50, increment 5
   When the buyer sets a quantity that is not a multiple of the increment
   Then the cart line does not keep that quantity
-  # Evidence: Cart line quantity after each invalid attempt  Verification: NOT RUN
+  # Expected result: Cart line quantity after each invalid attempt  Verification: NOT RUN
 ```
 
 
@@ -960,7 +968,8 @@ Scenario: Reject or correct an invalid quantity
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to review, update and remove cart lines, so that my cart contains the intended products and quantities.
@@ -976,42 +985,46 @@ Guest quick order, wishlist transfer, promotions and coupons, saved carts and pr
 ### US-002-AC-01 — Positive — Review cart lines and subtotal
 ```gherkin
 @US-002-AC-01 @positive @opt-cap005-01 @opt-cap005-03
+As a Buyer
 Scenario: Review cart lines and subtotal
   Given an authorized buyer has a cart with a priced product at a valid quantity and no promotion
   When the buyer reviews the cart
   Then the product, quantity and product subtotal are displayed
-  # Evidence: Cart line and subtotal display  Verification: NOT RUN
+  # Expected result: Cart line and subtotal display  Verification: NOT RUN
 ```
 
 ### US-002-AC-02 — Positive — Change a cart line to a valid quantity
 ```gherkin
 @US-002-AC-02 @positive @opt-cap005-01
+As a Buyer
 Scenario: Change a cart line to a valid quantity
   Given a cart line with a valid quantity
   When the buyer changes the quantity to a valid value
   Then the cart line and product subtotal recalculate
-  # Evidence: Recalculated cart line and product subtotal  Verification: NOT RUN
+  # Expected result: Recalculated cart line and product subtotal  Verification: NOT RUN
 ```
 
 ### US-002-AC-03 — Permission — Deny access to another account cart
 ```gherkin
 @US-002-AC-03 @permission @opt-cap005-01
+As a Buyer
 Scenario: Deny access to another account cart
   Given a buyer is authorized for Account A and not for Account B
   When the buyer attempts to open or change a cart line belonging to Account B
   Then access is denied without exposing product, price or quantity and no cart line changes
-  # Evidence: Access denial response and unchanged Account B cart line; cross-account denial not in excerpts, sharing behavior inferred  Verification: NOT RUN
+  # Expected result: Access denial response and unchanged Account B cart line; cross-account denial not in excerpts, sharing behavior inferred  Verification: NOT RUN
 ```
 
 ### US-002-AC-04 — Positive — Remove the last cart line
 ```gherkin
 @US-002-AC-04 @positive @opt-cap005-01
+As a Buyer
 Scenario: Remove the last cart line
   Given a cart with one cart line
   When the buyer removes the last line
   Then the line is removed
   And the empty cart state appears
-  # Evidence: Empty-cart state and cart line count of zero  Verification: NOT RUN
+  # Expected result: Empty-cart state and cart line count of zero  Verification: NOT RUN
 ```
 
 
@@ -1027,7 +1040,8 @@ Scenario: Remove the last cart line
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As an authorized hospital buyer, I want to submit an order with a purchase order reference, so that I can receive a confirmation reference for replenishment.
@@ -1043,6 +1057,7 @@ Invoicing, credit approval, payment collection and gateway configuration; guest 
 ### US-003-AC-01 — Positive — Submit a purchase order checkout
 ```gherkin
 @US-003-AC-01 @positive @opt-cap006-01 @opt-cap006-02 @opt-cap006-03 @opt-cap006-04
+As a Buyer
 Scenario: Submit a purchase order checkout
   Given an authorized buyer on an active account has a cart that passes validation
   And delivery and tax are configured
@@ -1050,29 +1065,31 @@ Scenario: Submit a purchase order checkout
   And the buyer has entered a valid purchase order reference and reviewed the recalculated charges
   When the buyer submits the order
   Then an order confirmation reference is shown
-  # Evidence: Confirmation reference and the created order record; purchase-order field not in excerpts; SRC-003 documents order creation on place order  Verification: NOT RUN
+  # Expected result: Confirmation reference and the created order record; purchase-order field not in excerpts; SRC-003 documents order creation on place order  Verification: NOT RUN
 ```
 
 ### US-003-AC-02 — Negative — Block a missing purchase order reference
 ```gherkin
 @US-003-AC-02 @negative @opt-cap006-01
+As a Buyer
 Scenario: Block a missing purchase order reference
   Given an authorized buyer has a cart that passes validation
   And the purchase order reference is empty
   When the buyer attempts to submit the order
   Then submission is blocked with an actionable error and no confirmation reference is issued
-  # Evidence: Validation error and absence of confirmation reference; validation message not in excerpts  Verification: NOT RUN
+  # Expected result: Validation error and absence of confirmation reference; validation message not in excerpts  Verification: NOT RUN
 ```
 
 ### US-003-AC-03 — Failure — Reconcile an uncertain submission before retry
 ```gherkin
 @US-003-AC-03 @failure @opt-cap006-01
+As a Buyer
 Scenario: Reconcile an uncertain submission before retry
   Given the buyer has submitted a purchase order checkout and the outcome is pending or failed
   When the buyer attempts to retry the submission
   Then the existing pending or failed submission status is shown
   And no second order reference is created
-  # Evidence: Submission status and single order record; duplicate prevention inferred; SRC-003 says Start Checkout reuses an existing session ; Edge case, owner decision OQ-01: not tested  Verification: NOT RUN
+  # Expected result: Submission status and single order record; duplicate prevention inferred; SRC-003 says Start Checkout reuses an existing session ; Edge case, owner decision OQ-01: not tested  Verification: NOT RUN
 ```
 
 
@@ -1088,7 +1105,8 @@ Scenario: Reconcile an uncertain submission before retry
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to enable a business or person account as a buyer account, so that authorized contacts can access the store as buyer users.
@@ -1104,6 +1122,7 @@ Disabling a buyer account and its removal of buyer group associations; target or
 ### US-004-AC-01 — Positive — Enable a business account as a buyer
 ```gherkin
 @US-004-AC-01 @positive @opt-cap007-01 @opt-cap007-02 @opt-cap007-03
+As a Admin
 Scenario: Enable a business account as a buyer
   Given a B2B Lightning Web Runtime (LWR) store exists
   And a business account exists
@@ -1111,41 +1130,44 @@ Scenario: Enable a business account as a buyer
   And the account currency is set
   When the administrator selects Enable as Buyer on the business account
   Then the business account is enabled as a buyer account
-  # Evidence: Account record shows buyer enabled  Verification: NOT RUN
+  # Expected result: Account record shows buyer enabled  Verification: NOT RUN
 ```
 
 ### US-004-AC-02 — Positive — Enable a person account as a buyer
 ```gherkin
 @US-004-AC-02 @positive @opt-cap007-01 @opt-cap007-02
+As a Admin
 Scenario: Enable a person account as a buyer
   Given a B2B Lightning Web Runtime (LWR) store exists
   And a person account exists
   When the administrator enables the person account as a buyer account
   Then the person account is enabled as a buyer account
-  # Evidence: Account record shows buyer enabled for the person account  Verification: NOT RUN
+  # Expected result: Account record shows buyer enabled for the person account  Verification: NOT RUN
 ```
 
 ### US-004-AC-03 — Positive — Enable a contact as a customer user
 ```gherkin
 @US-004-AC-03 @positive @opt-cap007-01 @opt-cap007-04 @opt-cap007-05
+As a Admin
 Scenario: Enable a contact as a customer user
   Given a business account is enabled as a buyer
   And a contact exists on the account
   And an External Apps license or higher, a profile and the Buyer permission set are available
   When the administrator enables the contact as a customer user
   Then the contact is enabled as a customer user for the buyer account
-  # Evidence: A customer user exists for the contact with the chosen license, profile and permission set  Verification: NOT RUN
+  # Expected result: A customer user exists for the contact with the chosen license, profile and permission set  Verification: NOT RUN
 ```
 
 ### US-004-AC-04 — Permission — Deny store access without the Buyer permission set
 ```gherkin
 @US-004-AC-04 @permission @opt-cap007-05
+As a Admin
 Scenario: Deny store access without the Buyer permission set
   Given a contact is enabled as a customer user
   And that customer user has no Buyer permission set
   When the customer user signs in to the store
   Then store access is denied
-  # Evidence: Store access is denied for the contact  Verification: NOT RUN
+  # Expected result: Store access is denied for the contact  Verification: NOT RUN
 ```
 
 
@@ -1161,7 +1183,8 @@ Scenario: Deny store access without the Buyer permission set
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to associate an account based buyer group with a store and assign buyer accounts to it, so that buyers in those accounts receive the store access, price books and entitlement policies tied to the group.
@@ -1177,37 +1200,40 @@ Product and price outcomes for buyers, which depend on store, market and entitle
 ### US-005-AC-01 — Positive — Assign buyer accounts to an account based buyer group
 ```gherkin
 @US-005-AC-01 @positive @opt-cap008-01 @opt-cap008-04
+As a Admin
 Scenario: Assign buyer accounts to an account based buyer group
   Given an account based buyer group exists
   And buyer accounts exist
   And an administrator has permission to manage buyer group members
   When the administrator assigns buyer accounts to the buyer group
   Then the accounts are listed as buyer group members
-  # Evidence: Buyer group member records for the assigned accounts  Verification: NOT RUN
+  # Expected result: Buyer group member records for the assigned accounts  Verification: NOT RUN
 ```
 
 ### US-005-AC-02 — Positive — Associate a buyer group with a store
 ```gherkin
 @US-005-AC-02 @positive @opt-cap008-01 @opt-cap008-03 @opt-cap008-05 @opt-cap008-06
+As a Admin
 Scenario: Associate a buyer group with a store
   Given an account based buyer group exists
   And a B2B store exists
   And entitlement policies and price books exist for the buyer population
   When the administrator associates the buyer group with the store
   Then the store is associated with the buyer group
-  # Evidence: Buyer group store association record  Verification: NOT RUN
+  # Expected result: Buyer group store association record  Verification: NOT RUN
 ```
 
 ### US-005-AC-03 — Permission — Deny unassigning another user's account without Modify All Data
 ```gherkin
 @US-005-AC-03 @permission @opt-cap008-07
+As a Admin
 Scenario: Deny unassigning another user's account without Modify All Data
   Given an account was added to the buyer group by another user
   And a user can edit the buyer group but does not have Modify All Data on Buyer Group
   When the user attempts to unassign the account from the buyer group
   Then the unassignment is denied
   And the account remains a buyer group member
-  # Evidence: Permission response and remaining buyer group member record  Verification: NOT RUN
+  # Expected result: Permission response and remaining buyer group member record  Verification: NOT RUN
 ```
 
 
@@ -1223,7 +1249,8 @@ Scenario: Deny unassigning another user's account without Modify All Data
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to view my profile details and change my password, so that I can keep my buyer profile current and maintain access to my account.
@@ -1239,35 +1266,38 @@ Password policy, SSO, MFA and identity provider setup; login and forgot password
 ### US-006-AC-01 — Positive — View profile details
 ```gherkin
 @US-006-AC-01 @positive @opt-cap011-01 @opt-cap011-02
+As a Buyer
 Scenario: View profile details
   Given an authenticated buyer exists
   And the buyer account and contact exist
   And the My Account, Profile and Change Password pages are available
   When the buyer opens the Profile page
   Then profile details for the buyer are shown
-  # Evidence: Profile page displays buyer profile details  Verification: NOT RUN
+  # Expected result: Profile page displays buyer profile details  Verification: NOT RUN
 ```
 
 ### US-006-AC-02 — Positive — Change the account password
 ```gherkin
 @US-006-AC-02 @positive @opt-cap011-01 @opt-cap011-02
+As a Buyer
 Scenario: Change the account password
   Given an authenticated buyer exists
   And the Change Password page is available
   When the buyer submits a valid password change
   Then the password is changed and the page shows the success state
-  # Evidence: Change Password page success state; success and validation display inferred, not in excerpts  Verification: NOT RUN
+  # Expected result: Change Password page success state; success and validation display inferred, not in excerpts  Verification: NOT RUN
 ```
 
 ### US-006-AC-03 — Failure — Reject a password change with validation feedback
 ```gherkin
 @US-006-AC-03 @failure @opt-cap011-01 @opt-cap011-08
+As a Buyer
 Scenario: Reject a password change with validation feedback
   Given an authenticated buyer is on the Change Password page
   When the buyer submits a new password that fails configured validation
   Then validation feedback is shown
   And the password is not changed
-  # Evidence: Validation feedback on the Change Password page and unchanged password state; success and validation display inferred, not in excerpts  Verification: NOT RUN
+  # Expected result: Validation feedback on the Change Password page and unchanged password state; success and validation display inferred, not in excerpts  Verification: NOT RUN
 ```
 
 
@@ -1283,7 +1313,8 @@ Scenario: Reject a password change with validation feedback
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to add and edit saved billing and shipping addresses, so that my buyer account keeps accurate delivery and billing addresses.
@@ -1299,46 +1330,50 @@ Removing addresses (US-008); default address selection at checkout; page layout 
 ### US-007-AC-01 — Positive — Add a saved address
 ```gherkin
 @US-007-AC-01 @positive @opt-cap011-01 @opt-cap011-02 @opt-cap011-03 @opt-cap011-04
+As a Buyer
 Scenario: Add a saved address
   Given an authenticated buyer exists
   And the buyer account and contact exist
   And the Address List and Address Form pages are available
   When the buyer saves a billing or shipping address
   Then the address appears in the Address List with the selected type
-  # Evidence: Address List row and Contact Point Address record for the buyer account  Verification: NOT RUN
+  # Expected result: Address List row and Contact Point Address record for the buyer account  Verification: NOT RUN
 ```
 
 ### US-007-AC-02 — Positive — Edit a saved address
 ```gherkin
 @US-007-AC-02 @positive @opt-cap011-01 @opt-cap011-03 @opt-cap011-04
+As a Buyer
 Scenario: Edit a saved address
   Given an authenticated buyer has a saved billing address
   And the Address List and Address Form pages are available
   When the buyer saves an edit to the saved address
   Then the updated address appears in the Address List
-  # Evidence: Updated Address List row and Contact Point Address record  Verification: NOT RUN
+  # Expected result: Updated Address List row and Contact Point Address record  Verification: NOT RUN
 ```
 
 ### US-007-AC-03 — Failure — Reject a country or state value that is not in ISO format
 ```gherkin
 @US-007-AC-03 @failure @opt-cap011-01 @opt-cap011-06
+As a Buyer
 Scenario: Reject a country or state value that is not in ISO format
   Given an authenticated buyer is on the Address Form page
   When the buyer submits a country or state value that is not an ISO code
   Then the address is not saved with that value
-  # Evidence: No Contact Point Address record stores a non-ISO country or state value  Verification: NOT RUN
+  # Expected result: No Contact Point Address record stores a non-ISO country or state value  Verification: NOT RUN
 ```
 
 ### US-007-AC-04 — Boundary — Reject an address above the account limit
 ```gherkin
 @US-007-AC-04 @boundary @opt-cap011-01 @opt-cap011-03 @opt-cap011-05
+As a Buyer
 Scenario: Reject an address above the account limit
   Given the buyer account has 2,000 contact point addresses
   And the buyer is on the Address Form page
   When the buyer submits another address
   Then the address is not saved
   And the account still has 2,000 contact point addresses
-  # Evidence: Account Contact Point Address count remains 2,000 and no new address appears; storefront behavior at the limit inferred from admin documentation ; Platform limit, owner decision OQ-04: not tested  Verification: NOT RUN
+  # Expected result: Account Contact Point Address count remains 2,000 and no new address appears; storefront behavior at the limit inferred from admin documentation ; Platform limit, owner decision OQ-04: not tested  Verification: NOT RUN
 ```
 
 
@@ -1354,7 +1389,8 @@ Scenario: Reject an address above the account limit
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to remove a saved address, so that my address list holds only addresses I use.
@@ -1370,24 +1406,26 @@ Adding and editing addresses (US-007); the address limit; page layout and menu o
 ### US-008-AC-01 — Positive — Remove the only saved address
 ```gherkin
 @US-008-AC-01 @positive @opt-cap011-01 @opt-cap011-03 @opt-cap011-13 @opt-cap011-14
+As a Buyer
 Scenario: Remove the only saved address
   Given an authenticated buyer has one saved address
   And the Address List page is available
   When the buyer removes the saved address
   Then the address is removed from the Address List
   And the empty state is shown
-  # Evidence: Address List empty state and Contact Point Address record removal  Verification: NOT RUN
+  # Expected result: Address List empty state and Contact Point Address record removal  Verification: NOT RUN
 ```
 
 ### US-008-AC-02 — Negative — Cancel removal of a saved address
 ```gherkin
 @US-008-AC-02 @negative @opt-cap011-01 @opt-cap011-03 @opt-cap011-14
+As a Buyer
 Scenario: Cancel removal of a saved address
   Given an authenticated buyer has a saved address
   And the Address List page is available
   When the buyer cancels the delete confirmation
   Then the address remains in the Address List
-  # Evidence: Address List still shows the saved address; delete confirmation from screen keyStates, not in excerpts  Verification: NOT RUN
+  # Expected result: Address List still shows the saved address; delete confirmation from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
 
@@ -1403,7 +1441,8 @@ Scenario: Cancel removal of a saved address
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to create a buyer account from the Register page, so that I can sign in and access my buyer account.
@@ -1419,6 +1458,7 @@ Identity verification, password policy, SSO and identity provider setup; default
 ### US-009-AC-01 — Positive — Register a buyer from the Register page
 ```gherkin
 @US-009-AC-01 @positive @opt-cap009-01 @opt-cap009-02 @opt-cap009-03 @opt-cap009-04 @opt-cap009-05
+As a Buyer
 Scenario: Register a buyer from the Register page
   Given the store is published
   And site membership is configured for the customer profile
@@ -1426,28 +1466,30 @@ Scenario: Register a buyer from the Register page
   When the visitor submits the registration form with valid details
   Then a buyer account is created for the visitor
   And the Register page shows a success or verification pending state
-  # Evidence: Buyer account record and Register page confirmation state; display state from screen keyStates, not in excerpts  Verification: NOT RUN
+  # Expected result: Buyer account record and Register page confirmation state; display state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
 ### US-009-AC-02 — Boundary — Assign the maximum default buyer groups
 ```gherkin
 @US-009-AC-02 @boundary @opt-cap009-01 @opt-cap009-04 @opt-cap009-06
+As a Buyer
 Scenario: Assign the maximum default buyer groups
   Given self registration is configured with 20 default account based buyer groups
   When the visitor completes self registration
   Then the new buyer account is assigned to the 20 default buyer groups
-  # Evidence: Buyer group membership records show 20 default groups  Verification: NOT RUN
+  # Expected result: Buyer group membership records show 20 default groups  Verification: NOT RUN
 ```
 
 ### US-009-AC-03 — Failure — Reject an invalid registration form
 ```gherkin
 @US-009-AC-03 @failure @opt-cap009-01 @opt-cap009-08
+As a Buyer
 Scenario: Reject an invalid registration form
   Given the Register page is available with self registration enabled
   When the visitor submits the registration form with invalid or missing details
   Then the Register page shows an error state
   And no buyer account is created
-  # Evidence: Register page error state and no new buyer account record; display state from screen keyStates, not in excerpts  Verification: NOT RUN
+  # Expected result: Register page error state and no new buyer account record; display state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
 
@@ -1463,7 +1505,8 @@ Scenario: Reject an invalid registration form
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a guest shopper, I want to browse, build a cart and place an order as a guest, and keep my cart if I sign in, so that I can buy without an account.
@@ -1479,47 +1522,51 @@ Guest order lookup (owner decision DEC-007); authenticated buyer pricing, saved 
 ### US-010-AC-01 — Positive — Browse the store as a guest
 ```gherkin
 @US-010-AC-01 @positive @opt-cap010-01 @opt-cap010-02 @opt-cap010-03
+As a Buyer
 Scenario: Browse the store as a guest
   Given guest access is enabled
   And entitlements and price books are assigned to the market
   And product field level security allows guest search fields
   When the guest shopper browses the store
   Then the guest sees products allowed by the guest buyer profile entitlements
-  # Evidence: Guest storefront product view  Verification: NOT RUN
+  # Expected result: Guest storefront product view  Verification: NOT RUN
 ```
 
 ### US-010-AC-02 — Positive — Keep a guest cart after sign in
 ```gherkin
 @US-010-AC-02 @positive @opt-cap010-01 @opt-cap010-04
+As a Buyer
 Scenario: Keep a guest cart after sign in
   Given Preserve Guest Cart is enabled
   And the guest has items in the cart
   When the guest signs in to the store
   Then the guest cart items remain in the cart
-  # Evidence: Cart lines before and after sign-in  Verification: NOT RUN
+  # Expected result: Cart lines before and after sign-in  Verification: NOT RUN
 ```
 
 ### US-010-AC-03 — Failure — Block guest browsing when guest access is disabled
 ```gherkin
 @US-010-AC-03 @failure @opt-cap010-01
+As a Buyer
 Scenario: Block guest browsing when guest access is disabled
   Given guest access is disabled for the store
   When an unauthenticated shopper opens the store
   Then guest browsing is not available
   And the shopper cannot view guest products
-  # Evidence: Guest buyer profile has no assigned buyer groups and the storefront shows no guest products  Verification: NOT RUN
+  # Expected result: Guest buyer profile has no assigned buyer groups and the storefront shows no guest products  Verification: NOT RUN
 ```
 
 ### US-010-AC-04 — Positive — Place an order as a guest
 ```gherkin
 @US-010-AC-04 @positive @opt-cap010-01 @opt-cap010-04
+As a Buyer
 Scenario: Place an order as a guest
   Given guest access and guest checkout are enabled
   And the guest has items in the cart
   When the guest enters contact and delivery details and submits the order at checkout
   Then the order is created
   And the guest sees the order confirmation page
-  # Evidence: Order confirmation page and order record for the guest session  Verification: NOT RUN
+  # Expected result: Order confirmation page and order record for the guest session  Verification: NOT RUN
 ```
 
 
@@ -1535,7 +1582,8 @@ Scenario: Place an order as a guest
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to sign in and request a password reset from storefront pages, so that I can access and maintain my buyer account.
@@ -1551,32 +1599,35 @@ Change password: US-006 (CAP-011); password policy, SSO, MFA, identity-provider 
 ### US-011-AC-01 — Positive — Sign in from the Login page
 ```gherkin
 @US-011-AC-01 @positive @opt-cap012-01 @opt-cap012-02 @opt-cap012-03
+As a Buyer
 Scenario: Sign in from the Login page
   Given the Experience Cloud site login pages are configured and published
   And a registered buyer user exists
   When the buyer submits valid sign in credentials
   Then the buyer is signed in to the store
-  # Evidence: Signed-in session  Verification: NOT RUN
+  # Expected result: Signed-in session  Verification: NOT RUN
 ```
 
 ### US-011-AC-02 — Positive — Submit a forgot password request
 ```gherkin
 @US-011-AC-02 @positive @opt-cap012-01 @opt-cap012-02
+As a Buyer
 Scenario: Submit a forgot password request
   Given the Forgot Password page is available
   When the buyer submits the Forgot Password form
   Then the page shows the submitted state
-  # Evidence: Forgot Password page submitted state; display state from screen keyStates, not in excerpts  Verification: NOT RUN
+  # Expected result: Forgot Password page submitted state; display state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
 ### US-011-AC-03 — Failure — Reject invalid login credentials
 ```gherkin
 @US-011-AC-03 @failure @opt-cap012-01 @opt-cap012-06
+As a Buyer
 Scenario: Reject invalid login credentials
   Given the Login page is available
   When the buyer submits invalid sign in credentials
   Then the Login page shows a validation error
-  # Evidence: Validation error on the Login page and no signed-in session; display state from screen keyStates, not in excerpts  Verification: NOT RUN
+  # Expected result: Validation error on the Login page and no signed-in session; display state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
 
@@ -1592,7 +1643,8 @@ Scenario: Reject invalid login credentials
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a designated buyer manager, I want to switch to an external managed account and buy or manage users according to my privileges, so that I can act for an external account I manage.
@@ -1608,6 +1660,7 @@ Buyer account enablement and buyer group setup (CAP-007, CAP-008); account switc
 ### US-012-AC-01 — Positive — Switch to an external managed account and buy for it
 ```gherkin
 @US-012-AC-01 @positive @opt-cap013-01 @opt-cap013-02 @opt-cap013-04 @opt-cap013-05 @opt-cap013-07
+As a Buyer
 Scenario: Switch to an external managed account and buy for it
   Given the buyer manager has the Buyer Manager permission set with system permissions and Customer Community Plus
   And accounts are in buyer groups assigned to the same store
@@ -1616,30 +1669,32 @@ Scenario: Switch to an external managed account and buy for it
   When the buyer manager selects the external managed account from Account Switcher
   Then the store context switches to the external account
   And the buyer manager can place an order for that account
-  # Evidence: Effective account context and order reference for the external account  Verification: NOT RUN
+  # Expected result: Effective account context and order reference for the external account  Verification: NOT RUN
 ```
 
 ### US-012-AC-02 — Permission — Deny user management without delegated rights
 ```gherkin
 @US-012-AC-02 @permission @opt-cap013-01 @opt-cap013-03
+As a Buyer
 Scenario: Deny user management without delegated rights
   Given the buyer manager can switch to the external account with Buy For access
   And the buyer manager lacks delegated external user administration
   When the buyer manager attempts to manage users for the external account
   Then user management is denied
   And external account users remain unchanged
-  # Evidence: Permission response and external account user list  Verification: NOT RUN
+  # Expected result: Permission response and external account user list  Verification: NOT RUN
 ```
 
 ### US-012-AC-03 — Boundary — Stop at the external managed account limit
 ```gherkin
 @US-012-AC-03 @boundary @opt-cap013-06
+As a Buyer
 Scenario: Stop at the external managed account limit
   Given the buyer manager has 200 external managed accounts
   When an administrator attempts to configure another external managed account for the buyer manager
   Then the additional external managed account is not created
   And the count remains 200
-  # Evidence: External Managed Account count remains 200; behavior beyond 200 inferred from the documented limit ; Platform limit, owner decision OQ-04: not tested  Verification: NOT RUN
+  # Expected result: External Managed Account count remains 200; behavior beyond 200 inferred from the documented limit ; Platform limit, owner decision OQ-04: not tested  Verification: NOT RUN
 ```
 
 
@@ -1655,7 +1710,8 @@ Scenario: Stop at the external managed account limit
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to organize products into catalogs and category hierarchies and assign them to the store, so that buyers can browse the assortment assigned to the store.
@@ -1671,34 +1727,37 @@ Category depth limits, product count limits and entitlement filtering outcomes; 
 ### US-013-AC-01 — Positive — Assign a product catalog to the store
 ```gherkin
 @US-013-AC-01 @positive @opt-cap014-01 @opt-cap014-02 @opt-cap014-03 @opt-cap014-04
+As a Admin
 Scenario: Assign a product catalog to the store
   Given a B2B Lightning Web Runtime (LWR) store exists
   And product records exist
   And a catalog with category hierarchy exists
   When the administrator assigns the catalog to the store
   Then products in the assigned catalog are available under its categories
-  # Evidence: Store catalog assignment and category hierarchy records  Verification: NOT RUN
+  # Expected result: Store catalog assignment and category hierarchy records  Verification: NOT RUN
 ```
 
 ### US-013-AC-02 — Positive — Place products in catalog categories
 ```gherkin
 @US-013-AC-02 @positive @opt-cap014-01 @opt-cap014-03
+As a Admin
 Scenario: Place products in catalog categories
   Given a catalog with categories exists
   And product records exist
   When the administrator assigns products to categories
   Then the categories list the assigned products
-  # Evidence: Category product assignments in the catalog  Verification: NOT RUN
+  # Expected result: Category product assignments in the catalog  Verification: NOT RUN
 ```
 
 ### US-013-AC-03 — Negative — Do not show products from an unassigned catalog
 ```gherkin
 @US-013-AC-03 @negative @opt-cap014-01 @opt-cap014-04
+As a Admin
 Scenario: Do not show products from an unassigned catalog
   Given a product exists in a catalog that is not assigned to the store
   When a buyer browses the store catalog
   Then the product is not shown in the storefront
-  # Evidence: Storefront category page excludes the unassigned product; exclusion of unassigned catalogs inferred from SRC-012 buyer visibility  Verification: NOT RUN
+  # Expected result: Storefront category page excludes the unassigned product; exclusion of unassigned catalogs inferred from SRC-012 buyer visibility  Verification: NOT RUN
 ```
 
 
@@ -1714,7 +1773,8 @@ Scenario: Do not show products from an unassigned catalog
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to browse categories and search products with filters, sorting and product cards, so that I can find products available to my buyer account.
@@ -1730,46 +1790,50 @@ Search index and field security setup; facets beyond configured settings; person
 ### US-014-AC-01 — Positive — Browse a product category
 ```gherkin
 @US-014-AC-01 @positive @opt-cap015-01 @opt-cap015-03
+As a Buyer
 Scenario: Browse a product category
   Given a category has assigned products
   And Results and Search components are configured
   And the buyer is on the storefront
   When the buyer opens the category page
   Then the product list shows the category products with product cards
-  # Evidence: Category page lists assigned products with product cards  Verification: NOT RUN
+  # Expected result: Category page lists assigned products with product cards  Verification: NOT RUN
 ```
 
 ### US-014-AC-02 — Positive — Search products with filters and sorting
 ```gherkin
 @US-014-AC-02 @positive @opt-cap015-13 @opt-cap015-02 @opt-cap015-04 @opt-cap015-05
+As a Buyer
 Scenario: Search products with filters and sorting
   Given searchable product data exists
   And Results and Search components are configured
   And search index settings are available
   When the buyer submits a product search with filters
   Then search results show matching products with filters, sorting and product cards
-  # Evidence: Search Results page with matching product cards and applied filters  Verification: NOT RUN
+  # Expected result: Search Results page with matching product cards and applied filters  Verification: NOT RUN
 ```
 
 ### US-014-AC-03 — Boundary — Display four product fields on search results
 ```gherkin
 @US-014-AC-03 @boundary @opt-cap015-13 @opt-cap015-07
+As a Buyer
 Scenario: Display four product fields on search results
   Given the Results component is configured with 4 product fields
   When the buyer views the search results page
   Then all 4 configured product fields are displayed on the product cards
-  # Evidence: Product cards show 4 configured product fields; the 4 field limit comes from the capability text, not the excerpts  Verification: NOT RUN
+  # Expected result: Product cards show 4 configured product fields; the 4 field limit comes from the capability text, not the excerpts  Verification: NOT RUN
 ```
 
 ### US-014-AC-04 — Negative — Show no results state for a search
 ```gherkin
 @US-014-AC-04 @negative @opt-cap015-13 @opt-cap015-14
+As a Buyer
 Scenario: Show no results state for a search
   Given the Search Results page is available
   And no products match the search term
   When the buyer searches for that term
   Then the Search Results page shows the no results state
-  # Evidence: No-results state on the Search Results page  Verification: NOT RUN
+  # Expected result: No-results state on the Search Results page  Verification: NOT RUN
 ```
 
 
@@ -1785,7 +1849,8 @@ Scenario: Show no results state for a search
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to view product details, media and price and select a variation, so that I can evaluate the product before adding it to my cart.
@@ -1801,33 +1866,36 @@ Configurable products and bundles (CAP-017); media and variation configuration; 
 ### US-015-AC-01 — Positive — View product details on the Product Detail page
 ```gherkin
 @US-015-AC-01 @positive @opt-cap016-01 @opt-cap016-02 @opt-cap016-03
+As a Buyer
 Scenario: View product details on the Product Detail page
   Given product records exist
   And product media exists
   And Product Detail page components are configured
   When the buyer opens the Product Detail page
   Then product details, media and price are shown
-  # Evidence: Product Detail page displays product details, media and price; media display inferred from SRC-012 media links  Verification: NOT RUN
+  # Expected result: Product Detail page displays product details, media and price; media display inferred from SRC-012 media links  Verification: NOT RUN
 ```
 
 ### US-015-AC-02 — Positive — Select a product variation
 ```gherkin
 @US-015-AC-02 @positive @opt-cap016-01 @opt-cap016-04
+As a Buyer
 Scenario: Select a product variation
   Given a product has variation attributes and available variations
   When the buyer selects a variation on the Product Detail page
   Then the selected variation details are shown on the page
-  # Evidence: Selected variation shown on the Product Detail page; variation display on the Product Detail page inferred, SRC-012 documents variation products only  Verification: NOT RUN
+  # Expected result: Selected variation shown on the Product Detail page; variation display on the Product Detail page inferred, SRC-012 documents variation products only  Verification: NOT RUN
 ```
 
 ### US-015-AC-03 — Negative — Hide a product the buyer is not entitled to view
 ```gherkin
 @US-015-AC-03 @negative @opt-cap016-01
+As a Buyer
 Scenario: Hide a product the buyer is not entitled to view
   Given a product exists that the buyer is not entitled to view
   When the buyer opens the product's Product Detail page
   Then the product is not returned to the buyer
-  # Evidence: The product is not returned for the buyer  Verification: NOT RUN
+  # Expected result: The product is not returned for the buyer  Verification: NOT RUN
 ```
 
 
@@ -1843,7 +1911,8 @@ Scenario: Hide a product the buyer is not entitled to view
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to view product bundles, product sets and configurable products on the product page, so that I can understand the offered components and options before ordering.
@@ -1859,43 +1928,47 @@ Bundle, set and configurator setup; component availability beyond the configured
 ### US-016-AC-01 — Positive — Display a product bundle
 ```gherkin
 @US-016-AC-01 @positive @opt-cap017-01 @opt-cap017-02 @opt-cap017-03
+As a Buyer
 Scenario: Display a product bundle
   Given a product bundle is configured
   And product models and attributes exist
   And Product Detail page components are configured
   When the buyer opens the bundled product page
   Then the bundle shows its parent and child products in an expandable section
-  # Evidence: Product Detail page bundle section shows child products  Verification: NOT RUN
+  # Expected result: Product Detail page bundle section shows child products  Verification: NOT RUN
 ```
 
 ### US-016-AC-02 — Positive — Add all or selected products from a product set
 ```gherkin
 @US-016-AC-02 @positive @opt-cap017-01
+As a Buyer
 Scenario: Add all or selected products from a product set
   Given a product set with related products is configured
   When the buyer adds selected products from the set to the cart
   Then only the selected products are added to the cart
-  # Evidence: Product set page offers add all and individual product actions  Verification: NOT RUN
+  # Expected result: Product set page offers add all and individual product actions  Verification: NOT RUN
 ```
 
 ### US-016-AC-03 — Negative — Do not offer an unsupported configurable bundle component
 ```gherkin
 @US-016-AC-03 @negative @opt-cap017-01
+As a Buyer
 Scenario: Do not offer an unsupported configurable bundle component
   Given a configurable bundle includes a subscription product
   When the buyer opens the configurable bundle page
   Then the subscription product is not offered as a configurable bundle component
-  # Evidence: Bundle page does not show the subscription product as a configurable component; SRC-104 states a setup constraint, storefront behavior inferred  Verification: NOT RUN
+  # Expected result: Bundle page does not show the subscription product as a configurable component; SRC-104 states a setup constraint, storefront behavior inferred  Verification: NOT RUN
 ```
 
 ### US-016-AC-04 — Positive — Update price as configurable product selections change
 ```gherkin
 @US-016-AC-04 @positive @opt-cap017-01
+As a Buyer
 Scenario: Update price as configurable product selections change
   Given a configurable product has dynamic attributes
   When the buyer changes the product selections
   Then the total product price updates with the selections
-  # Evidence: Configurable product price updates after attribute selection  Verification: NOT RUN
+  # Expected result: Configurable product price updates after attribute selection  Verification: NOT RUN
 ```
 
 
@@ -1911,7 +1984,8 @@ Scenario: Update price as configurable product selections change
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to save products to wishlists and view or manage those lists from My Lists, so that I can keep products I plan to buy later.
@@ -1927,42 +2001,46 @@ Wishlist data model and object implementation; guest wishlists; product availabi
 ### US-017-AC-01 — Positive — Save a product to a wishlist
 ```gherkin
 @US-017-AC-01 @positive @opt-cap018-01 @opt-cap018-02 @opt-cap018-03 @opt-cap018-04
+As a Buyer
 Scenario: Save a product to a wishlist
   Given wishlist feature configuration and components exist
   And the buyer is authenticated
   When the buyer saves a product to a wishlist
   Then the product appears in the buyer wishlist
-  # Evidence: Wishlist record and My Lists entry for the product  Verification: NOT RUN
+  # Expected result: Wishlist record and My Lists entry for the product  Verification: NOT RUN
 ```
 
 ### US-017-AC-02 — Positive — Remove a product from a wishlist
 ```gherkin
 @US-017-AC-02 @positive @opt-cap018-01
+As a Buyer
 Scenario: Remove a product from a wishlist
   Given the buyer has a wishlist with products
   When the buyer removes a product from the wishlist
   Then the product is no longer listed in the wishlist
-  # Evidence: Wishlist no longer contains the item  Verification: NOT RUN
+  # Expected result: Wishlist no longer contains the item  Verification: NOT RUN
 ```
 
 ### US-017-AC-03 — Positive — Show empty My Lists state
 ```gherkin
 @US-017-AC-03 @positive @opt-cap018-01 @opt-cap018-07
+As a Buyer
 Scenario: Show empty My Lists state
   Given the authenticated buyer has no saved wishlists
   When the buyer opens the My Lists page
   Then the My Lists page shows the empty state
-  # Evidence: Empty state on the My Lists page; empty state from screen keyStates, not in excerpts  Verification: NOT RUN
+  # Expected result: Empty state on the My Lists page; empty state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
 ### US-017-AC-04 — Negative — Bulk move all wishlist items is not supported in the Lightning Web Runtime (LWR) UI
 ```gherkin
 @US-017-AC-04 @negative @opt-cap018-01
+As a Buyer
 Scenario: Bulk move all wishlist items is not supported in the Lightning Web Runtime (LWR) UI
   Given the buyer has wishlist items in the LWR storefront
   When the buyer opens a wishlist page
   Then no action is offered to move all wishlist items to a cart
-  # Evidence: My Lists page has no move-all wishlist items to cart action  Verification: NOT RUN
+  # Expected result: My Lists page has no move-all wishlist items to cart action  Verification: NOT RUN
 ```
 
 
@@ -1978,7 +2056,8 @@ Scenario: Bulk move all wishlist items is not supported in the Lightning Web Run
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to assign price books to stores and buyer groups and determine the effective price for each buyer, so that buyers see the price book that applies to their account context.
@@ -1994,33 +2073,36 @@ Market specific currency conversion; entitlement policy setup; live price verifi
 ### US-018-AC-01 — Positive — Assign price books to the store and buyer group
 ```gherkin
 @US-018-AC-01 @positive @opt-cap019-01 @opt-cap019-02 @opt-cap019-03 @opt-cap019-04
+As a Admin
 Scenario: Assign price books to the store and buyer group
   Given products with price book entries exist
   And market and currency setup exists
   And a store and buyer group exist
   When the administrator assigns price books to the store and buyer group
   Then the assigned price books are available for the buyer context
-  # Evidence: Store and buyer group price book assignments  Verification: NOT RUN
+  # Expected result: Store and buyer group price book assignments  Verification: NOT RUN
 ```
 
 ### US-018-AC-02 — Positive — Resolve a product price for a buyer
 ```gherkin
 @US-018-AC-02 @positive @opt-cap019-01 @opt-cap019-02
+As a Buyer
 Scenario: Resolve a product price for a buyer
   Given a product has a price book entry in the buyer price book
   When the buyer views the product price
   Then the product shows the lowest price among the store's price books
-  # Evidence: Displayed product price and matching price book entry  Verification: NOT RUN
+  # Expected result: Displayed product price and matching price book entry  Verification: NOT RUN
 ```
 
 ### US-018-AC-03 — Negative — Ignore an unassigned price book
 ```gherkin
 @US-018-AC-03 @negative @opt-cap019-01
+As a Admin
 Scenario: Ignore an unassigned price book
   Given a price book is not assigned to the store or buyer group
   When the buyer views the product price
   Then the unassigned price book entry is not used for the displayed price
-  # Evidence: Displayed price does not match the unassigned price book entry; exclusion of unassigned price books inferred  Verification: NOT RUN
+  # Expected result: Displayed price does not match the unassigned price book entry; exclusion of unassigned price books inferred  Verification: NOT RUN
 ```
 
 
@@ -2036,7 +2118,8 @@ Scenario: Ignore an unassigned price book
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to configure tiered price adjustments for quantities, configurations or product combinations, so that eligible buyers receive the configured tier price.
@@ -2052,33 +2135,36 @@ Tier eligibility calculation order beyond configuration; products that do not su
 ### US-019-AC-01 — Positive — Apply a quantity tier adjustment
 ```gherkin
 @US-019-AC-01 @positive @opt-cap020-01 @opt-cap020-02 @opt-cap020-03
+As a Buyer
 Scenario: Apply a quantity tier adjustment
   Given price book entries exist
   And a pricing procedure is configured
   And a price adjustment schedule has quantity tiers
   When the buyer quantity reaches a configured tier
   Then the tier price adjustment applies to the product price
-  # Evidence: Applied price adjustment schedule and displayed tier price  Verification: NOT RUN
+  # Expected result: Applied price adjustment schedule and displayed tier price  Verification: NOT RUN
 ```
 
 ### US-019-AC-02 — Boundary — Apply the adjacent tier at a configured boundary
 ```gherkin
 @US-019-AC-02 @boundary @opt-cap020-01
+As a Admin
 Scenario: Apply the adjacent tier at a configured boundary
   Given a tier starts at a whole quantity
   When the buyer enters a fractional quantity just below that tier start
   Then the lower tier applies and the fractional quantity still shows in the cart
-  # Evidence: Displayed price at the tier boundary matches the configured tier  Verification: NOT RUN
+  # Expected result: Displayed price at the tier boundary matches the configured tier  Verification: NOT RUN
 ```
 
 ### US-019-AC-03 — Positive — Apply an override tier price
 ```gherkin
 @US-019-AC-03 @positive @opt-cap020-01
+As a Admin
 Scenario: Apply an override tier price
   Given a tier uses Override exact selling price
   When the buyer quantity reaches that tier
   Then the product price equals the override price
-  # Evidence: Displayed product price equals the override price  Verification: NOT RUN
+  # Expected result: Displayed product price equals the override price  Verification: NOT RUN
 ```
 
 
@@ -2094,7 +2180,8 @@ Scenario: Apply an override tier price
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to apply contract based and advanced pricing for contracted products and buyers, so that contracted buyers receive their negotiated prices.
@@ -2110,23 +2197,25 @@ Contract authoring and legal terms; pricing entitlement licensing; live effectiv
 ### US-020-AC-01 — Positive — Apply a contract price for a contracted buyer
 ```gherkin
 @US-020-AC-01 @positive @opt-cap021-01 @opt-cap021-02 @opt-cap021-03 @opt-cap021-04
+As a Buyer
 Scenario: Apply a contract price for a contracted buyer
   Given Commerce pricing entitlements are configured
   And a contracted buyer and contracted product exist
   And price books and pricing procedures are configured
   When the contracted buyer views the contracted product price
   Then the contract price replaces the standard price book price on store pages
-  # Evidence: Contract price book entry and displayed buyer price  Verification: NOT RUN
+  # Expected result: Contract price book entry and displayed buyer price  Verification: NOT RUN
 ```
 
 ### US-020-AC-02 — Positive — Resolve contract pricing through the pricing procedure
 ```gherkin
 @US-020-AC-02 @positive @opt-cap021-01 @opt-cap021-03
+As a Admin
 Scenario: Resolve contract pricing through the pricing procedure
   Given a contract price and a volume adjustment exist
   When the buyer quantity meets the volume condition
   Then the volume adjustment applies on top of the contract price
-  # Evidence: Displayed price includes the volume adjustment over the contract price  Verification: NOT RUN
+  # Expected result: Displayed price includes the volume adjustment over the contract price  Verification: NOT RUN
 ```
 
 
@@ -2142,7 +2231,8 @@ Scenario: Resolve contract pricing through the pricing procedure
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to create promotions with eligibility rules and targets and apply discounts to eligible buyers, so that eligible storefront prices and carts receive the configured promotion.
@@ -2158,43 +2248,47 @@ Promotion stacking policy; segment implementation; price and cart outcomes witho
 ### US-021-AC-01 — Positive — Create a promotion targeted to a buyer group and category
 ```gherkin
 @US-021-AC-01 @positive @opt-cap022-01 @opt-cap022-02 @opt-cap022-03 @opt-cap022-04
+As a Admin
 Scenario: Create a promotion targeted to a buyer group and category
   Given promotion segments and rules exist
   And products or categories are available to target
   And store and buyer group assignments exist
   When the administrator creates a promotion with an audience and target
   Then the promotion is saved with its audience and target
-  # Evidence: Promotion record with eligibility rule and target  Verification: NOT RUN
+  # Expected result: Promotion record with eligibility rule and target  Verification: NOT RUN
 ```
 
 ### US-021-AC-02 — Positive — Apply an eligible promotion in the cart
 ```gherkin
 @US-021-AC-02 @positive @opt-cap022-01
+As a Buyer
 Scenario: Apply an eligible promotion in the cart
   Given a promotion is active for the buyer group and targeted product
   When an eligible buyer adds the targeted product to the cart
   Then the eligible promotion discount is applied to the cart price
-  # Evidence: Cart line and applied promotion showing the discount  Verification: NOT RUN
+  # Expected result: Cart line and applied promotion showing the discount  Verification: NOT RUN
 ```
 
 ### US-021-AC-03 — Negative — Skip a promotion when the buyer is ineligible
 ```gherkin
 @US-021-AC-03 @negative @opt-cap022-01
+As a Admin
 Scenario: Skip a promotion when the buyer is ineligible
   Given a promotion targets a buyer group that does not include the buyer
   When the buyer adds the targeted product to the cart
   Then the promotion is not applied to the cart
-  # Evidence: Cart shows no applied promotion for the ineligible buyer; buyer group eligibility inferred from SRC-029 audience rules  Verification: NOT RUN
+  # Expected result: Cart shows no applied promotion for the ineligible buyer; buyer group eligibility inferred from SRC-029 audience rules  Verification: NOT RUN
 ```
 
 ### US-021-AC-04 — Negative — Do not apply an inactive promotion
 ```gherkin
 @US-021-AC-04 @negative @opt-cap022-01
+As a Admin
 Scenario: Do not apply an inactive promotion
   Given a promotion is saved without Active selected
   When an eligible buyer adds the targeted product
   Then the promotion is not applied
-  # Evidence: Cart shows no applied promotion for the inactive promotion  Verification: NOT RUN
+  # Expected result: Cart shows no applied promotion for the inactive promotion  Verification: NOT RUN
 ```
 
 
@@ -2210,7 +2304,8 @@ Scenario: Do not apply an inactive promotion
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to enter a coupon code and see applied promotions and cart price adjustments, so that I can see the discount applied before checkout.
@@ -2226,33 +2321,36 @@ Coupon creation and setup; quoted carts; promotion stacking policy; adjustment o
 ### US-022-AC-01 — Positive — Apply a valid coupon code
 ```gherkin
 @US-022-AC-01 @positive @opt-cap023-01 @opt-cap023-02 @opt-cap023-03
+As a Buyer
 Scenario: Apply a valid coupon code
   Given a manual promotion and coupon exist
   And the Promotions component is on the Cart page
   And the buyer has an eligible cart
   When the buyer enters a valid coupon code
   Then the promotion is applied and the cart price adjustment is shown
-  # Evidence: Applied promotion and cart price adjustment on the Cart page  Verification: NOT RUN
+  # Expected result: Applied promotion and cart price adjustment on the Cart page  Verification: NOT RUN
 ```
 
 ### US-022-AC-02 — Positive — Show applied promotions and adjustments
 ```gherkin
 @US-022-AC-02 @positive @opt-cap023-01
+As a Buyer
 Scenario: Show applied promotions and adjustments
   Given a coupon is applied to the buyer cart
   When the buyer views the cart summary
   Then the applied promotion and cart price adjustment are displayed
-  # Evidence: Cart summary with applied promotion and adjustment  Verification: NOT RUN
+  # Expected result: Cart summary with applied promotion and adjustment  Verification: NOT RUN
 ```
 
 ### US-022-AC-03 — Negative — Do not apply a coupon to a quoted cart
 ```gherkin
 @US-022-AC-03 @negative @opt-cap023-01 @opt-cap023-04
+As a Buyer
 Scenario: Do not apply a coupon to a quoted cart
   Given the buyer cart contains quoted items
   When the buyer enters a coupon code
   Then the coupon is not applied to the quoted cart
-  # Evidence: Cart shows no coupon adjustment for the quoted item  Verification: NOT RUN
+  # Expected result: Cart shows no coupon adjustment for the quoted item  Verification: NOT RUN
 ```
 
 
@@ -2268,7 +2366,8 @@ Scenario: Do not apply a coupon to a quoted cart
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to request a quote for products and quantities with a target price, so that I can ask the seller for pricing before ordering.
@@ -2284,40 +2383,32 @@ Seller quote preparation; subscription pricing behavior; quote field and status 
 ### US-023-AC-01 — Positive — Request a quote from the Product Detail page
 ```gherkin
 @US-023-AC-01 @positive @opt-cap024-01 @opt-cap024-02 @opt-cap024-04
+As a Buyer
 Scenario: Request a quote from the Product Detail page
   Given Quotes are enabled in Quotes Settings
   And the Request Quote for Product component is on the product page
   And the buyer has entered a quantity and target price
   When the buyer submits the quote request
   Then the quote request is created and the Quote Confirmation page is shown
-  # Evidence: Quote record with line item and Quote Confirmation page; Quote Confirmation page from screen keyStates, not in excerpts; target price documented for cart requests (SRC-091)  Verification: NOT RUN
+  # Expected result: Quote record with line item and Quote Confirmation page; Quote Confirmation page from screen keyStates, not in excerpts; target price documented for cart requests (SRC-091)  Verification: NOT RUN
 ```
 
 ### US-023-AC-02 — Positive — Request a quote from the cart
 ```gherkin
 @US-023-AC-02 @positive @opt-cap024-01 @opt-cap024-03
+As a Buyer
 Scenario: Request a quote from the cart
   Given the buyer has products in the cart
   And the Request Quote component is on the Cart page
   When the buyer requests a quote for the cart items
   Then a quote is created with the requested cart items
-  # Evidence: Quote record and quote line items for the cart products  Verification: NOT RUN
-```
-
-### US-023-AC-03 — Negative — Do not apply a coupon to quoted items
-```gherkin
-@US-023-AC-03 @negative @opt-cap024-01 @opt-cap024-05
-Scenario: Do not apply a coupon to quoted items
-  Given the buyer cart contains quoted items
-  When the buyer applies a coupon to the cart
-  Then the coupon is not applied to the quoted items
-  # Evidence: Quoted cart lines show no promotion or coupon adjustment  Verification: NOT RUN
+  # Expected result: Quote record and quote line items for the cart products  Verification: NOT RUN
 ```
 
 
 ---
 
-# US-024 — Review quote details, line items and notes
+# US-024 — Review quote details and approve buyer quotes
 
 - Stage: Quotes
 - Capabilities: CAP-025 — Review and manage buyer quotes
@@ -2327,13 +2418,14 @@ Scenario: Do not apply a coupon to quoted items
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to review quote details, line items, notes and status, so that I can understand the quoted offer before responding.
 
 ## Scope
-Review quotes from the Quote List, Quote Details and Quote Summary Details pages.
+Review quotes from the Quote List, Quote Details and Quote Summary Details pages; the seller reviews a buyer quote and its line items, updates pricing or status as needed, and approves the quote so the buyer sees the approved status in the store.
 
 ## Out of scope
 Seller side quote management in Sales Cloud or Revenue Cloud; quote access and status visibility configuration; subscription quote behavior.
@@ -2343,43 +2435,69 @@ Seller side quote management in Sales Cloud or Revenue Cloud; quote access and s
 ### US-024-AC-01 — Positive — View the quote list
 ```gherkin
 @US-024-AC-01 @positive @opt-cap025-01 @opt-cap025-03
+As a Buyer
 Scenario: View the quote list
   Given the buyer has quotes
   And the Quote List page is available
   When the buyer opens the Quote List page
   Then the quotes and their statuses are listed
-  # Evidence: Quote List page with quote rows and statuses; Quote List page name from screen map; SRC-091 states buyers see status updates in the store  Verification: NOT RUN
+  # Expected result: Quote List page with quote rows and statuses; Quote List page name from screen map; SRC-091 states buyers see status updates in the store  Verification: NOT RUN
 ```
 
 ### US-024-AC-02 — Positive — View quote details and notes
 ```gherkin
 @US-024-AC-02 @positive @opt-cap025-01 @opt-cap025-02 @opt-cap025-03
+As a Buyer
 Scenario: View quote details and notes
   Given a quote exists with line items and notes
   And the Quote Details and Quote Summary Details pages are available
   When the buyer opens the quote details
   Then quote details, line items, notes and status are shown
-  # Evidence: Quote Details page showing line items, notes and status  Verification: NOT RUN
+  # Expected result: Quote Details page showing line items, notes and status  Verification: NOT RUN
 ```
 
 ### US-024-AC-03 — Positive — Show empty Quote List state
 ```gherkin
 @US-024-AC-03 @positive @opt-cap025-01 @opt-cap025-06
+As a Buyer
 Scenario: Show empty Quote List state
   Given the buyer has no quotes
   When the buyer opens the Quote List page
   Then the Quote List page shows the empty state
-  # Evidence: Empty state on the Quote List page; empty state from screen keyStates, not in excerpts  Verification: NOT RUN
+  # Expected result: Empty state on the Quote List page; empty state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
 ### US-024-AC-04 — Negative — Buyer cannot change quote status
 ```gherkin
 @US-024-AC-04 @negative @opt-cap025-01
+As a Buyer
 Scenario: Buyer cannot change quote status
   Given a quote exists for the buyer
   When the buyer reviews the Quote Details page
   Then no action to change the quote status is offered
-  # Evidence: Quote Details page shows quote status without a buyer status-edit action; SRC-091 assigns status updates to sales reps; absence of a buyer status action inferred  Verification: NOT RUN
+  # Expected result: Quote Details page shows quote status without a buyer status-edit action; SRC-091 assigns status updates to sales reps; absence of a buyer status action inferred  Verification: NOT RUN
+```
+
+### US-024-AC-05 — Positive — Seller approves a buyer quote
+```gherkin
+@US-024-AC-05 @positive @opt-cap025-01 @opt-cap025-03
+As a Admin
+Scenario: Seller approves a buyer quote
+  Given a buyer has submitted a quote
+  When the seller reviews the quote and updates its status to Approved
+  Then the quote is approved and the buyer sees the approved status in the store
+  # Expected result: Quote status Approved and buyer-visible status update  Verification: NOT RUN
+```
+
+### US-024-AC-06 — Positive — Seller reviews quote details
+```gherkin
+@US-024-AC-06 @positive @opt-cap025-01 @opt-cap025-02
+As a Admin
+Scenario: Seller reviews quote details
+  Given a buyer quote exists
+  When the seller opens the quote for review
+  Then quote details and line items are shown to the seller
+  # Expected result: Quote details and line items visible to seller  Verification: NOT RUN
 ```
 
 
@@ -2395,7 +2513,8 @@ Scenario: Buyer cannot change quote status
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to accept an approved quote, request renegotiation or decline the quote, so that I can act on the seller offer and continue to order approved items.
@@ -2411,44 +2530,48 @@ Quotes that are not approved; subscription and advanced pricing behavior; seller
 ### US-025-AC-01 — Positive — Accept an approved quote and copy items to the cart
 ```gherkin
 @US-025-AC-01 @positive @opt-cap026-01 @opt-cap026-02 @opt-cap026-03
+As a Buyer
 Scenario: Accept an approved quote and copy items to the cart
   Given an approved quote exists for the buyer
   And the Quote Summary Details page has the Accept Quote and Buy and Copy Quote to Cart components
   When the buyer accepts the approved quote
   Then quoted items are added to the cart at approved prices
-  # Evidence: Cart lines for the quoted items at approved prices  Verification: NOT RUN
+  # Expected result: Cart lines for the quoted items at approved prices  Verification: NOT RUN
 ```
 
 ### US-025-AC-02 — Positive — Request renegotiation of an approved quote
 ```gherkin
 @US-025-AC-02 @positive @opt-cap026-02 @opt-cap026-07
+As a Buyer
 Scenario: Request renegotiation of an approved quote
   Given an approved quote exists for the buyer
   And the Quote Summary Details page has the Renegotiate or Decline Quote component
   When the buyer requests renegotiation with comments
   Then the quote is returned to the seller with the buyer's comments
-  # Evidence: Quote shows the renegotiation comment; status change per target org  Verification: NOT RUN
+  # Expected result: Quote shows the renegotiation comment; status change per target org  Verification: NOT RUN
 ```
 
 ### US-025-AC-03 — Negative — Do not accept a quote that is not approved
 ```gherkin
 @US-025-AC-03 @negative @opt-cap026-01 @opt-cap026-02
+As a Buyer
 Scenario: Do not accept a quote that is not approved
   Given a quote exists for the buyer but is not approved
   When the buyer opens the quote's Quote Summary Details page
   Then no accept action is offered for the quote
-  # Evidence: Quote Summary Details shows no Accept Quote & Buy action; cart unchanged  Verification: NOT RUN
+  # Expected result: Quote Summary Details shows no Accept Quote & Buy action; cart unchanged  Verification: NOT RUN
 ```
 
 ### US-025-AC-04 — Positive — Decline an approved quote
 ```gherkin
 @US-025-AC-04 @positive @opt-cap026-06
+As a Buyer
 Scenario: Decline an approved quote
   Given an approved quote exists for the buyer
   And the Quote Summary Details page has the Renegotiate or Decline Quote component
   When the buyer declines the quote
   Then the quote is not accepted and no items are added to the cart
-  # Evidence: Quote no longer awaits buyer action; resulting status per target org, not in excerpts  Verification: NOT RUN
+  # Expected result: Quote no longer awaits buyer action; resulting status per target org, not in excerpts  Verification: NOT RUN
 ```
 
 
@@ -2464,7 +2587,8 @@ Scenario: Decline an approved quote
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to create and manage multiple saved carts and share them with collaborators, so that I can prepare repeat orders and collaborate on carts.
@@ -2480,44 +2604,48 @@ Guest saved carts; configurable product and locale constraints.
 ### US-026-AC-01 — Positive — Create and save a cart
 ```gherkin
 @US-026-AC-01 @positive @opt-cap047-01 @opt-cap047-02 @opt-cap047-03 @opt-cap047-04
+As a Buyer
 Scenario: Create and save a cart
   Given advanced cart management is enabled
   And the Cart List and Cart Detail pages are available
   And the buyer is authenticated
   When the buyer saves a cart from the Cart Detail page
   Then the saved cart appears on the Cart List page
-  # Evidence: Cart List entry and saved cart detail  Verification: NOT RUN
+  # Expected result: Cart List entry and saved cart detail  Verification: NOT RUN
 ```
 
 ### US-026-AC-02 — Positive — Share a saved cart with a collaborator
 ```gherkin
 @US-026-AC-02 @positive @opt-cap047-01
+As a Buyer
 Scenario: Share a saved cart with a collaborator
   Given the buyer has a saved cart
   And cart collaboration is enabled
   When the buyer shares the saved cart with a collaborator
   Then the collaborator sees the shared cart with the access level given (View, Edit or Checkout)
-  # Evidence: Cart collaborator entry and shared cart access  Verification: NOT RUN
+  # Expected result: Cart collaborator entry and shared cart access  Verification: NOT RUN
 ```
 
 ### US-026-AC-03 — Boundary — Stop at the saved cart limit
 ```gherkin
 @US-026-AC-03 @boundary @opt-cap047-01 @opt-cap047-08
+As a Buyer
 Scenario: Stop at the saved cart limit
   Given the buyer has 100 saved carts
   When the buyer attempts to save another cart
   Then the additional cart is not saved and the saved cart count remains 100
-  # Evidence: Saved cart count remains 100 and the additional cart is absent; behavior beyond 100 inferred from documented limit ; Platform limit, owner decision OQ-04: not tested  Verification: NOT RUN
+  # Expected result: Saved cart count remains 100 and the additional cart is absent; behavior beyond 100 inferred from documented limit ; Platform limit, owner decision OQ-04: not tested  Verification: NOT RUN
 ```
 
 ### US-026-AC-04 — Negative — Block saved carts for a guest shopper
 ```gherkin
 @US-026-AC-04 @negative @opt-cap047-06
+As a Buyer
 Scenario: Block saved carts for a guest shopper
   Given a guest shopper is not authenticated
   When the guest shopper attempts to use saved cart actions
   Then saved cart actions are unavailable to the guest
-  # Evidence: Guest session cannot access saved cart actions; guest restriction from capability limits, not excerpts  Verification: NOT RUN
+  # Expected result: Guest session cannot access saved cart actions; guest restriction from capability limits, not excerpts  Verification: NOT RUN
 ```
 
 
@@ -2533,7 +2661,8 @@ Scenario: Block saved carts for a guest shopper
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to enter stock keeping unit (SKU) values or product lines on the Quick Order page and add multiple products to the cart, so that I can build a large order faster.
@@ -2549,22 +2678,24 @@ Component availability and exact org setup; SKU entry behavior outside the confi
 ### US-027-AC-01 — Positive — Add multiple products from Quick Order
 ```gherkin
 @US-027-AC-01 @positive @opt-cap048-01
+As a Buyer
 Scenario: Add multiple products from Quick Order
   Given the Quick Order page and Quick Order component are configured
   And the buyer is authenticated
   When the buyer enters stock keeping unit (SKU) values on the Quick Order page and adds the lines to the cart
   Then the matching products are added to the cart
-  # Evidence: Cart lines for the entered SKUs  Verification: NOT RUN
+  # Expected result: Cart lines for the entered SKUs  Verification: NOT RUN
 ```
 
 ### US-027-AC-02 — Failure — Show Quick Order error state for an invalid stock keeping unit (SKU)
 ```gherkin
 @US-027-AC-02 @failure @opt-cap048-01 @opt-cap048-04
+As a Buyer
 Scenario: Show Quick Order error state for an invalid stock keeping unit (SKU)
   Given the Quick Order page is available
   When the buyer submits a SKU line that cannot be resolved
   Then the Quick Order page shows an error state and the unresolved line is not added to the cart
-  # Evidence: Quick Order error state and cart lines exclude the unresolved SKU; error state from screen keyStates, not in excerpts  Verification: NOT RUN
+  # Expected result: Quick Order error state and cart lines exclude the unresolved SKU; error state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
 
@@ -2580,7 +2711,8 @@ Scenario: Show Quick Order error state for an invalid stock keeping unit (SKU)
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to save products or a cart as an order template and add it back to a cart, so that I can repeat common orders.
@@ -2596,48 +2728,52 @@ Template data model and object implementation; store releases before Winter 27; 
 ### US-028-AC-01 — Positive — Save a cart as an order template
 ```gherkin
 @US-028-AC-01 @positive @opt-cap049-01 @opt-cap049-02
+As a Buyer
 Scenario: Save a cart as an order template
   Given the store supports order templates
   And Product Detail Purchase Options and Cart Detail settings are configured
   When the buyer saves a cart as an order template
   Then the order template appears on the Order Templates list page
-  # Evidence: Order Templates list entry for the saved template  Verification: NOT RUN
+  # Expected result: Order Templates list entry for the saved template  Verification: NOT RUN
 ```
 
 ### US-028-AC-02 — Positive — Add an order template back to the cart
 ```gherkin
 @US-028-AC-02 @positive @opt-cap049-01
+As a Buyer
 Scenario: Add an order template back to the cart
   Given the buyer has a saved order template
   When the buyer adds the order template to the cart
   Then the template products are added to the cart
-  # Evidence: Cart lines matching the order template products  Verification: NOT RUN
+  # Expected result: Cart lines matching the order template products  Verification: NOT RUN
 ```
 
 ### US-028-AC-03 — Positive — Show empty Order Templates list
 ```gherkin
 @US-028-AC-03 @positive @opt-cap049-01 @opt-cap049-06
+As a Buyer
 Scenario: Show empty Order Templates list
   Given the buyer has no saved order templates
   When the buyer opens the Order Templates list page
   Then the Order Templates list page shows the empty state
-  # Evidence: Empty state on the Order Templates list page; empty state from screen keyStates, not in excerpts  Verification: NOT RUN
+  # Expected result: Empty state on the Order Templates list page; empty state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
 ### US-028-AC-04 — Negative — Guest shopper cannot use order templates
 ```gherkin
 @US-028-AC-04 @negative @opt-cap049-01
+As a Buyer
 Scenario: Guest shopper cannot use order templates
   Given a guest shopper is not authenticated
   When the guest shopper opens the Order Templates list page
   Then order templates are not available to the guest
-  # Evidence: Guest session has no order template access; guest restriction inferred from buyer wording  Verification: NOT RUN
+  # Expected result: Guest session has no order template access; guest restriction inferred from buyer wording  Verification: NOT RUN
 ```
 
 
 ---
 
-# US-029 — Configure shipping profiles, rates and split shipment
+# US-029 — Configure shipping profiles and choose delivery at checkout
 
 - Stage: Cart & checkout
 - Capabilities: CAP-033 — Configure shipping methods and split shipment
@@ -2647,13 +2783,14 @@ Scenario: Guest shopper cannot use order templates
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to configure shipping profiles, zones, rates and carrier methods and enable split shipment, so that buyers can receive orders through configured delivery methods.
 
 ## Scope
-Configure native shipping profiles, zones, rates and carrier methods and enable split shipment across delivery addresses.
+Configure native shipping profiles, zones, rates and carrier methods and enable split shipment across delivery addresses; buyers can also enter or select a shipping address and choose an available delivery method at checkout, with delivery cost shown before order submission.
 
 ## Out of scope
 Live carrier rates and carrier availability; shipping setup for digital or subscription products in split shipments; external shipping provider configuration.
@@ -2663,45 +2800,72 @@ Live carrier rates and carrier availability; shipping setup for digital or subsc
 ### US-029-AC-01 — Positive — Configure a shipping profile, zone and rate
 ```gherkin
 @US-029-AC-01 @positive @opt-cap033-01 @opt-cap033-02 @opt-cap033-03
+As a Admin
 Scenario: Configure a shipping profile, zone and rate
   Given shipping providers or native shipping setup exist
   And locations and shipping profiles are available
   When the administrator configures a shipping zone and rate in the shipping profile
   Then the shipping profile stores the zone and rate for checkout
-  # Evidence: Shipping profile, zone and rate configuration records  Verification: NOT RUN
+  # Expected result: Shipping profile, zone and rate configuration records  Verification: NOT RUN
 ```
 
 ### US-029-AC-02 — Positive — Enable split shipment for delivery addresses
 ```gherkin
 @US-029-AC-02 @positive @opt-cap033-01 @opt-cap033-04
+As a Admin
 Scenario: Enable split shipment for delivery addresses
   Given the store uses current checkout components
   And shipping to multiple addresses is enabled
   When a registered buyer opens checkout
   Then the Shipping Address component shows the Ship to Multiple Addresses button
-  # Evidence: Split Shipment page shows delivery address assignments  Verification: NOT RUN
+  # Expected result: Split Shipment page shows delivery address assignments  Verification: NOT RUN
 ```
 
 ### US-029-AC-03 — Negative — Exclude unsupported products from split shipment
 ```gherkin
 @US-029-AC-03 @negative @opt-cap033-01 @opt-cap033-05
+As a Admin
 Scenario: Exclude unsupported products from split shipment
   Given shipping to multiple addresses is enabled
   And the cart contains a subscription product
   When the buyer opens the Split Shipment page
   Then the subscription product cannot be split across delivery addresses
-  # Evidence: Split Shipment page leaves the unsupported product unassigned; SRC-082 states no support, storefront response inferred  Verification: NOT RUN
+  # Expected result: Split Shipment page leaves the unsupported product unassigned; SRC-082 states no support, storefront response inferred  Verification: NOT RUN
 ```
 
 ### US-029-AC-04 — Negative — Address validation fails without ship to countries
 ```gherkin
 @US-029-AC-04 @negative @opt-cap033-02
+As a Admin
 Scenario: Address validation fails without ship to countries
   Given native shipping is set up
   And no ship to countries are selected
   When a buyer enters a delivery address at checkout
   Then address validation fails
-  # Evidence: Checkout address validation failure  Verification: NOT RUN
+  # Expected result: Checkout address validation failure  Verification: NOT RUN
+```
+
+### US-029-AC-05 — Positive — Choose shipping address and delivery method
+```gherkin
+@US-029-AC-05 @positive @opt-cap033-01 @opt-cap033-02
+As a Buyer
+Scenario: Choose shipping address and delivery method
+  Given the buyer has a valid cart
+  And shipping profiles and delivery methods are configured
+  When the buyer enters a shipping address and selects an available delivery method at checkout
+  Then the selected delivery method is shown with its delivery cost and the checkout total updates
+  # Expected result: Checkout page shows selected shipping address, delivery method and delivery cost  Verification: NOT RUN
+```
+
+### US-029-AC-06 — Positive — Show available delivery methods
+```gherkin
+@US-029-AC-06 @positive @opt-cap033-01 @opt-cap033-02
+As a Buyer
+Scenario: Show available delivery methods
+  Given the buyer has entered a shipping address
+  When the buyer opens the delivery method choices at checkout
+  Then configured delivery methods available for the address and cart are shown
+  # Expected result: Checkout page lists available delivery methods for the address  Verification: NOT RUN
 ```
 
 
@@ -2717,7 +2881,8 @@ Scenario: Address validation fails without ship to countries
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to maintain order, order summary and order product summary records after checkout, so that later order changes reflect the current order state.
@@ -2733,23 +2898,25 @@ Order Management installation, licensing and flow activation; order summaries ap
 ### US-030-AC-01 — Positive — Create order summary records after checkout
 ```gherkin
 @US-030-AC-01 @positive @opt-cap027-01 @opt-cap027-02 @opt-cap027-03
+As a Admin
 Scenario: Create order summary records after checkout
   Given the Create Order Summary flow is active
   And checkout order creation is configured
   When an order is activated
   Then an order summary is created for the order
-  # Evidence: OrderSummary record for the order; order product summaries not in excerpts  Verification: NOT RUN
+  # Expected result: OrderSummary record for the order; order product summaries not in excerpts  Verification: NOT RUN
 ```
 
 ### US-030-AC-02 — Negative — Do not create an order summary for an unactivated order
 ```gherkin
 @US-030-AC-02 @negative @opt-cap027-01
+As a Admin
 Scenario: Do not create an order summary for an unactivated order
   Given the Create Order Summary flow is active
   And an order exists that is not activated
   When the order is saved without activation
   Then no order summary is created
-  # Evidence: No OrderSummary for the unactivated order  Verification: NOT RUN
+  # Expected result: No OrderSummary for the unactivated order  Verification: NOT RUN
 ```
 
 
@@ -2765,7 +2932,8 @@ Scenario: Do not create an order summary for an unactivated order
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to view previous orders, order details and product summaries, and start a new order from a previous one, so that I can track and review my purchases.
@@ -2781,54 +2949,59 @@ Order visibility outside the buyer sharing and account switching context; order 
 ### US-031-AC-01 — Positive — View previous orders in My Account
 ```gherkin
 @US-031-AC-01 @positive @opt-cap028-01 @opt-cap028-02 @opt-cap028-03
+As a Buyer
 Scenario: View previous orders in My Account
   Given the buyer has order records
   And Order List and Order Details components are on Experience Builder pages
   When the buyer opens the Orders page
   Then previous orders and their summaries are listed
-  # Evidence: Orders page showing previous order rows  Verification: NOT RUN
+  # Expected result: Orders page showing previous order rows  Verification: NOT RUN
 ```
 
 ### US-031-AC-02 — Positive — View order details
 ```gherkin
 @US-031-AC-02 @positive @opt-cap028-01
+As a Buyer
 Scenario: View order details
   Given the buyer has an order with delivery groups and product summaries
   When the buyer opens the order detail page
   Then the order amounts, status and products are shown
-  # Evidence: Order Details page with amounts, status and products  Verification: NOT RUN
+  # Expected result: Order Details page with amounts, status and products  Verification: NOT RUN
 ```
 
 ### US-031-AC-03 — Positive — Show empty order history state
 ```gherkin
 @US-031-AC-03 @positive @opt-cap028-01 @opt-cap028-09
+As a Buyer
 Scenario: Show empty order history state
   Given the buyer has no previous orders
   When the buyer opens the Orders page
   Then the Orders page shows the empty state
-  # Evidence: Empty state on the Orders page; empty state from screen keyStates, not in excerpts  Verification: NOT RUN
+  # Expected result: Empty state on the Orders page; empty state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
 ### US-031-AC-04 — Positive — Reorder items from a previous order
 ```gherkin
 @US-031-AC-04 @positive @opt-cap028-13
+As a Buyer
 Scenario: Reorder items from a previous order
   Given the buyer is signed in and opens the Order List page
   And Reorder Button component is configured
   When the buyer starts a new order from a previous order
   Then a new order is started based on a previous order
-  # Evidence: Reorder Button starts a new order based on a previous order  Verification: NOT RUN
+  # Expected result: Reorder Button starts a new order based on a previous order  Verification: NOT RUN
 ```
 
 ### US-031-AC-05 — Positive — Buyer manager sees orders placed for a managed account
 ```gherkin
 @US-031-AC-05 @positive @opt-cap028-01
+As a Buyer
 Scenario: Buyer manager sees orders placed for a managed account
   Given a buyer manager has switched to an external managed account
   And an order was placed for that account
   When the buyer manager opens the Orders page in that account context
   Then the order placed for the managed account is listed in its order history
-  # Evidence: Order List page in the managed account context  Verification: NOT RUN
+  # Expected result: Order List page in the managed account context  Verification: NOT RUN
 ```
 
 
@@ -2844,7 +3017,8 @@ Scenario: Buyer manager sees orders placed for a managed account
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a hospital buyer, I want to view and manage subscription products and terms in the storefront subscription area, so that I can see the subscription products associated with my account.
@@ -2860,42 +3034,46 @@ Subscription data model and object implementation; licensing and lifecycle setup
 ### US-033-AC-01 — Positive — View subscription products and terms
 ```gherkin
 @US-033-AC-01 @positive @opt-cap030-01 @opt-cap030-02 @opt-cap030-03
+As a Buyer
 Scenario: View subscription products and terms
   Given Salesforce Pricing and Revenue Cloud setup is available as applicable
   And the Subscriptions page and Subscription Card component are configured
   When the buyer opens the Subscriptions page
   Then the buyer subscription products and terms are shown
-  # Evidence: Subscriptions page and Subscription Card showing products and terms  Verification: NOT RUN
+  # Expected result: Subscriptions page and Subscription Card showing products and terms  Verification: NOT RUN
 ```
 
 ### US-033-AC-02 — Positive — View subscription history
 ```gherkin
 @US-033-AC-02 @positive @opt-cap030-01
+As a Buyer
 Scenario: View subscription history
   Given the buyer has a subscription with an amendment
   When the buyer opens the subscription history
   Then the timeline shows the amendment
-  # Evidence: Subscription history timeline shows the amendment  Verification: NOT RUN
+  # Expected result: Subscription history timeline shows the amendment  Verification: NOT RUN
 ```
 
 ### US-033-AC-03 — Positive — Show empty Subscriptions page
 ```gherkin
 @US-033-AC-03 @positive @opt-cap030-01 @opt-cap030-09
+As a Buyer
 Scenario: Show empty Subscriptions page
   Given the buyer has no subscription products
   When the buyer opens the Subscriptions page
   Then the Subscriptions page shows the empty state
-  # Evidence: Empty state on the Subscriptions page; empty state from screen keyStates, not in excerpts  Verification: NOT RUN
+  # Expected result: Empty state on the Subscriptions page; empty state from screen keyStates, not in excerpts  Verification: NOT RUN
 ```
 
 ### US-033-AC-04 — Positive — Cancel an active subscription
 ```gherkin
 @US-033-AC-04 @positive @opt-cap030-01
+As a Buyer
 Scenario: Cancel an active subscription
   Given the buyer has an active subscription
   When the buyer cancels the subscription from the subscriptions page
   Then the subscription history shows the cancellation
-  # Evidence: Subscription history timeline shows the cancellation  Verification: NOT RUN
+  # Expected result: Subscription history timeline shows the cancellation  Verification: NOT RUN
 ```
 
 
@@ -2911,7 +3089,8 @@ Scenario: Cancel an active subscription
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As an inventory operations specialist, I want to route ordered products to inventory locations and create fulfillment work for assigned lines, so that each ordered line is assigned to a location for fulfillment.
@@ -2927,23 +3106,25 @@ Order Management and Omnichannel Inventory installation and licensing; routing a
 ### US-034-AC-01 — Positive — Route an ordered line to a location and reserve inventory
 ```gherkin
 @US-034-AC-01 @positive @opt-cap031-01 @opt-cap031-02 @opt-cap031-03
+As a Inventory
 Scenario: Route an ordered line to a location and reserve inventory
   Given Order Management and inventory configuration is available as applicable
   And routing and fulfillment flows are configured
   And inventory exists at a location
   When the ordered line is routed to the location
   Then a fulfillment order is created for the location and delivery method
-  # Evidence: Fulfillment order record for the location and delivery method  Verification: NOT RUN
+  # Expected result: Fulfillment order record for the location and delivery method  Verification: NOT RUN
 ```
 
 ### US-034-AC-02 — Positive — Assign fulfillment work to the routed location
 ```gherkin
 @US-034-AC-02 @positive @opt-cap031-01
+As a Inventory
 Scenario: Assign fulfillment work to the routed location
   Given fulfillment work exists for an ordered line
   When the inventory specialist opens the fulfillment work
   Then the work shows the assigned inventory location and line
-  # Evidence: Fulfillment work record with assigned location and line  Verification: NOT RUN
+  # Expected result: Fulfillment work record with assigned location and line  Verification: NOT RUN
 ```
 
 
@@ -2959,7 +3140,8 @@ Scenario: Assign fulfillment work to the routed location
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to calculate estimated tax on cart lines using native tax policies or a configured tax service, so that buyers see estimated tax during cart and checkout.
@@ -2975,34 +3157,37 @@ Tax advice and jurisdiction rules; external tax provider setup; final tax reconc
 ### US-036-AC-01 — Positive — Calculate estimated tax on cart lines
 ```gherkin
 @US-036-AC-01 @positive @opt-cap034-01 @opt-cap034-02 @opt-cap034-03 @opt-cap034-04
+As a Buyer
 Scenario: Calculate estimated tax on cart lines
   Given products are assigned tax policies
   And a tax engine or tax service is configured
   And checkout calculators are configured
   When the buyer enters a delivery address at checkout
   Then the tax calculator runs and tax is shown for the cart lines
-  # Evidence: Cart and checkout tax estimate for the buyer cart  Verification: NOT RUN
+  # Expected result: Cart and checkout tax estimate for the buyer cart  Verification: NOT RUN
 ```
 
 ### US-036-AC-02 — Positive — Recalculate tax after selecting a shipping method
 ```gherkin
 @US-036-AC-02 @positive @opt-cap034-01 @opt-cap034-06
+As a Buyer
 Scenario: Recalculate tax after selecting a shipping method
   Given the buyer has entered a delivery address
   When the buyer selects a shipping method
   Then tax is recalculated
-  # Evidence: Tax is recalculated after shipping method selection  Verification: NOT RUN
+  # Expected result: Tax is recalculated after shipping method selection  Verification: NOT RUN
 ```
 
 ### US-036-AC-03 — Negative — Show checkout validation state when tax calculation fails
 ```gherkin
 @US-036-AC-03 @negative @opt-cap034-01
+As a Admin
 Scenario: Show checkout validation state when tax calculation fails
   Given checkout calculators are configured
   And the tax service does not return a tax result
   When the buyer continues through checkout
   Then checkout status returns a calculator failure
-  # Evidence: Checkout validation error state and missing tax result  Verification: NOT RUN
+  # Expected result: Checkout validation error state and missing tax result  Verification: NOT RUN
 ```
 
 
@@ -3018,7 +3203,8 @@ Scenario: Show checkout validation state when tax calculation fails
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a finance operations specialist, I want to store tax amounts on order and fulfillment lines and keep order tax summaries updated, so that the order tax record reflects current tax amounts.
@@ -3034,46 +3220,50 @@ External tax provider reconciliation; tax corrections policy; tax accounting con
 ### US-037-AC-01 — Positive — Store tax on order lines
 ```gherkin
 @US-037-AC-01 @positive @opt-cap035-01 @opt-cap035-02 @opt-cap035-03
+As a Finance
 Scenario: Store tax on order lines
   Given Order Management flows are configured
   And tax calculation results exist for the order
   When the order is processed
   Then tax amounts are stored on the order lines
-  # Evidence: Order line tax amounts and order tax summary; order line tax storage inferred  Verification: NOT RUN
+  # Expected result: Order line tax amounts and order tax summary; order line tax storage inferred  Verification: NOT RUN
 ```
 
 ### US-037-AC-02 — Positive — Create fulfillment order item taxes
 ```gherkin
 @US-037-AC-02 @positive @opt-cap035-01 @opt-cap035-04
+As a Finance
 Scenario: Create fulfillment order item taxes
   Given an order has tax amounts
   And fulfillment processing is configured
   When fulfillment order lines are created
   Then fulfillment order item tax records are created for the lines
-  # Evidence: Fulfillment order item tax records for the lines  Verification: NOT RUN
+  # Expected result: Fulfillment order item tax records for the lines  Verification: NOT RUN
 ```
 
 ### US-037-AC-03 — Positive — Record a tax transaction after order summary creation
 ```gherkin
 @US-037-AC-03 @positive @opt-cap035-07
+As a Finance
 Scenario: Record a tax transaction after order summary creation
   Given the Create Tax Transaction flow is activated
   And an order summary is created
   When the Create Tax Transaction flow runs
   Then a tax transaction is recorded for the order
-  # Evidence: Tax transaction recorded after order summary creation  Verification: NOT RUN
+  # Expected result: Tax transaction recorded after order summary creation  Verification: NOT RUN
 ```
 
 ### US-037-AC-04 — Positive — Record a tax reversal when an item is returned or canceled
 ```gherkin
 @US-037-AC-04 @positive @opt-cap035-07
+As a Finance
 Scenario: Record a tax reversal when an item is returned or canceled
   Given the Record Tax Reversals flow is activated
   And an order item is returned or canceled
   And order events are enabled
   When the Record Tax Reversals flow runs
   Then a tax reversal is sent to the external tax system
-  # Evidence: Tax reversal recorded in the external tax system; external system result not verified  Verification: NOT RUN
+  # Expected result: Tax reversal recorded in the external tax system; external system result not verified  Verification: NOT RUN
 ```
 
 
@@ -3089,7 +3279,8 @@ Scenario: Record a tax reversal when an item is returned or canceled
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a customer service agent, I want to cancel eligible order items before shipment and see the resulting order summary change, so that I can correct an order before it is fulfilled.
@@ -3105,32 +3296,35 @@ Cancel fees policy; fulfillment timing; returns of delivered items; Order Manage
 ### US-038-AC-01 — Positive — Cancel an eligible item before shipment
 ```gherkin
 @US-038-AC-01 @positive @opt-cap036-01 @opt-cap036-02 @opt-cap036-03
+As a Service
 Scenario: Cancel an eligible item before shipment
   Given Order Management cancel flows and eligibility rules are configured
   And an order item is not yet shipped
   When the service agent cancels the eligible order item
   Then the item is canceled, a change order is created and the order summary totals are updated
-  # Evidence: Canceled order item status and updated order summary  Verification: NOT RUN
+  # Expected result: Canceled order item status and updated order summary  Verification: NOT RUN
 ```
 
 ### US-038-AC-02 — Positive — Cancel all eligible items
 ```gherkin
 @US-038-AC-02 @positive @opt-cap036-01
+As a Service
 Scenario: Cancel all eligible items
   Given an order summary has several eligible items
   When the agent runs Cancel All
   Then all eligible items are canceled
-  # Evidence: All eligible order items canceled and order summary updated  Verification: NOT RUN
+  # Expected result: All eligible order items canceled and order summary updated  Verification: NOT RUN
 ```
 
 ### US-038-AC-03 — Negative — Allocated or fulfilled item is not listed for cancel
 ```gherkin
 @US-038-AC-03 @negative @opt-cap036-04
+As a Service
 Scenario: Allocated or fulfilled item is not listed for cancel
   Given an order item is allocated or fulfilled
   When the agent runs the Cancel Item flow for the order summary
   Then the item is not listed for cancellation
-  # Evidence: Cancel Item flow eligible items list excludes the allocated or fulfilled item  Verification: NOT RUN
+  # Expected result: Cancel Item flow eligible items list excludes the allocated or fulfilled item  Verification: NOT RUN
 ```
 
 
@@ -3146,13 +3340,14 @@ Scenario: Allocated or fulfilled item is not listed for cancel
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a customer service agent, I want to create return orders for delivered products, with optional fees, so that returned products and adjustments are tracked against the order.
 
 ## Scope
-Create return orders after fulfillment through the Return Item or return merchandise authorization (RMA) flows, with optional return fees, and record received and rejected quantities when closing a managed RMA return.
+Create return orders after fulfillment through the Return Item or return merchandise authorization (RMA) flows, with optional return fees, and record received and rejected quantities when closing a managed RMA return; a buyer can also start a self service return for eligible items from the order history, and the store validates the return before a refund is issued.
 
 ## Out of scope
 Return authorization policy; refund handoff and finance reconciliation; credit memo creation.
@@ -3162,45 +3357,61 @@ Return authorization policy; refund handoff and finance reconciliation; credit m
 ### US-039-AC-01 — Positive — Create a return order for a delivered product
 ```gherkin
 @US-039-AC-01 @positive @opt-cap037-01 @opt-cap037-02 @opt-cap037-03
+As a Service
 Scenario: Create a return order for a delivered product
   Given Order Management returns flows are configured
   And return eligibility and return order configuration exist
   And an order product is delivered
   When the service specialist creates a return order for the delivered product
   Then a return order is created for the delivered product
-  # Evidence: Return order record for the delivered product  Verification: NOT RUN
+  # Expected result: Return order record for the delivered product  Verification: NOT RUN
 ```
 
 ### US-039-AC-02 — Positive — Add a return fee to a return order
 ```gherkin
 @US-039-AC-02 @positive @opt-cap037-06
+As a Service
 Scenario: Add a return fee to a return order
   Given a fee product and fee process are set up
   And a return order is being created
   When the agent specifies a return fee for an item
   Then a return order line item of type Fee is created
-  # Evidence: Return order line item of type Fee for the specified fee product  Verification: NOT RUN
+  # Expected result: Return order line item of type Fee for the specified fee product  Verification: NOT RUN
 ```
 
 ### US-039-AC-03 — Negative — No refund before a return merchandise authorization (RMA) return is closed
 ```gherkin
 @US-039-AC-03 @negative @opt-cap037-04
+As a Service
 Scenario: No refund before a return merchandise authorization (RMA) return is closed
   Given an RMA return order exists and is not Closed
   When the return order is saved with items not yet returned
   Then no refund is processed
-  # Evidence: No refund processed for the open RMA return  Verification: NOT RUN
+  # Expected result: No refund processed for the open RMA return  Verification: NOT RUN
 ```
 
 ### US-039-AC-04 — Positive — Record received and rejected items and close a managed return merchandise authorization (RMA) return
 ```gherkin
 @US-039-AC-04 @positive @opt-cap037-05 @opt-cap037-07
+As a Service
 Scenario: Record received and rejected items and close a managed return merchandise authorization (RMA) return
   Given an activated managed RMA return order exists
   And returned items are received
   When the agent closes the return order with expected, received and rejected quantities
   Then item quantities and financial information are updated and a refund is processed
-  # Evidence: Return order line item quantities and updated order financials  Verification: NOT RUN
+  # Expected result: Return order line item quantities and updated order financials  Verification: NOT RUN
+```
+
+### US-039-AC-05 — Positive — Buyer starts a return from order history
+```gherkin
+@US-039-AC-05 @positive @opt-cap037-01 @opt-cap037-02
+As a Buyer
+Scenario: Buyer starts a return from order history
+  Given the buyer has a delivered order in order history
+  And self service returns are enabled
+  When the buyer selects eligible items to return and submits the return request
+  Then a return request is created and awaits store validation
+  # Expected result: Return request created from the buyer order  Verification: NOT RUN
 ```
 
 
@@ -3216,7 +3427,8 @@ Scenario: Record received and rejected items and close a managed return merchand
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to configure payment gateways and payment methods so buyers can choose a payment method at checkout, so that authorized buyers can pay using enabled methods.
@@ -3232,33 +3444,36 @@ Payment provider credentials and PCI compliance; provider specific 3D Secure beh
 ### US-042-AC-01 — Positive — Configure a payment gateway and method
 ```gherkin
 @US-042-AC-01 @positive @opt-cap040-01 @opt-cap040-02 @opt-cap040-03 @opt-cap040-04
+As a Admin
 Scenario: Configure a payment gateway and method
   Given a payment provider account exists
   And checkout page components are configured
   And Salesforce Payments or a third party payment service setup exists
   When the administrator selects Alternate Provider and a gateway in Settings, Checkout, Payments
   Then checkout uses that gateway
-  # Evidence: Payment gateway configuration and enabled payment method record  Verification: NOT RUN
+  # Expected result: Payment gateway configuration and enabled payment method record  Verification: NOT RUN
 ```
 
 ### US-042-AC-02 — Positive — Show enabled payment methods to the buyer
 ```gherkin
 @US-042-AC-02 @positive @opt-cap040-01
+As a Buyer
 Scenario: Show enabled payment methods to the buyer
   Given a payment method is enabled for the store
   When the buyer reaches the payment step at checkout
   Then the enabled payment method is shown for selection
-  # Evidence: Payment method shown on the Checkout page  Verification: NOT RUN
+  # Expected result: Payment method shown on the Checkout page  Verification: NOT RUN
 ```
 
 ### US-042-AC-03 — Negative — Do not show a disabled payment method
 ```gherkin
 @US-042-AC-03 @negative @opt-cap040-01
+As a Admin
 Scenario: Do not show a disabled payment method
   Given a payment provider or payment method is not enabled for the store
   When the buyer views payment methods at checkout
   Then the disabled payment method is not shown
-  # Evidence: Checkout payment options exclude the disabled method; hiding a disabled method inferred from SRC-101  Verification: NOT RUN
+  # Expected result: Checkout payment options exclude the disabled method; hiding a disabled method inferred from SRC-101  Verification: NOT RUN
 ```
 
 
@@ -3274,61 +3489,65 @@ Scenario: Do not show a disabled payment method
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a finance operations specialist, I want to accept tokenized payments at checkout and ensure funds for invoices and refunds for credit memos, so that the order payment summary reflects the captured and refunded amounts.
 
 ## Scope
-Accept tokenized payments at checkout through Salesforce Payments or a payment adapter; invalidate payment when the cart changes; ensure funds for invoices and ensure refunds for credit memos or excess funds.
+Accept tokenized payments at checkout through Salesforce Payments or a payment adapter; invalidate payment when the cart changes; ensure funds for invoices and ensure refunds for credit memos or excess funds; buyers can also submit card payment details at checkout and have the card payment accepted for the order.
 
 ## Out of scope
 Capture timing policy; partial refund policy; payment provider settlement; gateway credentials.
 
 ## Acceptance criteria
 
-### US-043-AC-01 — Positive — Accept a tokenized payment
-```gherkin
-@US-043-AC-01 @positive @opt-cap041-01 @opt-cap041-02 @opt-cap041-03 @opt-cap041-04
-Scenario: Accept a tokenized payment
-  Given checkout payment processing is configured
-  And a gateway is configured
-  And Order Management payment flows are configured
-  When the buyer submits a tokenized payment
-  Then the payment is accepted for the checkout
-  # Evidence: Payment accepted for the checkout  Verification: NOT RUN
-```
-
 ### US-043-AC-03 — Negative — Invalidate payment when the cart changes
 ```gherkin
 @US-043-AC-03 @negative @opt-cap041-01
+As a Finance
 Scenario: Invalidate payment when the cart changes
   Given a payment is set after the billing address
   When the buyer changes the cart
   Then the payment is invalidated and the billing address is cleared
-  # Evidence: Payment invalidated and billing address cleared  Verification: NOT RUN
+  # Expected result: Payment invalidated and billing address cleared  Verification: NOT RUN
 ```
 
 ### US-043-AC-04 — Positive — Ensure funds for an invoice
 ```gherkin
 @US-043-AC-04 @positive @opt-cap041-08
+As a Finance
 Scenario: Ensure funds for an invoice
   Given an invoice exists
   And an Order Management flow is configured with the Ensure Funds Async action
   When the Ensure Funds Async action runs for the invoice
   Then funds are applied to the invoice
-  # Evidence: Invoice shows applied funds; background operation status  Verification: NOT RUN
+  # Expected result: Invoice shows applied funds; background operation status  Verification: NOT RUN
 ```
 
 ### US-043-AC-05 — Positive — Ensure refunds for a credit memo or excess funds
 ```gherkin
 @US-043-AC-05 @positive @opt-cap041-08
+As a Finance
 Scenario: Ensure refunds for a credit memo or excess funds
   Given a credit memo or excess funds exists
   And an Order Management flow is configured with the Ensure Refunds Async action
   When the Ensure Refunds Async action runs
   Then a refund request is sent to the payment provider
-  # Evidence: Background operation status and refund request record  Verification: NOT RUN
+  # Expected result: Background operation status and refund request record  Verification: NOT RUN
+```
+
+### US-043-AC-06 — Positive — Pay by card at checkout
+```gherkin
+@US-043-AC-06 @positive @opt-cap041-01 @opt-cap041-02 @opt-cap041-03
+As a Buyer
+Scenario: Pay by card at checkout
+  Given checkout payment processing is configured
+  And a card gateway is configured
+  When the buyer submits card payment details at checkout
+  Then the card payment is accepted for the checkout
+  # Expected result: Checkout payment acceptance state  Verification: NOT RUN
 ```
 
 
@@ -3344,7 +3563,8 @@ Scenario: Ensure refunds for a credit memo or excess funds
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce administrator, I want to handle pending payment states, check payment status while a payment is pending, and record gateway errors during checkout, so that pending and failed payments are visible and recorded for operations.
@@ -3360,22 +3580,24 @@ Operational monitoring and reconciliation procedures; cleanup of payments left w
 ### US-044-AC-01 — Positive — Check a pending payment status
 ```gherkin
 @US-044-AC-01 @positive @opt-cap042-01 @opt-cap042-02 @opt-cap042-03
+As a Admin
 Scenario: Check a pending payment status
   Given asynchronous checkout and payment processing are configured
   And polling or event handling is configured
   When the payment processing status is pending
   Then checkout status returns 202 while processing and 200 when complete
-  # Evidence: Checkout pending payment state and status polling record  Verification: NOT RUN
+  # Expected result: Checkout pending payment state and status polling record  Verification: NOT RUN
 ```
 
 ### US-044-AC-02 — Positive — Record a gateway error during checkout
 ```gherkin
 @US-044-AC-02 @positive @opt-cap042-01 @opt-cap042-04
+As a Admin
 Scenario: Record a gateway error during checkout
   Given a gateway is configured for checkout
   When the payment gateway returns an error
   Then the payment failure state is recorded on the checkout
-  # Evidence: Recorded payment failure state and checkout error response; gateway error handling not in excerpts  Verification: NOT RUN
+  # Expected result: Recorded payment failure state and checkout error response; gateway error handling not in excerpts  Verification: NOT RUN
 ```
 
 
@@ -3391,7 +3613,8 @@ Scenario: Record a gateway error during checkout
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a customer service agent, I want to record buyer issues after an order in cases linked to the buyer account and contact, so that service can investigate and resolve the buyer issue.
@@ -3407,34 +3630,37 @@ Service Cloud licensing and case process configuration; entitlement policy setup
 ### US-045-AC-01 — Positive — Create a case for a damaged product
 ```gherkin
 @US-045-AC-01 @positive @opt-cap043-01 @opt-cap043-02 @opt-cap043-03 @opt-cap043-04
+As a Service
 Scenario: Create a case for a damaged product
   Given Salesforce Service setup is available
   And case assignment and buyer access are configured
   And order data is available to service users
   When the service specialist creates a case for a damaged product reported by a buyer
   Then the case is linked to the buyer account and contact
-  # Evidence: Case record linked to the buyer account and contact  Verification: NOT RUN
+  # Expected result: Case record linked to the buyer account and contact  Verification: NOT RUN
 ```
 
 ### US-045-AC-02 — Positive — View case context for the buyer issue
 ```gherkin
 @US-045-AC-02 @positive @opt-cap043-01
+As a Service
 Scenario: View case context for the buyer issue
   Given a case exists for a buyer issue after an order
   When the service specialist opens the case
   Then the case shows the buyer account and contact
-  # Evidence: Case page shows the buyer account and contact  Verification: NOT RUN
+  # Expected result: Case page shows the buyer account and contact  Verification: NOT RUN
 ```
 
 ### US-045-AC-03 — Positive — Close a solved case and notify the contact
 ```gherkin
 @US-045-AC-03 @positive @opt-cap043-07
+As a Service
 Scenario: Close a solved case and notify the contact
   Given a solved case has a contact
   And a case close template is configured
   When the service agent closes the case and selects Notify contact on case close
   Then the case is closed and an email is sent to the contact
-  # Evidence: Closed case and sent case close email  Verification: NOT RUN
+  # Expected result: Closed case and sent case close email  Verification: NOT RUN
 ```
 
 
@@ -3450,7 +3676,8 @@ Scenario: Close a solved case and notify the contact
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a customer service agent, I want to associate purchased assets with warranty terms and service entitlements to determine support coverage, so that I can tell whether a buyer asset is covered for support.
@@ -3466,33 +3693,36 @@ Manufacturing Cloud Warranty Lifecycle Management licensing and enablement; Serv
 ### US-046-AC-01 — Positive — Associate a purchased asset with a warranty term
 ```gherkin
 @US-046-AC-01 @positive @opt-cap044-01 @opt-cap044-02 @opt-cap044-03
+As a Service
 Scenario: Associate a purchased asset with a warranty term
   Given assets and warranty terms are configured
   And product to warranty links exist
   And a buyer asset exists
   When the service specialist associates the asset with a warranty term
   Then an asset warranty record links the asset to the warranty term
-  # Evidence: AssetWarranty record linking the asset to the warranty term  Verification: NOT RUN
+  # Expected result: AssetWarranty record linking the asset to the warranty term  Verification: NOT RUN
 ```
 
 ### US-046-AC-02 — Positive — Determine support coverage for an asset
 ```gherkin
 @US-046-AC-02 @positive @opt-cap044-01
+As a Service
 Scenario: Determine support coverage for an asset
   Given an entitlement is based on the asset
   When the agent opens the asset's entitlement
   Then the support the account is eligible for is shown
-  # Evidence: Entitlement record showing eligible support for the account  Verification: NOT RUN
+  # Expected result: Entitlement record showing eligible support for the account  Verification: NOT RUN
 ```
 
 ### US-046-AC-03 — Permission — Deny warranty term creation without permission
 ```gherkin
 @US-046-AC-03 @permission @opt-cap044-01
+As a Service
 Scenario: Deny warranty term creation without permission
   Given a user lacks the Warranty Lifecycle Management permission set
   When the user creates a warranty term
   Then the warranty term is not created
-  # Evidence: No WarrantyTerm record created by the unauthorized user  Verification: NOT RUN
+  # Expected result: No WarrantyTerm record created by the unauthorized user  Verification: NOT RUN
 ```
 
 
@@ -3508,7 +3738,8 @@ Scenario: Deny warranty term creation without permission
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce operations administrator, I want to track order and integration operations that run in the background and record process exceptions for failed or stalled transactions, so that failed or stalled order processing can be investigated.
@@ -3524,44 +3755,48 @@ Alerting setup; integration specific failure modes; automatic fixes beyond the R
 ### US-047-AC-01 — Positive — Record a process exception for a failed asynchronous order operation
 ```gherkin
 @US-047-AC-01 @positive @opt-cap045-01 @opt-cap045-02 @opt-cap045-03
+As a Admin
 Scenario: Record a process exception for a failed asynchronous order operation
   Given the store processes orders asynchronously
   And the admin has access to the Process Exception object
   When an order placement fails
   Then a PlaceOrderFailed process exception is recorded
-  # Evidence: Process exception record of type PlaceOrderFailed  Verification: NOT RUN
+  # Expected result: Process exception record of type PlaceOrderFailed  Verification: NOT RUN
 ```
 
 ### US-047-AC-02 — Positive — Retrigger a failed order placement
 ```gherkin
 @US-047-AC-02 @positive @opt-cap045-01 @opt-cap045-04
+As a Admin
 Scenario: Retrigger a failed order placement
   Given a PlaceOrderFailed exception exists
   And the Retrigger Place Order flow is active
   When the admin retriggers the order placement
   Then order placement runs again for the order
-  # Evidence: Retrigger Place Order flow run for the exception  Verification: NOT RUN
+  # Expected result: Retrigger Place Order flow run for the exception  Verification: NOT RUN
 ```
 
 ### US-047-AC-03 — Positive — Release reserved items when an order fails
 ```gherkin
 @US-047-AC-03 @positive @opt-cap045-01
+As a Admin
 Scenario: Release reserved items when an order fails
   Given order failure management is on
   When an order fails
   Then reserved items and coupon redemptions are released
-  # Evidence: Inventory reservation and coupon redemption released for the failed order  Verification: NOT RUN
+  # Expected result: Inventory reservation and coupon redemption released for the failed order  Verification: NOT RUN
 ```
 
 ### US-047-AC-04 — Positive — Create a process exception for a processing issue not identified automatically
 ```gherkin
 @US-047-AC-04 @positive @opt-cap045-07
+As a Admin
 Scenario: Create a process exception for a processing issue not identified automatically
   Given a processing issue exists that is not identified by order management processing logic
   And the operations administrator has access to Process Exceptions
   When the operations administrator creates a process exception and associates it with the order summary
   Then the process exception is saved and assigned to the creator or another owner
-  # Evidence: Saved Process Exception record with owner and order summary  Verification: NOT RUN
+  # Expected result: Saved Process Exception record with owner and order summary  Verification: NOT RUN
 ```
 
 
@@ -3577,7 +3812,8 @@ Scenario: Create a process exception for a processing issue not identified autom
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As an inventory operations specialist, I want to create shipments and shipment items from fulfillment work and present shipment status to buyers, so that buyers can follow delivery progress.
@@ -3593,34 +3829,37 @@ Carrier integration setup; multiple carrier behavior; live tracking events witho
 ### US-035-AC-01 — Positive — Create a shipment from fulfillment work
 ```gherkin
 @US-035-AC-01 @positive @opt-cap032-01 @opt-cap032-02 @opt-cap032-03
+As a Inventory
 Scenario: Create a shipment from fulfillment work
   Given a fulfillment order with fulfilled items exists
   And shipping carriers and delivery methods are configured
   When the inventory specialist creates the shipment for the fulfillment order
   Then a Shipment record and ShipmentItem records are created for the fulfilled order items
-  # Evidence: Shipment and ShipmentItem records linked to the fulfillment order  Verification: NOT RUN
+  # Expected result: Shipment and ShipmentItem records linked to the fulfillment order  Verification: NOT RUN
 ```
 
 ### US-035-AC-02 — Positive — Present shipment status progress
 ```gherkin
 @US-035-AC-02 @positive @opt-cap032-01 @opt-cap032-04
+As a Buyer
 Scenario: Present shipment status progress
   Given a shipment exists
   And the Shipment Tracking component is configured on the storefront page
   When the buyer views the shipment tracking component
   Then the tracker shows shipment status progress
-  # Evidence: Shipment Tracking component showing status progress  Verification: NOT RUN
+  # Expected result: Shipment Tracking component showing status progress  Verification: NOT RUN
 ```
 
 ### US-035-AC-03 — Boundary — Limit tracking tracker to documented status count
 ```gherkin
 @US-035-AC-03 @boundary @opt-cap032-01 @opt-cap032-06
+As a Inventory
 Scenario: Limit tracking tracker to documented status count
   Given a shipment exists
   And the Shipment Tracking component is configured with more than five statuses
   When the buyer views the shipment tracking tracker
   Then the tracker shows five statuses
-  # Evidence: Shipment Tracking component shows five statuses  Verification: NOT RUN
+  # Expected result: Shipment Tracking component shows five statuses  Verification: NOT RUN
 ```
 
 
@@ -3636,7 +3875,8 @@ Scenario: Limit tracking tracker to documented status count
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a finance operations specialist, I want to create invoices with invoice lines that record amounts owed for a fulfillment order, so that amounts owed for products, services and fees are recorded.
@@ -3652,32 +3892,35 @@ External finance system invoicing; tax detail reconciliation; payment collection
 ### US-040-AC-01 — Positive — Generate an invoice from a fulfillment order
 ```gherkin
 @US-040-AC-01 @positive @opt-cap038-01 @opt-cap038-02 @opt-cap038-03
+As a Finance
 Scenario: Generate an invoice from a fulfillment order
   Given a fulfillment order exists without an invoice
   And the Create an Invoice from Fulfillment Order flow action is configured
   When the flow action runs for the fulfillment order
   Then an invoice is created and the action returns the invoice record ID
-  # Evidence: Invoice record for the fulfillment order and returned invoice ID  Verification: NOT RUN
+  # Expected result: Invoice record for the fulfillment order and returned invoice ID  Verification: NOT RUN
 ```
 
 ### US-040-AC-02 — Positive — Record amounts owed on invoice lines
 ```gherkin
 @US-040-AC-02 @positive @opt-cap038-01
+As a Finance
 Scenario: Record amounts owed on invoice lines
   Given an invoice exists for a fulfillment order with product, service or fee amounts
   When the finance specialist opens the invoice's lines
   Then each invoice line represents a portion of the invoice amount and records charge and tax amounts
-  # Evidence: Invoice Line records with charge and tax amounts  Verification: NOT RUN
+  # Expected result: Invoice Line records with charge and tax amounts  Verification: NOT RUN
 ```
 
 ### US-040-AC-03 — Negative — Do not create another invoice when one exists
 ```gherkin
 @US-040-AC-03 @negative @opt-cap038-01 @opt-cap038-04
+As a Finance
 Scenario: Do not create another invoice when one exists
   Given a fulfillment order already has an invoice
   When the Create an Invoice from Fulfillment Order flow action runs for the fulfillment order
   Then no additional invoice is created for that fulfillment order
-  # Evidence: No duplicate invoice for the fulfillment order; duplicate prevention inferred from the action's scope  Verification: NOT RUN
+  # Expected result: No duplicate invoice for the fulfillment order; duplicate prevention inferred from the action's scope  Verification: NOT RUN
 ```
 
 
@@ -3693,7 +3936,8 @@ Scenario: Do not create another invoice when one exists
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce operations administrator, I want to use change data capture events, order summary status events, change objects and the Setup Audit Trail to monitor and audit operational changes, so that I can investigate order and setup changes and support operational monitoring.
@@ -3709,43 +3953,47 @@ Process exceptions; analytics data model and retention configuration; using chan
 ### US-048-AC-01 — Positive — Receive a change event when an OrderSummary record changes
 ```gherkin
 @US-048-AC-01 @positive @opt-cap046-01 @opt-cap046-02
+As a Admin
 Scenario: Receive a change event when an OrderSummary record changes
   Given Change Data Capture change events are enabled for OrderSummary
   And a subscriber is configured
   When an OrderSummary record is created, updated, deleted or undeleted
   Then a change event containing record change data is published to the subscriber
-  # Evidence: Change event received by the subscriber  Verification: NOT RUN
+  # Expected result: Change event received by the subscriber  Verification: NOT RUN
 ```
 
 ### US-048-AC-02 — Positive — Notify subscribers when an order summary status changes
 ```gherkin
 @US-048-AC-02 @positive @opt-cap046-01 @opt-cap046-02
+As a Admin
 Scenario: Notify subscribers when an order summary status changes
   Given an OrderSummary exists
   And a flow, Apex trigger or Pub/Sub API subscriber is configured
   When the OrderSummary status changes
   Then an OrderSumStatusChangedEvent notifies the subscriber with previous and new status values
-  # Evidence: OrderSumStatusChangedEvent received by the subscriber  Verification: NOT RUN
+  # Expected result: OrderSumStatusChangedEvent received by the subscriber  Verification: NOT RUN
 ```
 
 ### US-048-AC-03 — Positive — Review setup changes in Setup Audit Trail
 ```gherkin
 @US-048-AC-03 @positive @opt-cap046-01 @opt-cap046-04
+As a Admin
 Scenario: Review setup changes in Setup Audit Trail
   Given the administrator has View Setup and Configuration permission
   When the administrator opens View Setup Audit Trail
   Then recent setup changes show date, user and change details and past 180 days can be downloaded
-  # Evidence: Setup Audit Trail list and downloaded setup history  Verification: NOT RUN
+  # Expected result: Setup Audit Trail list and downloaded setup history  Verification: NOT RUN
 ```
 
 ### US-048-AC-04 — Positive — Record substantive order changes as change orders
 ```gherkin
 @US-048-AC-04 @positive @opt-cap046-01 @opt-cap046-03
+As a Admin
 Scenario: Record substantive order changes as change orders
   Given an order summary exists
   When an item on the order summary is canceled
   Then a change order records the financial change and updates the order summary values
-  # Evidence: Change order record and updated order summary  Verification: NOT RUN
+  # Expected result: Change order record and updated order summary  Verification: NOT RUN
 ```
 
 
@@ -3761,7 +4009,8 @@ Scenario: Record substantive order changes as change orders
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a finance operations specialist, I want to have credit memos generated for closed managed return merchandise authorization (RMA) returns and view their details and line items, so that the credit and refund for returned items are recorded against the order.
@@ -3777,42 +4026,46 @@ External finance system refund reconciliation; payment application policy; finan
 ### US-041-AC-01 — Positive — Generate a credit memo when a managed return merchandise authorization (RMA) return closes
 ```gherkin
 @US-041-AC-01 @positive @opt-cap039-01 @opt-cap039-02 @opt-cap039-03
+As a Finance
 Scenario: Generate a credit memo when a managed return merchandise authorization (RMA) return closes
   Given a managed RMA return order is activated
   And Order Management returns flows are configured
   When the managed return order closes
   Then a change order is created, a credit memo is generated and a refund is initiated
-  # Evidence: Credit memo, change order and updated order financials  Verification: NOT RUN
+  # Expected result: Credit memo, change order and updated order financials  Verification: NOT RUN
 ```
 
 ### US-041-AC-02 — Positive — View a credit memo and its line items
 ```gherkin
 @US-041-AC-02 @positive @opt-cap039-01
+As a Finance
 Scenario: View a credit memo and its line items
   Given a credit memo exists for a processed return
   When the finance specialist opens the credit memo from the order summary or Credit Memo list and opens the Related tab
   Then credit memo details and line items are shown
-  # Evidence: Credit Memo Details tab and Related tab line items  Verification: NOT RUN
+  # Expected result: Credit Memo Details tab and Related tab line items  Verification: NOT RUN
 ```
 
 ### US-041-AC-03 — Positive — Show the credit memo amount available for allocation
 ```gherkin
 @US-041-AC-03 @positive @opt-cap039-01 @opt-cap039-04
+As a Finance
 Scenario: Show the credit memo amount available for allocation
   Given a credit memo exists for an invoice
   When the finance specialist opens the credit memo
   Then the credit memo balance shows the amount available for allocation
-  # Evidence: Credit memo balance field; allocation wording from capability text  Verification: NOT RUN
+  # Expected result: Credit memo balance field; allocation wording from capability text  Verification: NOT RUN
 ```
 
 ### US-041-AC-04 — Negative — No credit memo before the return closes
 ```gherkin
 @US-041-AC-04 @negative @opt-cap039-01 @opt-cap039-05
+As a Finance
 Scenario: No credit memo before the return closes
   Given a managed return merchandise authorization (RMA) return order is not closed
   When the return order is saved with items not yet returned
   Then no credit memo or refund is created
-  # Evidence: No credit memo or refund for the open return order  Verification: NOT RUN
+  # Expected result: No credit memo or refund for the open return order  Verification: NOT RUN
 ```
 
 
@@ -3828,7 +4081,8 @@ Scenario: No credit memo before the return closes
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a customer service agent, I want to exchange an order item for a replacement before fulfillment or after fulfillment with a return merchandise authorization (RMA) return, so that the buyer receives a replacement product with any price difference handled.
@@ -3844,44 +4098,48 @@ Exchange authorization policy; buyer facing Lightning Web Runtime (LWR) entry; c
 ### US-049-AC-01 — Positive — Process an even exchange before fulfillment
 ```gherkin
 @US-049-AC-01 @positive @opt-cap050-01 @opt-cap050-02 @opt-cap050-03 @opt-cap050-04 @opt-cap050-05
+As a Service
 Scenario: Process an even exchange before fulfillment
   Given an order item is eligible for a same value exchange before fulfillment
   And the Even Exchange flow is configured
   When the service agent submits an even exchange for the item
   Then the original order items are canceled and the replacement items are added
-  # Evidence: Original items canceled and replacement items added  Verification: NOT RUN
+  # Expected result: Original items canceled and replacement items added  Verification: NOT RUN
 ```
 
 ### US-049-AC-02 — Positive — Process an uneven exchange after fulfillment with a return merchandise authorization (RMA) return
 ```gherkin
 @US-049-AC-02 @positive @opt-cap050-01 @opt-cap050-06
+As a Service
 Scenario: Process an uneven exchange after fulfillment with a return merchandise authorization (RMA) return
   Given an order item has been fulfilled
   And the Exchanges with RMA flow is configured
   When the service agent places an exchange with an RMA return
   Then a return order is created and funds for the replacement become available after it closes
-  # Evidence: Return order and new order with refund or additional funds  Verification: NOT RUN
+  # Expected result: Return order and new order with refund or additional funds  Verification: NOT RUN
 ```
 
 ### US-049-AC-03 — Negative — Even exchange unavailable after fulfillment
 ```gherkin
 @US-049-AC-03 @negative @opt-cap050-01 @opt-cap050-05
+As a Service
 Scenario: Even exchange unavailable after fulfillment
   Given the order item has already been fulfilled
   And the requested replacement has a different value
   When the service agent attempts an even exchange
   Then the even exchange is not available and an exchange with a return merchandise authorization (RMA) return is required
-  # Evidence: Even Exchange unavailable; RMA exchange path required  Verification: NOT RUN
+  # Expected result: Even Exchange unavailable; RMA exchange path required  Verification: NOT RUN
 ```
 
 ### US-049-AC-04 — Boundary — Limit items in one even exchange
 ```gherkin
 @US-049-AC-04 @boundary @opt-cap050-01 @opt-cap050-04
+As a Service
 Scenario: Limit items in one even exchange
   Given more than five items are selected for one even exchange
   When the service agent attempts to exchange the items together
   Then only five items can be exchanged at one time
-  # Evidence: Exchange Items selection limited to five items  Verification: NOT RUN
+  # Expected result: Exchange Items selection limited to five items  Verification: NOT RUN
 ```
 
 
@@ -3897,7 +4155,8 @@ Scenario: Limit items in one even exchange
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a customer service agent, I want to create a reship fulfillment order for missing or lost order items at no additional cost, so that the buyer receives replacement items for the missing or lost shipment.
@@ -3913,32 +4172,35 @@ Reship eligibility policy; buyer facing Lightning Web Runtime (LWR) entry; carri
 ### US-050-AC-01 — Positive — Create a reship fulfillment order
 ```gherkin
 @US-050-AC-01 @positive @opt-cap051-01 @opt-cap051-02 @opt-cap051-03
+As a Service
 Scenario: Create a reship fulfillment order
   Given a fulfilled order summary has missing or lost eligible items
   And the Reship Order flow is configured
   When the service agent completes the Reship Order flow for the items
   Then a reship fulfillment order is created for the selected items
-  # Evidence: Reship fulfillment order for selected items  Verification: NOT RUN
+  # Expected result: Reship fulfillment order for selected items  Verification: NOT RUN
 ```
 
 ### US-050-AC-02 — Positive — Ship reshipped items at no additional cost
 ```gherkin
 @US-050-AC-02 @positive @opt-cap051-01
+As a Service
 Scenario: Ship reshipped items at no additional cost
   Given a reship fulfillment order has been created
   When the reship fulfillment order is fulfilled
   Then the items are shipped at no additional cost to the buyer
-  # Evidence: Reship fulfillment order shipped without additional charge  Verification: NOT RUN
+  # Expected result: Reship fulfillment order shipped without additional charge  Verification: NOT RUN
 ```
 
 ### US-050-AC-03 — Negative — Ineligible items are not listed for reshipment
 ```gherkin
 @US-050-AC-03 @negative @opt-cap051-01 @opt-cap051-04
+As a Service
 Scenario: Ineligible items are not listed for reshipment
   Given an order item is not eligible for reshipment
   When the service agent opens Create Reship Order
   Then the ineligible item is not listed
-  # Evidence: Create Reship Order lists eligible items only  Verification: NOT RUN
+  # Expected result: Create Reship Order lists eligible items only  Verification: NOT RUN
 ```
 
 
@@ -3954,7 +4216,8 @@ Scenario: Ineligible items are not listed for reshipment
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a customer service agent, I want to apply an amount or percentage discount to one or more eligible order items after checkout, so that the order summary reflects the adjusted amount owed.
@@ -3970,32 +4233,35 @@ Buyer initiated discounts; cart promotions; who can approve discounts; external 
 ### US-051-AC-01 — Positive — Apply an amount discount to an eligible order item
 ```gherkin
 @US-051-AC-01 @positive @opt-cap052-01 @opt-cap052-02 @opt-cap052-03
+As a Service
 Scenario: Apply an amount discount to an eligible order item
   Given an order summary has eligible items
   And the Discount flow is configured
   When the service agent enters an amount discount and submits the discount
   Then the entered amount is applied as the discount to the item
-  # Evidence: Order item discount amount and updated totals  Verification: NOT RUN
+  # Expected result: Order item discount amount and updated totals  Verification: NOT RUN
 ```
 
 ### US-051-AC-02 — Positive — Update order summary totals through change orders
 ```gherkin
 @US-051-AC-02 @positive @opt-cap052-01 @opt-cap052-04
+As a Service
 Scenario: Update order summary totals through change orders
   Given eligible items are before allocation or after fulfillment
   When the service agent submits the discount
   Then a change order is created for the discounted items and order summary totals are updated
-  # Evidence: Change order and updated order summary totals  Verification: NOT RUN
+  # Expected result: Change order and updated order summary totals  Verification: NOT RUN
 ```
 
 ### US-051-AC-03 — Negative — Ineligible items are not listed for discount
 ```gherkin
 @US-051-AC-03 @negative @opt-cap052-01
+As a Service
 Scenario: Ineligible items are not listed for discount
   Given an order item is not eligible for a discount
   When the service agent opens the Discount Items page
   Then the ineligible item is not listed
-  # Evidence: Discount Items lists eligible items only  Verification: NOT RUN
+  # Expected result: Discount Items lists eligible items only  Verification: NOT RUN
 ```
 
 
@@ -4011,7 +4277,8 @@ Scenario: Ineligible items are not listed for discount
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a customer service agent, I want to place an order on behalf of a buyer and generate a payment link for the amount owed, so that the buyer receives a link to pay for the assisted order.
@@ -4027,231 +4294,48 @@ Buyer self service checkout; payment processor settlement; finance reconciliatio
 ### US-052-AC-01 — Positive — Place an order on behalf of a B2B buyer
 ```gherkin
 @US-052-AC-01 @positive @opt-cap053-01 @opt-cap053-02 @opt-cap053-03 @opt-cap053-04
+As a Service
 Scenario: Place an order on behalf of a B2B buyer
   Given the Order on Behalf Of flow is configured
   And a buyer account and buyer context exist
   When the service agent completes the Order on Behalf Of flow for the buyer
   Then an order is created on behalf of the buyer
-  # Evidence: Order created for the buyer from the assisted order flow  Verification: NOT RUN
+  # Expected result: Order created for the buyer from the assisted order flow  Verification: NOT RUN
 ```
 
 ### US-052-AC-02 — Positive — Generate a payment link for the amount owed
 ```gherkin
 @US-052-AC-02 @positive @opt-cap053-01 @opt-cap053-05
+As a Service
 Scenario: Generate a payment link for the amount owed
   Given Payments is configured for payment links
   And an amount is owed by the buyer
   When the service agent runs the Generate Payment Link flow with a predefined amount
   Then a payment link is generated with the chosen expiry setting
-  # Evidence: Generated payment link for the amount owed  Verification: NOT RUN
+  # Expected result: Generated payment link for the amount owed  Verification: NOT RUN
 ```
 
 ### US-052-AC-03 — Negative — Unsupported store features are unavailable in assisted ordering
 ```gherkin
 @US-052-AC-03 @negative @opt-cap053-01 @opt-cap053-07
+As a Service
 Scenario: Unsupported store features are unavailable in assisted ordering
   Given the assisted order would include multiple payment types or multiple delivery groups
   When the service agent opens the Order on Behalf Of flow
   Then multiple payment types and multiple delivery groups are not offered
-  # Evidence: Order on Behalf Of flow excludes unsupported store features  Verification: NOT RUN
+  # Expected result: Order on Behalf Of flow excludes unsupported store features  Verification: NOT RUN
 ```
 
 ### US-052-AC-04 — Positive — Select a buyer owner for a B2B assisted order
 ```gherkin
 @US-052-AC-04 @positive @opt-cap053-01 @opt-cap053-06
+As a Service
 Scenario: Select a buyer owner for a B2B assisted order
   Given a B2B order is being placed on behalf of a buyer
   And the buyer has a related buyer account
   When the service agent places the B2B order
   Then the selected buyer is the order owner
-  # Evidence: Buyer selected as order owner on the assisted order  Verification: NOT RUN
-```
-
-
----
-
-# US-053 — Choose shipping address and delivery method at checkout
-
-- Stage: Cart & checkout
-- Capabilities: CAP-033 — Configure shipping methods and split shipment
-- Screens: —
-- Persona: Buyer
-- Route: Configurable
-- Requirement source: DEC-006
-- Applicability: Fictional example
-- Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
-
-## User story
-As a hospital buyer, I want to choose a shipping address and delivery method at checkout, so that I can control where and how my order is delivered.
-
-## Scope
-Enter or select a shipping address and choose an available delivery method at checkout, with delivery cost shown before order submission.
-
-## Out of scope
-Shipping profile, zone and rate setup (US-029); split shipment across multiple addresses; carrier live rates.
-
-## Acceptance criteria
-
-### US-053-AC-01 — Positive — Choose shipping address and delivery method
-```gherkin
-@US-053-AC-01 @positive @opt-cap033-01 @opt-cap033-02
-Scenario: Choose shipping address and delivery method
-  Given the buyer has a valid cart
-  And shipping profiles and delivery methods are configured
-  When the buyer enters a shipping address and selects an available delivery method at checkout
-  Then the selected delivery method is shown with its delivery cost and the checkout total updates
-  # Evidence: Checkout page shows selected shipping address, delivery method and delivery cost  Verification: NOT RUN
-```
-
-### US-053-AC-02 — Positive — Show available delivery methods
-```gherkin
-@US-053-AC-02 @positive @opt-cap033-01 @opt-cap033-02
-Scenario: Show available delivery methods
-  Given the buyer has entered a shipping address
-  When the buyer opens the delivery method choices at checkout
-  Then configured delivery methods available for the address and cart are shown
-  # Evidence: Checkout page lists available delivery methods for the address  Verification: NOT RUN
-```
-
-
----
-
-# US-054 — Pay by card at checkout
-
-- Stage: Payments & refunds
-- Capabilities: CAP-041 — Authorize, capture and refund payments
-- Screens: —
-- Persona: Buyer
-- Route: Configurable
-- Requirement source: DEC-006
-- Applicability: Fictional example
-- Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
-
-## User story
-As a hospital buyer, I want to pay for my order by card at checkout, so that I can complete my purchase with a card payment.
-
-## Scope
-Submit card payment details at checkout and have the payment accepted for the order.
-
-## Out of scope
-Payment gateway configuration; refunds and excess funds handling; stored payment method administration.
-
-## Acceptance criteria
-
-### US-054-AC-01 — Positive — Pay by card at checkout
-```gherkin
-@US-054-AC-01 @positive @opt-cap041-01 @opt-cap041-02 @opt-cap041-03
-Scenario: Pay by card at checkout
-  Given checkout payment processing is configured
-  And a card gateway is configured
-  When the buyer submits card payment details at checkout
-  Then the card payment is accepted for the checkout
-  # Evidence: Checkout payment acceptance state  Verification: NOT RUN
-```
-
-### US-054-AC-02 — Positive — Show card payment option at checkout
-```gherkin
-@US-054-AC-02 @positive @opt-cap041-01 @opt-cap041-02
-Scenario: Show card payment option at checkout
-  Given a card payment method is enabled for the store
-  When the buyer reaches the payment step at checkout
-  Then the card payment option is shown for selection
-  # Evidence: Checkout page shows card payment option  Verification: NOT RUN
-```
-
-
----
-
-# US-055 — Seller reviews and approves a buyer quote
-
-- Stage: Quotes
-- Capabilities: CAP-025 — Review and manage buyer quotes
-- Screens: —
-- Persona: Admin
-- Route: Configurable
-- Requirement source: DEC-006
-- Applicability: Fictional example
-- Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
-
-## User story
-As a commerce administrator, I want to review a buyer quote and approve it, so that the buyer can see the approved status and proceed with the quoted items.
-
-## Scope
-Review a buyer quote and its line items, update pricing or status as needed, and approve the quote so the buyer sees the approved status in the store.
-
-## Out of scope
-Quote request creation (US-023); quote acceptance and cart conversion (US-025); contract authoring.
-
-## Acceptance criteria
-
-### US-055-AC-01 — Positive — Seller approves a buyer quote
-```gherkin
-@US-055-AC-01 @positive @opt-cap025-01 @opt-cap025-03
-Scenario: Seller approves a buyer quote
-  Given a buyer has submitted a quote
-  When the seller reviews the quote and updates its status to Approved
-  Then the quote is approved and the buyer sees the approved status in the store
-  # Evidence: Quote status Approved and buyer-visible status update  Verification: NOT RUN
-```
-
-### US-055-AC-02 — Positive — Seller reviews quote details
-```gherkin
-@US-055-AC-02 @positive @opt-cap025-01 @opt-cap025-02
-Scenario: Seller reviews quote details
-  Given a buyer quote exists
-  When the seller opens the quote for review
-  Then quote details and line items are shown to the seller
-  # Evidence: Quote details and line items visible to seller  Verification: NOT RUN
-```
-
-
----
-
-# US-056 — Buyer starts a return from order history
-
-- Stage: Cancel or return
-- Capabilities: CAP-037 — Create and manage return orders
-- Screens: —
-- Persona: Buyer
-- Route: Extension
-- Requirement source: DEC-006
-- Applicability: Fictional example
-- Evidence status: Candidate · Verification: NOT RUN
-- Status: DRAFT
-
-## User story
-As a hospital buyer, I want to start a return for eligible items from my order history, so that I can return delivered products without contacting support.
-
-## Scope
-Start a self service return for eligible items from the buyer order history; the store validates the return before a refund is issued.
-
-## Out of scope
-Return receipt and inspection; refund settlement; return label provider setup; buyer facing Lightning Web Runtime (LWR) component design.
-
-## Acceptance criteria
-
-### US-056-AC-01 — Positive — Buyer starts a return from order history
-```gherkin
-@US-056-AC-01 @positive @opt-cap037-01 @opt-cap037-02
-Scenario: Buyer starts a return from order history
-  Given the buyer has a delivered order in order history
-  And self service returns are enabled
-  When the buyer selects eligible items to return and submits the return request
-  Then a return request is created and awaits store validation
-  # Evidence: Return request created from the buyer order  Verification: NOT RUN
-```
-
-### US-056-AC-02 — Positive — Store validates return before refund
-```gherkin
-@US-056-AC-02 @positive @opt-cap037-04
-Scenario: Store validates return before refund
-  Given a buyer submitted return request exists
-  When the store validates the return
-  Then the refund is issued only after the return is validated
-  # Evidence: Store validation record before refund  Verification: NOT RUN
+  # Expected result: Buyer selected as order owner on the assisted order  Verification: NOT RUN
 ```
 
 
@@ -4267,7 +4351,8 @@ Scenario: Store validates return before refund
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce operations administrator, I want to install the Commerce Analytics dashboards and reports from Commerce Setup Assistant, so that I can open the standard dashboards from the store Insights menu and review store performance.
@@ -4283,33 +4368,36 @@ Custom analytics builds; CRM Analytics apps; Tableau; data model or report defin
 ### US-058-AC-01 — Positive — Install Commerce Analytics dashboards
 ```gherkin
 @US-058-AC-01 @positive @opt-cap054-01 @opt-cap054-02 @opt-cap054-03
+As a Admin
 Scenario: Install Commerce Analytics dashboards
   Given an administrator opens Commerce Setup Assistant
   And the Salesforce Commerce Setup tile is visible
   When the administrator opens Additional Setup under Dashboards and Reports and clicks Install Dashboards
   Then Commerce Analytics dashboard installation starts and its status can be checked by refreshing the page
-  # Evidence: Commerce Setup Assistant Additional Setup and dashboards installation status  Verification: NOT RUN
+  # Expected result: Commerce Setup Assistant Additional Setup and dashboards installation status  Verification: NOT RUN
 ```
 
 ### US-058-AC-02 — Positive — Open the Business Overview dashboard
 ```gherkin
 @US-058-AC-02 @positive @opt-cap054-01 @opt-cap054-04
+As a Admin
 Scenario: Open the Business Overview dashboard
   Given Commerce Analytics dashboards are installed
   And the store home page is available
   When the administrator opens Insights and selects Business Overview Dashboard
   Then the Business Overview Dashboard opens and its Time Range menu offers All to apply to the dashboard reports
-  # Evidence: Store Insights menu and Business Overview Dashboard Time Range control  Verification: NOT RUN
+  # Expected result: Store Insights menu and Business Overview Dashboard Time Range control  Verification: NOT RUN
 ```
 
 ### US-058-AC-03 — Positive — Open a dashboard report in Report Viewer
 ```gherkin
 @US-058-AC-03 @positive @opt-cap054-01 @opt-cap054-05
+As a Admin
 Scenario: Open a dashboard report in Report Viewer
   Given the Business Overview Dashboard is open
   When the administrator clicks a dashboard report
   Then the report opens in Report Viewer where the administrator can change the chart type or add filters
-  # Evidence: Report Viewer opened from a dashboard report  Verification: NOT RUN
+  # Expected result: Report Viewer opened from a dashboard report  Verification: NOT RUN
 ```
 
 
@@ -4325,7 +4413,8 @@ Scenario: Open a dashboard report in Report Viewer
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce operations administrator, I want to use the standard Commerce Analytics business overview, order and promotion dashboards, so that I can monitor store metrics, order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.
@@ -4341,21 +4430,23 @@ Custom analytics builds; CRM Analytics apps; Tableau; creating new reports beyon
 ### US-059-AC-01 — Positive — Review order operations in Commerce Orders Dashboard
 ```gherkin
 @US-059-AC-01 @positive @opt-cap055-01 @opt-cap055-02
+As a Admin
 Scenario: Review order operations in Commerce Orders Dashboard
   Given the Commerce Orders Dashboard is available
   When the administrator opens the Commerce Orders Dashboard
   Then the dashboard shows order volume, fulfillment efficiency, returns and refunds
-  # Evidence: Commerce Orders Dashboard  Verification: NOT RUN
+  # Expected result: Commerce Orders Dashboard  Verification: NOT RUN
 ```
 
 ### US-059-AC-02 — Positive — Review promotional effectiveness
 ```gherkin
 @US-059-AC-02 @positive @opt-cap055-01 @opt-cap055-03
+As a Admin
 Scenario: Review promotional effectiveness
   Given the Commerce Promotions Dashboard is available
   When the administrator opens the Commerce Promotions Dashboard
   Then the dashboard shows promotional effectiveness alongside the other preconfigured Commerce Analytics dashboards
-  # Evidence: Commerce Promotions Dashboard  Verification: NOT RUN
+  # Expected result: Commerce Promotions Dashboard  Verification: NOT RUN
 ```
 
 
@@ -4371,7 +4462,8 @@ Scenario: Review promotional effectiveness
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a finance operations analyst, I want to review the standard Commerce Analytics payments and finance dashboards, so that I can monitor payment processing and overall financial well being.
@@ -4387,22 +4479,24 @@ Custom finance reconciliation; external finance systems; custom analytics builds
 ### US-060-AC-01 — Positive — Open Commerce Payments dashboard
 ```gherkin
 @US-060-AC-01 @positive @opt-cap056-01 @opt-cap056-02
+As a Finance
 Scenario: Open Commerce Payments dashboard
   Given Commerce Analytics dashboards are installed
   And the finance persona can access the store dashboards
   When the finance user opens the Commerce Payments dashboard
   Then the dashboard shows payment processing information for the store
-  # Evidence: Commerce Payments Dashboard  Verification: NOT RUN
+  # Expected result: Commerce Payments Dashboard  Verification: NOT RUN
 ```
 
 ### US-060-AC-02 — Positive — Review financial well being in Commerce Finance dashboard
 ```gherkin
 @US-060-AC-02 @positive @opt-cap056-01 @opt-cap056-03
+As a Finance
 Scenario: Review financial well being in Commerce Finance dashboard
   Given the Commerce Finance Dashboard is available
   When the finance user opens the Commerce Finance Dashboard
   Then the Commerce Finance Dashboard shows the store's overall financial well being
-  # Evidence: Commerce Finance Dashboard  Verification: NOT RUN
+  # Expected result: Commerce Finance Dashboard  Verification: NOT RUN
 ```
 
 
@@ -4418,7 +4512,8 @@ Scenario: Review financial well being in Commerce Finance dashboard
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce operations administrator, I want to set up Data 360 for B2B Commerce, connect store data and install Intelligence Analytics, so that I can open the Data 360 powered Intelligence Analytics dashboards for the store.
@@ -4434,43 +4529,47 @@ Data 360 connector configuration beyond the cited steps; custom data streams; Om
 ### US-061-AC-01 — Positive — Connect store engagement data in Experience Builder
 ```gherkin
 @US-061-AC-01 @positive @opt-cap057-01 @opt-cap057-02
+As a Admin
 Scenario: Connect store engagement data in Experience Builder
   Given an active B2B store site exists
   And Data 360 is available for the org
   When the administrator opens Builder Settings Integrations, selects Add to Site on the Data 360 card and turns on Share site data with Data Cloud
   Then the site is configured to share site data with Data Cloud for the selected data space
-  # Evidence: Experience Builder Data 360 integration settings  Verification: NOT RUN
+  # Expected result: Experience Builder Data 360 integration settings  Verification: NOT RUN
 ```
 
 ### US-061-AC-02 — Positive — Complete Data 360 prerequisites in Commerce Setup Assistant
 ```gherkin
 @US-061-AC-02 @positive @opt-cap057-01 @opt-cap057-03
+As a Admin
 Scenario: Complete Data 360 prerequisites in Commerce Setup Assistant
   Given the administrator opens Commerce Setup Assistant and enables Commerce and Order Management features
   When the administrator clicks Set Up for Data 360 Connections and completes setup
   Then Data 360 setup completes and the Data 360 Admin, Commerce Intelligence Admin and Einstein Analytics Admin permission sets are assigned to the logged in user
-  # Evidence: Commerce Setup Assistant Data 360 prerequisites and assigned permission sets  Verification: NOT RUN
+  # Expected result: Commerce Setup Assistant Data 360 prerequisites and assigned permission sets  Verification: NOT RUN
 ```
 
 ### US-061-AC-03 — Positive — Assign the store to a data space
 ```gherkin
 @US-061-AC-03 @positive @opt-cap057-01 @opt-cap057-04
+As a Admin
 Scenario: Assign the store to a data space
   Given Data 360 setup is complete
   And a store exists in Commerce Setup Assistant
   When the administrator selects a data space and assigns the store
   Then the store is assigned to the data space and the same data space is available to Experience Builder and Commerce Setup Assistant
-  # Evidence: Store data space assignment  Verification: NOT RUN
+  # Expected result: Store data space assignment  Verification: NOT RUN
 ```
 
 ### US-061-AC-04 — Positive — Install Intelligence Analytics dashboards
 ```gherkin
 @US-061-AC-04 @positive @opt-cap057-01 @opt-cap057-05
+As a Admin
 Scenario: Install Intelligence Analytics dashboards
   Given Data 360 features are deployed for the assigned data space
   When the administrator clicks Install next to Install Intelligence Analytics and refreshes until installation completes
   Then View Intelligence Analytics becomes available and opens the Intelligence Analytics dashboards
-  # Evidence: Install Intelligence Analytics status and View Intelligence Analytics link  Verification: NOT RUN
+  # Expected result: Install Intelligence Analytics status and View Intelligence Analytics link  Verification: NOT RUN
 ```
 
 
@@ -4486,7 +4585,8 @@ Scenario: Install Intelligence Analytics dashboards
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce operations administrator, I want to view the Data 360 powered Advanced Insights Overview and Shopper Intelligence dashboards, so that I can act on store performance insights and understand active, at risk and churned customer behavior.
@@ -4502,23 +4602,25 @@ Custom calculated insights; editing dashboard configuration; customer level pers
 ### US-062-AC-01 — Positive — View Advanced Insights Overview insights
 ```gherkin
 @US-062-AC-01 @positive @opt-cap058-01 @opt-cap058-02
+As a Admin
 Scenario: View Advanced Insights Overview insights
   Given Data 360 for B2B Commerce is configured
   And Intelligence Analytics dashboards are installed
   When the administrator opens the Advanced Insights Overview dashboard
   Then the dashboard shows trends, calculated insights tied to goals and recommended actions plus real time visualizations of key performance indicators by store
-  # Evidence: Advanced Insights Overview dashboard  Verification: NOT RUN
+  # Expected result: Advanced Insights Overview dashboard  Verification: NOT RUN
 ```
 
 ### US-062-AC-02 — Positive — Review Shopper Intelligence segments
 ```gherkin
 @US-062-AC-02 @positive @opt-cap058-01 @opt-cap058-03
+As a Admin
 Scenario: Review Shopper Intelligence segments
   Given Intelligence Analytics dashboards are installed
   And shopper data is available from connected stores
   When the administrator opens the Shopper Intelligence Analytics Dashboard for B2B Stores
   Then the dashboard shows behavior for active, at risk and churned customers plus first time and repeat purchase behavior
-  # Evidence: Shopper Intelligence Analytics Dashboard for B2B Stores  Verification: NOT RUN
+  # Expected result: Shopper Intelligence Analytics Dashboard for B2B Stores  Verification: NOT RUN
 ```
 
 
@@ -4534,7 +4636,8 @@ Scenario: Review Shopper Intelligence segments
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: Source quotes not added
 
 ## User story
 As a commerce operations administrator, I want to view the Data 360 powered Inventory, Product and Search Intelligence dashboards, so that I can review inventory health, product and category performance, product searches and storefront search behavior.
@@ -4550,34 +4653,37 @@ Configuring Omnichannel Inventory beyond the setup prerequisite; custom data str
 ### US-063-AC-01 — Positive — Review inventory performance
 ```gherkin
 @US-063-AC-01 @positive @opt-cap059-01 @opt-cap059-02
+As a Admin
 Scenario: Review inventory performance
   Given Data 360 for B2B Commerce is configured
   And Salesforce Omnichannel Inventory is connected for the dashboard
   When the administrator opens the Inventory Intelligence Analytics Dashboard
   Then the dashboard shows inventory levels and orders across locations and location groups plus units sold
-  # Evidence: Inventory Intelligence Analytics Dashboard  Verification: NOT RUN
+  # Expected result: Inventory Intelligence Analytics Dashboard  Verification: NOT RUN
 ```
 
 ### US-063-AC-02 — Positive — Review product and category performance
 ```gherkin
 @US-063-AC-02 @positive @opt-cap059-01 @opt-cap059-03
+As a Admin
 Scenario: Review product and category performance
   Given Intelligence Analytics dashboards are installed
   And product data is available
   When the administrator opens the Product Intelligence Analytics Dashboard
   Then the dashboard shows top selling categories across regions, low selling products, product searches and frequently bought together products
-  # Evidence: Product Intelligence Analytics Dashboard  Verification: NOT RUN
+  # Expected result: Product Intelligence Analytics Dashboard  Verification: NOT RUN
 ```
 
 ### US-063-AC-03 — Positive — Review storefront search performance
 ```gherkin
 @US-063-AC-03 @positive @opt-cap059-01 @opt-cap059-04
+As a Admin
 Scenario: Review storefront search performance
   Given Intelligence Analytics dashboards are installed
   And storefront engagement data is shared with Data 360
   When the administrator opens the Search Intelligence Analytics Dashboard for B2B Stores
   Then the dashboard shows search terms that return no results, click through rates and search trends over time
-  # Evidence: Search Intelligence Analytics Dashboard for B2B Stores  Verification: NOT RUN
+  # Expected result: Search Intelligence Analytics Dashboard for B2B Stores  Verification: NOT RUN
 ```
 
 
@@ -4593,7 +4699,8 @@ Scenario: Review storefront search performance
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As a hospital buyer, I want to ask the store agent to find products and view product details in the conversation, so that I can discover permitted products without leaving the conversation.
@@ -4609,23 +4716,25 @@ Substitute product step; reorder, order status and case creation through the age
 ### US-064-AC-01 — Positive — Ask the store agent for products
 ```gherkin
 @US-064-AC-01 @positive @opt-cap-060-01
+As a Buyer
 Scenario: Ask the store agent for products
   Given a B2B store offers the store agent in its messaging channel
   And a buyer is in the conversation
   When the buyer asks the store agent to find products
   Then the store agent returns product information in the conversation
-  # Evidence: Store agent conversation showing product results  Verification: NOT RUN
+  # Expected result: Store agent conversation showing product results  Verification: NOT RUN
 ```
 
 ### US-064-AC-02 — Positive — View product details in the conversation
 ```gherkin
 @US-064-AC-02 @positive @opt-cap-060-01
+As a Buyer
 Scenario: View product details in the conversation
   Given a buyer is in a product discovery conversation with the store agent
   And the buyer is identified
   When the buyer asks to open a product
   Then the store agent shows the product details in the conversation
-  # Evidence: Store agent conversation showing product details  Verification: NOT RUN
+  # Expected result: Store agent conversation showing product details  Verification: NOT RUN
 ```
 
 
@@ -4641,7 +4750,8 @@ Scenario: View product details in the conversation
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As a hospital buyer, I want to see recommended products on store pages, so that I can find relevant products while shopping.
@@ -4657,23 +4767,25 @@ Recommendation quality or availability when shopper activity data is insufficien
 ### US-065-AC-02 — Positive — See recommended products on a store page
 ```gherkin
 @US-065-AC-02 @positive @opt-cap-089-01
+As a Buyer
 Scenario: See recommended products on a store page
   Given a B2B store page offers product recommendations from the configured source
   And the store is published
   When the buyer opens the store page
   Then the store page shows product recommendations from the selected source
-  # Evidence: Store page showing the recommendations Carousel  Verification: NOT RUN
+  # Expected result: Store page showing the recommendations Carousel  Verification: NOT RUN
 ```
 
 ### US-065-AC-03 — Boundary — See the state when too few products qualify
 ```gherkin
 @US-065-AC-03 @boundary @opt-cap-089-01
+As a Buyer
 Scenario: See the state when too few products qualify
   Given a store page offers product recommendations
   And the Hide Fewer Than value is left at the default value of 1
   When fewer than 1 product qualifies for recommendations
   Then recommendations may not appear or may show fallback recommendations
-  # Evidence: Store page recommendations state  Verification: NOT RUN
+  # Expected result: Store page recommendations state  Verification: NOT RUN
 ```
 
 
@@ -4689,7 +4801,8 @@ Scenario: See the state when too few products qualify
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As a hospital buyer, I want to ask the store agent to reorder a past order into the cart, so that I can review the cart and continue through standard checkout.
@@ -4705,6 +4818,7 @@ Placing the order through the agent; products that are not simple products; qual
 ### US-066-AC-01 — Positive — Reorder a previous order into the cart
 ```gherkin
 @US-066-AC-01 @positive @opt-cap-061-01
+As a Buyer
 Scenario: Reorder a previous order into the cart
   Given a signed in buyer is identified in the conversation
   And the buyer has a previous order
@@ -4712,28 +4826,30 @@ Scenario: Reorder a previous order into the cart
   When the buyer asks the store agent to reorder the previous order
   Then the store agent adds the previous order products to the cart
   And the store agent presents a cart link
-  # Evidence: Cart showing the added products and the cart link in the conversation  Verification: NOT RUN
+  # Expected result: Cart showing the added products and the cart link in the conversation  Verification: NOT RUN
 ```
 
 ### US-066-AC-02 — Positive — Return the cart without placing the order
 ```gherkin
 @US-066-AC-02 @positive @opt-cap-061-01
+As a Buyer
 Scenario: Return the cart without placing the order
   Given the store agent has added products from a previous order to the cart
   When the store agent responds to the reorder request
   Then the store agent presents the cart link so the buyer can review the cart and continue through standard checkout
   And the store agent does not place an order
-  # Evidence: Store agent response with cart link and no order created  Verification: NOT RUN
+  # Expected result: Store agent response with cart link and no order created  Verification: NOT RUN
 ```
 
 ### US-066-AC-03 — Negative — Do not add a product that is not a simple product
 ```gherkin
 @US-066-AC-03 @negative @opt-cap-061-01
+As a Buyer
 Scenario: Do not add a product that is not a simple product
   Given a previous order contains a product that is not a simple product
   When the buyer asks the store agent to reorder the previous order
   Then that product is not added to the cart
-  # Evidence: Cart missing the non-simple product  Verification: NOT RUN
+  # Expected result: Cart missing the non-simple product  Verification: NOT RUN
 ```
 
 
@@ -4749,7 +4865,8 @@ Scenario: Do not add a product that is not a simple product
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As a hospital buyer, I want to ask the store agent for the status of an existing order, so that I can check order status without leaving the conversation.
@@ -4765,6 +4882,7 @@ Shipment details, which remain on the existing order page; citations; order chan
 ### US-067-AC-01 — Positive — Look up an existing order
 ```gherkin
 @US-067-AC-01 @positive @opt-cap-062-01
+As a Buyer
 Scenario: Look up an existing order
   Given the buyer is identified in the conversation
   And an existing order exists
@@ -4772,17 +4890,18 @@ Scenario: Look up an existing order
   When the buyer asks the store agent for the status of the order
   Then the store agent returns the order status
   And the store agent returns an order link
-  # Evidence: Store agent response showing order status and order link  Verification: NOT RUN
+  # Expected result: Store agent response showing order status and order link  Verification: NOT RUN
 ```
 
 ### US-067-AC-02 — Positive — Open the order from the returned link
 ```gherkin
 @US-067-AC-02 @positive @opt-cap-062-01
+As a Buyer
 Scenario: Open the order from the returned link
   Given the store agent returned an order link for an existing order
   When the buyer opens the order link
   Then the order summary page opens for that order
-  # Evidence: Order summary page opened from the store agent response  Verification: NOT RUN
+  # Expected result: Order summary page opened from the store agent response  Verification: NOT RUN
 ```
 
 
@@ -4798,33 +4917,36 @@ Scenario: Open the order from the returned link
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As a hospital buyer, I want to report an order problem to the store agent and get a case after I confirm, so that the issue is recorded against my account and order for follow-up.
 
 ## Scope
-Report a post-order issue such as a damaged product to the store agent; the agent asks the buyer to confirm before it creates a case linked to the buyer and order context.
+Report a post-order issue such as a damaged product to the store agent; the agent asks the buyer to confirm before it creates a case linked to the buyer and order context; the buyer sees the case number and confirmation email (DEC-020).
 
 ## Out of scope
-What the buyer sees after the case is created, including whether a case number is returned (named gap, DEC-020); entitlement policy and Service Cloud case process setup; actions created in an agent version are not available in the asset library; custom action setup (ENB-004).
+Entitlement policy and Service Cloud case process setup; actions created in an agent version are not available in the asset library; custom action setup (ENB-004).
 
 ## Acceptance criteria
 
 ### US-068-AC-02 — Positive — Ask for confirmation before creating the case
 ```gherkin
 @US-068-AC-02 @positive @opt-cap-094-01 @opt-cap-070-01
+As a Buyer
 Scenario: Ask for confirmation before creating the case
   Given the store agent proposes to create a case for the reported order problem
   When the buyer reports a damaged product and the store agent proposes to create a case
   Then the store agent asks the buyer to confirm before the case is created
   And the case is not created before confirmation
-  # Evidence: Confirmation prompt in the store agent conversation and no case before confirmation  Verification: NOT RUN
+  # Expected result: Confirmation prompt in the store agent conversation and no case before confirmation  Verification: NOT RUN
 ```
 
 ### US-068-AC-03 — Positive — Create the order linked case after confirmation
 ```gherkin
 @US-068-AC-03 @positive @opt-cap-094-01 @opt-cap-070-01
+As a Buyer
 Scenario: Create the order linked case after confirmation
   Given the buyer reports a post-order issue
   And case setup and buyer access are configured
@@ -4833,7 +4955,30 @@ Scenario: Create the order linked case after confirmation
   When the store agent creates the case
   Then a case is created
   And the case is linked to the buyer and the order context
-  # Evidence: Case record linked to the buyer and order created after confirmation  Verification: NOT RUN
+  # Expected result: Case record linked to the buyer and order created after confirmation  Verification: NOT RUN
+```
+
+### US-068-AC-04 — Positive — See the case number after the agent creates the case
+```gherkin
+@US-068-AC-04 @positive @opt-cap-094-01
+As a Buyer
+Scenario: See the case number after the agent creates the case
+  Given the buyer has confirmed the proposed case action
+  When the agent creates the case
+  Then the agent's reply shows the new case number
+  # Expected result: Conversation showing the case number  Verification: NOT RUN
+```
+
+### US-068-AC-05 — Positive — Receive a case confirmation email
+```gherkin
+@US-068-AC-05 @positive @opt-cap-094-01
+As a Buyer
+Scenario: Receive a case confirmation email
+  Given a case confirmation email is configured
+  And the agent has created a case for the buyer
+  When the case is created
+  Then the buyer receives an email confirming the case with its case number
+  # Expected result: Confirmation email received with case number  Verification: NOT RUN
 ```
 
 
@@ -4849,7 +4994,8 @@ Scenario: Create the order linked case after confirmation
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As an account rep, I want to see one view of an account across ERP and store data, so that I can review account health from one place.
@@ -4865,23 +5011,25 @@ Data 360 credits consumed by ingestion and unification; unified profiles are not
 ### US-069-AC-01 — Positive — See one account view across ERP and store data
 ```gherkin
 @US-069-AC-01 @positive @opt-cap-078-01
+As a Account rep
 Scenario: See one account view across ERP and store data
   Given ERP and store records for the account are unified into an account profile
   And the account rep is viewing the account
   When the account rep opens the account
   Then the account rep sees one account view across the ERP and store records
-  # Evidence: Account view showing the unified account profile  Verification: NOT RUN
+  # Expected result: Account view showing the unified account profile  Verification: NOT RUN
 ```
 
 ### US-069-AC-02 — Boundary — Keep source values in the unified account view
 ```gherkin
 @US-069-AC-02 @boundary @opt-cap-078-01
+As a Account rep
 Scenario: Keep source values in the unified account view
   Given ERP and store records hold different values for the same account
   And the account rep is viewing the unified account profile
   When the account rep opens the unified account profile
   Then the view keeps the source values and does not pick a winning value or override source data
-  # Evidence: Unified account profile showing source values  Verification: NOT RUN
+  # Expected result: Unified account profile showing source values  Verification: NOT RUN
 ```
 
 
@@ -4897,7 +5045,8 @@ Scenario: Keep source values in the unified account view
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As an account rep, I want to read an account brief with interaction summaries and recommended next steps, so that I am prepared for account meetings and follow-up.
@@ -4913,32 +5062,35 @@ A separately named talking points feature is not described on the cited page; ac
 ### US-070-AC-01 — Positive — Read an account brief
 ```gherkin
 @US-070-AC-01 @positive @opt-cap-090-01
+As a Account rep
 Scenario: Read an account brief
   Given Agentforce Account Management is available with the required add-on for the account rep
   And internal data such as opportunities, service cases, contacts and account plans is available
   When the account rep requests an account brief for the account
   Then an account brief is created for the account
-  # Evidence: Account brief shown for the account  Verification: NOT RUN
+  # Expected result: Account brief shown for the account  Verification: NOT RUN
 ```
 
 ### US-070-AC-02 — Positive — Review recent interactions
 ```gherkin
 @US-070-AC-02 @positive @opt-cap-090-01
+As a Account rep
 Scenario: Review recent interactions
   Given recent calls, emails and notes exist for the account
   When the account rep requests a summary of recent interactions
   Then the summary includes recent calls, emails and notes
-  # Evidence: Interaction summary for the account  Verification: NOT RUN
+  # Expected result: Interaction summary for the account  Verification: NOT RUN
 ```
 
 ### US-070-AC-03 — Positive — See recommended next steps
 ```gherkin
 @US-070-AC-03 @positive @opt-cap-090-01
+As a Account rep
 Scenario: See recommended next steps
   Given an account brief exists
   When the account rep views the account brief
   Then recommended next steps are shown
-  # Evidence: Next steps shown with the account brief  Verification: NOT RUN
+  # Expected result: Next steps shown with the account brief  Verification: NOT RUN
 ```
 
 
@@ -4954,7 +5106,8 @@ Scenario: See recommended next steps
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: BLOCKED
+- Status reason: Source gap: reorder cadence definition
 
 ## User story
 As an account rep, I want to see each account's reorder cadence, so that I can time my follow-up before an account lapses.
@@ -4970,22 +5123,24 @@ Exact reorder cadence metric definition and recompute behavior (named gap); stre
 ### US-071-AC-01 — Positive — See an account's reorder cadence
 ```gherkin
 @US-071-AC-01 @positive @opt-cap-079-01
+As a Account rep
 Scenario: See an account's reorder cadence
   Given reorder cadence is available for accounts
   And the account rep is viewing the account
   When the account rep opens the account
   Then the account rep sees the account's reorder cadence
-  # Evidence: Account view showing the account's reorder cadence  Verification: NOT RUN
+  # Expected result: Account view showing the account's reorder cadence  Verification: NOT RUN
 ```
 
 ### US-071-AC-02 — Positive — Compare reorder cadence across accounts
 ```gherkin
 @US-071-AC-02 @positive @opt-cap-079-01
+As a Account rep
 Scenario: Compare reorder cadence across accounts
   Given reorder cadence is available for multiple accounts
   When the account rep reviews the account list
   Then the account rep sees each account's reorder cadence
-  # Evidence: Account list showing reorder cadence for each account  Verification: NOT RUN
+  # Expected result: Account list showing reorder cadence for each account  Verification: NOT RUN
 ```
 
 
@@ -5001,7 +5156,8 @@ Scenario: Compare reorder cadence across accounts
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As a sales manager, I want to review territory exceptions on a dashboard, so that I can review exceptions across my territory each week.
@@ -5017,23 +5173,25 @@ Weekly digest delivery (dropped); license and setup verification; Data 360 credi
 ### US-072-AC-01 — Positive — Open a territory exceptions dashboard
 ```gherkin
 @US-072-AC-01 @positive @opt-cap-086-01
+As a Sales manager
 Scenario: Open a territory exceptions dashboard
   Given Tableau Next, Tableau Semantics and Data 360 are licensed and set up
   And semantic models exist
   And the Tableau Next Platform Analyst permission set is assigned
   When the sales manager opens a territory exceptions dashboard
   Then the dashboard shows visualizations from the Data 360 data
-  # Evidence: Territory exceptions dashboard showing Data 360 visualizations  Verification: NOT RUN
+  # Expected result: Territory exceptions dashboard showing Data 360 visualizations  Verification: NOT RUN
 ```
 
 ### US-072-AC-02 — Positive — Ask a question with conversational analytics
 ```gherkin
 @US-072-AC-02 @positive @opt-cap-086-01
+As a Sales manager
 Scenario: Ask a question with conversational analytics
   Given a Tableau Next workspace and Data 360 data are available
   When the sales manager asks a question with conversational analytics
   Then a conversational analytics response is returned
-  # Evidence: Conversational analytics response in Tableau Next  Verification: NOT RUN
+  # Expected result: Conversational analytics response in Tableau Next  Verification: NOT RUN
 ```
 
 
@@ -5042,148 +5200,106 @@ Scenario: Ask a question with conversational analytics
 # US-073 — Flag accounts likely due to reorder
 
 - Stage: Operations & audit
-- Capabilities: CAP-081 — Flag accounts likely due to reorder
+- Capabilities: CAP-081 — Flag accounts likely due to reorder; CAP-070 — Confirm before the agent changes anything
 - Screens: —
 - Persona: Account rep
 - Route: Configurable
 - Requirement source: DEC-006
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As an account rep, I want to see accounts flagged as likely due to reorder, so that I can follow up on accounts that may be ready to reorder.
 
 ## Scope
-Review accounts flagged as likely due to reorder from a predictive model so the rep can follow up.
+Review accounts flagged as likely due to reorder from a predictive model so the rep can follow up; the rep confirms before the agent changes a record; the sales manager sets the threshold and past due rule
 
 ## Out of scope
-Who owns the reorder prediction threshold and what counts as past due (named gap, DEC-021); model monitoring and accuracy; prediction write-back to Data 360; Data 360 credits consumed by inference; model setup and prediction consumption (ENB-015).
+where the threshold is stored in Data 360 (named gap, no source describes a threshold setting); model monitoring and accuracy; prediction write-back to Data 360; Data 360 credits consumed by inference; model setup and prediction consumption (ENB-015).
 
 ## Acceptance criteria
 
 ### US-073-AC-01 — Positive — See accounts flagged as likely due to reorder
 ```gherkin
 @US-073-AC-01 @positive @opt-cap-081-01
+As a Account rep
 Scenario: See accounts flagged as likely due to reorder
   Given a predictive model is active
   And predictions exist for accounts
   When the account rep reviews accounts
   Then accounts predicted as likely due to reorder are flagged
-  # Evidence: Account list showing accounts flagged as likely due to reorder  Verification: NOT RUN
+  # Expected result: Account list showing accounts flagged as likely due to reorder  Verification: NOT RUN
 ```
 
 ### US-073-AC-02 — Boundary — Flag no accounts when the model is not active
 ```gherkin
 @US-073-AC-02 @boundary @opt-cap-081-01
+As a Account rep
 Scenario: Flag no accounts when the model is not active
   Given a predictive model is not active
   When the account rep reviews accounts
   Then no account is flagged from that model
-  # Evidence: Account list showing no flag from the inactive model  Verification: NOT RUN
+  # Expected result: Account list showing no flag from the inactive model  Verification: NOT RUN
 ```
 
-
----
-
-# US-075 — Receive a drafted follow-up note and cart for a flagged account
-
-- Stage: Operations & audit
-- Capabilities: CAP-081 — Flag accounts likely due to reorder; CAP-061 — Reorder a past order by asking the store agent
-- Screens: —
-- Persona: Account rep
-- Route: Build workflow
-- Requirement source: DEC-006
-- Applicability: Fictional example
-- Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
-
-## User story
-As an account rep, I want to receive a drafted follow-up note and cart for a flagged account, so that I can review the follow-up before anything is sent.
-
-## Scope
-Receive a drafted follow-up note and cart for an account flagged as likely due to reorder for rep review.
-
-## Out of scope
-Named gap: the cited pages do not describe an agent drafting a follow-up note and cart for a rep from a predicted reorder, including any cart link for rep review; the buyer initiated reorder flow; qualification rules, localization and non-simple products; data graph limitations; prompt template and custom action setup (ENB-004, ENB-010).
-
-## Acceptance criteria
-
-### US-075-AC-01 — Positive — See a flagged account ready for follow-up
+### US-073-AC-03 — Positive — Prompt for confirmation before a record change
 ```gherkin
-@US-075-AC-01 @positive @opt-cap-081-01
-Scenario: See a flagged account ready for follow-up
-  Given an account is flagged as likely due to reorder
-  When the account rep opens the flagged account
-  Then the account rep sees that the account is flagged for reorder follow-up
-  # Evidence: Account view showing the reorder follow-up flag  Verification: NOT RUN
-```
-
-### US-075-AC-02 — Positive — Review flagged accounts from the account list
-```gherkin
-@US-075-AC-02 @positive @opt-cap-081-01
-Scenario: Review flagged accounts from the account list
-  Given accounts are flagged as likely due to reorder
-  When the account rep reviews the account list
-  Then the flagged accounts are shown for follow-up
-  # Evidence: Account list showing flagged accounts for follow-up  Verification: NOT RUN
-```
-
-
----
-
-# US-076 — Confirm before the agent changes anything
-
-- Stage: Operations & audit
-- Capabilities: CAP-070 — Confirm before the agent changes anything
-- Screens: —
-- Persona: Account rep
-- Route: Configurable
-- Requirement source: DEC-006
-- Applicability: Fictional example
-- Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
-
-## User story
-As an account rep, I want to confirm before the agent changes anything, so that nothing changes without my approval.
-
-## Scope
-Confirm before an agent action that changes a record executes; nothing changes until the rep confirms.
-
-## Out of scope
-Agent actions that do not change a record; approval workflow setup; behavior verification in the target org.
-
-## Acceptance criteria
-
-### US-076-AC-01 — Positive — Prompt for confirmation before a record change
-```gherkin
-@US-076-AC-01 @positive @opt-cap-070-01
+@US-073-AC-03 @positive @opt-cap-070-01
+As a Account rep
 Scenario: Prompt for confirmation before a record change
   Given an agent action makes a change to a record
   And user confirmation is turned on in the action settings
   When the agent proposes the record change to the account rep
   Then the account rep is asked to confirm before the change executes
-  # Evidence: Confirmation prompt in the store agent conversation  Verification: NOT RUN
+  # Expected result: Confirmation prompt in the store agent conversation  Verification: NOT RUN
 ```
 
-### US-076-AC-02 — Positive — Execute the record change after confirmation
+### US-073-AC-04 — Positive — Execute the record change after confirmation
 ```gherkin
-@US-076-AC-02 @positive @opt-cap-070-01
+@US-073-AC-04 @positive @opt-cap-070-01
+As a Account rep
 Scenario: Execute the record change after confirmation
   Given the account rep is asked to confirm a record change
   When the account rep confirms
   Then the record change executes
-  # Evidence: Record changed after confirmation  Verification: NOT RUN
+  # Expected result: Record changed after confirmation  Verification: NOT RUN
 ```
 
-### US-076-AC-03 — Positive — Keep the record unchanged until confirmation
+### US-073-AC-05 — Positive — Keep the record unchanged until confirmation
 ```gherkin
-@US-076-AC-03 @positive @opt-cap-070-01
+@US-073-AC-05 @positive @opt-cap-070-01
+As a Account rep
 Scenario: Keep the record unchanged until confirmation
   Given the action requires user confirmation and the confirmation is pending
   When the account rep has not confirmed
   Then the record change does not execute
-  # Evidence: Record unchanged while confirmation is pending  Verification: NOT RUN
+  # Expected result: Record unchanged while confirmation is pending  Verification: NOT RUN
+```
+
+### US-073-AC-06 — Positive — Flag only accounts above the manager's threshold
+```gherkin
+@US-073-AC-06 @positive @opt-cap-081-01
+As a Sales manager
+Scenario: Flag only accounts above the manager's threshold
+  Given the sales manager has set a reorder threshold
+  And the admin has entered it
+  When the account rep reviews accounts
+  Then only accounts at or above the threshold are flagged for reorder follow-up
+  # Expected result: Account list showing flags only for accounts at or above the threshold  Verification: NOT RUN
+```
+
+### US-073-AC-07 — Positive — A changed threshold changes the flagged accounts
+```gherkin
+@US-073-AC-07 @positive @opt-cap-081-01
+As a Sales manager
+Scenario: A changed threshold changes the flagged accounts
+  Given the sales manager raises the reorder threshold
+  And the admin enters the new value
+  When the account rep reviews accounts again
+  Then accounts below the new threshold are no longer flagged
+  # Expected result: Account list with fewer flagged accounts after the change  Verification: NOT RUN
 ```
 
 
@@ -5199,7 +5315,8 @@ Scenario: Keep the record unchanged until confirmation
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As a commerce administrator, I want to monitor how well the store agent serves buyers, so that I can review agent sessions, analytics and health alerts after release.
@@ -5215,32 +5332,35 @@ Availability depends on edition and add-on licenses; session tracing must be ena
 ### US-085-AC-01 — Positive — Review how the store agent serves buyers
 ```gherkin
 @US-085-AC-01 @positive @opt-cap-073-01
+As a Admin
 Scenario: Review how the store agent serves buyers
   Given Agentforce Observability is available
   And session tracing is enabled from Setup
   When the administrator opens the session and intent views
   Then the views show agent session data
-  # Evidence: Observability session and intent views  Verification: NOT RUN
+  # Expected result: Observability session and intent views  Verification: NOT RUN
 ```
 
 ### US-085-AC-02 — Positive — Review agent analytics and health alerts
 ```gherkin
 @US-085-AC-02 @positive @opt-cap-073-01
+As a Admin
 Scenario: Review agent analytics and health alerts
   Given session tracing is enabled and observability data exists
   When the administrator opens Agent Analytics, intent clustering and tagging and Agent Health alerts
   Then agent performance analytics, intent clusters and tags and health alerts are shown
-  # Evidence: Agent Analytics dashboard and Agent Health alerts  Verification: NOT RUN
+  # Expected result: Agent Analytics dashboard and Agent Health alerts  Verification: NOT RUN
 ```
 
 ### US-085-AC-03 — Boundary — Require session tracing before other tools have data
 ```gherkin
 @US-085-AC-03 @boundary @opt-cap-073-01
+As a Admin
 Scenario: Require session tracing before other tools have data
   Given session tracing is not enabled
   When the administrator opens other observability tools
   Then those observability tools do not have data
-  # Evidence: Observability tools without data before session tracing is enabled  Verification: NOT RUN
+  # Expected result: Observability tools without data before session tracing is enabled  Verification: NOT RUN
 ```
 
 
@@ -5256,7 +5376,8 @@ Scenario: Require session tracing before other tools have data
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As an operations administrator, I want to track AI and data usage cost, so that I can understand how usage maps to credits and control spend.
@@ -5272,32 +5393,35 @@ Billing depends on the org license and contract; credits before and after Februa
 ### US-089-AC-01 — Positive — Review AI and data usage cost in Digital Wallet
 ```gherkin
 @US-089-AC-01 @positive @opt-cap-087-01
+As a Admin
 Scenario: Review AI and data usage cost in Digital Wallet
   Given the org has a Data 360 license and contract
   And Digital Wallet access is available
   When the operations administrator opens the Data 360 consumption card in Digital Wallet
   Then Data 360 usage types are shown in Digital Wallet
-  # Evidence: Digital Wallet Data 360 consumption card  Verification: NOT RUN
+  # Expected result: Digital Wallet Data 360 consumption card  Verification: NOT RUN
 ```
 
 ### US-089-AC-02 — Positive — Map usage to Data Services credits or Flex Credits
 ```gherkin
 @US-089-AC-02 @positive @opt-cap-087-01
+As a Admin
 Scenario: Map usage to Data Services credits or Flex Credits
   Given the org has a Data 360 license and contract
   When the operations administrator reviews consumed usage types
   Then usage types map to Data Services credits or Flex Credits based on the license and contract
-  # Evidence: Consumption card showing Data Services credits or Flex Credits mapping  Verification: NOT RUN
+  # Expected result: Consumption card showing Data Services credits or Flex Credits mapping  Verification: NOT RUN
 ```
 
 ### US-089-AC-04 — Boundary — Leave some usage types unmetered with Profiles licenses
 ```gherkin
 @US-089-AC-04 @boundary @opt-cap-087-01
+As a Admin
 Scenario: Leave some usage types unmetered with Profiles licenses
   Given the org has Data 360 Profiles licenses
   When the operations administrator reviews usage
   Then some usage types are unmetered
-  # Evidence: Consumption card showing unmetered usage types  Verification: NOT RUN
+  # Expected result: Consumption card showing unmetered usage types  Verification: NOT RUN
 ```
 
 
@@ -5313,7 +5437,8 @@ Scenario: Leave some usage types unmetered with Profiles licenses
 - Requirement source: DEC-004
 - Applicability: Fictional example
 - Evidence status: Documented · Verification: NOT RUN
-- Status: DRAFT
+- Status: READY TO DESIGN
+- Status reason: No build spec yet
 
 ## User story
 As an account rep, I want to review suggested account updates, so that my account information stays current from recent notes, calls and emails.
@@ -5329,42 +5454,46 @@ Account text fields set to update automatically; notifications for account field
 ### US-090-AC-01 — Positive — See an account field updated automatically
 ```gherkin
 @US-090-AC-01 @positive @opt-cap-091-01
+As a Account rep
 Scenario: See an account field updated automatically
   Given Agentforce Account Management is available
   And the administrator set an account text field to update automatically
   When recent notes, calls or emails change the account text field value
   Then the account text field is updated automatically in the Account Intelligence view
-  # Evidence: Account text field updated in the Account Intelligence view  Verification: NOT RUN
+  # Expected result: Account text field updated in the Account Intelligence view  Verification: NOT RUN
 ```
 
 ### US-090-AC-02 — Positive — Review a suggested field update
 ```gherkin
 @US-090-AC-02 @positive @opt-cap-091-01
+As a Account rep
 Scenario: Review a suggested field update
   Given the administrator set an account text field to require review
   When a field update is suggested from recent notes, calls or emails
   Then the account rep can accept, decline or edit the suggestion in the Account Intelligence view
-  # Evidence: Field update suggestion in the Account Intelligence view  Verification: NOT RUN
+  # Expected result: Field update suggestion in the Account Intelligence view  Verification: NOT RUN
 ```
 
 ### US-090-AC-03 — Positive — Apply an edited suggestion
 ```gherkin
 @US-090-AC-03 @positive @opt-cap-091-01
+As a Account rep
 Scenario: Apply an edited suggestion
   Given a field update suggestion is shown
   When the account rep accepts or edits the suggestion
   Then the account text field shows the accepted or edited value
-  # Evidence: Account text field value after accepting or editing a suggestion  Verification: NOT RUN
+  # Expected result: Account text field value after accepting or editing a suggestion  Verification: NOT RUN
 ```
 
 ### US-090-AC-04 — Boundary — No Slack notification for account field updates
 ```gherkin
 @US-090-AC-04 @boundary @opt-cap-091-01
+As a Account rep
 Scenario: No Slack notification for account field updates
   Given account field updates occur
   When the account rep checks for notifications
   Then notifications for account field updates are not available in Slack
-  # Evidence: No account field update notification in Slack  Verification: NOT RUN
+  # Expected result: No account field update notification in Slack  Verification: NOT RUN
 ```
 
 
@@ -5478,7 +5607,7 @@ Scenario: No Slack notification for account field updates
 - SRC-104 — Configurable Products and Bundles for B2B Stores — https://help.salesforce.com/s/articleView?id=commerce.comm_product_configurator.htm&language=en_US&type=5 (last checked 2026-12-27)
 - SRC-105 — Asset Object Reference — https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_asset.htm (last checked 2026-12-27)
 - SRC-106 — Asset Warranty Object Reference — https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_assetwarranty.htm (last checked 2026-12-27)
-- SRC-107 — Case Object Reference — https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_case.htm (last checked 2026-12-27)
+- SRC-107 — Case Object Reference — https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_case.htm (last checked 2026-12-30)
 - SRC-108 — Entitlement Object Reference — https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_entitlement.htm (last checked 2026-12-27)
 - SRC-109 — Associated Objects List (Entitlement History and related objects) — https://developer.salesforce.com/docs/platform/object-reference/references/associated-objects/sforce-api-associated-objects-list.html (last checked 2026-12-27)
 - SRC-110 — Product Warranty Term Object Reference — https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_productwarrantyterm.htm (last checked 2026-12-27)
@@ -5564,6 +5693,11 @@ Scenario: No Slack notification for account field updates
 - SRC-190 — Add Recommended Products to B2B Store Pages — https://help.salesforce.com/s/articleView?id=commerce.comm_add_recommended_products.htm&language=en_US&type=5 (last checked 2026-12-29)
 - SRC-191 — Product Recommendation Sources in B2B Stores — https://help.salesforce.com/s/articleView?id=commerce.comm_product_recommendation_sources.htm&language=en_US&type=5 (last checked 2026-12-29)
 - SRC-192 — Einstein and Data Usage in B2B Commerce — https://help.salesforce.com/s/articleView?id=commerce.admin_einstein_features_data_usage_commerce.htm&language=en_US&type=5 (last checked 2026-12-29)
+- SRC-193 — Contact Support Form (Experience Cloud) — https://help.salesforce.com/s/articleView?language=en_US&id=sf.rss_contact_support_form.htm&type=5 (last checked 2026-12-30)
+- SRC-194 — Automate Case Processing with Rules — https://help.salesforce.com/s/articleView?id=service.automation_rules_queues_parent.htm&type=5 (last checked 2026-12-30)
+- SRC-195 — Send an Email in a Flow (Send Email action) — https://help.salesforce.com/s/articleView?language=en_US&id=platform.automate_flow_build_send_email_from_a_flow.htm&type=5 (last checked 2026-12-30)
+- SRC-196 — How to Use Data Cloud AI Model Predictions in Flow — https://developer.salesforce.com/blogs/2024/08/how-to-use-data-cloud-ai-model-predictions-in-flow (last checked 2026-12-30)
+- SRC-197 — Using AI Model Output in Data Cloud with Prediction Jobs — https://developer.salesforce.com/blogs/2024/12/using-ai-model-output-in-data-cloud-with-prediction-jobs (last checked 2026-12-30)
 
 ## Decisions
 
@@ -5586,5 +5720,8 @@ Scenario: No Slack notification for account field updates
 - DEC-017 — Which event systems and owners can produce reliable timestamps, source identifiers, channel tags and buyer-scoped joins for all KPIs, and which values are measurable in the proof of concept versus production only?
 - DEC-018 — Which order channels qualify for portal self-service versus EDI-only, and who approves each KPI population, baseline, target, freshness threshold and reporting owner?
 - DEC-019 — Which authoritative product, ERP, WMS and QMS records determine SKU and market authorization, labeling, lot or serial, expiry, quarantine or recall and quality-release status before publication, allocation and shipment?
-- DEC-020 — What the buyer sees after an agent creates a case
-- DEC-021 — Who owns the reorder prediction threshold and what counts as past due
+- DEC-020 — What the buyer sees after an agent creates a case. After the store agent creates a case, the buyer sees the case number in the agent's reply and receives a confirmation email (auto-response rule or record-triggered flow, configured). A buyer who uses the Contact Support form lands on its standard confirmation page with case number.
+- DEC-021 — Sales manager (PER-MANAGER) owns the reorder flag threshold and the past due definition; the admin enters the value. Covered by manager ACs on US-073. Note: the threshold is configurable as a flow decision on the prediction score.
+- DEC-022 — No auto filled cart. Reorder uses standard reorder from order history and standard quick order. US-075 deleted; ID not reused. Deleted IDs: US-075, US-075-AC-01, US-075-AC-02.
+- DEC-023 — Deleted IDs: US-076, US-076-AC-01, US-076-AC-02, US-076-AC-03. US-076 merged into US-073 as CAP-070 and US-073-AC-03, US-073-AC-04, US-073-AC-05; deleted IDs are not reused.
+- DEC-024 — Fold persona-split stories into their parent story as acceptance criteria with their own persona. US-055 merged into US-024 (US-055-AC-01 -> US-024-AC-05, US-055-AC-02 -> US-024-AC-06, PER-ADMIN); US-056 merged into US-039 (US-056-AC-01 -> US-039-AC-05, PER-BUYER; US-056-AC-02 dropped as repeating US-039-AC-03); US-053 merged into US-029 (US-053-AC-01 -> US-029-AC-05, US-053-AC-02 -> US-029-AC-06, PER-BUYER); US-054 merged into US-043 (US-054-AC-01 -> US-043-AC-06, PER-BUYER, replacing US-043-AC-01; US-054-AC-02 dropped as repeating US-042-AC-02); US-023-AC-03 dropped as repeating US-022-AC-03. Deleted IDs are not reused: US-053, US-054, US-055, US-056, US-053-AC-01, US-053-AC-02, US-054-AC-01, US-054-AC-02, US-055-AC-01, US-055-AC-02, US-056-AC-01, US-056-AC-02, US-043-AC-01, US-023-AC-03.

@@ -21,7 +21,7 @@ back.journeys,← All journeys,back link
 export.button,Use with AI,export disclosure button
 export.caret,▾,decorative caret text
 export.menu.label,Use with AI,export disclosure label
-footer.disclaimer,"ABC Med · Delivery Guide · v{version} — Fictional ABC Med demo content, DRAFT, NOT RUN, no warranty. Not a real company, not approved requirements, not org-verified.",footer disclaimer
+footer.disclaimer,"ABC Med · Delivery Guide · v{version} — Fictional ABC Med demo content, candidate data, NOT RUN, no warranty. Not a real company, not approved requirements, not org-verified.",footer disclaimer
 footer.csvSource,Source CSVs,footer link
 footer.sources,Sources,footer link
 dialog.close,Close,copy link fallback close button
@@ -37,7 +37,7 @@ overview.eyebrow,Reusable reference · worked example,overview hero eyebrow
 overview.title,B2B Commerce Delivery Guide,overview hero heading
 overview.lead,"ABC Med is a fictional medical-device provider used as a worked example for a reusable industry reference. It covers the full buying journey in {stages} stages, with {stories} user stories, {acceptanceCriteria} Gherkin acceptance criteria and {journeys} end to end journeys, each tied to official Salesforce sources.",overview hero lead
 overview.note.title,Read this correctly,hero note heading
-overview.note.body,All rows are DRAFT candidates with verification NOT RUN — adapt them; do not treat them as accepted policy.,hero note body
+overview.note.body,All rows are candidate records with verification NOT RUN — adapt them; do not treat them as accepted policy.,hero note body
 overview.banner.label,Coverage:,coverage banner prefix
 overview.banner.ok,{covered}/{inScope} in-scope capabilities mapped to stories. Every story appears in at least one end to end journey.,overview coverage banner ok
 overview.banner.gap,Gaps present — not complete. {gapCount} capability gap(s) require attention before coverage can be considered complete. Every story appears in at least one end to end journey.,overview coverage banner gap
@@ -94,7 +94,7 @@ journeys.scriptPath,build-spec/e2e/{id}.yaml,journey script path shown in link
 journeys.persona,Persona: {persona},journey detail meta
 stories.eyebrow,Story catalogue,stories list eyebrow
 stories.title,Stories,stories list heading
-stories.lead,All stories are DRAFT candidates with requirement sources and Gherkin acceptance criteria.,stories list lead
+stories.lead,Stories carry a lifecycle status and a short reason, with requirement sources and Gherkin acceptance criteria.,stories list lead
 stories.search.label,Search stories,search input aria label
 stories.search.placeholder,"Search story, actor, capability...",search placeholder
 stories.filter.stage,Stage,filter label
@@ -105,12 +105,15 @@ stories.filter.allStages,All stages,filter option
 stories.filter.allPersonas,All personas,filter option
 stories.filter.allCapabilities,All capabilities,filter option
 stories.filter.allJourneys,All journeys,filter option
+stories.filter.status,Status,filter label
+stories.filter.allStatuses,All statuses,filter option
+stories.statusCounts,Stories by status,stories view status count heading
+stories.statusCountItem,"{status}: {count}",stories view status count item
 stories.count,{visible} of {total} stories,visible count
 stories.empty,No stories match your filters.,empty state
 stories.clearFilters,Clear filters,empty state action
 stories.legend.title,Badge legend,legend heading
 stories.legend.route,Route,legend label
-stories.legend.draft,DRAFT story,legend label
 stories.legend.notRun,Verification NOT RUN,legend label
 stories.legend.acPositive,Positive AC,legend label
 stories.legend.acNegative,Negative AC,legend label
@@ -124,12 +127,13 @@ story.acs,Acceptance criteria,story detail heading
 story.traceability,Traceability,story aside heading
 story.copyGherkin,Copy Gherkin,story action button
 story.copyMarkdown,Copy Markdown,story action button
+ac.asA,As a {persona},acceptance criterion actor label
 ac.given,Given,acceptance criterion row label
 ac.when,When,acceptance criterion row label
 ac.then,Then,acceptance criterion row label
 ac.and,And,acceptance criterion continuation label
 ac.showGherkin,Show Gherkin,acceptance criterion toggle
-ac.evidence,Evidence:,Gherkin export comment
+ac.expectedResult,Expected result:,Gherkin export comment
 ac.verification,Verification:,Gherkin export comment
 trace.stage,Stage,traceability row
 trace.screens,Screens,traceability row
@@ -219,7 +223,7 @@ story.copyBuildSpec,Copy build spec YAML,story action
 copy.label.storyLink,Story link for {id},copy toast label
 copy.label.journeyMarkdown,Journey Markdown for {id},copy toast label
 copy.label.buildSpec,Build spec for {id},copy toast label
-llms.summary,Fictional ABC Med worked example for the B2B Commerce Delivery Guide. All stories are DRAFT and verification is NOT RUN.,llms.txt summary line
+llms.summary,Fictional ABC Med worked example for the B2B Commerce Delivery Guide. Stories carry a lifecycle status and verification is NOT RUN.,llms.txt summary line
 llms.schema,Schema,llms.txt link label
 llms.buildReadme,Build spec README,llms.txt link label
 llms.section.data,Data,llms.txt section heading
@@ -264,3 +268,9 @@ persona.journeys,Journeys,persona detail row
 persona.stories,Stories,persona detail heading
 persona.details,Persona details,persona detail card title
 error.persona,Persona not found: {id},persona not-found message
+status.draft,DRAFT,story status label
+status.readyToDesign,READY TO DESIGN,story status label
+status.readyToBuild,READY TO BUILD,story status label
+status.blocked,BLOCKED,story status label
+status.built,BUILT,story status label
+status.tested,TESTED,story status label

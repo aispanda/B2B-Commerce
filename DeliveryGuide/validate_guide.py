@@ -3,6 +3,7 @@
 import csv
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from html.parser import HTMLParser
@@ -70,11 +71,12 @@ VOCAB = {
     "requirementSourcePrefix": ("DEC-",),
     "sourceCategory": {"Salesforce B2B Commerce", "Salesforce Order Management", "Salesforce Agentforce", "Salesforce Data 360", "Salesforce Service", "Salesforce Manufacturing", "Salesforce GitHub", "Industry standard", "Regulatory", "BA/process practice", "Independent research", "Project reference"},
     "sourceUseFor": {"capability-catalog", "requirements", "solution-design", "data-model", "story-authoring", "acceptance-criteria", "verification", "process-modeling", "industry-context"},
-    "authorityTier": {"primary-official", "official-github", "standards", "regulatory", "independent-research", "project-reference"},
+    "authorityTier": {"primary-official", "official-github", "standards", "regulatory", "independent-research", "practitioner", "project-reference"},
     "sourceStatus": {"active", "reference", "deferred", "excluded"},
     "screenStatus": {"active", "draft", "retired"},
     "dataEntityRole": {"Main", "Supporting"},
     "dataEntityClassification": {"Standard / system", "Change event (not record)", "Custom / packaged", "External record"},
+    "storyStatus": {"DRAFT", "READY TO DESIGN", "READY TO BUILD", "BLOCKED", "BUILT", "TESTED"},
 }
 ENABLER_HEADER = ["id", "name", "type", "enablesCapIds", "mechanism", "limits", "sourceIds", "status"]
 ENABLER_TYPES = {"enabler", "nfr"}
@@ -126,6 +128,11 @@ def split_semicolon(v):
 
 def split_pipe(v):
     return [x.strip() for x in (v or "").split("|") if x.strip()]
+
+
+def decision_is_open(decision):
+    status = (decision or {}).get("status") or ""
+    return bool(status) and status != "Accepted" and not status.startswith("Superseded")
 
 
 def load_technical_terms():
@@ -345,7 +352,42 @@ def main():
         check(row.get("route") in VOCAB["route"], f"{sid}: route in vocabulary")
         check(row.get("evidenceStatus") in VOCAB["evidenceStatus"], f"{sid}: evidenceStatus allowed")
         check(row.get("verificationStatus") in VOCAB["verificationStatus"], f"{sid}: verificationStatus allowed")
-        check(row.get("status") == "DRAFT", f"{sid}: status is DRAFT")
+        story_status = (row.get("status") or "").strip()
+        check(story_status in VOCAB["storyStatus"], f"{sid}: status in closed vocabulary")
+        reason = (row.get("statusReason") or "").strip()
+        if story_status != "TESTED":
+            check(bool(reason), f"{sid}: statusReason present")
+        check(len(reason) <= 60, f"{sid}: statusReason at most 60 characters")
+        check("\n" not in reason and "\r" not in reason, f"{sid}: statusReason is one line")
+        if story_status == "READY TO BUILD":
+            spec_path = BASE / "build-spec" / "build-specs" / f"{sid}.yaml"
+            check(spec_path.is_file(), f"{sid}: READY TO BUILD requires a build spec")
+            check(row.get("evidenceStatus") == "Documented", f"{sid}: READY TO BUILD requires evidenceStatus Documented")
+            linked_open = []
+            req_id = (row.get("requirementSource") or "").strip()
+            if decision_is_open(ids["decisions"].get(req_id)):
+                linked_open.append(req_id)
+            for cid in caps:
+                cap_dec_id = (ids["capabilities"].get(cid, {}).get("decisionId") or "").strip()
+                if cap_dec_id and decision_is_open(ids["decisions"].get(cap_dec_id)) and cap_dec_id not in linked_open:
+                    linked_open.append(cap_dec_id)
+            check(not linked_open, f"{sid}: READY TO BUILD has no linked open decision" + (f" (linked: {', '.join(linked_open)})" if linked_open else ""))
+            if spec_path.is_file():
+                try:
+                    result = subprocess.run(
+                        [sys.executable, str(BASE / "build-spec" / "check_spec.py"), str(spec_path), str(SRC)],
+                        capture_output=True, text=True,
+                    )
+                    detail = ""
+                    if result.returncode:
+                        lines = [line for line in result.stdout.splitlines() if line.strip()]
+                        detail = " (" + (lines[-1] if lines else f"exit {result.returncode}") + ")"
+                    check(result.returncode == 0, f"{sid}: READY TO BUILD requires check_spec to pass" + detail)
+                except OSError as exc:
+                    check(False, f"{sid}: READY TO BUILD check_spec could not run: {exc}")
+        if story_status in ("BUILT", "TESTED"):
+            run_record = BASE.parent / "runs" / sid / "run.jsonl"
+            check(run_record.is_file(), f"{sid}: {story_status} requires a run record")
         req = (row.get("requirementSource") or "").strip()
         check(bool(req) and req.startswith(VOCAB["requirementSourcePrefix"]) and req in ids["decisions"], f"{sid}: requirementSource resolves to a decision")
         if req in ids["decisions"]:
@@ -368,7 +410,15 @@ def main():
             extra = number_set(row.get(f)) - allowed_nums
             check(not extra, f"{sid}.{f}: numbers {sorted(extra)} come from capability text")
         caps_by_story = [ac for ac in tables["acceptanceCriteria"] if ac.get("storyId") == sid]
-        check(2 <= len(caps_by_story) <= 5, f"{sid}: has 2-5 acceptance criteria")
+        cap_count = max(1, len(caps))
+        by_persona = {}
+        for ac in caps_by_story:
+            key = ac.get("personaId") or ""
+            by_persona[key] = by_persona.get(key, 0) + 1
+        check(
+            2 <= len(caps_by_story) and all(n <= 5 * cap_count for n in by_persona.values()),
+            f"{sid}: has 2 to 5 acceptance criteria per capability per persona",
+        )
         types = {ac.get("type") for ac in caps_by_story}
         check("Positive" in types, f"{sid}: has at least one Positive AC")
         # Negative/Failure/Permission is expected where a cited source supports one; otherwise it is a named gap.
@@ -376,6 +426,7 @@ def main():
     for row in tables["acceptanceCriteria"]:
         aid = row["id"]
         check(row.get("storyId") in story_ids, f"{aid}: storyId resolves")
+        check(row.get("personaId") in ids["personas"], f"{aid}: personaId resolves")
         check(aid.startswith((row.get("storyId") or "") + "-AC-"), f"{aid}: AC ID matches story prefix")
         check(row.get("type") in VOCAB["acType"], f"{aid}: AC type in vocabulary")
         expected_tag = "@" + (row.get("type") or "").lower()
@@ -384,7 +435,7 @@ def main():
         for field in ("given", "when", "then"):
             parts = (row.get(field) or "").split("|")
             check(len(parts) > 0 and all(p.strip() for p in parts), f"{aid}: {field} has no empty segments")
-        check(bool((row.get("evidence") or "").strip()), f"{aid}: evidence non-empty")
+        check(bool((row.get("expectedResult") or "").strip()), f"{aid}: expectedResult non-empty")
         check(bool((row.get("scenario") or "").strip()), f"{aid}: scenario non-empty")
         story_row = ids["stories"].get(row.get("storyId"), {})
         ac_cap_text = ""
@@ -392,7 +443,7 @@ def main():
             cap = ids["capabilities"].get(cid, {})
             ac_cap_text += " " + " ".join(cap.get(k, "") for k in ("name", "whatItDoes", "prerequisites", "limits"))
         ac_allowed_nums = number_set(ac_cap_text)
-        for f in ("given", "when", "then", "evidence"):
+        for f in ("given", "when", "then", "expectedResult"):
             extra = number_set(row.get(f)) - ac_allowed_nums
             check(not extra, f"{aid}.{f}: numbers {sorted(extra)} come from capability text")
         allowed_refs = set()
@@ -546,6 +597,7 @@ def main():
             if ac:
                 check(ac.get("storyId") == r.get("storyId"), f"journey-steps: {key} acId belongs to storyId")
                 check(ac.get("type") in ("Positive", "Boundary"), f"journey-steps: {key} uses a Positive or Boundary AC")
+                check(ac.get("personaId") == r.get("personaId"), f"journey-steps: {key} personaId matches AC personaId")
             st = story_by_id.get(r.get("storyId"))
             check(st is not None, f"journey-steps: {key} storyId resolves")
             check(r.get("personaId") in ids["personas"], f"journey-steps: {key} personaId resolves")

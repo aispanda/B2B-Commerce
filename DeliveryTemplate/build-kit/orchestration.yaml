@@ -59,7 +59,7 @@ tooling:
     loadedBy: patternSkills.loadedBy from the platform profile
     note: Does not replace cli steps for deploy, retrieve and tests.
   local_models:
-    contextWindow: 32k to 64k tokens for medium roles (tool schemas, spec and excerpts must fit)
+    contextWindow: 32k to 64k tokens for medium roles (tool schemas, spec and sourceQuotes must fit)
   browser:
     role: browser checks and Playwright screenshots
     note: used only for user checks or when no API path exists.
@@ -129,10 +129,10 @@ transitions:
   - "any -> BLOCKED: stop condition hit or Agentic IDE F frontier escalation failed."
 
 context:
-  rule: Give each role only the spec, cited excerpts and its own task.
-  perRole: [story spec, cited excerpts, own task, branch diff for fixes, exact errors from its gate]
+  rule: Give each role only the spec, sourceQuotes and its own task.
+  perRole: [story spec, sourceQuotes, own task, branch diff for fixes, exact errors from its gate]
   neverSend: full repo, unrelated specs, credentials, tokens, private paths
-  escalationBundle: [spec, cited excerpts, touched files, attempt log, exact errors, branch diff, test results]
+  escalationBundle: [spec, sourceQuotes, touched files, attempt log, exact errors, branch diff, test results]
 
 handoff:
   folder: runs/<storyId>/
@@ -274,7 +274,7 @@ github:
   e2e:
     trigger: ORCH takes the sandbox lock for the whole journey run (fixture reset, dry run and live run) and releases it after results; no story deploy or test runs while a journey holds it. E2E_TESTER runs the journey only when every story in it is merged and deployed.
   context:
-    rule: "Keep context small: spec, cited excerpts, branch diff. Local agentic IDEs do the loop; escalate only per ladder."
+    rule: "Keep context small: spec, sourceQuotes, branch diff. Local agentic IDEs do the loop; escalate only per ladder."
 
 stopAndAsk:
   owner: the owner

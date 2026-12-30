@@ -1,4 +1,4 @@
-# Build spec: payments, funds and refunds. No earlier run observed; all org values are TODO.
+# Build spec: card and tokenized payments, funds and refunds. No earlier run observed; all org values are TODO.
 specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-043
@@ -10,10 +10,10 @@ requires:                      # story-specific features from CAP-041 prerequisi
   - configured gateway
   - Order Management payment flows
 
-dependsOn: [US-003, US-030, US-040, US-041]    # checkout, order summary, invoice and credit memo fixtures
+dependsOn: [US-003, US-004, US-011, US-030, US-040, US-041, US-042]    # checkout, buyer, order summary, invoice, credit memo and gateway fixtures
 
 devDocs:
-  - {sourceId: SRC-019, use: checkout payment component options, section: TODO}
+  - {sourceId: SRC-019, use: checkout payment component options and card entry, section: TODO}
   - {sourceId: SRC-023, use: tokenized payment submission and cart-change invalidation behavior, section: TODO}
   - {sourceId: SRC-034, use: Order Management payment objects and flows, section: TODO}
   - {sourceId: SRC-136, use: Ensure Funds Async action inputs and behavior, section: TODO}
@@ -34,12 +34,27 @@ components:
     tool: mcp
     sourceIds: [SRC-034, SRC-136, SRC-137]
     observed: false
+  - id: C-03
+    type: Checkout card payment component and configured gateway
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-019, SRC-023]
+    observed: false
+  - id: C-04
+    type: Order Management payment flow
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-034]
+    observed: false
 
 testData:
   create: scripts/fixture.py --story US-043
   reset: scripts/reset.py --story US-043
   records:
     - buyer_a cart and checkout payment processing with tokenized payment method
+    - buyer_a cart and checkout with configured card payment method and test gateway
     - second buyer_a cart for the invalidation check, with billing address and payment set but not submitted
     - invoice for Ensure Funds Async; credit memo or excess-funds record for Ensure Refunds Async
     - Order Management flow configured with both flow actions
@@ -75,12 +90,22 @@ steps:
     tool: mcp
     expect: funds applied to invoice and refund request sent to payment provider
     maxAttempts: 2
-
-checks:
-  - acId: US-043-AC-01
+  - id: S-05
+    do: Submit card payment details at checkout as buyer_a
     tool: browser
     asUser: buyer_a
-    expect: tokenized payment accepted for checkout
+    expect: card payment is accepted for the checkout
+    maxAttempts: 2
+
+checks:
+  - acId: US-043-AC-06
+    tool: browser
+    asUser: buyer_a
+    expect: card payment submitted at checkout is accepted and checkout shows payment accepted
+  - acId: US-043-AC-06
+    tool: cli
+    command: TODO                # query Payment/PaymentAuthorization for the checkout payment
+    expect: one accepted payment record exists for the order checkout
   - acId: US-043-AC-03
     tool: browser
     asUser: buyer_a
@@ -101,10 +126,12 @@ checks:
 knownPitfalls:
   - Payment capture timing, partial refunds and provider behavior require configuration and target-org verification.
   - Ensure Funds Async and Ensure Refunds Async require the Order Management add-on and asynchronous job operation; poll operation status.
-  - Do not store gateway credentials in spec or run log.
+  - Do not store gateway credentials or card data in spec or run log.
   - The payment gateway must be in sandbox or test mode with test cards only; stop and escalate if preflight finds a live gateway, because a charge or refund would be an outside write.
+  - Card payment method entry and expected payment status require target-org verification.
 
 openQuestions:
   - Sandbox gateway credentials alias, tokenized payment fixture, invoice/credit memo fixtures and payment permission sets.
   - Exact PaymentAuthorization/Payment/Refund query fields and background operation status fields.
   - How fixture configures Ensure Funds/Refunds flow actions and expected invoice/refund values.
+  - Sandbox card gateway/test mode, stored card fixture, buyer permission sets and checkout payment component route.

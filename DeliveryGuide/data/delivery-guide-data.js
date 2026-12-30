@@ -9,13 +9,13 @@ window.DELIVERY_GUIDE_DATA = {
       "stages": 14,
       "personas": 7,
       "capabilities": 68,
-      "enablers": 19,
-      "stories": 76,
-      "acceptanceCriteria": 231,
+      "enablers": 20,
+      "stories": 70,
+      "acceptanceCriteria": 229,
       "screens": 30,
       "dataEntities": 186,
-      "decisions": 21,
-      "sources": 192,
+      "decisions": 24,
+      "sources": 197,
       "inScopeCapabilities": 68,
       "coveredCapabilities": 68,
       "gapCount": 0,
@@ -23,7 +23,7 @@ window.DELIVERY_GUIDE_DATA = {
       "journeySteps": 118,
       "kpis": 16,
       "dashboards": 5,
-      "buildSpecs": 61,
+      "buildSpecs": 57,
       "e2eScripts": 12
     },
     "sourceFileNames": [
@@ -247,8 +247,7 @@ window.DELIVERY_GUIDE_DATA = {
       "storyIds": [
         "US-023",
         "US-024",
-        "US-025",
-        "US-055"
+        "US-025"
       ],
       "screenIds": [
         "SCR-023",
@@ -291,7 +290,6 @@ window.DELIVERY_GUIDE_DATA = {
         "US-027",
         "US-028",
         "US-029",
-        "US-053",
         "US-066"
       ],
       "screenIds": [
@@ -454,8 +452,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-038",
         "US-039",
         "US-049",
-        "US-050",
-        "US-056"
+        "US-050"
       ],
       "screenIds": [],
       "dataEntityIds": [
@@ -519,8 +516,7 @@ window.DELIVERY_GUIDE_DATA = {
       "storyIds": [
         "US-042",
         "US-043",
-        "US-044",
-        "US-054"
+        "US-044"
       ],
       "screenIds": [],
       "dataEntityIds": [
@@ -622,8 +618,6 @@ window.DELIVERY_GUIDE_DATA = {
         "US-071",
         "US-072",
         "US-073",
-        "US-075",
-        "US-076",
         "US-085",
         "US-089",
         "US-090"
@@ -1303,8 +1297,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "storyIds": [
-        "US-024",
-        "US-055"
+        "US-024"
       ],
       "screenIds": [
         "SCR-023",
@@ -1498,8 +1491,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "storyIds": [
-        "US-029",
-        "US-053"
+        "US-029"
       ],
       "screenIds": [
         "SCR-002",
@@ -1836,8 +1828,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "storyIds": [
-        "US-039",
-        "US-056"
+        "US-039"
       ],
       "screenIds": [],
       "enablerIds": []
@@ -1974,8 +1965,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "storyIds": [
-        "US-043",
-        "US-054"
+        "US-043"
       ],
       "screenIds": [
         "SCR-002"
@@ -2511,8 +2501,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "storyIds": [
-        "US-066",
-        "US-075"
+        "US-066"
       ],
       "screenIds": [],
       "enablerIds": [
@@ -2585,7 +2574,7 @@ window.DELIVERY_GUIDE_DATA = {
       "verificationStatus": "NOT RUN",
       "storyIds": [
         "US-068",
-        "US-076"
+        "US-073"
       ],
       "screenIds": [],
       "enablerIds": []
@@ -2690,13 +2679,15 @@ window.DELIVERY_GUIDE_DATA = {
       "route": "Configurable",
       "whatItDoes": "Shows an account rep which accounts are likely due to reorder from a Data 360 predictive model.",
       "prerequisites": "A predictive model is active and its predictions are available for accounts.",
-      "limits": "Documentation only; who owns the reorder prediction threshold and what counts as past due is a named gap (DEC-021); model availability depends on activation and permissions; model monitoring and accuracy; prediction write-back to Data 360; Data 360 credits consumed by inference.",
+      "limits": "Documentation only; threshold and past due rule owned by the sales manager (DEC-021); model availability depends on activation and permissions; model monitoring and accuracy; prediction write-back to Data 360; Data 360 credits consumed by inference.",
       "relatedObjects": [
         "PredictiveModel",
         "DataModelObject"
       ],
       "sourceIds": [
-        "SRC-175"
+        "SRC-175",
+        "SRC-196",
+        "SRC-197"
       ],
       "disposition": "In scope",
       "reason": "",
@@ -2704,8 +2695,7 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "storyIds": [
-        "US-073",
-        "US-075"
+        "US-073"
       ],
       "screenIds": [],
       "enablerIds": [
@@ -2876,7 +2866,7 @@ window.DELIVERY_GUIDE_DATA = {
       "route": "Build workflow",
       "whatItDoes": "Lets a buyer report an order problem to the store agent in the conversation, confirm the proposed action, and receive a case linked to the buyer and order context.",
       "prerequisites": "The buyer is identified in the conversation and has order context; the store agent offers an action that creates a case.",
-      "limits": "Documentation only; what the buyer sees after the case is created, including whether a case number is returned, is a named gap (DEC-020); availability depends on org entitlements and configuration; case setup and buyer access must be configured.",
+      "limits": "Documentation only; availability depends on org entitlements and configuration; case setup and buyer access must be configured; the buyer sees the case number and confirmation email (DEC-020).",
       "relatedObjects": [
         "Case",
         "Order",
@@ -2884,7 +2874,10 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "sourceIds": [
         "SRC-160",
-        "SRC-107"
+        "SRC-107",
+        "SRC-193",
+        "SRC-194",
+        "SRC-195"
       ],
       "disposition": "In scope",
       "reason": "",
@@ -2901,7 +2894,8 @@ window.DELIVERY_GUIDE_DATA = {
         "ENB-004",
         "ENB-005",
         "ENB-008",
-        "ENB-009"
+        "ENB-009",
+        "ENB-020"
       ]
     }
   ],
@@ -3224,6 +3218,21 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-192"
       ],
       "status": "active"
+    },
+    {
+      "id": "ENB-020",
+      "name": "Send a case confirmation email with an auto-response rule or record-triggered flow",
+      "type": "enabler",
+      "enablesCapIds": [
+        "CAP-094"
+      ],
+      "mechanism": "Sends a case confirmation email with the case number using an auto-response rule or a record-triggered flow with an email template and email alert. Setup: Case object; email template and email alert; active auto-response rule or record-triggered flow with a Send Email action; verified sender domain and user email.",
+      "limits": "Documentation only; not proven in the target org; auto-response rules need an active rule with matching entries and an email template; the Send Email action requires domain-level and user-level email verification and email delivery fails if either is unverified.",
+      "sourceIds": [
+        "SRC-194",
+        "SRC-195"
+      ],
+      "status": "active"
     }
   ],
   "stories": [
@@ -3249,7 +3258,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to select a permitted product quantity, so that I can prepare a valid order.",
       "acceptanceCriteriaIds": [
         "US-001-AC-01",
@@ -3290,7 +3300,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to review, update and remove cart lines, so that my cart contains the intended products and quantities.",
       "acceptanceCriteriaIds": [
         "US-002-AC-01",
@@ -3332,7 +3343,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As an authorized hospital buyer, I want to submit an order with a purchase order reference, so that I can receive a confirmation reference for replenishment.",
       "acceptanceCriteriaIds": [
         "US-003-AC-01",
@@ -3373,7 +3385,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to enable a business or person account as a buyer account, so that authorized contacts can access the store as buyer users.",
       "acceptanceCriteriaIds": [
         "US-004-AC-01",
@@ -3407,7 +3420,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to associate an account based buyer group with a store and assign buyer accounts to it, so that buyers in those accounts receive the store access, price books and entitlement policies tied to the group.",
       "acceptanceCriteriaIds": [
         "US-005-AC-01",
@@ -3444,7 +3458,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to view my profile details and change my password, so that I can keep my buyer profile current and maintain access to my account.",
       "acceptanceCriteriaIds": [
         "US-006-AC-01",
@@ -3484,7 +3499,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to add and edit saved billing and shipping addresses, so that my buyer account keeps accurate delivery and billing addresses.",
       "acceptanceCriteriaIds": [
         "US-007-AC-01",
@@ -3523,7 +3539,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to remove a saved address, so that my address list holds only addresses I use.",
       "acceptanceCriteriaIds": [
         "US-008-AC-01",
@@ -3560,7 +3577,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to create a buyer account from the Register page, so that I can sign in and access my buyer account.",
       "acceptanceCriteriaIds": [
         "US-009-AC-01",
@@ -3599,7 +3617,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a guest shopper, I want to browse, build a cart and place an order as a guest, and keep my cart if I sign in, so that I can buy without an account.",
       "acceptanceCriteriaIds": [
         "US-010-AC-01",
@@ -3641,7 +3660,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to sign in and request a password reset from storefront pages, so that I can access and maintain my buyer account.",
       "acceptanceCriteriaIds": [
         "US-011-AC-01",
@@ -3677,7 +3697,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a designated buyer manager, I want to switch to an external managed account and buy or manage users according to my privileges, so that I can act for an external account I manage.",
       "acceptanceCriteriaIds": [
         "US-012-AC-01",
@@ -3712,7 +3733,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to organize products into catalogs and category hierarchies and assign them to the store, so that buyers can browse the assortment assigned to the store.",
       "acceptanceCriteriaIds": [
         "US-013-AC-01",
@@ -3750,7 +3772,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to browse categories and search products with filters, sorting and product cards, so that I can find products available to my buyer account.",
       "acceptanceCriteriaIds": [
         "US-014-AC-01",
@@ -3794,7 +3817,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to view product details, media and price and select a variation, so that I can evaluate the product before adding it to my cart.",
       "acceptanceCriteriaIds": [
         "US-015-AC-01",
@@ -3833,7 +3857,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to view product bundles, product sets and configurable products on the product page, so that I can understand the offered components and options before ordering.",
       "acceptanceCriteriaIds": [
         "US-016-AC-01",
@@ -3874,7 +3899,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to save products to wishlists and view or manage those lists from My Lists, so that I can keep products I plan to buy later.",
       "acceptanceCriteriaIds": [
         "US-017-AC-01",
@@ -3909,7 +3935,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to assign price books to stores and buyer groups and determine the effective price for each buyer, so that buyers see the price book that applies to their account context.",
       "acceptanceCriteriaIds": [
         "US-018-AC-01",
@@ -3943,7 +3970,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to configure tiered price adjustments for quantities, configurations or product combinations, so that eligible buyers receive the configured tier price.",
       "acceptanceCriteriaIds": [
         "US-019-AC-01",
@@ -3975,7 +4003,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to apply contract based and advanced pricing for contracted products and buyers, so that contracted buyers receive their negotiated prices.",
       "acceptanceCriteriaIds": [
         "US-020-AC-01",
@@ -4005,7 +4034,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to create promotions with eligibility rules and targets and apply discounts to eligible buyers, so that eligible storefront prices and carts receive the configured promotion.",
       "acceptanceCriteriaIds": [
         "US-021-AC-01",
@@ -4042,7 +4072,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to enter a coupon code and see applied promotions and cart price adjustments, so that I can see the discount applied before checkout.",
       "acceptanceCriteriaIds": [
         "US-022-AC-01",
@@ -4089,12 +4120,12 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to request a quote for products and quantities with a target price, so that I can ask the seller for pricing before ordering.",
       "acceptanceCriteriaIds": [
         "US-023-AC-01",
-        "US-023-AC-02",
-        "US-023-AC-03"
+        "US-023-AC-02"
       ],
       "docRefs": [
         "SRC-080",
@@ -4114,7 +4145,7 @@ window.DELIVERY_GUIDE_DATA = {
     },
     {
       "id": "US-024",
-      "title": "Review quote details, line items and notes",
+      "title": "Review quote details and approve buyer quotes",
       "stageId": "STG-QUOTES",
       "capabilityIds": [
         "CAP-025"
@@ -4128,20 +4159,23 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a hospital buyer",
       "iWant": "to review quote details, line items, notes and status",
       "soThat": "I can understand the quoted offer before responding",
-      "scope": "Review quotes from the Quote List, Quote Details and Quote Summary Details pages.",
+      "scope": "Review quotes from the Quote List, Quote Details and Quote Summary Details pages; the seller reviews a buyer quote and its line items, updates pricing or status as needed, and approves the quote so the buyer sees the approved status in the store.",
       "outOfScope": "Seller side quote management in Sales Cloud or Revenue Cloud; quote access and status visibility configuration; subscription quote behavior.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to review quote details, line items, notes and status, so that I can understand the quoted offer before responding.",
       "acceptanceCriteriaIds": [
         "US-024-AC-01",
         "US-024-AC-02",
         "US-024-AC-03",
-        "US-024-AC-04"
+        "US-024-AC-04",
+        "US-024-AC-05",
+        "US-024-AC-06"
       ],
       "docRefs": [
         "SRC-080",
@@ -4176,7 +4210,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to accept an approved quote, request renegotiation or decline the quote, so that I can act on the seller offer and continue to order approved items.",
       "acceptanceCriteriaIds": [
         "US-025-AC-01",
@@ -4216,7 +4251,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to create and manage multiple saved carts and share them with collaborators, so that I can prepare repeat orders and collaborate on carts.",
       "acceptanceCriteriaIds": [
         "US-026-AC-01",
@@ -4256,7 +4292,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to enter stock keeping unit (SKU) values or product lines on the Quick Order page and add multiple products to the cart, so that I can build a large order faster.",
       "acceptanceCriteriaIds": [
         "US-027-AC-01",
@@ -4293,7 +4330,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to save products or a cart as an order template and add it back to a cart, so that I can repeat common orders.",
       "acceptanceCriteriaIds": [
         "US-028-AC-01",
@@ -4313,7 +4351,7 @@ window.DELIVERY_GUIDE_DATA = {
     },
     {
       "id": "US-029",
-      "title": "Configure shipping profiles, rates and split shipment",
+      "title": "Configure shipping profiles and choose delivery at checkout",
       "stageId": "STG-CART",
       "capabilityIds": [
         "CAP-033"
@@ -4323,25 +4361,29 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a commerce administrator",
       "iWant": "to configure shipping profiles, zones, rates and carrier methods and enable split shipment",
       "soThat": "buyers can receive orders through configured delivery methods",
-      "scope": "Configure native shipping profiles, zones, rates and carrier methods and enable split shipment across delivery addresses.",
+      "scope": "Configure native shipping profiles, zones, rates and carrier methods and enable split shipment across delivery addresses; buyers can also enter or select a shipping address and choose an available delivery method at checkout, with delivery cost shown before order submission.",
       "outOfScope": "Live carrier rates and carrier availability; shipping setup for digital or subscription products in split shipments; external shipping provider configuration.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to configure shipping profiles, zones, rates and carrier methods and enable split shipment, so that buyers can receive orders through configured delivery methods.",
       "acceptanceCriteriaIds": [
         "US-029-AC-01",
         "US-029-AC-02",
         "US-029-AC-03",
-        "US-029-AC-04"
+        "US-029-AC-04",
+        "US-029-AC-05",
+        "US-029-AC-06"
       ],
       "docRefs": [
         "SRC-082",
         "SRC-095",
-        "SRC-097"
+        "SRC-097",
+        "SRC-004"
       ],
       "dataEntityIds": []
     },
@@ -4364,7 +4406,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to maintain order, order summary and order product summary records after checkout, so that later order changes reflect the current order state.",
       "acceptanceCriteriaIds": [
         "US-030-AC-01",
@@ -4397,7 +4440,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to view previous orders, order details and product summaries, and start a new order from a previous one, so that I can track and review my purchases.",
       "acceptanceCriteriaIds": [
         "US-031-AC-01",
@@ -4440,7 +4484,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a hospital buyer, I want to view and manage subscription products and terms in the storefront subscription area, so that I can see the subscription products associated with my account.",
       "acceptanceCriteriaIds": [
         "US-033-AC-01",
@@ -4478,7 +4523,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As an inventory operations specialist, I want to route ordered products to inventory locations and create fulfillment work for assigned lines, so that each ordered line is assigned to a location for fulfillment.",
       "acceptanceCriteriaIds": [
         "US-034-AC-01",
@@ -4510,7 +4556,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to calculate estimated tax on cart lines using native tax policies or a configured tax service, so that buyers see estimated tax during cart and checkout.",
       "acceptanceCriteriaIds": [
         "US-036-AC-01",
@@ -4543,7 +4590,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a finance operations specialist, I want to store tax amounts on order and fulfillment lines and keep order tax summaries updated, so that the order tax record reflects current tax amounts.",
       "acceptanceCriteriaIds": [
         "US-037-AC-01",
@@ -4579,7 +4627,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a customer service agent, I want to cancel eligible order items before shipment and see the resulting order summary change, so that I can correct an order before it is fulfilled.",
       "acceptanceCriteriaIds": [
         "US-038-AC-01",
@@ -4604,26 +4653,29 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a customer service agent",
       "iWant": "to create return orders for delivered products, with optional fees",
       "soThat": "returned products and adjustments are tracked against the order",
-      "scope": "Create return orders after fulfillment through the Return Item or return merchandise authorization (RMA) flows, with optional return fees, and record received and rejected quantities when closing a managed RMA return.",
+      "scope": "Create return orders after fulfillment through the Return Item or return merchandise authorization (RMA) flows, with optional return fees, and record received and rejected quantities when closing a managed RMA return; a buyer can also start a self service return for eligible items from the order history, and the store validates the return before a refund is issued.",
       "outOfScope": "Return authorization policy; refund handoff and finance reconciliation; credit memo creation.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a customer service agent, I want to create return orders for delivered products, with optional fees, so that returned products and adjustments are tracked against the order.",
       "acceptanceCriteriaIds": [
         "US-039-AC-01",
         "US-039-AC-02",
         "US-039-AC-03",
-        "US-039-AC-04"
+        "US-039-AC-04",
+        "US-039-AC-05"
       ],
       "docRefs": [
         "SRC-035",
         "SRC-117",
         "SRC-126",
-        "SRC-127"
+        "SRC-127",
+        "SRC-144"
       ],
       "dataEntityIds": []
     },
@@ -4646,7 +4698,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to configure payment gateways and payment methods so buyers can choose a payment method at checkout, so that authorized buyers can pay using enabled methods.",
       "acceptanceCriteriaIds": [
         "US-042-AC-01",
@@ -4673,26 +4726,28 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a finance operations specialist",
       "iWant": "to accept tokenized payments at checkout and ensure funds for invoices and refunds for credit memos",
       "soThat": "the order payment summary reflects the captured and refunded amounts",
-      "scope": "Accept tokenized payments at checkout through Salesforce Payments or a payment adapter; invalidate payment when the cart changes; ensure funds for invoices and ensure refunds for credit memos or excess funds.",
+      "scope": "Accept tokenized payments at checkout through Salesforce Payments or a payment adapter; invalidate payment when the cart changes; ensure funds for invoices and ensure refunds for credit memos or excess funds; buyers can also submit card payment details at checkout and have the card payment accepted for the order.",
       "outOfScope": "Capture timing policy; partial refund policy; payment provider settlement; gateway credentials.",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a finance operations specialist, I want to accept tokenized payments at checkout and ensure funds for invoices and refunds for credit memos, so that the order payment summary reflects the captured and refunded amounts.",
       "acceptanceCriteriaIds": [
-        "US-043-AC-01",
         "US-043-AC-03",
         "US-043-AC-04",
-        "US-043-AC-05"
+        "US-043-AC-05",
+        "US-043-AC-06"
       ],
       "docRefs": [
         "SRC-023",
         "SRC-136",
         "SRC-034",
-        "SRC-137"
+        "SRC-137",
+        "SRC-019"
       ],
       "dataEntityIds": []
     },
@@ -4715,7 +4770,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce administrator, I want to handle pending payment states, check payment status while a payment is pending, and record gateway errors during checkout, so that pending and failed payments are visible and recorded for operations.",
       "acceptanceCriteriaIds": [
         "US-044-AC-01",
@@ -4747,7 +4803,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a customer service agent, I want to record buyer issues after an order in cases linked to the buyer account and contact, so that service can investigate and resolve the buyer issue.",
       "acceptanceCriteriaIds": [
         "US-045-AC-01",
@@ -4779,7 +4836,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a customer service agent, I want to associate purchased assets with warranty terms and service entitlements to determine support coverage, so that I can tell whether a buyer asset is covered for support.",
       "acceptanceCriteriaIds": [
         "US-046-AC-01",
@@ -4814,7 +4872,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Candidate",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce operations administrator, I want to track order and integration operations that run in the background and record process exceptions for failed or stalled transactions, so that failed or stalled order processing can be investigated.",
       "acceptanceCriteriaIds": [
         "US-047-AC-01",
@@ -4848,7 +4907,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As an inventory operations specialist, I want to create shipments and shipment items from fulfillment work and present shipment status to buyers, so that buyers can follow delivery progress.",
       "acceptanceCriteriaIds": [
         "US-035-AC-01",
@@ -4882,7 +4942,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a finance operations specialist, I want to create invoices with invoice lines that record amounts owed for a fulfillment order, so that amounts owed for products, services and fees are recorded.",
       "acceptanceCriteriaIds": [
         "US-040-AC-01",
@@ -4916,7 +4977,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce operations administrator, I want to use change data capture events, order summary status events, change objects and the Setup Audit Trail to monitor and audit operational changes, so that I can investigate order and setup changes and support operational monitoring.",
       "acceptanceCriteriaIds": [
         "US-048-AC-01",
@@ -4952,7 +5014,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a finance operations specialist, I want to have credit memos generated for closed managed return merchandise authorization (RMA) returns and view their details and line items, so that the credit and refund for returned items are recorded against the order.",
       "acceptanceCriteriaIds": [
         "US-041-AC-01",
@@ -4988,7 +5051,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a customer service agent, I want to exchange an order item for a replacement before fulfillment or after fulfillment with a return merchandise authorization (RMA) return, so that the buyer receives a replacement product with any price difference handled.",
       "acceptanceCriteriaIds": [
         "US-049-AC-01",
@@ -5022,7 +5086,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a customer service agent, I want to create a reship fulfillment order for missing or lost order items at no additional cost, so that the buyer receives replacement items for the missing or lost shipment.",
       "acceptanceCriteriaIds": [
         "US-050-AC-01",
@@ -5054,7 +5119,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a customer service agent, I want to apply an amount or percentage discount to one or more eligible order items after checkout, so that the order summary reflects the adjusted amount owed.",
       "acceptanceCriteriaIds": [
         "US-051-AC-01",
@@ -5086,7 +5152,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a customer service agent, I want to place an order on behalf of a buyer and generate a payment link for the amount owed, so that the buyer receives a link to pay for the assisted order.",
       "acceptanceCriteriaIds": [
         "US-052-AC-01",
@@ -5099,131 +5166,6 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-132",
         "SRC-133",
         "SRC-134"
-      ],
-      "dataEntityIds": []
-    },
-    {
-      "id": "US-053",
-      "title": "Choose shipping address and delivery method at checkout",
-      "stageId": "STG-CART",
-      "capabilityIds": [
-        "CAP-033"
-      ],
-      "screenIds": [],
-      "personaId": "PER-BUYER",
-      "asA": "a hospital buyer",
-      "iWant": "to choose a shipping address and delivery method at checkout",
-      "soThat": "I can control where and how my order is delivered",
-      "scope": "Enter or select a shipping address and choose an available delivery method at checkout, with delivery cost shown before order submission.",
-      "outOfScope": "Shipping profile, zone and rate setup (US-029); split shipment across multiple addresses; carrier live rates.",
-      "route": "Configurable",
-      "requirementSource": "DEC-006",
-      "applicability": "Fictional example",
-      "evidenceStatus": "Candidate",
-      "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
-      "userStory": "As a hospital buyer, I want to choose a shipping address and delivery method at checkout, so that I can control where and how my order is delivered.",
-      "acceptanceCriteriaIds": [
-        "US-053-AC-01",
-        "US-053-AC-02"
-      ],
-      "docRefs": [
-        "SRC-004",
-        "SRC-095",
-        "SRC-097"
-      ],
-      "dataEntityIds": []
-    },
-    {
-      "id": "US-054",
-      "title": "Pay by card at checkout",
-      "stageId": "STG-PAYMENTS",
-      "capabilityIds": [
-        "CAP-041"
-      ],
-      "screenIds": [],
-      "personaId": "PER-BUYER",
-      "asA": "a hospital buyer",
-      "iWant": "to pay for my order by card at checkout",
-      "soThat": "I can complete my purchase with a card payment",
-      "scope": "Submit card payment details at checkout and have the payment accepted for the order.",
-      "outOfScope": "Payment gateway configuration; refunds and excess funds handling; stored payment method administration.",
-      "route": "Configurable",
-      "requirementSource": "DEC-006",
-      "applicability": "Fictional example",
-      "evidenceStatus": "Candidate",
-      "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
-      "userStory": "As a hospital buyer, I want to pay for my order by card at checkout, so that I can complete my purchase with a card payment.",
-      "acceptanceCriteriaIds": [
-        "US-054-AC-01",
-        "US-054-AC-02"
-      ],
-      "docRefs": [
-        "SRC-019",
-        "SRC-023"
-      ],
-      "dataEntityIds": []
-    },
-    {
-      "id": "US-055",
-      "title": "Seller reviews and approves a buyer quote",
-      "stageId": "STG-QUOTES",
-      "capabilityIds": [
-        "CAP-025"
-      ],
-      "screenIds": [],
-      "personaId": "PER-ADMIN",
-      "asA": "a commerce administrator",
-      "iWant": "to review a buyer quote and approve it",
-      "soThat": "the buyer can see the approved status and proceed with the quoted items",
-      "scope": "Review a buyer quote and its line items, update pricing or status as needed, and approve the quote so the buyer sees the approved status in the store.",
-      "outOfScope": "Quote request creation (US-023); quote acceptance and cart conversion (US-025); contract authoring.",
-      "route": "Configurable",
-      "requirementSource": "DEC-006",
-      "applicability": "Fictional example",
-      "evidenceStatus": "Candidate",
-      "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
-      "userStory": "As a commerce administrator, I want to review a buyer quote and approve it, so that the buyer can see the approved status and proceed with the quoted items.",
-      "acceptanceCriteriaIds": [
-        "US-055-AC-01",
-        "US-055-AC-02"
-      ],
-      "docRefs": [
-        "SRC-080",
-        "SRC-091"
-      ],
-      "dataEntityIds": []
-    },
-    {
-      "id": "US-056",
-      "title": "Buyer starts a return from order history",
-      "stageId": "STG-RETURNS",
-      "capabilityIds": [
-        "CAP-037"
-      ],
-      "screenIds": [],
-      "personaId": "PER-BUYER",
-      "asA": "a hospital buyer",
-      "iWant": "to start a return for eligible items from my order history",
-      "soThat": "I can return delivered products without contacting support",
-      "scope": "Start a self service return for eligible items from the buyer order history; the store validates the return before a refund is issued.",
-      "outOfScope": "Return receipt and inspection; refund settlement; return label provider setup; buyer facing Lightning Web Runtime (LWR) component design.",
-      "route": "Extension",
-      "requirementSource": "DEC-006",
-      "applicability": "Fictional example",
-      "evidenceStatus": "Candidate",
-      "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
-      "userStory": "As a hospital buyer, I want to start a return for eligible items from my order history, so that I can return delivered products without contacting support.",
-      "acceptanceCriteriaIds": [
-        "US-056-AC-01",
-        "US-056-AC-02"
-      ],
-      "docRefs": [
-        "SRC-144",
-        "SRC-035"
       ],
       "dataEntityIds": []
     },
@@ -5246,7 +5188,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce operations administrator, I want to install the Commerce Analytics dashboards and reports from Commerce Setup Assistant, so that I can open the standard dashboards from the store Insights menu and review store performance.",
       "acceptanceCriteriaIds": [
         "US-058-AC-01",
@@ -5277,7 +5220,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce operations administrator, I want to use the standard Commerce Analytics business overview, order and promotion dashboards, so that I can monitor store metrics, order volume, fulfillment efficiency, returns, refunds and promotional effectiveness.",
       "acceptanceCriteriaIds": [
         "US-059-AC-01",
@@ -5307,7 +5251,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a finance operations analyst, I want to review the standard Commerce Analytics payments and finance dashboards, so that I can monitor payment processing and overall financial well being.",
       "acceptanceCriteriaIds": [
         "US-060-AC-01",
@@ -5337,7 +5282,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce operations administrator, I want to set up Data 360 for B2B Commerce, connect store data and install Intelligence Analytics, so that I can open the Data 360 powered Intelligence Analytics dashboards for the store.",
       "acceptanceCriteriaIds": [
         "US-061-AC-01",
@@ -5369,7 +5315,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce operations administrator, I want to view the Data 360 powered Advanced Insights Overview and Shopper Intelligence dashboards, so that I can act on store performance insights and understand active, at risk and churned customer behavior.",
       "acceptanceCriteriaIds": [
         "US-062-AC-01",
@@ -5399,7 +5346,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "Source quotes not added",
       "userStory": "As a commerce operations administrator, I want to view the Data 360 powered Inventory, Product and Search Intelligence dashboards, so that I can review inventory health, product and category performance, product searches and storefront search behavior.",
       "acceptanceCriteriaIds": [
         "US-063-AC-01",
@@ -5431,7 +5379,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As a hospital buyer, I want to ask the store agent to find products and view product details in the conversation, so that I can discover permitted products without leaving the conversation.",
       "acceptanceCriteriaIds": [
         "US-064-AC-01",
@@ -5464,7 +5413,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As a hospital buyer, I want to see recommended products on store pages, so that I can find relevant products while shopping.",
       "acceptanceCriteriaIds": [
         "US-065-AC-02",
@@ -5496,7 +5446,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As a hospital buyer, I want to ask the store agent to reorder a past order into the cart, so that I can review the cart and continue through standard checkout.",
       "acceptanceCriteriaIds": [
         "US-066-AC-01",
@@ -5530,7 +5481,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As a hospital buyer, I want to ask the store agent for the status of an existing order, so that I can check order status without leaving the conversation.",
       "acceptanceCriteriaIds": [
         "US-067-AC-01",
@@ -5558,22 +5510,27 @@ window.DELIVERY_GUIDE_DATA = {
       "asA": "a hospital buyer",
       "iWant": "to report an order problem to the store agent and get a case after I confirm",
       "soThat": "the issue is recorded against my account and order for follow-up",
-      "scope": "Report a post-order issue such as a damaged product to the store agent; the agent asks the buyer to confirm before it creates a case linked to the buyer and order context.",
-      "outOfScope": "What the buyer sees after the case is created, including whether a case number is returned (named gap, DEC-020); entitlement policy and Service Cloud case process setup; actions created in an agent version are not available in the asset library; custom action setup (ENB-004).",
+      "scope": "Report a post-order issue such as a damaged product to the store agent; the agent asks the buyer to confirm before it creates a case linked to the buyer and order context; the buyer sees the case number and confirmation email (DEC-020).",
+      "outOfScope": "Entitlement policy and Service Cloud case process setup; actions created in an agent version are not available in the asset library; custom action setup (ENB-004).",
       "route": "Build workflow",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As a hospital buyer, I want to report an order problem to the store agent and get a case after I confirm, so that the issue is recorded against my account and order for follow-up.",
       "acceptanceCriteriaIds": [
         "US-068-AC-02",
-        "US-068-AC-03"
+        "US-068-AC-03",
+        "US-068-AC-04",
+        "US-068-AC-05"
       ],
       "docRefs": [
         "SRC-160",
-        "SRC-107"
+        "SRC-107",
+        "SRC-194",
+        "SRC-195"
       ],
       "dataEntityIds": []
     },
@@ -5596,7 +5553,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As an account rep, I want to see one view of an account across ERP and store data, so that I can review account health from one place.",
       "acceptanceCriteriaIds": [
         "US-069-AC-01",
@@ -5627,7 +5585,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As an account rep, I want to read an account brief with interaction summaries and recommended next steps, so that I am prepared for account meetings and follow-up.",
       "acceptanceCriteriaIds": [
         "US-070-AC-01",
@@ -5658,7 +5617,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "BLOCKED",
+      "statusReason": "Source gap: reorder cadence definition",
       "userStory": "As an account rep, I want to see each account's reorder cadence, so that I can time my follow-up before an account lapses.",
       "acceptanceCriteriaIds": [
         "US-071-AC-01",
@@ -5689,7 +5649,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As a sales manager, I want to review territory exceptions on a dashboard, so that I can review exceptions across my territory each week.",
       "acceptanceCriteriaIds": [
         "US-072-AC-01",
@@ -5705,90 +5666,38 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Flag accounts likely due to reorder",
       "stageId": "STG-OPERATIONS",
       "capabilityIds": [
-        "CAP-081"
+        "CAP-081",
+        "CAP-070"
       ],
       "screenIds": [],
       "personaId": "PER-REP",
       "asA": "an account rep",
       "iWant": "to see accounts flagged as likely due to reorder",
       "soThat": "I can follow up on accounts that may be ready to reorder",
-      "scope": "Review accounts flagged as likely due to reorder from a predictive model so the rep can follow up.",
-      "outOfScope": "Who owns the reorder prediction threshold and what counts as past due (named gap, DEC-021); model monitoring and accuracy; prediction write-back to Data 360; Data 360 credits consumed by inference; model setup and prediction consumption (ENB-015).",
+      "scope": "Review accounts flagged as likely due to reorder from a predictive model so the rep can follow up; the rep confirms before the agent changes a record; the sales manager sets the threshold and past due rule",
+      "outOfScope": "where the threshold is stored in Data 360 (named gap, no source describes a threshold setting); model monitoring and accuracy; prediction write-back to Data 360; Data 360 credits consumed by inference; model setup and prediction consumption (ENB-015).",
       "route": "Configurable",
       "requirementSource": "DEC-006",
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As an account rep, I want to see accounts flagged as likely due to reorder, so that I can follow up on accounts that may be ready to reorder.",
       "acceptanceCriteriaIds": [
         "US-073-AC-01",
-        "US-073-AC-02"
+        "US-073-AC-02",
+        "US-073-AC-03",
+        "US-073-AC-04",
+        "US-073-AC-05",
+        "US-073-AC-06",
+        "US-073-AC-07"
       ],
       "docRefs": [
-        "SRC-175"
-      ],
-      "dataEntityIds": []
-    },
-    {
-      "id": "US-075",
-      "title": "Receive a drafted follow-up note and cart for a flagged account",
-      "stageId": "STG-OPERATIONS",
-      "capabilityIds": [
-        "CAP-081",
-        "CAP-061"
-      ],
-      "screenIds": [],
-      "personaId": "PER-REP",
-      "asA": "an account rep",
-      "iWant": "to receive a drafted follow-up note and cart for a flagged account",
-      "soThat": "I can review the follow-up before anything is sent",
-      "scope": "Receive a drafted follow-up note and cart for an account flagged as likely due to reorder for rep review.",
-      "outOfScope": "Named gap: the cited pages do not describe an agent drafting a follow-up note and cart for a rep from a predicted reorder, including any cart link for rep review; the buyer initiated reorder flow; qualification rules, localization and non-simple products; data graph limitations; prompt template and custom action setup (ENB-004, ENB-010).",
-      "route": "Build workflow",
-      "requirementSource": "DEC-006",
-      "applicability": "Fictional example",
-      "evidenceStatus": "Documented",
-      "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
-      "userStory": "As an account rep, I want to receive a drafted follow-up note and cart for a flagged account, so that I can review the follow-up before anything is sent.",
-      "acceptanceCriteriaIds": [
-        "US-075-AC-01",
-        "US-075-AC-02"
-      ],
-      "docRefs": [
-        "SRC-175"
-      ],
-      "dataEntityIds": []
-    },
-    {
-      "id": "US-076",
-      "title": "Confirm before the agent changes anything",
-      "stageId": "STG-OPERATIONS",
-      "capabilityIds": [
-        "CAP-070"
-      ],
-      "screenIds": [],
-      "personaId": "PER-REP",
-      "asA": "an account rep",
-      "iWant": "to confirm before the agent changes anything",
-      "soThat": "nothing changes without my approval",
-      "scope": "Confirm before an agent action that changes a record executes; nothing changes until the rep confirms.",
-      "outOfScope": "Agent actions that do not change a record; approval workflow setup; behavior verification in the target org.",
-      "route": "Configurable",
-      "requirementSource": "DEC-006",
-      "applicability": "Fictional example",
-      "evidenceStatus": "Documented",
-      "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
-      "userStory": "As an account rep, I want to confirm before the agent changes anything, so that nothing changes without my approval.",
-      "acceptanceCriteriaIds": [
-        "US-076-AC-01",
-        "US-076-AC-02",
-        "US-076-AC-03"
-      ],
-      "docRefs": [
-        "SRC-160"
+        "SRC-175",
+        "SRC-160",
+        "SRC-196",
+        "SRC-197"
       ],
       "dataEntityIds": []
     },
@@ -5811,7 +5720,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As a commerce administrator, I want to monitor how well the store agent serves buyers, so that I can review agent sessions, analytics and health alerts after release.",
       "acceptanceCriteriaIds": [
         "US-085-AC-01",
@@ -5843,7 +5753,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As an operations administrator, I want to track AI and data usage cost, so that I can understand how usage maps to credits and control spend.",
       "acceptanceCriteriaIds": [
         "US-089-AC-01",
@@ -5875,7 +5786,8 @@ window.DELIVERY_GUIDE_DATA = {
       "applicability": "Fictional example",
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
-      "status": "DRAFT",
+      "status": "READY TO DESIGN",
+      "statusReason": "No build spec yet",
       "userStory": "As an account rep, I want to review suggested account updates, so that my account information stays current from recent notes, calls and emails.",
       "acceptanceCriteriaIds": [
         "US-090-AC-01",
@@ -5893,6 +5805,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-001-AC-01",
       "storyId": "US-001",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-001-AC-01",
@@ -5912,7 +5825,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "minimum 5, maximum 50 and increment 5 are shown and the selected quantity is accepted"
       ],
-      "evidence": "Product page quantity display and accepted cart quantity; rule display on the product page from screen map, SRC-001 documents rule values only",
+      "expectedResult": "Product page quantity display and accepted cart quantity; rule display on the product page from screen map, SRC-001 documents rule values only",
       "sourceIds": [
         "SRC-001",
         "SRC-004"
@@ -5923,6 +5836,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-001-AC-02",
       "storyId": "US-001",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-001-AC-02",
@@ -5941,7 +5855,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the cart line does not keep that quantity"
       ],
-      "evidence": "Cart line quantity after each invalid attempt",
+      "expectedResult": "Cart line quantity after each invalid attempt",
       "sourceIds": [
         "SRC-001",
         "SRC-004"
@@ -5952,6 +5866,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-002-AC-01",
       "storyId": "US-002",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-002-AC-01",
@@ -5969,7 +5884,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the product, quantity and product subtotal are displayed"
       ],
-      "evidence": "Cart line and subtotal display",
+      "expectedResult": "Cart line and subtotal display",
       "sourceIds": [
         "SRC-002",
         "SRC-004"
@@ -5980,6 +5895,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-002-AC-02",
       "storyId": "US-002",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-002-AC-02",
@@ -5996,7 +5912,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the cart line and product subtotal recalculate"
       ],
-      "evidence": "Recalculated cart line and product subtotal",
+      "expectedResult": "Recalculated cart line and product subtotal",
       "sourceIds": [
         "SRC-002",
         "SRC-004"
@@ -6007,6 +5923,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-002-AC-03",
       "storyId": "US-002",
+      "personaId": "PER-BUYER",
       "type": "Permission",
       "tags": [
         "@US-002-AC-03",
@@ -6023,7 +5940,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "access is denied without exposing product, price or quantity and no cart line changes"
       ],
-      "evidence": "Access denial response and unchanged Account B cart line; cross-account denial not in excerpts, sharing behavior inferred",
+      "expectedResult": "Access denial response and unchanged Account B cart line; cross-account denial not in excerpts, sharing behavior inferred",
       "sourceIds": [
         "SRC-002",
         "SRC-004"
@@ -6034,6 +5951,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-002-AC-04",
       "storyId": "US-002",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-002-AC-04",
@@ -6051,7 +5969,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the line is removed",
         "the empty cart state appears"
       ],
-      "evidence": "Empty-cart state and cart line count of zero",
+      "expectedResult": "Empty-cart state and cart line count of zero",
       "sourceIds": [
         "SRC-002",
         "SRC-004"
@@ -6062,6 +5980,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-003-AC-01",
       "storyId": "US-003",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-003-AC-01",
@@ -6084,7 +6003,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "an order confirmation reference is shown"
       ],
-      "evidence": "Confirmation reference and the created order record; purchase-order field not in excerpts; SRC-003 documents order creation on place order",
+      "expectedResult": "Confirmation reference and the created order record; purchase-order field not in excerpts; SRC-003 documents order creation on place order",
       "sourceIds": [
         "SRC-002",
         "SRC-003"
@@ -6095,6 +6014,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-003-AC-02",
       "storyId": "US-003",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-003-AC-02",
@@ -6112,7 +6032,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "submission is blocked with an actionable error and no confirmation reference is issued"
       ],
-      "evidence": "Validation error and absence of confirmation reference; validation message not in excerpts",
+      "expectedResult": "Validation error and absence of confirmation reference; validation message not in excerpts",
       "sourceIds": [
         "SRC-002",
         "SRC-003"
@@ -6123,6 +6043,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-003-AC-03",
       "storyId": "US-003",
+      "personaId": "PER-BUYER",
       "type": "Failure",
       "tags": [
         "@US-003-AC-03",
@@ -6140,7 +6061,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the existing pending or failed submission status is shown",
         "no second order reference is created"
       ],
-      "evidence": "Submission status and single order record; duplicate prevention inferred; SRC-003 says Start Checkout reuses an existing session ; Edge case, owner decision OQ-01: not tested",
+      "expectedResult": "Submission status and single order record; duplicate prevention inferred; SRC-003 says Start Checkout reuses an existing session ; Edge case, owner decision OQ-01: not tested",
       "sourceIds": [
         "SRC-002",
         "SRC-003"
@@ -6151,6 +6072,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-004-AC-01",
       "storyId": "US-004",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-004-AC-01",
@@ -6172,7 +6094,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the business account is enabled as a buyer account"
       ],
-      "evidence": "Account record shows buyer enabled",
+      "expectedResult": "Account record shows buyer enabled",
       "sourceIds": [
         "SRC-085",
         "SRC-086"
@@ -6183,6 +6105,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-004-AC-02",
       "storyId": "US-004",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-004-AC-02",
@@ -6201,7 +6124,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the person account is enabled as a buyer account"
       ],
-      "evidence": "Account record shows buyer enabled for the person account",
+      "expectedResult": "Account record shows buyer enabled for the person account",
       "sourceIds": [
         "SRC-085"
       ],
@@ -6211,6 +6134,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-004-AC-03",
       "storyId": "US-004",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-004-AC-03",
@@ -6231,7 +6155,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the contact is enabled as a customer user for the buyer account"
       ],
-      "evidence": "A customer user exists for the contact with the chosen license, profile and permission set",
+      "expectedResult": "A customer user exists for the contact with the chosen license, profile and permission set",
       "sourceIds": [
         "SRC-086"
       ],
@@ -6241,6 +6165,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-004-AC-04",
       "storyId": "US-004",
+      "personaId": "PER-ADMIN",
       "type": "Permission",
       "tags": [
         "@US-004-AC-04",
@@ -6258,7 +6183,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "store access is denied"
       ],
-      "evidence": "Store access is denied for the contact",
+      "expectedResult": "Store access is denied for the contact",
       "sourceIds": [
         "SRC-032"
       ],
@@ -6268,6 +6193,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-005-AC-01",
       "storyId": "US-005",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-005-AC-01",
@@ -6287,7 +6213,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the accounts are listed as buyer group members"
       ],
-      "evidence": "Buyer group member records for the assigned accounts",
+      "expectedResult": "Buyer group member records for the assigned accounts",
       "sourceIds": [
         "SRC-087"
       ],
@@ -6297,6 +6223,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-005-AC-02",
       "storyId": "US-005",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-005-AC-02",
@@ -6318,7 +6245,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the store is associated with the buyer group"
       ],
-      "evidence": "Buyer group store association record",
+      "expectedResult": "Buyer group store association record",
       "sourceIds": [
         "SRC-085",
         "SRC-088"
@@ -6329,6 +6256,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-005-AC-03",
       "storyId": "US-005",
+      "personaId": "PER-ADMIN",
       "type": "Permission",
       "tags": [
         "@US-005-AC-03",
@@ -6347,7 +6275,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the unassignment is denied",
         "the account remains a buyer group member"
       ],
-      "evidence": "Permission response and remaining buyer group member record",
+      "expectedResult": "Permission response and remaining buyer group member record",
       "sourceIds": [
         "SRC-087"
       ],
@@ -6357,6 +6285,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-006-AC-01",
       "storyId": "US-006",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-006-AC-01",
@@ -6376,7 +6305,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "profile details for the buyer are shown"
       ],
-      "evidence": "Profile page displays buyer profile details",
+      "expectedResult": "Profile page displays buyer profile details",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
@@ -6388,6 +6317,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-006-AC-02",
       "storyId": "US-006",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-006-AC-02",
@@ -6406,7 +6336,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the password is changed and the page shows the success state"
       ],
-      "evidence": "Change Password page success state; success and validation display inferred, not in excerpts",
+      "expectedResult": "Change Password page success state; success and validation display inferred, not in excerpts",
       "sourceIds": [
         "SRC-004",
         "SRC-083"
@@ -6417,6 +6347,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-006-AC-03",
       "storyId": "US-006",
+      "personaId": "PER-BUYER",
       "type": "Failure",
       "tags": [
         "@US-006-AC-03",
@@ -6435,7 +6366,7 @@ window.DELIVERY_GUIDE_DATA = {
         "validation feedback is shown",
         "the password is not changed"
       ],
-      "evidence": "Validation feedback on the Change Password page and unchanged password state; success and validation display inferred, not in excerpts",
+      "expectedResult": "Validation feedback on the Change Password page and unchanged password state; success and validation display inferred, not in excerpts",
       "sourceIds": [
         "SRC-004",
         "SRC-083"
@@ -6446,6 +6377,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-007-AC-01",
       "storyId": "US-007",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-007-AC-01",
@@ -6467,7 +6399,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the address appears in the Address List with the selected type"
       ],
-      "evidence": "Address List row and Contact Point Address record for the buyer account",
+      "expectedResult": "Address List row and Contact Point Address record for the buyer account",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
@@ -6479,6 +6411,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-007-AC-02",
       "storyId": "US-007",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-007-AC-02",
@@ -6498,7 +6431,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the updated address appears in the Address List"
       ],
-      "evidence": "Updated Address List row and Contact Point Address record",
+      "expectedResult": "Updated Address List row and Contact Point Address record",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
@@ -6510,6 +6443,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-007-AC-03",
       "storyId": "US-007",
+      "personaId": "PER-BUYER",
       "type": "Failure",
       "tags": [
         "@US-007-AC-03",
@@ -6527,7 +6461,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the address is not saved with that value"
       ],
-      "evidence": "No Contact Point Address record stores a non-ISO country or state value",
+      "expectedResult": "No Contact Point Address record stores a non-ISO country or state value",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
@@ -6539,6 +6473,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-007-AC-04",
       "storyId": "US-007",
+      "personaId": "PER-BUYER",
       "type": "Boundary",
       "tags": [
         "@US-007-AC-04",
@@ -6559,7 +6494,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the address is not saved",
         "the account still has 2,000 contact point addresses"
       ],
-      "evidence": "Account Contact Point Address count remains 2,000 and no new address appears; storefront behavior at the limit inferred from admin documentation ; Platform limit, owner decision OQ-04: not tested",
+      "expectedResult": "Account Contact Point Address count remains 2,000 and no new address appears; storefront behavior at the limit inferred from admin documentation ; Platform limit, owner decision OQ-04: not tested",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
@@ -6571,6 +6506,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-008-AC-01",
       "storyId": "US-008",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-008-AC-01",
@@ -6592,7 +6528,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the address is removed from the Address List",
         "the empty state is shown"
       ],
-      "evidence": "Address List empty state and Contact Point Address record removal",
+      "expectedResult": "Address List empty state and Contact Point Address record removal",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
@@ -6604,6 +6540,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-008-AC-02",
       "storyId": "US-008",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-008-AC-02",
@@ -6623,7 +6560,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the address remains in the Address List"
       ],
-      "evidence": "Address List still shows the saved address; delete confirmation from screen keyStates, not in excerpts",
+      "expectedResult": "Address List still shows the saved address; delete confirmation from screen keyStates, not in excerpts",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
@@ -6635,6 +6572,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-009-AC-01",
       "storyId": "US-009",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-009-AC-01",
@@ -6658,7 +6596,7 @@ window.DELIVERY_GUIDE_DATA = {
         "a buyer account is created for the visitor",
         "the Register page shows a success or verification pending state"
       ],
-      "evidence": "Buyer account record and Register page confirmation state; display state from screen keyStates, not in excerpts",
+      "expectedResult": "Buyer account record and Register page confirmation state; display state from screen keyStates, not in excerpts",
       "sourceIds": [
         "SRC-030",
         "SRC-083"
@@ -6669,6 +6607,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-009-AC-02",
       "storyId": "US-009",
+      "personaId": "PER-BUYER",
       "type": "Boundary",
       "tags": [
         "@US-009-AC-02",
@@ -6687,7 +6626,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the new buyer account is assigned to the 20 default buyer groups"
       ],
-      "evidence": "Buyer group membership records show 20 default groups",
+      "expectedResult": "Buyer group membership records show 20 default groups",
       "sourceIds": [
         "SRC-030"
       ],
@@ -6697,6 +6636,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-009-AC-03",
       "storyId": "US-009",
+      "personaId": "PER-BUYER",
       "type": "Failure",
       "tags": [
         "@US-009-AC-03",
@@ -6715,7 +6655,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the Register page shows an error state",
         "no buyer account is created"
       ],
-      "evidence": "Register page error state and no new buyer account record; display state from screen keyStates, not in excerpts",
+      "expectedResult": "Register page error state and no new buyer account record; display state from screen keyStates, not in excerpts",
       "sourceIds": [
         "SRC-030",
         "SRC-083"
@@ -6726,6 +6666,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-010-AC-01",
       "storyId": "US-010",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-010-AC-01",
@@ -6746,7 +6687,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the guest sees products allowed by the guest buyer profile entitlements"
       ],
-      "evidence": "Guest storefront product view",
+      "expectedResult": "Guest storefront product view",
       "sourceIds": [
         "SRC-084"
       ],
@@ -6756,6 +6697,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-010-AC-02",
       "storyId": "US-010",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-010-AC-02",
@@ -6774,7 +6716,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the guest cart items remain in the cart"
       ],
-      "evidence": "Cart lines before and after sign-in",
+      "expectedResult": "Cart lines before and after sign-in",
       "sourceIds": [
         "SRC-084"
       ],
@@ -6784,6 +6726,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-010-AC-03",
       "storyId": "US-010",
+      "personaId": "PER-BUYER",
       "type": "Failure",
       "tags": [
         "@US-010-AC-03",
@@ -6801,7 +6744,7 @@ window.DELIVERY_GUIDE_DATA = {
         "guest browsing is not available",
         "the shopper cannot view guest products"
       ],
-      "evidence": "Guest buyer profile has no assigned buyer groups and the storefront shows no guest products",
+      "expectedResult": "Guest buyer profile has no assigned buyer groups and the storefront shows no guest products",
       "sourceIds": [
         "SRC-084"
       ],
@@ -6811,6 +6754,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-011-AC-01",
       "storyId": "US-011",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-011-AC-01",
@@ -6830,7 +6774,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the buyer is signed in to the store"
       ],
-      "evidence": "Signed-in session",
+      "expectedResult": "Signed-in session",
       "sourceIds": [
         "SRC-083"
       ],
@@ -6840,6 +6784,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-011-AC-02",
       "storyId": "US-011",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-011-AC-02",
@@ -6857,7 +6802,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the page shows the submitted state"
       ],
-      "evidence": "Forgot Password page submitted state; display state from screen keyStates, not in excerpts",
+      "expectedResult": "Forgot Password page submitted state; display state from screen keyStates, not in excerpts",
       "sourceIds": [
         "SRC-083"
       ],
@@ -6867,6 +6812,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-011-AC-03",
       "storyId": "US-011",
+      "personaId": "PER-BUYER",
       "type": "Failure",
       "tags": [
         "@US-011-AC-03",
@@ -6884,7 +6830,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the Login page shows a validation error"
       ],
-      "evidence": "Validation error on the Login page and no signed-in session; display state from screen keyStates, not in excerpts",
+      "expectedResult": "Validation error on the Login page and no signed-in session; display state from screen keyStates, not in excerpts",
       "sourceIds": [
         "SRC-083"
       ],
@@ -6894,6 +6840,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-012-AC-01",
       "storyId": "US-012",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-012-AC-01",
@@ -6918,7 +6865,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the store context switches to the external account",
         "the buyer manager can place an order for that account"
       ],
-      "evidence": "Effective account context and order reference for the external account",
+      "expectedResult": "Effective account context and order reference for the external account",
       "sourceIds": [
         "SRC-032",
         "SRC-085",
@@ -6930,6 +6877,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-012-AC-02",
       "storyId": "US-012",
+      "personaId": "PER-BUYER",
       "type": "Permission",
       "tags": [
         "@US-012-AC-02",
@@ -6949,7 +6897,7 @@ window.DELIVERY_GUIDE_DATA = {
         "user management is denied",
         "external account users remain unchanged"
       ],
-      "evidence": "Permission response and external account user list",
+      "expectedResult": "Permission response and external account user list",
       "sourceIds": [
         "SRC-090"
       ],
@@ -6959,6 +6907,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-012-AC-03",
       "storyId": "US-012",
+      "personaId": "PER-BUYER",
       "type": "Boundary",
       "tags": [
         "@US-012-AC-03",
@@ -6976,7 +6925,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the additional external managed account is not created",
         "the count remains 200"
       ],
-      "evidence": "External Managed Account count remains 200; behavior beyond 200 inferred from the documented limit ; Platform limit, owner decision OQ-04: not tested",
+      "expectedResult": "External Managed Account count remains 200; behavior beyond 200 inferred from the documented limit ; Platform limit, owner decision OQ-04: not tested",
       "sourceIds": [
         "SRC-090"
       ],
@@ -6986,6 +6935,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-018-AC-01",
       "storyId": "US-018",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-018-AC-01",
@@ -7007,7 +6957,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the assigned price books are available for the buyer context"
       ],
-      "evidence": "Store and buyer group price book assignments",
+      "expectedResult": "Store and buyer group price book assignments",
       "sourceIds": [
         "SRC-010",
         "SRC-011",
@@ -7020,6 +6970,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-018-AC-02",
       "storyId": "US-018",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-018-AC-02",
@@ -7037,7 +6988,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the product shows the lowest price among the store's price books"
       ],
-      "evidence": "Displayed product price and matching price book entry",
+      "expectedResult": "Displayed product price and matching price book entry",
       "sourceIds": [
         "SRC-028"
       ],
@@ -7047,6 +6998,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-018-AC-03",
       "storyId": "US-018",
+      "personaId": "PER-ADMIN",
       "type": "Negative",
       "tags": [
         "@US-018-AC-03",
@@ -7063,7 +7015,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the unassigned price book entry is not used for the displayed price"
       ],
-      "evidence": "Displayed price does not match the unassigned price book entry; exclusion of unassigned price books inferred",
+      "expectedResult": "Displayed price does not match the unassigned price book entry; exclusion of unassigned price books inferred",
       "sourceIds": [
         "SRC-010",
         "SRC-027"
@@ -7074,6 +7026,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-019-AC-01",
       "storyId": "US-019",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-019-AC-01",
@@ -7094,7 +7047,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the tier price adjustment applies to the product price"
       ],
-      "evidence": "Applied price adjustment schedule and displayed tier price",
+      "expectedResult": "Applied price adjustment schedule and displayed tier price",
       "sourceIds": [
         "SRC-011",
         "SRC-093"
@@ -7105,6 +7058,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-019-AC-02",
       "storyId": "US-019",
+      "personaId": "PER-ADMIN",
       "type": "Boundary",
       "tags": [
         "@US-019-AC-02",
@@ -7121,7 +7075,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the lower tier applies and the fractional quantity still shows in the cart"
       ],
-      "evidence": "Displayed price at the tier boundary matches the configured tier",
+      "expectedResult": "Displayed price at the tier boundary matches the configured tier",
       "sourceIds": [
         "SRC-093"
       ],
@@ -7131,6 +7085,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-019-AC-03",
       "storyId": "US-019",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-019-AC-03",
@@ -7147,7 +7102,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the product price equals the override price"
       ],
-      "evidence": "Displayed product price equals the override price",
+      "expectedResult": "Displayed product price equals the override price",
       "sourceIds": [
         "SRC-093"
       ],
@@ -7157,6 +7112,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-020-AC-01",
       "storyId": "US-020",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-020-AC-01",
@@ -7178,7 +7134,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the contract price replaces the standard price book price on store pages"
       ],
-      "evidence": "Contract price book entry and displayed buyer price",
+      "expectedResult": "Contract price book entry and displayed buyer price",
       "sourceIds": [
         "SRC-094"
       ],
@@ -7188,6 +7144,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-020-AC-02",
       "storyId": "US-020",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-020-AC-02",
@@ -7205,7 +7162,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the volume adjustment applies on top of the contract price"
       ],
-      "evidence": "Displayed price includes the volume adjustment over the contract price",
+      "expectedResult": "Displayed price includes the volume adjustment over the contract price",
       "sourceIds": [
         "SRC-094"
       ],
@@ -7215,6 +7172,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-021-AC-01",
       "storyId": "US-021",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-021-AC-01",
@@ -7236,7 +7194,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the promotion is saved with its audience and target"
       ],
-      "evidence": "Promotion record with eligibility rule and target",
+      "expectedResult": "Promotion record with eligibility rule and target",
       "sourceIds": [
         "SRC-029",
         "SRC-004"
@@ -7247,6 +7205,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-021-AC-02",
       "storyId": "US-021",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-021-AC-02",
@@ -7263,7 +7222,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the eligible promotion discount is applied to the cart price"
       ],
-      "evidence": "Cart line and applied promotion showing the discount",
+      "expectedResult": "Cart line and applied promotion showing the discount",
       "sourceIds": [
         "SRC-003",
         "SRC-004"
@@ -7274,6 +7233,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-021-AC-03",
       "storyId": "US-021",
+      "personaId": "PER-ADMIN",
       "type": "Negative",
       "tags": [
         "@US-021-AC-03",
@@ -7290,7 +7250,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the promotion is not applied to the cart"
       ],
-      "evidence": "Cart shows no applied promotion for the ineligible buyer; buyer group eligibility inferred from SRC-029 audience rules",
+      "expectedResult": "Cart shows no applied promotion for the ineligible buyer; buyer group eligibility inferred from SRC-029 audience rules",
       "sourceIds": [
         "SRC-029",
         "SRC-004"
@@ -7301,6 +7261,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-022-AC-01",
       "storyId": "US-022",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-022-AC-01",
@@ -7321,7 +7282,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the promotion is applied and the cart price adjustment is shown"
       ],
-      "evidence": "Applied promotion and cart price adjustment on the Cart page",
+      "expectedResult": "Applied promotion and cart price adjustment on the Cart page",
       "sourceIds": [
         "SRC-004",
         "SRC-021",
@@ -7333,6 +7294,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-022-AC-02",
       "storyId": "US-022",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-022-AC-02",
@@ -7349,7 +7311,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the applied promotion and cart price adjustment are displayed"
       ],
-      "evidence": "Cart summary with applied promotion and adjustment",
+      "expectedResult": "Cart summary with applied promotion and adjustment",
       "sourceIds": [
         "SRC-004",
         "SRC-021"
@@ -7360,6 +7322,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-022-AC-03",
       "storyId": "US-022",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-022-AC-03",
@@ -7377,7 +7340,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the coupon is not applied to the quoted cart"
       ],
-      "evidence": "Cart shows no coupon adjustment for the quoted item",
+      "expectedResult": "Cart shows no coupon adjustment for the quoted item",
       "sourceIds": [
         "SRC-091"
       ],
@@ -7387,6 +7350,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-023-AC-01",
       "storyId": "US-023",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-023-AC-01",
@@ -7407,7 +7371,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the quote request is created and the Quote Confirmation page is shown"
       ],
-      "evidence": "Quote record with line item and Quote Confirmation page; Quote Confirmation page from screen keyStates, not in excerpts; target price documented for cart requests (SRC-091)",
+      "expectedResult": "Quote record with line item and Quote Confirmation page; Quote Confirmation page from screen keyStates, not in excerpts; target price documented for cart requests (SRC-091)",
       "sourceIds": [
         "SRC-080",
         "SRC-091"
@@ -7418,6 +7382,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-023-AC-02",
       "storyId": "US-023",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-023-AC-02",
@@ -7436,7 +7401,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a quote is created with the requested cart items"
       ],
-      "evidence": "Quote record and quote line items for the cart products",
+      "expectedResult": "Quote record and quote line items for the cart products",
       "sourceIds": [
         "SRC-080",
         "SRC-091"
@@ -7445,35 +7410,9 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-023-AC-03",
-      "storyId": "US-023",
-      "type": "Negative",
-      "tags": [
-        "@US-023-AC-03",
-        "@negative",
-        "@opt-cap024-01",
-        "@opt-cap024-05"
-      ],
-      "scenario": "Do not apply a coupon to quoted items",
-      "given": [
-        "the buyer cart contains quoted items"
-      ],
-      "when": [
-        "the buyer applies a coupon to the cart"
-      ],
-      "then": [
-        "the coupon is not applied to the quoted items"
-      ],
-      "evidence": "Quoted cart lines show no promotion or coupon adjustment",
-      "sourceIds": [
-        "SRC-091"
-      ],
-      "verificationStatus": "NOT RUN",
-      "status": ""
-    },
-    {
       "id": "US-024-AC-01",
       "storyId": "US-024",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-024-AC-01",
@@ -7492,7 +7431,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the quotes and their statuses are listed"
       ],
-      "evidence": "Quote List page with quote rows and statuses; Quote List page name from screen map; SRC-091 states buyers see status updates in the store",
+      "expectedResult": "Quote List page with quote rows and statuses; Quote List page name from screen map; SRC-091 states buyers see status updates in the store",
       "sourceIds": [
         "SRC-080",
         "SRC-091"
@@ -7503,6 +7442,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-024-AC-02",
       "storyId": "US-024",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-024-AC-02",
@@ -7522,7 +7462,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "quote details, line items, notes and status are shown"
       ],
-      "evidence": "Quote Details page showing line items, notes and status",
+      "expectedResult": "Quote Details page showing line items, notes and status",
       "sourceIds": [
         "SRC-080",
         "SRC-091"
@@ -7533,6 +7473,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-024-AC-03",
       "storyId": "US-024",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-024-AC-03",
@@ -7550,7 +7491,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the Quote List page shows the empty state"
       ],
-      "evidence": "Empty state on the Quote List page; empty state from screen keyStates, not in excerpts",
+      "expectedResult": "Empty state on the Quote List page; empty state from screen keyStates, not in excerpts",
       "sourceIds": [
         "SRC-004",
         "SRC-080"
@@ -7561,6 +7502,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-025-AC-01",
       "storyId": "US-025",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-025-AC-01",
@@ -7580,7 +7522,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "quoted items are added to the cart at approved prices"
       ],
-      "evidence": "Cart lines for the quoted items at approved prices",
+      "expectedResult": "Cart lines for the quoted items at approved prices",
       "sourceIds": [
         "SRC-080",
         "SRC-091"
@@ -7591,6 +7533,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-025-AC-02",
       "storyId": "US-025",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-025-AC-02",
@@ -7609,7 +7552,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the quote is returned to the seller with the buyer's comments"
       ],
-      "evidence": "Quote shows the renegotiation comment; status change per target org",
+      "expectedResult": "Quote shows the renegotiation comment; status change per target org",
       "sourceIds": [
         "SRC-080",
         "SRC-091"
@@ -7620,6 +7563,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-025-AC-03",
       "storyId": "US-025",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-025-AC-03",
@@ -7637,7 +7581,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "no accept action is offered for the quote"
       ],
-      "evidence": "Quote Summary Details shows no Accept Quote & Buy action; cart unchanged",
+      "expectedResult": "Quote Summary Details shows no Accept Quote & Buy action; cart unchanged",
       "sourceIds": [
         "SRC-080",
         "SRC-091"
@@ -7648,6 +7592,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-026-AC-01",
       "storyId": "US-026",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-026-AC-01",
@@ -7669,7 +7614,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the saved cart appears on the Cart List page"
       ],
-      "evidence": "Cart List entry and saved cart detail",
+      "expectedResult": "Cart List entry and saved cart detail",
       "sourceIds": [
         "SRC-004",
         "SRC-077"
@@ -7680,6 +7625,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-026-AC-02",
       "storyId": "US-026",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-026-AC-02",
@@ -7697,7 +7643,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the collaborator sees the shared cart with the access level given (View, Edit or Checkout)"
       ],
-      "evidence": "Cart collaborator entry and shared cart access",
+      "expectedResult": "Cart collaborator entry and shared cart access",
       "sourceIds": [
         "SRC-077"
       ],
@@ -7707,6 +7653,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-026-AC-03",
       "storyId": "US-026",
+      "personaId": "PER-BUYER",
       "type": "Boundary",
       "tags": [
         "@US-026-AC-03",
@@ -7724,7 +7671,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the additional cart is not saved and the saved cart count remains 100"
       ],
-      "evidence": "Saved cart count remains 100 and the additional cart is absent; behavior beyond 100 inferred from documented limit ; Platform limit, owner decision OQ-04: not tested",
+      "expectedResult": "Saved cart count remains 100 and the additional cart is absent; behavior beyond 100 inferred from documented limit ; Platform limit, owner decision OQ-04: not tested",
       "sourceIds": [
         "SRC-004",
         "SRC-077"
@@ -7735,6 +7682,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-026-AC-04",
       "storyId": "US-026",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-026-AC-04",
@@ -7751,7 +7699,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "saved cart actions are unavailable to the guest"
       ],
-      "evidence": "Guest session cannot access saved cart actions; guest restriction from capability limits, not excerpts",
+      "expectedResult": "Guest session cannot access saved cart actions; guest restriction from capability limits, not excerpts",
       "sourceIds": [
         "SRC-077"
       ],
@@ -7761,6 +7709,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-027-AC-01",
       "storyId": "US-027",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-027-AC-01",
@@ -7778,7 +7727,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the matching products are added to the cart"
       ],
-      "evidence": "Cart lines for the entered SKUs",
+      "expectedResult": "Cart lines for the entered SKUs",
       "sourceIds": [
         "SRC-004"
       ],
@@ -7788,6 +7737,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-027-AC-02",
       "storyId": "US-027",
+      "personaId": "PER-BUYER",
       "type": "Failure",
       "tags": [
         "@US-027-AC-02",
@@ -7805,7 +7755,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the Quick Order page shows an error state and the unresolved line is not added to the cart"
       ],
-      "evidence": "Quick Order error state and cart lines exclude the unresolved SKU; error state from screen keyStates, not in excerpts",
+      "expectedResult": "Quick Order error state and cart lines exclude the unresolved SKU; error state from screen keyStates, not in excerpts",
       "sourceIds": [
         "SRC-004"
       ],
@@ -7815,6 +7765,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-028-AC-01",
       "storyId": "US-028",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-028-AC-01",
@@ -7833,7 +7784,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the order template appears on the Order Templates list page"
       ],
-      "evidence": "Order Templates list entry for the saved template",
+      "expectedResult": "Order Templates list entry for the saved template",
       "sourceIds": [
         "SRC-004",
         "SRC-081"
@@ -7844,6 +7795,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-028-AC-02",
       "storyId": "US-028",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-028-AC-02",
@@ -7860,7 +7812,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the template products are added to the cart"
       ],
-      "evidence": "Cart lines matching the order template products",
+      "expectedResult": "Cart lines matching the order template products",
       "sourceIds": [
         "SRC-004",
         "SRC-081"
@@ -7871,6 +7823,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-028-AC-03",
       "storyId": "US-028",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-028-AC-03",
@@ -7888,7 +7841,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the Order Templates list page shows the empty state"
       ],
-      "evidence": "Empty state on the Order Templates list page; empty state from screen keyStates, not in excerpts",
+      "expectedResult": "Empty state on the Order Templates list page; empty state from screen keyStates, not in excerpts",
       "sourceIds": [
         "SRC-004",
         "SRC-081"
@@ -7899,6 +7852,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-029-AC-01",
       "storyId": "US-029",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-029-AC-01",
@@ -7918,7 +7872,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the shipping profile stores the zone and rate for checkout"
       ],
-      "evidence": "Shipping profile, zone and rate configuration records",
+      "expectedResult": "Shipping profile, zone and rate configuration records",
       "sourceIds": [
         "SRC-082",
         "SRC-095",
@@ -7930,6 +7884,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-029-AC-02",
       "storyId": "US-029",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-029-AC-02",
@@ -7948,7 +7903,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the Shipping Address component shows the Ship to Multiple Addresses button"
       ],
-      "evidence": "Split Shipment page shows delivery address assignments",
+      "expectedResult": "Split Shipment page shows delivery address assignments",
       "sourceIds": [
         "SRC-082"
       ],
@@ -7958,6 +7913,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-029-AC-03",
       "storyId": "US-029",
+      "personaId": "PER-ADMIN",
       "type": "Negative",
       "tags": [
         "@US-029-AC-03",
@@ -7976,7 +7932,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the subscription product cannot be split across delivery addresses"
       ],
-      "evidence": "Split Shipment page leaves the unsupported product unassigned; SRC-082 states no support, storefront response inferred",
+      "expectedResult": "Split Shipment page leaves the unsupported product unassigned; SRC-082 states no support, storefront response inferred",
       "sourceIds": [
         "SRC-082"
       ],
@@ -7986,6 +7942,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-030-AC-01",
       "storyId": "US-030",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-030-AC-01",
@@ -8005,7 +7962,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "an order summary is created for the order"
       ],
-      "evidence": "OrderSummary record for the order; order product summaries not in excerpts",
+      "expectedResult": "OrderSummary record for the order; order product summaries not in excerpts",
       "sourceIds": [
         "SRC-035"
       ],
@@ -8015,6 +7972,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-030-AC-02",
       "storyId": "US-030",
+      "personaId": "PER-ADMIN",
       "type": "Negative",
       "tags": [
         "@US-030-AC-02",
@@ -8032,7 +7990,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "no order summary is created"
       ],
-      "evidence": "No OrderSummary for the unactivated order",
+      "expectedResult": "No OrderSummary for the unactivated order",
       "sourceIds": [
         "SRC-035"
       ],
@@ -8042,6 +8000,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-031-AC-01",
       "storyId": "US-031",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-031-AC-01",
@@ -8061,7 +8020,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "previous orders and their summaries are listed"
       ],
-      "evidence": "Orders page showing previous order rows",
+      "expectedResult": "Orders page showing previous order rows",
       "sourceIds": [
         "SRC-004",
         "SRC-076"
@@ -8072,6 +8031,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-031-AC-02",
       "storyId": "US-031",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-031-AC-02",
@@ -8088,7 +8048,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the order amounts, status and products are shown"
       ],
-      "evidence": "Order Details page with amounts, status and products",
+      "expectedResult": "Order Details page with amounts, status and products",
       "sourceIds": [
         "SRC-004",
         "SRC-076"
@@ -8099,6 +8059,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-031-AC-03",
       "storyId": "US-031",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-031-AC-03",
@@ -8116,7 +8077,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the Orders page shows the empty state"
       ],
-      "evidence": "Empty state on the Orders page; empty state from screen keyStates, not in excerpts",
+      "expectedResult": "Empty state on the Orders page; empty state from screen keyStates, not in excerpts",
       "sourceIds": [
         "SRC-004",
         "SRC-076"
@@ -8127,6 +8088,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-033-AC-01",
       "storyId": "US-033",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-033-AC-01",
@@ -8146,7 +8108,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the buyer subscription products and terms are shown"
       ],
-      "evidence": "Subscriptions page and Subscription Card showing products and terms",
+      "expectedResult": "Subscriptions page and Subscription Card showing products and terms",
       "sourceIds": [
         "SRC-080",
         "SRC-100"
@@ -8157,6 +8119,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-033-AC-02",
       "storyId": "US-033",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-033-AC-02",
@@ -8173,7 +8136,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the timeline shows the amendment"
       ],
-      "evidence": "Subscription history timeline shows the amendment",
+      "expectedResult": "Subscription history timeline shows the amendment",
       "sourceIds": [
         "SRC-100"
       ],
@@ -8183,6 +8146,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-033-AC-03",
       "storyId": "US-033",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-033-AC-03",
@@ -8200,7 +8164,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the Subscriptions page shows the empty state"
       ],
-      "evidence": "Empty state on the Subscriptions page; empty state from screen keyStates, not in excerpts",
+      "expectedResult": "Empty state on the Subscriptions page; empty state from screen keyStates, not in excerpts",
       "sourceIds": [
         "SRC-004",
         "SRC-080"
@@ -8211,6 +8175,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-034-AC-01",
       "storyId": "US-034",
+      "personaId": "PER-INVENTORY",
       "type": "Positive",
       "tags": [
         "@US-034-AC-01",
@@ -8231,7 +8196,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a fulfillment order is created for the location and delivery method"
       ],
-      "evidence": "Fulfillment order record for the location and delivery method",
+      "expectedResult": "Fulfillment order record for the location and delivery method",
       "sourceIds": [
         "SRC-034",
         "SRC-036"
@@ -8242,6 +8207,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-034-AC-02",
       "storyId": "US-034",
+      "personaId": "PER-INVENTORY",
       "type": "Positive",
       "tags": [
         "@US-034-AC-02",
@@ -8258,7 +8224,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the work shows the assigned inventory location and line"
       ],
-      "evidence": "Fulfillment work record with assigned location and line",
+      "expectedResult": "Fulfillment work record with assigned location and line",
       "sourceIds": [
         "SRC-034",
         "SRC-035"
@@ -8269,6 +8235,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-036-AC-01",
       "storyId": "US-036",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-036-AC-01",
@@ -8290,7 +8257,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the tax calculator runs and tax is shown for the cart lines"
       ],
-      "evidence": "Cart and checkout tax estimate for the buyer cart",
+      "expectedResult": "Cart and checkout tax estimate for the buyer cart",
       "sourceIds": [
         "SRC-003",
         "SRC-021"
@@ -8301,6 +8268,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-036-AC-02",
       "storyId": "US-036",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-036-AC-02",
@@ -8318,7 +8286,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "tax is recalculated"
       ],
-      "evidence": "Tax is recalculated after shipping method selection",
+      "expectedResult": "Tax is recalculated after shipping method selection",
       "sourceIds": [
         "SRC-021"
       ],
@@ -8328,6 +8296,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-036-AC-03",
       "storyId": "US-036",
+      "personaId": "PER-ADMIN",
       "type": "Negative",
       "tags": [
         "@US-036-AC-03",
@@ -8345,7 +8314,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "checkout status returns a calculator failure"
       ],
-      "evidence": "Checkout validation error state and missing tax result",
+      "expectedResult": "Checkout validation error state and missing tax result",
       "sourceIds": [
         "SRC-021",
         "SRC-022"
@@ -8356,6 +8325,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-037-AC-01",
       "storyId": "US-037",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-037-AC-01",
@@ -8375,7 +8345,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "tax amounts are stored on the order lines"
       ],
-      "evidence": "Order line tax amounts and order tax summary; order line tax storage inferred",
+      "expectedResult": "Order line tax amounts and order tax summary; order line tax storage inferred",
       "sourceIds": [
         "SRC-034",
         "SRC-036",
@@ -8387,6 +8357,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-037-AC-02",
       "storyId": "US-037",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-037-AC-02",
@@ -8405,7 +8376,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "fulfillment order item tax records are created for the lines"
       ],
-      "evidence": "Fulfillment order item tax records for the lines",
+      "expectedResult": "Fulfillment order item tax records for the lines",
       "sourceIds": [
         "SRC-034"
       ],
@@ -8415,6 +8386,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-038-AC-01",
       "storyId": "US-038",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-038-AC-01",
@@ -8434,7 +8406,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the item is canceled, a change order is created and the order summary totals are updated"
       ],
-      "evidence": "Canceled order item status and updated order summary",
+      "expectedResult": "Canceled order item status and updated order summary",
       "sourceIds": [
         "SRC-035",
         "SRC-037"
@@ -8445,6 +8417,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-038-AC-02",
       "storyId": "US-038",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-038-AC-02",
@@ -8461,7 +8434,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "all eligible items are canceled"
       ],
-      "evidence": "All eligible order items canceled and order summary updated",
+      "expectedResult": "All eligible order items canceled and order summary updated",
       "sourceIds": [
         "SRC-037"
       ],
@@ -8471,6 +8444,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-038-AC-03",
       "storyId": "US-038",
+      "personaId": "PER-SERVICE",
       "type": "Negative",
       "tags": [
         "@US-038-AC-03",
@@ -8487,7 +8461,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the item is not listed for cancellation"
       ],
-      "evidence": "Cancel Item flow eligible items list excludes the allocated or fulfilled item",
+      "expectedResult": "Cancel Item flow eligible items list excludes the allocated or fulfilled item",
       "sourceIds": [
         "SRC-037"
       ],
@@ -8497,6 +8471,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-039-AC-01",
       "storyId": "US-039",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-039-AC-01",
@@ -8517,7 +8492,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a return order is created for the delivered product"
       ],
-      "evidence": "Return order record for the delivered product",
+      "expectedResult": "Return order record for the delivered product",
       "sourceIds": [
         "SRC-035",
         "SRC-117"
@@ -8528,6 +8503,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-039-AC-02",
       "storyId": "US-039",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-039-AC-02",
@@ -8545,7 +8521,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a return order line item of type Fee is created"
       ],
-      "evidence": "Return order line item of type Fee for the specified fee product",
+      "expectedResult": "Return order line item of type Fee for the specified fee product",
       "sourceIds": [
         "SRC-117"
       ],
@@ -8555,6 +8531,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-039-AC-03",
       "storyId": "US-039",
+      "personaId": "PER-SERVICE",
       "type": "Negative",
       "tags": [
         "@US-039-AC-03",
@@ -8571,7 +8548,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "no refund is processed"
       ],
-      "evidence": "No refund processed for the open RMA return",
+      "expectedResult": "No refund processed for the open RMA return",
       "sourceIds": [
         "SRC-035"
       ],
@@ -8581,6 +8558,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-042-AC-01",
       "storyId": "US-042",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-042-AC-01",
@@ -8602,7 +8580,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "checkout uses that gateway"
       ],
-      "evidence": "Payment gateway configuration and enabled payment method record",
+      "expectedResult": "Payment gateway configuration and enabled payment method record",
       "sourceIds": [
         "SRC-102"
       ],
@@ -8612,6 +8590,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-042-AC-02",
       "storyId": "US-042",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-042-AC-02",
@@ -8628,7 +8607,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the enabled payment method is shown for selection"
       ],
-      "evidence": "Payment method shown on the Checkout page",
+      "expectedResult": "Payment method shown on the Checkout page",
       "sourceIds": [
         "SRC-019",
         "SRC-101"
@@ -8639,6 +8618,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-042-AC-03",
       "storyId": "US-042",
+      "personaId": "PER-ADMIN",
       "type": "Negative",
       "tags": [
         "@US-042-AC-03",
@@ -8655,7 +8635,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the disabled payment method is not shown"
       ],
-      "evidence": "Checkout payment options exclude the disabled method; hiding a disabled method inferred from SRC-101",
+      "expectedResult": "Checkout payment options exclude the disabled method; hiding a disabled method inferred from SRC-101",
       "sourceIds": [
         "SRC-019",
         "SRC-023"
@@ -8664,39 +8644,9 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-043-AC-01",
-      "storyId": "US-043",
-      "type": "Positive",
-      "tags": [
-        "@US-043-AC-01",
-        "@positive",
-        "@opt-cap041-01",
-        "@opt-cap041-02",
-        "@opt-cap041-03",
-        "@opt-cap041-04"
-      ],
-      "scenario": "Accept a tokenized payment",
-      "given": [
-        "checkout payment processing is configured",
-        "a gateway is configured",
-        "Order Management payment flows are configured"
-      ],
-      "when": [
-        "the buyer submits a tokenized payment"
-      ],
-      "then": [
-        "the payment is accepted for the checkout"
-      ],
-      "evidence": "Payment accepted for the checkout",
-      "sourceIds": [
-        "SRC-023"
-      ],
-      "verificationStatus": "NOT RUN",
-      "status": ""
-    },
-    {
       "id": "US-043-AC-03",
       "storyId": "US-043",
+      "personaId": "PER-FINANCE",
       "type": "Negative",
       "tags": [
         "@US-043-AC-03",
@@ -8713,7 +8663,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the payment is invalidated and the billing address is cleared"
       ],
-      "evidence": "Payment invalidated and billing address cleared",
+      "expectedResult": "Payment invalidated and billing address cleared",
       "sourceIds": [
         "SRC-023"
       ],
@@ -8723,6 +8673,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-044-AC-01",
       "storyId": "US-044",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-044-AC-01",
@@ -8742,7 +8693,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "checkout status returns 202 while processing and 200 when complete"
       ],
-      "evidence": "Checkout pending payment state and status polling record",
+      "expectedResult": "Checkout pending payment state and status polling record",
       "sourceIds": [
         "SRC-022"
       ],
@@ -8752,6 +8703,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-044-AC-02",
       "storyId": "US-044",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-044-AC-02",
@@ -8769,7 +8721,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the payment failure state is recorded on the checkout"
       ],
-      "evidence": "Recorded payment failure state and checkout error response; gateway error handling not in excerpts",
+      "expectedResult": "Recorded payment failure state and checkout error response; gateway error handling not in excerpts",
       "sourceIds": [
         "SRC-013",
         "SRC-022",
@@ -8781,6 +8733,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-045-AC-01",
       "storyId": "US-045",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-045-AC-01",
@@ -8802,7 +8755,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the case is linked to the buyer account and contact"
       ],
-      "evidence": "Case record linked to the buyer account and contact",
+      "expectedResult": "Case record linked to the buyer account and contact",
       "sourceIds": [
         "SRC-107"
       ],
@@ -8812,6 +8765,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-045-AC-02",
       "storyId": "US-045",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-045-AC-02",
@@ -8828,7 +8782,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the case shows the buyer account and contact"
       ],
-      "evidence": "Case page shows the buyer account and contact",
+      "expectedResult": "Case page shows the buyer account and contact",
       "sourceIds": [
         "SRC-107"
       ],
@@ -8838,6 +8792,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-046-AC-01",
       "storyId": "US-046",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-046-AC-01",
@@ -8858,7 +8813,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "an asset warranty record links the asset to the warranty term"
       ],
-      "evidence": "AssetWarranty record linking the asset to the warranty term",
+      "expectedResult": "AssetWarranty record linking the asset to the warranty term",
       "sourceIds": [
         "SRC-105",
         "SRC-106",
@@ -8870,6 +8825,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-046-AC-02",
       "storyId": "US-046",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-046-AC-02",
@@ -8886,7 +8842,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the support the account is eligible for is shown"
       ],
-      "evidence": "Entitlement record showing eligible support for the account",
+      "expectedResult": "Entitlement record showing eligible support for the account",
       "sourceIds": [
         "SRC-108"
       ],
@@ -8896,6 +8852,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-046-AC-03",
       "storyId": "US-046",
+      "personaId": "PER-SERVICE",
       "type": "Permission",
       "tags": [
         "@US-046-AC-03",
@@ -8912,7 +8869,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the warranty term is not created"
       ],
-      "evidence": "No WarrantyTerm record created by the unauthorized user",
+      "expectedResult": "No WarrantyTerm record created by the unauthorized user",
       "sourceIds": [
         "SRC-114"
       ],
@@ -8922,6 +8879,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-047-AC-01",
       "storyId": "US-047",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-047-AC-01",
@@ -8941,7 +8899,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a PlaceOrderFailed process exception is recorded"
       ],
-      "evidence": "Process exception record of type PlaceOrderFailed",
+      "expectedResult": "Process exception record of type PlaceOrderFailed",
       "sourceIds": [
         "SRC-099"
       ],
@@ -8951,6 +8909,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-047-AC-02",
       "storyId": "US-047",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-047-AC-02",
@@ -8969,7 +8928,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "order placement runs again for the order"
       ],
-      "evidence": "Retrigger Place Order flow run for the exception",
+      "expectedResult": "Retrigger Place Order flow run for the exception",
       "sourceIds": [
         "SRC-099"
       ],
@@ -8979,6 +8938,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-047-AC-03",
       "storyId": "US-047",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-047-AC-03",
@@ -8995,7 +8955,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "reserved items and coupon redemptions are released"
       ],
-      "evidence": "Inventory reservation and coupon redemption released for the failed order",
+      "expectedResult": "Inventory reservation and coupon redemption released for the failed order",
       "sourceIds": [
         "SRC-098"
       ],
@@ -9005,6 +8965,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-013-AC-01",
       "storyId": "US-013",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-013-AC-01",
@@ -9026,7 +8987,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "products in the assigned catalog are available under its categories"
       ],
-      "evidence": "Store catalog assignment and category hierarchy records",
+      "expectedResult": "Store catalog assignment and category hierarchy records",
       "sourceIds": [
         "SRC-010",
         "SRC-012",
@@ -9038,6 +8999,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-013-AC-02",
       "storyId": "US-013",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-013-AC-02",
@@ -9056,7 +9018,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the categories list the assigned products"
       ],
-      "evidence": "Category product assignments in the catalog",
+      "expectedResult": "Category product assignments in the catalog",
       "sourceIds": [
         "SRC-012",
         "SRC-033"
@@ -9067,6 +9029,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-013-AC-03",
       "storyId": "US-013",
+      "personaId": "PER-ADMIN",
       "type": "Negative",
       "tags": [
         "@US-013-AC-03",
@@ -9084,7 +9047,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the product is not shown in the storefront"
       ],
-      "evidence": "Storefront category page excludes the unassigned product; exclusion of unassigned catalogs inferred from SRC-012 buyer visibility",
+      "expectedResult": "Storefront category page excludes the unassigned product; exclusion of unassigned catalogs inferred from SRC-012 buyer visibility",
       "sourceIds": [
         "SRC-004",
         "SRC-010"
@@ -9095,6 +9058,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-015-AC-01",
       "storyId": "US-015",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-015-AC-01",
@@ -9115,7 +9079,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "product details, media and price are shown"
       ],
-      "evidence": "Product Detail page displays product details, media and price; media display inferred from SRC-012 media links",
+      "expectedResult": "Product Detail page displays product details, media and price; media display inferred from SRC-012 media links",
       "sourceIds": [
         "SRC-004",
         "SRC-012"
@@ -9126,6 +9090,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-015-AC-02",
       "storyId": "US-015",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-015-AC-02",
@@ -9143,7 +9108,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the selected variation details are shown on the page"
       ],
-      "evidence": "Selected variation shown on the Product Detail page; variation display on the Product Detail page inferred, SRC-012 documents variation products only",
+      "expectedResult": "Selected variation shown on the Product Detail page; variation display on the Product Detail page inferred, SRC-012 documents variation products only",
       "sourceIds": [
         "SRC-004",
         "SRC-012"
@@ -9154,6 +9119,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-015-AC-03",
       "storyId": "US-015",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-015-AC-03",
@@ -9170,7 +9136,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the product is not returned to the buyer"
       ],
-      "evidence": "The product is not returned for the buyer",
+      "expectedResult": "The product is not returned for the buyer",
       "sourceIds": [
         "SRC-012"
       ],
@@ -9180,6 +9146,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-016-AC-01",
       "storyId": "US-016",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-016-AC-01",
@@ -9200,7 +9167,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the bundle shows its parent and child products in an expandable section"
       ],
-      "evidence": "Product Detail page bundle section shows child products",
+      "expectedResult": "Product Detail page bundle section shows child products",
       "sourceIds": [
         "SRC-004",
         "SRC-103"
@@ -9211,6 +9178,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-016-AC-02",
       "storyId": "US-016",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-016-AC-02",
@@ -9227,7 +9195,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "only the selected products are added to the cart"
       ],
-      "evidence": "Product set page offers add all and individual product actions",
+      "expectedResult": "Product set page offers add all and individual product actions",
       "sourceIds": [
         "SRC-004",
         "SRC-103"
@@ -9238,6 +9206,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-017-AC-01",
       "storyId": "US-017",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-017-AC-01",
@@ -9258,7 +9227,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the product appears in the buyer wishlist"
       ],
-      "evidence": "Wishlist record and My Lists entry for the product",
+      "expectedResult": "Wishlist record and My Lists entry for the product",
       "sourceIds": [
         "SRC-004",
         "SRC-018"
@@ -9269,6 +9238,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-017-AC-02",
       "storyId": "US-017",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-017-AC-02",
@@ -9285,7 +9255,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the product is no longer listed in the wishlist"
       ],
-      "evidence": "Wishlist no longer contains the item",
+      "expectedResult": "Wishlist no longer contains the item",
       "sourceIds": [
         "SRC-018",
         "SRC-004"
@@ -9296,6 +9266,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-017-AC-03",
       "storyId": "US-017",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-017-AC-03",
@@ -9313,7 +9284,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the My Lists page shows the empty state"
       ],
-      "evidence": "Empty state on the My Lists page; empty state from screen keyStates, not in excerpts",
+      "expectedResult": "Empty state on the My Lists page; empty state from screen keyStates, not in excerpts",
       "sourceIds": [
         "SRC-004"
       ],
@@ -9323,6 +9294,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-014-AC-01",
       "storyId": "US-014",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-014-AC-01",
@@ -9342,7 +9314,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the product list shows the category products with product cards"
       ],
-      "evidence": "Category page lists assigned products with product cards",
+      "expectedResult": "Category page lists assigned products with product cards",
       "sourceIds": [
         "SRC-004",
         "SRC-012",
@@ -9355,6 +9327,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-014-AC-02",
       "storyId": "US-014",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-014-AC-02",
@@ -9376,7 +9349,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "search results show matching products with filters, sorting and product cards"
       ],
-      "evidence": "Search Results page with matching product cards and applied filters",
+      "expectedResult": "Search Results page with matching product cards and applied filters",
       "sourceIds": [
         "SRC-004",
         "SRC-012",
@@ -9389,6 +9362,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-014-AC-03",
       "storyId": "US-014",
+      "personaId": "PER-BUYER",
       "type": "Boundary",
       "tags": [
         "@US-014-AC-03",
@@ -9406,7 +9380,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "all 4 configured product fields are displayed on the product cards"
       ],
-      "evidence": "Product cards show 4 configured product fields; the 4 field limit comes from the capability text, not the excerpts",
+      "expectedResult": "Product cards show 4 configured product fields; the 4 field limit comes from the capability text, not the excerpts",
       "sourceIds": [
         "SRC-004",
         "SRC-076"
@@ -9417,6 +9391,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-014-AC-04",
       "storyId": "US-014",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-014-AC-04",
@@ -9435,7 +9410,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the Search Results page shows the no results state"
       ],
-      "evidence": "No-results state on the Search Results page",
+      "expectedResult": "No-results state on the Search Results page",
       "sourceIds": [
         "SRC-004",
         "SRC-076"
@@ -9446,6 +9421,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-017-AC-04",
       "storyId": "US-017",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-017-AC-04",
@@ -9462,7 +9438,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "no action is offered to move all wishlist items to a cart"
       ],
-      "evidence": "My Lists page has no move-all wishlist items to cart action",
+      "expectedResult": "My Lists page has no move-all wishlist items to cart action",
       "sourceIds": [
         "SRC-018"
       ],
@@ -9472,6 +9448,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-016-AC-03",
       "storyId": "US-016",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-016-AC-03",
@@ -9488,7 +9465,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the subscription product is not offered as a configurable bundle component"
       ],
-      "evidence": "Bundle page does not show the subscription product as a configurable component; SRC-104 states a setup constraint, storefront behavior inferred",
+      "expectedResult": "Bundle page does not show the subscription product as a configurable component; SRC-104 states a setup constraint, storefront behavior inferred",
       "sourceIds": [
         "SRC-104"
       ],
@@ -9498,6 +9475,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-016-AC-04",
       "storyId": "US-016",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-016-AC-04",
@@ -9514,7 +9492,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the total product price updates with the selections"
       ],
-      "evidence": "Configurable product price updates after attribute selection",
+      "expectedResult": "Configurable product price updates after attribute selection",
       "sourceIds": [
         "SRC-104"
       ],
@@ -9524,6 +9502,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-024-AC-04",
       "storyId": "US-024",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-024-AC-04",
@@ -9540,7 +9519,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "no action to change the quote status is offered"
       ],
-      "evidence": "Quote Details page shows quote status without a buyer status-edit action; SRC-091 assigns status updates to sales reps; absence of a buyer status action inferred",
+      "expectedResult": "Quote Details page shows quote status without a buyer status-edit action; SRC-091 assigns status updates to sales reps; absence of a buyer status action inferred",
       "sourceIds": [
         "SRC-080",
         "SRC-091"
@@ -9551,6 +9530,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-025-AC-04",
       "storyId": "US-025",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-025-AC-04",
@@ -9568,7 +9548,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the quote is not accepted and no items are added to the cart"
       ],
-      "evidence": "Quote no longer awaits buyer action; resulting status per target org, not in excerpts",
+      "expectedResult": "Quote no longer awaits buyer action; resulting status per target org, not in excerpts",
       "sourceIds": [
         "SRC-080"
       ],
@@ -9578,6 +9558,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-028-AC-04",
       "storyId": "US-028",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-028-AC-04",
@@ -9594,7 +9575,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "order templates are not available to the guest"
       ],
-      "evidence": "Guest session has no order template access; guest restriction inferred from buyer wording",
+      "expectedResult": "Guest session has no order template access; guest restriction inferred from buyer wording",
       "sourceIds": [
         "SRC-081"
       ],
@@ -9604,6 +9585,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-029-AC-04",
       "storyId": "US-029",
+      "personaId": "PER-ADMIN",
       "type": "Negative",
       "tags": [
         "@US-029-AC-04",
@@ -9621,7 +9603,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "address validation fails"
       ],
-      "evidence": "Checkout address validation failure",
+      "expectedResult": "Checkout address validation failure",
       "sourceIds": [
         "SRC-095"
       ],
@@ -9631,6 +9613,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-033-AC-04",
       "storyId": "US-033",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-033-AC-04",
@@ -9647,7 +9630,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the subscription history shows the cancellation"
       ],
-      "evidence": "Subscription history timeline shows the cancellation",
+      "expectedResult": "Subscription history timeline shows the cancellation",
       "sourceIds": [
         "SRC-100"
       ],
@@ -9657,6 +9640,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-021-AC-04",
       "storyId": "US-021",
+      "personaId": "PER-ADMIN",
       "type": "Negative",
       "tags": [
         "@US-021-AC-04",
@@ -9673,7 +9657,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the promotion is not applied"
       ],
-      "evidence": "Cart shows no applied promotion for the inactive promotion",
+      "expectedResult": "Cart shows no applied promotion for the inactive promotion",
       "sourceIds": [
         "SRC-029"
       ],
@@ -9683,6 +9667,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-035-AC-01",
       "storyId": "US-035",
+      "personaId": "PER-INVENTORY",
       "type": "Positive",
       "tags": [
         "@US-035-AC-01",
@@ -9702,7 +9687,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a Shipment record and ShipmentItem records are created for the fulfilled order items"
       ],
-      "evidence": "Shipment and ShipmentItem records linked to the fulfillment order",
+      "expectedResult": "Shipment and ShipmentItem records linked to the fulfillment order",
       "sourceIds": [
         "SRC-119",
         "SRC-120",
@@ -9714,6 +9699,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-035-AC-02",
       "storyId": "US-035",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-035-AC-02",
@@ -9732,7 +9718,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the tracker shows shipment status progress"
       ],
-      "evidence": "Shipment Tracking component showing status progress",
+      "expectedResult": "Shipment Tracking component showing status progress",
       "sourceIds": [
         "SRC-004",
         "SRC-119",
@@ -9744,6 +9730,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-035-AC-03",
       "storyId": "US-035",
+      "personaId": "PER-INVENTORY",
       "type": "Boundary",
       "tags": [
         "@US-035-AC-03",
@@ -9762,7 +9749,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the tracker shows five statuses"
       ],
-      "evidence": "Shipment Tracking component shows five statuses",
+      "expectedResult": "Shipment Tracking component shows five statuses",
       "sourceIds": [
         "SRC-004",
         "SRC-120"
@@ -9773,6 +9760,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-040-AC-01",
       "storyId": "US-040",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-040-AC-01",
@@ -9792,7 +9780,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "an invoice is created and the action returns the invoice record ID"
       ],
-      "evidence": "Invoice record for the fulfillment order and returned invoice ID",
+      "expectedResult": "Invoice record for the fulfillment order and returned invoice ID",
       "sourceIds": [
         "SRC-121",
         "SRC-122",
@@ -9804,6 +9792,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-040-AC-02",
       "storyId": "US-040",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-040-AC-02",
@@ -9820,7 +9809,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "each invoice line represents a portion of the invoice amount and records charge and tax amounts"
       ],
-      "evidence": "Invoice Line records with charge and tax amounts",
+      "expectedResult": "Invoice Line records with charge and tax amounts",
       "sourceIds": [
         "SRC-122",
         "SRC-123"
@@ -9831,6 +9820,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-040-AC-03",
       "storyId": "US-040",
+      "personaId": "PER-FINANCE",
       "type": "Negative",
       "tags": [
         "@US-040-AC-03",
@@ -9848,7 +9838,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "no additional invoice is created for that fulfillment order"
       ],
-      "evidence": "No duplicate invoice for the fulfillment order; duplicate prevention inferred from the action's scope",
+      "expectedResult": "No duplicate invoice for the fulfillment order; duplicate prevention inferred from the action's scope",
       "sourceIds": [
         "SRC-121",
         "SRC-122"
@@ -9859,6 +9849,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-048-AC-01",
       "storyId": "US-048",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-048-AC-01",
@@ -9877,7 +9868,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a change event containing record change data is published to the subscriber"
       ],
-      "evidence": "Change event received by the subscriber",
+      "expectedResult": "Change event received by the subscriber",
       "sourceIds": [
         "SRC-139",
         "SRC-034"
@@ -9888,6 +9879,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-048-AC-02",
       "storyId": "US-048",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-048-AC-02",
@@ -9906,7 +9898,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "an OrderSumStatusChangedEvent notifies the subscriber with previous and new status values"
       ],
-      "evidence": "OrderSumStatusChangedEvent received by the subscriber",
+      "expectedResult": "OrderSumStatusChangedEvent received by the subscriber",
       "sourceIds": [
         "SRC-140",
         "SRC-034"
@@ -9917,6 +9909,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-048-AC-03",
       "storyId": "US-048",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-048-AC-03",
@@ -9934,7 +9927,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "recent setup changes show date, user and change details and past 180 days can be downloaded"
       ],
-      "evidence": "Setup Audit Trail list and downloaded setup history",
+      "expectedResult": "Setup Audit Trail list and downloaded setup history",
       "sourceIds": [
         "SRC-141"
       ],
@@ -9944,6 +9937,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-041-AC-01",
       "storyId": "US-041",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-041-AC-01",
@@ -9963,7 +9957,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a change order is created, a credit memo is generated and a refund is initiated"
       ],
-      "evidence": "Credit memo, change order and updated order financials",
+      "expectedResult": "Credit memo, change order and updated order financials",
       "sourceIds": [
         "SRC-035",
         "SRC-126",
@@ -9975,6 +9969,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-041-AC-02",
       "storyId": "US-041",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-041-AC-02",
@@ -9991,7 +9986,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "credit memo details and line items are shown"
       ],
-      "evidence": "Credit Memo Details tab and Related tab line items",
+      "expectedResult": "Credit Memo Details tab and Related tab line items",
       "sourceIds": [
         "SRC-125",
         "SRC-124"
@@ -10002,6 +9997,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-041-AC-03",
       "storyId": "US-041",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-041-AC-03",
@@ -10019,7 +10015,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the credit memo balance shows the amount available for allocation"
       ],
-      "evidence": "Credit memo balance field; allocation wording from capability text",
+      "expectedResult": "Credit memo balance field; allocation wording from capability text",
       "sourceIds": [
         "SRC-124"
       ],
@@ -10029,6 +10025,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-031-AC-04",
       "storyId": "US-031",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-031-AC-04",
@@ -10046,7 +10043,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a new order is started based on a previous order"
       ],
-      "evidence": "Reorder Button starts a new order based on a previous order",
+      "expectedResult": "Reorder Button starts a new order based on a previous order",
       "sourceIds": [
         "SRC-004"
       ],
@@ -10056,6 +10053,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-031-AC-05",
       "storyId": "US-031",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-031-AC-05",
@@ -10073,7 +10071,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the order placed for the managed account is listed in its order history"
       ],
-      "evidence": "Order List page in the managed account context",
+      "expectedResult": "Order List page in the managed account context",
       "sourceIds": [
         "SRC-032"
       ],
@@ -10083,6 +10081,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-039-AC-04",
       "storyId": "US-039",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-039-AC-04",
@@ -10101,7 +10100,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "item quantities and financial information are updated and a refund is processed"
       ],
-      "evidence": "Return order line item quantities and updated order financials",
+      "expectedResult": "Return order line item quantities and updated order financials",
       "sourceIds": [
         "SRC-035",
         "SRC-126",
@@ -10113,6 +10112,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-041-AC-04",
       "storyId": "US-041",
+      "personaId": "PER-FINANCE",
       "type": "Negative",
       "tags": [
         "@US-041-AC-04",
@@ -10130,7 +10130,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "no credit memo or refund is created"
       ],
-      "evidence": "No credit memo or refund for the open return order",
+      "expectedResult": "No credit memo or refund for the open return order",
       "sourceIds": [
         "SRC-035",
         "SRC-117"
@@ -10141,6 +10141,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-037-AC-03",
       "storyId": "US-037",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-037-AC-03",
@@ -10158,7 +10159,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a tax transaction is recorded for the order"
       ],
-      "evidence": "Tax transaction recorded after order summary creation",
+      "expectedResult": "Tax transaction recorded after order summary creation",
       "sourceIds": [
         "SRC-035",
         "SRC-135"
@@ -10169,6 +10170,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-037-AC-04",
       "storyId": "US-037",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-037-AC-04",
@@ -10187,7 +10189,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a tax reversal is sent to the external tax system"
       ],
-      "evidence": "Tax reversal recorded in the external tax system; external system result not verified",
+      "expectedResult": "Tax reversal recorded in the external tax system; external system result not verified",
       "sourceIds": [
         "SRC-035",
         "SRC-135"
@@ -10198,6 +10200,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-043-AC-04",
       "storyId": "US-043",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-043-AC-04",
@@ -10215,7 +10218,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "funds are applied to the invoice"
       ],
-      "evidence": "Invoice shows applied funds; background operation status",
+      "expectedResult": "Invoice shows applied funds; background operation status",
       "sourceIds": [
         "SRC-136",
         "SRC-034"
@@ -10226,6 +10229,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-043-AC-05",
       "storyId": "US-043",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-043-AC-05",
@@ -10243,7 +10247,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a refund request is sent to the payment provider"
       ],
-      "evidence": "Background operation status and refund request record",
+      "expectedResult": "Background operation status and refund request record",
       "sourceIds": [
         "SRC-137",
         "SRC-034"
@@ -10254,6 +10258,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-045-AC-03",
       "storyId": "US-045",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-045-AC-03",
@@ -10271,7 +10276,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the case is closed and an email is sent to the contact"
       ],
-      "evidence": "Closed case and sent case close email",
+      "expectedResult": "Closed case and sent case close email",
       "sourceIds": [
         "SRC-107",
         "SRC-143"
@@ -10282,6 +10287,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-047-AC-04",
       "storyId": "US-047",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-047-AC-04",
@@ -10299,7 +10305,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the process exception is saved and assigned to the creator or another owner"
       ],
-      "evidence": "Saved Process Exception record with owner and order summary",
+      "expectedResult": "Saved Process Exception record with owner and order summary",
       "sourceIds": [
         "SRC-142"
       ],
@@ -10309,6 +10315,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-048-AC-04",
       "storyId": "US-048",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-048-AC-04",
@@ -10326,7 +10333,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a change order records the financial change and updates the order summary values"
       ],
-      "evidence": "Change order record and updated order summary",
+      "expectedResult": "Change order record and updated order summary",
       "sourceIds": [
         "SRC-138"
       ],
@@ -10336,6 +10343,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-049-AC-01",
       "storyId": "US-049",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-049-AC-01",
@@ -10357,7 +10365,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the original order items are canceled and the replacement items are added"
       ],
-      "evidence": "Original items canceled and replacement items added",
+      "expectedResult": "Original items canceled and replacement items added",
       "sourceIds": [
         "SRC-035",
         "SRC-128"
@@ -10368,6 +10376,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-049-AC-02",
       "storyId": "US-049",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-049-AC-02",
@@ -10386,7 +10395,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a return order is created and funds for the replacement become available after it closes"
       ],
-      "evidence": "Return order and new order with refund or additional funds",
+      "expectedResult": "Return order and new order with refund or additional funds",
       "sourceIds": [
         "SRC-035",
         "SRC-129"
@@ -10397,6 +10406,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-049-AC-03",
       "storyId": "US-049",
+      "personaId": "PER-SERVICE",
       "type": "Negative",
       "tags": [
         "@US-049-AC-03",
@@ -10415,7 +10425,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the even exchange is not available and an exchange with a return merchandise authorization (RMA) return is required"
       ],
-      "evidence": "Even Exchange unavailable; RMA exchange path required",
+      "expectedResult": "Even Exchange unavailable; RMA exchange path required",
       "sourceIds": [
         "SRC-128",
         "SRC-129"
@@ -10426,6 +10436,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-049-AC-04",
       "storyId": "US-049",
+      "personaId": "PER-SERVICE",
       "type": "Boundary",
       "tags": [
         "@US-049-AC-04",
@@ -10443,7 +10454,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "only five items can be exchanged at one time"
       ],
-      "evidence": "Exchange Items selection limited to five items",
+      "expectedResult": "Exchange Items selection limited to five items",
       "sourceIds": [
         "SRC-128"
       ],
@@ -10453,6 +10464,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-050-AC-01",
       "storyId": "US-050",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-050-AC-01",
@@ -10472,7 +10484,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a reship fulfillment order is created for the selected items"
       ],
-      "evidence": "Reship fulfillment order for selected items",
+      "expectedResult": "Reship fulfillment order for selected items",
       "sourceIds": [
         "SRC-035",
         "SRC-130"
@@ -10483,6 +10495,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-050-AC-02",
       "storyId": "US-050",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-050-AC-02",
@@ -10499,7 +10512,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the items are shipped at no additional cost to the buyer"
       ],
-      "evidence": "Reship fulfillment order shipped without additional charge",
+      "expectedResult": "Reship fulfillment order shipped without additional charge",
       "sourceIds": [
         "SRC-130"
       ],
@@ -10509,6 +10522,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-050-AC-03",
       "storyId": "US-050",
+      "personaId": "PER-SERVICE",
       "type": "Negative",
       "tags": [
         "@US-050-AC-03",
@@ -10526,7 +10540,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the ineligible item is not listed"
       ],
-      "evidence": "Create Reship Order lists eligible items only",
+      "expectedResult": "Create Reship Order lists eligible items only",
       "sourceIds": [
         "SRC-130"
       ],
@@ -10536,6 +10550,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-051-AC-01",
       "storyId": "US-051",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-051-AC-01",
@@ -10555,7 +10570,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the entered amount is applied as the discount to the item"
       ],
-      "evidence": "Order item discount amount and updated totals",
+      "expectedResult": "Order item discount amount and updated totals",
       "sourceIds": [
         "SRC-035",
         "SRC-131"
@@ -10566,6 +10581,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-051-AC-02",
       "storyId": "US-051",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-051-AC-02",
@@ -10583,7 +10599,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a change order is created for the discounted items and order summary totals are updated"
       ],
-      "evidence": "Change order and updated order summary totals",
+      "expectedResult": "Change order and updated order summary totals",
       "sourceIds": [
         "SRC-131"
       ],
@@ -10593,6 +10609,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-051-AC-03",
       "storyId": "US-051",
+      "personaId": "PER-SERVICE",
       "type": "Negative",
       "tags": [
         "@US-051-AC-03",
@@ -10609,7 +10626,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the ineligible item is not listed"
       ],
-      "evidence": "Discount Items lists eligible items only",
+      "expectedResult": "Discount Items lists eligible items only",
       "sourceIds": [
         "SRC-131"
       ],
@@ -10619,6 +10636,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-052-AC-01",
       "storyId": "US-052",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-052-AC-01",
@@ -10639,7 +10657,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "an order is created on behalf of the buyer"
       ],
-      "evidence": "Order created for the buyer from the assisted order flow",
+      "expectedResult": "Order created for the buyer from the assisted order flow",
       "sourceIds": [
         "SRC-035",
         "SRC-132",
@@ -10651,6 +10669,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-052-AC-02",
       "storyId": "US-052",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-052-AC-02",
@@ -10669,7 +10688,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a payment link is generated with the chosen expiry setting"
       ],
-      "evidence": "Generated payment link for the amount owed",
+      "expectedResult": "Generated payment link for the amount owed",
       "sourceIds": [
         "SRC-134"
       ],
@@ -10679,6 +10698,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-052-AC-03",
       "storyId": "US-052",
+      "personaId": "PER-SERVICE",
       "type": "Negative",
       "tags": [
         "@US-052-AC-03",
@@ -10696,7 +10716,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "multiple payment types and multiple delivery groups are not offered"
       ],
-      "evidence": "Order on Behalf Of flow excludes unsupported store features",
+      "expectedResult": "Order on Behalf Of flow excludes unsupported store features",
       "sourceIds": [
         "SRC-133"
       ],
@@ -10706,6 +10726,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-052-AC-04",
       "storyId": "US-052",
+      "personaId": "PER-SERVICE",
       "type": "Positive",
       "tags": [
         "@US-052-AC-04",
@@ -10724,7 +10745,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the selected buyer is the order owner"
       ],
-      "evidence": "Buyer selected as order owner on the assisted order",
+      "expectedResult": "Buyer selected as order owner on the assisted order",
       "sourceIds": [
         "SRC-133"
       ],
@@ -10732,11 +10753,12 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-053-AC-01",
-      "storyId": "US-053",
+      "id": "US-029-AC-05",
+      "storyId": "US-029",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
-        "@US-053-AC-01",
+        "@US-029-AC-05",
         "@positive",
         "@opt-cap033-01",
         "@opt-cap033-02"
@@ -10752,7 +10774,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the selected delivery method is shown with its delivery cost and the checkout total updates"
       ],
-      "evidence": "Checkout page shows selected shipping address, delivery method and delivery cost",
+      "expectedResult": "Checkout page shows selected shipping address, delivery method and delivery cost",
       "sourceIds": [
         "SRC-004",
         "SRC-095",
@@ -10762,11 +10784,12 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-053-AC-02",
-      "storyId": "US-053",
+      "id": "US-029-AC-06",
+      "storyId": "US-029",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
-        "@US-053-AC-02",
+        "@US-029-AC-06",
         "@positive",
         "@opt-cap033-01",
         "@opt-cap033-02"
@@ -10781,7 +10804,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "configured delivery methods available for the address and cart are shown"
       ],
-      "evidence": "Checkout page lists available delivery methods for the address",
+      "expectedResult": "Checkout page lists available delivery methods for the address",
       "sourceIds": [
         "SRC-095",
         "SRC-097"
@@ -10790,11 +10813,12 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-054-AC-01",
-      "storyId": "US-054",
+      "id": "US-043-AC-06",
+      "storyId": "US-043",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
-        "@US-054-AC-01",
+        "@US-043-AC-06",
         "@positive",
         "@opt-cap041-01",
         "@opt-cap041-02",
@@ -10811,7 +10835,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the card payment is accepted for the checkout"
       ],
-      "evidence": "Checkout payment acceptance state",
+      "expectedResult": "Checkout payment acceptance state",
       "sourceIds": [
         "SRC-019",
         "SRC-023"
@@ -10820,38 +10844,12 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-054-AC-02",
-      "storyId": "US-054",
+      "id": "US-024-AC-05",
+      "storyId": "US-024",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
-        "@US-054-AC-02",
-        "@positive",
-        "@opt-cap041-01",
-        "@opt-cap041-02"
-      ],
-      "scenario": "Show card payment option at checkout",
-      "given": [
-        "a card payment method is enabled for the store"
-      ],
-      "when": [
-        "the buyer reaches the payment step at checkout"
-      ],
-      "then": [
-        "the card payment option is shown for selection"
-      ],
-      "evidence": "Checkout page shows card payment option",
-      "sourceIds": [
-        "SRC-019"
-      ],
-      "verificationStatus": "NOT RUN",
-      "status": ""
-    },
-    {
-      "id": "US-055-AC-01",
-      "storyId": "US-055",
-      "type": "Positive",
-      "tags": [
-        "@US-055-AC-01",
+        "@US-024-AC-05",
         "@positive",
         "@opt-cap025-01",
         "@opt-cap025-03"
@@ -10866,7 +10864,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the quote is approved and the buyer sees the approved status in the store"
       ],
-      "evidence": "Quote status Approved and buyer-visible status update",
+      "expectedResult": "Quote status Approved and buyer-visible status update",
       "sourceIds": [
         "SRC-080",
         "SRC-091"
@@ -10875,11 +10873,12 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-055-AC-02",
-      "storyId": "US-055",
+      "id": "US-024-AC-06",
+      "storyId": "US-024",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
-        "@US-055-AC-02",
+        "@US-024-AC-06",
         "@positive",
         "@opt-cap025-01",
         "@opt-cap025-02"
@@ -10894,7 +10893,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "quote details and line items are shown to the seller"
       ],
-      "evidence": "Quote details and line items visible to seller",
+      "expectedResult": "Quote details and line items visible to seller",
       "sourceIds": [
         "SRC-091"
       ],
@@ -10902,11 +10901,12 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-056-AC-01",
-      "storyId": "US-056",
+      "id": "US-039-AC-05",
+      "storyId": "US-039",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
-        "@US-056-AC-01",
+        "@US-039-AC-05",
         "@positive",
         "@opt-cap037-01",
         "@opt-cap037-02"
@@ -10922,7 +10922,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a return request is created and awaits store validation"
       ],
-      "evidence": "Return request created from the buyer order",
+      "expectedResult": "Return request created from the buyer order",
       "sourceIds": [
         "SRC-144",
         "SRC-035"
@@ -10931,34 +10931,9 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-056-AC-02",
-      "storyId": "US-056",
-      "type": "Positive",
-      "tags": [
-        "@US-056-AC-02",
-        "@positive",
-        "@opt-cap037-04"
-      ],
-      "scenario": "Store validates return before refund",
-      "given": [
-        "a buyer submitted return request exists"
-      ],
-      "when": [
-        "the store validates the return"
-      ],
-      "then": [
-        "the refund is issued only after the return is validated"
-      ],
-      "evidence": "Store validation record before refund",
-      "sourceIds": [
-        "SRC-144"
-      ],
-      "verificationStatus": "NOT RUN",
-      "status": ""
-    },
-    {
       "id": "US-010-AC-04",
       "storyId": "US-010",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-010-AC-04",
@@ -10978,7 +10953,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the order is created",
         "the guest sees the order confirmation page"
       ],
-      "evidence": "Order confirmation page and order record for the guest session",
+      "expectedResult": "Order confirmation page and order record for the guest session",
       "sourceIds": [
         "SRC-084"
       ],
@@ -10988,6 +10963,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-058-AC-01",
       "storyId": "US-058",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-058-AC-01",
@@ -11007,7 +10983,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "Commerce Analytics dashboard installation starts and its status can be checked by refreshing the page"
       ],
-      "evidence": "Commerce Setup Assistant Additional Setup and dashboards installation status",
+      "expectedResult": "Commerce Setup Assistant Additional Setup and dashboards installation status",
       "sourceIds": [
         "SRC-146"
       ],
@@ -11017,6 +10993,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-058-AC-02",
       "storyId": "US-058",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-058-AC-02",
@@ -11035,7 +11012,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the Business Overview Dashboard opens and its Time Range menu offers All to apply to the dashboard reports"
       ],
-      "evidence": "Store Insights menu and Business Overview Dashboard Time Range control",
+      "expectedResult": "Store Insights menu and Business Overview Dashboard Time Range control",
       "sourceIds": [
         "SRC-146"
       ],
@@ -11045,6 +11022,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-058-AC-03",
       "storyId": "US-058",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-058-AC-03",
@@ -11062,7 +11040,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the report opens in Report Viewer where the administrator can change the chart type or add filters"
       ],
-      "evidence": "Report Viewer opened from a dashboard report",
+      "expectedResult": "Report Viewer opened from a dashboard report",
       "sourceIds": [
         "SRC-146"
       ],
@@ -11072,6 +11050,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-059-AC-01",
       "storyId": "US-059",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-059-AC-01",
@@ -11089,7 +11068,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the dashboard shows order volume, fulfillment efficiency, returns and refunds"
       ],
-      "evidence": "Commerce Orders Dashboard",
+      "expectedResult": "Commerce Orders Dashboard",
       "sourceIds": [
         "SRC-145"
       ],
@@ -11099,6 +11078,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-059-AC-02",
       "storyId": "US-059",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-059-AC-02",
@@ -11116,7 +11096,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the dashboard shows promotional effectiveness alongside the other preconfigured Commerce Analytics dashboards"
       ],
-      "evidence": "Commerce Promotions Dashboard",
+      "expectedResult": "Commerce Promotions Dashboard",
       "sourceIds": [
         "SRC-145"
       ],
@@ -11126,6 +11106,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-060-AC-01",
       "storyId": "US-060",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-060-AC-01",
@@ -11144,7 +11125,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the dashboard shows payment processing information for the store"
       ],
-      "evidence": "Commerce Payments Dashboard",
+      "expectedResult": "Commerce Payments Dashboard",
       "sourceIds": [
         "SRC-145"
       ],
@@ -11154,6 +11135,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-060-AC-02",
       "storyId": "US-060",
+      "personaId": "PER-FINANCE",
       "type": "Positive",
       "tags": [
         "@US-060-AC-02",
@@ -11171,7 +11153,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the Commerce Finance Dashboard shows the store's overall financial well being"
       ],
-      "evidence": "Commerce Finance Dashboard",
+      "expectedResult": "Commerce Finance Dashboard",
       "sourceIds": [
         "SRC-145"
       ],
@@ -11181,6 +11163,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-061-AC-01",
       "storyId": "US-061",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-061-AC-01",
@@ -11199,7 +11182,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the site is configured to share site data with Data Cloud for the selected data space"
       ],
-      "evidence": "Experience Builder Data 360 integration settings",
+      "expectedResult": "Experience Builder Data 360 integration settings",
       "sourceIds": [
         "SRC-149"
       ],
@@ -11209,6 +11192,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-061-AC-02",
       "storyId": "US-061",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-061-AC-02",
@@ -11226,7 +11210,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "Data 360 setup completes and the Data 360 Admin, Commerce Intelligence Admin and Einstein Analytics Admin permission sets are assigned to the logged in user"
       ],
-      "evidence": "Commerce Setup Assistant Data 360 prerequisites and assigned permission sets",
+      "expectedResult": "Commerce Setup Assistant Data 360 prerequisites and assigned permission sets",
       "sourceIds": [
         "SRC-149"
       ],
@@ -11236,6 +11220,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-061-AC-03",
       "storyId": "US-061",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-061-AC-03",
@@ -11254,7 +11239,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the store is assigned to the data space and the same data space is available to Experience Builder and Commerce Setup Assistant"
       ],
-      "evidence": "Store data space assignment",
+      "expectedResult": "Store data space assignment",
       "sourceIds": [
         "SRC-149"
       ],
@@ -11264,6 +11249,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-061-AC-04",
       "storyId": "US-061",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-061-AC-04",
@@ -11281,7 +11267,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "View Intelligence Analytics becomes available and opens the Intelligence Analytics dashboards"
       ],
-      "evidence": "Install Intelligence Analytics status and View Intelligence Analytics link",
+      "expectedResult": "Install Intelligence Analytics status and View Intelligence Analytics link",
       "sourceIds": [
         "SRC-149"
       ],
@@ -11291,6 +11277,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-062-AC-01",
       "storyId": "US-062",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-062-AC-01",
@@ -11309,7 +11296,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the dashboard shows trends, calculated insights tied to goals and recommended actions plus real time visualizations of key performance indicators by store"
       ],
-      "evidence": "Advanced Insights Overview dashboard",
+      "expectedResult": "Advanced Insights Overview dashboard",
       "sourceIds": [
         "SRC-147"
       ],
@@ -11319,6 +11306,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-062-AC-02",
       "storyId": "US-062",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-062-AC-02",
@@ -11337,7 +11325,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the dashboard shows behavior for active, at risk and churned customers plus first time and repeat purchase behavior"
       ],
-      "evidence": "Shopper Intelligence Analytics Dashboard for B2B Stores",
+      "expectedResult": "Shopper Intelligence Analytics Dashboard for B2B Stores",
       "sourceIds": [
         "SRC-147"
       ],
@@ -11347,6 +11335,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-063-AC-01",
       "storyId": "US-063",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-063-AC-01",
@@ -11365,7 +11354,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the dashboard shows inventory levels and orders across locations and location groups plus units sold"
       ],
-      "evidence": "Inventory Intelligence Analytics Dashboard",
+      "expectedResult": "Inventory Intelligence Analytics Dashboard",
       "sourceIds": [
         "SRC-147",
         "SRC-149"
@@ -11376,6 +11365,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-063-AC-02",
       "storyId": "US-063",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-063-AC-02",
@@ -11394,7 +11384,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the dashboard shows top selling categories across regions, low selling products, product searches and frequently bought together products"
       ],
-      "evidence": "Product Intelligence Analytics Dashboard",
+      "expectedResult": "Product Intelligence Analytics Dashboard",
       "sourceIds": [
         "SRC-147"
       ],
@@ -11404,6 +11394,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-063-AC-03",
       "storyId": "US-063",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-063-AC-03",
@@ -11422,7 +11413,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the dashboard shows search terms that return no results, click through rates and search trends over time"
       ],
-      "evidence": "Search Intelligence Analytics Dashboard for B2B Stores",
+      "expectedResult": "Search Intelligence Analytics Dashboard for B2B Stores",
       "sourceIds": [
         "SRC-147",
         "SRC-149"
@@ -11433,6 +11424,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-064-AC-01",
       "storyId": "US-064",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-064-AC-01",
@@ -11450,7 +11442,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the store agent returns product information in the conversation"
       ],
-      "evidence": "Store agent conversation showing product results",
+      "expectedResult": "Store agent conversation showing product results",
       "sourceIds": [
         "SRC-044",
         "SRC-150",
@@ -11462,6 +11454,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-064-AC-02",
       "storyId": "US-064",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-064-AC-02",
@@ -11479,7 +11472,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the store agent shows the product details in the conversation"
       ],
-      "evidence": "Store agent conversation showing product details",
+      "expectedResult": "Store agent conversation showing product details",
       "sourceIds": [
         "SRC-150",
         "SRC-151"
@@ -11490,6 +11483,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-065-AC-02",
       "storyId": "US-065",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-065-AC-02",
@@ -11507,7 +11501,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the store page shows product recommendations from the selected source"
       ],
-      "evidence": "Store page showing the recommendations Carousel",
+      "expectedResult": "Store page showing the recommendations Carousel",
       "sourceIds": [
         "SRC-189",
         "SRC-190",
@@ -11519,6 +11513,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-065-AC-03",
       "storyId": "US-065",
+      "personaId": "PER-BUYER",
       "type": "Boundary",
       "tags": [
         "@US-065-AC-03",
@@ -11536,7 +11531,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "recommendations may not appear or may show fallback recommendations"
       ],
-      "evidence": "Store page recommendations state",
+      "expectedResult": "Store page recommendations state",
       "sourceIds": [
         "SRC-190"
       ],
@@ -11546,6 +11541,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-066-AC-01",
       "storyId": "US-066",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-066-AC-01",
@@ -11565,7 +11561,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the store agent adds the previous order products to the cart",
         "the store agent presents a cart link"
       ],
-      "evidence": "Cart showing the added products and the cart link in the conversation",
+      "expectedResult": "Cart showing the added products and the cart link in the conversation",
       "sourceIds": [
         "SRC-043",
         "SRC-150",
@@ -11578,6 +11574,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-066-AC-02",
       "storyId": "US-066",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-066-AC-02",
@@ -11595,7 +11592,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the store agent presents the cart link so the buyer can review the cart and continue through standard checkout",
         "the store agent does not place an order"
       ],
-      "evidence": "Store agent response with cart link and no order created",
+      "expectedResult": "Store agent response with cart link and no order created",
       "sourceIds": [
         "SRC-150",
         "SRC-151",
@@ -11607,6 +11604,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-066-AC-03",
       "storyId": "US-066",
+      "personaId": "PER-BUYER",
       "type": "Negative",
       "tags": [
         "@US-066-AC-03",
@@ -11623,7 +11621,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "that product is not added to the cart"
       ],
-      "evidence": "Cart missing the non-simple product",
+      "expectedResult": "Cart missing the non-simple product",
       "sourceIds": [
         "SRC-152"
       ],
@@ -11633,6 +11631,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-067-AC-01",
       "storyId": "US-067",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-067-AC-01",
@@ -11652,7 +11651,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the store agent returns the order status",
         "the store agent returns an order link"
       ],
-      "evidence": "Store agent response showing order status and order link",
+      "expectedResult": "Store agent response showing order status and order link",
       "sourceIds": [
         "SRC-043",
         "SRC-150",
@@ -11664,6 +11663,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-067-AC-02",
       "storyId": "US-067",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-067-AC-02",
@@ -11680,7 +11680,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the order summary page opens for that order"
       ],
-      "evidence": "Order summary page opened from the store agent response",
+      "expectedResult": "Order summary page opened from the store agent response",
       "sourceIds": [
         "SRC-150",
         "SRC-151"
@@ -11691,6 +11691,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-068-AC-02",
       "storyId": "US-068",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-068-AC-02",
@@ -11709,7 +11710,7 @@ window.DELIVERY_GUIDE_DATA = {
         "the store agent asks the buyer to confirm before the case is created",
         "the case is not created before confirmation"
       ],
-      "evidence": "Confirmation prompt in the store agent conversation and no case before confirmation",
+      "expectedResult": "Confirmation prompt in the store agent conversation and no case before confirmation",
       "sourceIds": [
         "SRC-160"
       ],
@@ -11719,6 +11720,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-068-AC-03",
       "storyId": "US-068",
+      "personaId": "PER-BUYER",
       "type": "Positive",
       "tags": [
         "@US-068-AC-03",
@@ -11740,7 +11742,7 @@ window.DELIVERY_GUIDE_DATA = {
         "a case is created",
         "the case is linked to the buyer and the order context"
       ],
-      "evidence": "Case record linked to the buyer and order created after confirmation",
+      "expectedResult": "Case record linked to the buyer and order created after confirmation",
       "sourceIds": [
         "SRC-107",
         "SRC-160"
@@ -11749,8 +11751,66 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
+      "id": "US-068-AC-04",
+      "storyId": "US-068",
+      "personaId": "PER-BUYER",
+      "type": "Positive",
+      "tags": [
+        "@US-068-AC-04",
+        "@positive",
+        "@opt-cap-094-01"
+      ],
+      "scenario": "See the case number after the agent creates the case",
+      "given": [
+        "the buyer has confirmed the proposed case action"
+      ],
+      "when": [
+        "the agent creates the case"
+      ],
+      "then": [
+        "the agent's reply shows the new case number"
+      ],
+      "expectedResult": "Conversation showing the case number",
+      "sourceIds": [
+        "SRC-107",
+        "SRC-160"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-068-AC-05",
+      "storyId": "US-068",
+      "personaId": "PER-BUYER",
+      "type": "Positive",
+      "tags": [
+        "@US-068-AC-05",
+        "@positive",
+        "@opt-cap-094-01"
+      ],
+      "scenario": "Receive a case confirmation email",
+      "given": [
+        "a case confirmation email is configured",
+        "the agent has created a case for the buyer"
+      ],
+      "when": [
+        "the case is created"
+      ],
+      "then": [
+        "the buyer receives an email confirming the case with its case number"
+      ],
+      "expectedResult": "Confirmation email received with case number",
+      "sourceIds": [
+        "SRC-194",
+        "SRC-195"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
       "id": "US-069-AC-01",
       "storyId": "US-069",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
         "@US-069-AC-01",
@@ -11768,7 +11828,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the account rep sees one account view across the ERP and store records"
       ],
-      "evidence": "Account view showing the unified account profile",
+      "expectedResult": "Account view showing the unified account profile",
       "sourceIds": [
         "SRC-045",
         "SRC-170"
@@ -11779,6 +11839,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-069-AC-02",
       "storyId": "US-069",
+      "personaId": "PER-REP",
       "type": "Boundary",
       "tags": [
         "@US-069-AC-02",
@@ -11796,7 +11857,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the view keeps the source values and does not pick a winning value or override source data"
       ],
-      "evidence": "Unified account profile showing source values",
+      "expectedResult": "Unified account profile showing source values",
       "sourceIds": [
         "SRC-045",
         "SRC-170"
@@ -11807,6 +11868,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-070-AC-01",
       "storyId": "US-070",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
         "@US-070-AC-01",
@@ -11824,7 +11886,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "an account brief is created for the account"
       ],
-      "evidence": "Account brief shown for the account",
+      "expectedResult": "Account brief shown for the account",
       "sourceIds": [
         "SRC-153"
       ],
@@ -11834,6 +11896,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-070-AC-02",
       "storyId": "US-070",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
         "@US-070-AC-02",
@@ -11850,7 +11913,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the summary includes recent calls, emails and notes"
       ],
-      "evidence": "Interaction summary for the account",
+      "expectedResult": "Interaction summary for the account",
       "sourceIds": [
         "SRC-153"
       ],
@@ -11860,6 +11923,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-070-AC-03",
       "storyId": "US-070",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
         "@US-070-AC-03",
@@ -11876,7 +11940,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "recommended next steps are shown"
       ],
-      "evidence": "Next steps shown with the account brief",
+      "expectedResult": "Next steps shown with the account brief",
       "sourceIds": [
         "SRC-153"
       ],
@@ -11886,6 +11950,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-071-AC-01",
       "storyId": "US-071",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
         "@US-071-AC-01",
@@ -11903,7 +11968,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the account rep sees the account's reorder cadence"
       ],
-      "evidence": "Account view showing the account's reorder cadence",
+      "expectedResult": "Account view showing the account's reorder cadence",
       "sourceIds": [
         "SRC-045",
         "SRC-172"
@@ -11914,6 +11979,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-071-AC-02",
       "storyId": "US-071",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
         "@US-071-AC-02",
@@ -11930,7 +11996,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the account rep sees each account's reorder cadence"
       ],
-      "evidence": "Account list showing reorder cadence for each account",
+      "expectedResult": "Account list showing reorder cadence for each account",
       "sourceIds": [
         "SRC-045",
         "SRC-172"
@@ -11941,6 +12007,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-072-AC-01",
       "storyId": "US-072",
+      "personaId": "PER-MANAGER",
       "type": "Positive",
       "tags": [
         "@US-072-AC-01",
@@ -11959,7 +12026,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the dashboard shows visualizations from the Data 360 data"
       ],
-      "evidence": "Territory exceptions dashboard showing Data 360 visualizations",
+      "expectedResult": "Territory exceptions dashboard showing Data 360 visualizations",
       "sourceIds": [
         "SRC-182"
       ],
@@ -11969,6 +12036,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-072-AC-02",
       "storyId": "US-072",
+      "personaId": "PER-MANAGER",
       "type": "Positive",
       "tags": [
         "@US-072-AC-02",
@@ -11985,7 +12053,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "a conversational analytics response is returned"
       ],
-      "evidence": "Conversational analytics response in Tableau Next",
+      "expectedResult": "Conversational analytics response in Tableau Next",
       "sourceIds": [
         "SRC-182"
       ],
@@ -11995,6 +12063,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-073-AC-01",
       "storyId": "US-073",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
         "@US-073-AC-01",
@@ -12012,7 +12081,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "accounts predicted as likely due to reorder are flagged"
       ],
-      "evidence": "Account list showing accounts flagged as likely due to reorder",
+      "expectedResult": "Account list showing accounts flagged as likely due to reorder",
       "sourceIds": [
         "SRC-175"
       ],
@@ -12022,6 +12091,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-073-AC-02",
       "storyId": "US-073",
+      "personaId": "PER-REP",
       "type": "Boundary",
       "tags": [
         "@US-073-AC-02",
@@ -12038,7 +12108,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "no account is flagged from that model"
       ],
-      "evidence": "Account list showing no flag from the inactive model",
+      "expectedResult": "Account list showing no flag from the inactive model",
       "sourceIds": [
         "SRC-175"
       ],
@@ -12046,63 +12116,12 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-075-AC-01",
-      "storyId": "US-075",
+      "id": "US-073-AC-03",
+      "storyId": "US-073",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
-        "@US-075-AC-01",
-        "@positive",
-        "@opt-cap-081-01"
-      ],
-      "scenario": "See a flagged account ready for follow-up",
-      "given": [
-        "an account is flagged as likely due to reorder"
-      ],
-      "when": [
-        "the account rep opens the flagged account"
-      ],
-      "then": [
-        "the account rep sees that the account is flagged for reorder follow-up"
-      ],
-      "evidence": "Account view showing the reorder follow-up flag",
-      "sourceIds": [
-        "SRC-175"
-      ],
-      "verificationStatus": "NOT RUN",
-      "status": ""
-    },
-    {
-      "id": "US-075-AC-02",
-      "storyId": "US-075",
-      "type": "Positive",
-      "tags": [
-        "@US-075-AC-02",
-        "@positive",
-        "@opt-cap-081-01"
-      ],
-      "scenario": "Review flagged accounts from the account list",
-      "given": [
-        "accounts are flagged as likely due to reorder"
-      ],
-      "when": [
-        "the account rep reviews the account list"
-      ],
-      "then": [
-        "the flagged accounts are shown for follow-up"
-      ],
-      "evidence": "Account list showing flagged accounts for follow-up",
-      "sourceIds": [
-        "SRC-175"
-      ],
-      "verificationStatus": "NOT RUN",
-      "status": ""
-    },
-    {
-      "id": "US-076-AC-01",
-      "storyId": "US-076",
-      "type": "Positive",
-      "tags": [
-        "@US-076-AC-01",
+        "@US-073-AC-03",
         "@positive",
         "@opt-cap-070-01"
       ],
@@ -12117,7 +12136,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the account rep is asked to confirm before the change executes"
       ],
-      "evidence": "Confirmation prompt in the store agent conversation",
+      "expectedResult": "Confirmation prompt in the store agent conversation",
       "sourceIds": [
         "SRC-160"
       ],
@@ -12125,11 +12144,12 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-076-AC-02",
-      "storyId": "US-076",
+      "id": "US-073-AC-04",
+      "storyId": "US-073",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
-        "@US-076-AC-02",
+        "@US-073-AC-04",
         "@positive",
         "@opt-cap-070-01"
       ],
@@ -12143,7 +12163,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the record change executes"
       ],
-      "evidence": "Record changed after confirmation",
+      "expectedResult": "Record changed after confirmation",
       "sourceIds": [
         "SRC-160"
       ],
@@ -12151,11 +12171,12 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
-      "id": "US-076-AC-03",
-      "storyId": "US-076",
+      "id": "US-073-AC-05",
+      "storyId": "US-073",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
-        "@US-076-AC-03",
+        "@US-073-AC-05",
         "@positive",
         "@opt-cap-070-01"
       ],
@@ -12169,7 +12190,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the record change does not execute"
       ],
-      "evidence": "Record unchanged while confirmation is pending",
+      "expectedResult": "Record unchanged while confirmation is pending",
       "sourceIds": [
         "SRC-160"
       ],
@@ -12177,8 +12198,69 @@ window.DELIVERY_GUIDE_DATA = {
       "status": ""
     },
     {
+      "id": "US-073-AC-06",
+      "storyId": "US-073",
+      "personaId": "PER-MANAGER",
+      "type": "Positive",
+      "tags": [
+        "@US-073-AC-06",
+        "@positive",
+        "@opt-cap-081-01"
+      ],
+      "scenario": "Flag only accounts above the manager's threshold",
+      "given": [
+        "the sales manager has set a reorder threshold",
+        "the admin has entered it"
+      ],
+      "when": [
+        "the account rep reviews accounts"
+      ],
+      "then": [
+        "only accounts at or above the threshold are flagged for reorder follow-up"
+      ],
+      "expectedResult": "Account list showing flags only for accounts at or above the threshold",
+      "sourceIds": [
+        "SRC-175",
+        "SRC-196",
+        "SRC-197"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
+      "id": "US-073-AC-07",
+      "storyId": "US-073",
+      "personaId": "PER-MANAGER",
+      "type": "Positive",
+      "tags": [
+        "@US-073-AC-07",
+        "@positive",
+        "@opt-cap-081-01"
+      ],
+      "scenario": "A changed threshold changes the flagged accounts",
+      "given": [
+        "the sales manager raises the reorder threshold",
+        "the admin enters the new value"
+      ],
+      "when": [
+        "the account rep reviews accounts again"
+      ],
+      "then": [
+        "accounts below the new threshold are no longer flagged"
+      ],
+      "expectedResult": "Account list with fewer flagged accounts after the change",
+      "sourceIds": [
+        "SRC-175",
+        "SRC-196",
+        "SRC-197"
+      ],
+      "verificationStatus": "NOT RUN",
+      "status": ""
+    },
+    {
       "id": "US-085-AC-01",
       "storyId": "US-085",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-085-AC-01",
@@ -12196,7 +12278,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the views show agent session data"
       ],
-      "evidence": "Observability session and intent views",
+      "expectedResult": "Observability session and intent views",
       "sourceIds": [
         "SRC-162",
         "SRC-163"
@@ -12207,6 +12289,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-085-AC-02",
       "storyId": "US-085",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-085-AC-02",
@@ -12223,7 +12306,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "agent performance analytics, intent clusters and tags and health alerts are shown"
       ],
-      "evidence": "Agent Analytics dashboard and Agent Health alerts",
+      "expectedResult": "Agent Analytics dashboard and Agent Health alerts",
       "sourceIds": [
         "SRC-162",
         "SRC-163"
@@ -12234,6 +12317,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-085-AC-03",
       "storyId": "US-085",
+      "personaId": "PER-ADMIN",
       "type": "Boundary",
       "tags": [
         "@US-085-AC-03",
@@ -12250,7 +12334,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "those observability tools do not have data"
       ],
-      "evidence": "Observability tools without data before session tracing is enabled",
+      "expectedResult": "Observability tools without data before session tracing is enabled",
       "sourceIds": [
         "SRC-162",
         "SRC-163"
@@ -12261,6 +12345,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-089-AC-01",
       "storyId": "US-089",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-089-AC-01",
@@ -12278,7 +12363,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "Data 360 usage types are shown in Digital Wallet"
       ],
-      "evidence": "Digital Wallet Data 360 consumption card",
+      "expectedResult": "Digital Wallet Data 360 consumption card",
       "sourceIds": [
         "SRC-187",
         "SRC-188"
@@ -12289,6 +12374,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-089-AC-02",
       "storyId": "US-089",
+      "personaId": "PER-ADMIN",
       "type": "Positive",
       "tags": [
         "@US-089-AC-02",
@@ -12305,7 +12391,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "usage types map to Data Services credits or Flex Credits based on the license and contract"
       ],
-      "evidence": "Consumption card showing Data Services credits or Flex Credits mapping",
+      "expectedResult": "Consumption card showing Data Services credits or Flex Credits mapping",
       "sourceIds": [
         "SRC-187",
         "SRC-188"
@@ -12316,6 +12402,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-089-AC-04",
       "storyId": "US-089",
+      "personaId": "PER-ADMIN",
       "type": "Boundary",
       "tags": [
         "@US-089-AC-04",
@@ -12332,7 +12419,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "some usage types are unmetered"
       ],
-      "evidence": "Consumption card showing unmetered usage types",
+      "expectedResult": "Consumption card showing unmetered usage types",
       "sourceIds": [
         "SRC-187",
         "SRC-188"
@@ -12343,6 +12430,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-090-AC-01",
       "storyId": "US-090",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
         "@US-090-AC-01",
@@ -12360,7 +12448,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the account text field is updated automatically in the Account Intelligence view"
       ],
-      "evidence": "Account text field updated in the Account Intelligence view",
+      "expectedResult": "Account text field updated in the Account Intelligence view",
       "sourceIds": [
         "SRC-153"
       ],
@@ -12370,6 +12458,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-090-AC-02",
       "storyId": "US-090",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
         "@US-090-AC-02",
@@ -12386,7 +12475,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the account rep can accept, decline or edit the suggestion in the Account Intelligence view"
       ],
-      "evidence": "Field update suggestion in the Account Intelligence view",
+      "expectedResult": "Field update suggestion in the Account Intelligence view",
       "sourceIds": [
         "SRC-153"
       ],
@@ -12396,6 +12485,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-090-AC-03",
       "storyId": "US-090",
+      "personaId": "PER-REP",
       "type": "Positive",
       "tags": [
         "@US-090-AC-03",
@@ -12412,7 +12502,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "the account text field shows the accepted or edited value"
       ],
-      "evidence": "Account text field value after accepting or editing a suggestion",
+      "expectedResult": "Account text field value after accepting or editing a suggestion",
       "sourceIds": [
         "SRC-153"
       ],
@@ -12422,6 +12512,7 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "US-090-AC-04",
       "storyId": "US-090",
+      "personaId": "PER-REP",
       "type": "Boundary",
       "tags": [
         "@US-090-AC-04",
@@ -12438,7 +12529,7 @@ window.DELIVERY_GUIDE_DATA = {
       "then": [
         "notifications for account field updates are not available in Slack"
       ],
-      "evidence": "No account field update notification in Slack",
+      "expectedResult": "No account field update notification in Slack",
       "sourceIds": [
         "SRC-153"
       ],
@@ -17096,18 +17187,42 @@ window.DELIVERY_GUIDE_DATA = {
     },
     {
       "id": "DEC-020",
-      "statement": "What the buyer sees after an agent creates a case",
-      "owner": "Owner (TBC)",
-      "date": "2026-12-28",
-      "status": "Open",
+      "statement": "What the buyer sees after an agent creates a case. After the store agent creates a case, the buyer sees the case number in the agent's reply and receives a confirmation email (auto-response rule or record-triggered flow, configured). A buyer who uses the Contact Support form lands on its standard confirmation page with case number.",
+      "owner": "Rajeev",
+      "date": "2026-12-30",
+      "status": "Accepted",
       "authority": "Owner decision"
     },
     {
       "id": "DEC-021",
-      "statement": "Who owns the reorder prediction threshold and what counts as past due",
-      "owner": "Owner (TBC)",
-      "date": "2026-12-28",
-      "status": "Open",
+      "statement": "Sales manager (PER-MANAGER) owns the reorder flag threshold and the past due definition; the admin enters the value. Covered by manager ACs on US-073. Note: the threshold is configurable as a flow decision on the prediction score.",
+      "owner": "Rajeev",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-022",
+      "statement": "No auto filled cart. Reorder uses standard reorder from order history and standard quick order. US-075 deleted; ID not reused. Deleted IDs: US-075, US-075-AC-01, US-075-AC-02.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-023",
+      "statement": "Deleted IDs: US-076, US-076-AC-01, US-076-AC-02, US-076-AC-03. US-076 merged into US-073 as CAP-070 and US-073-AC-03, US-073-AC-04, US-073-AC-05; deleted IDs are not reused.",
+      "owner": "Rajeev",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-024",
+      "statement": "Fold persona-split stories into their parent story as acceptance criteria with their own persona. US-055 merged into US-024 (US-055-AC-01 -> US-024-AC-05, US-055-AC-02 -> US-024-AC-06, PER-ADMIN); US-056 merged into US-039 (US-056-AC-01 -> US-039-AC-05, PER-BUYER; US-056-AC-02 dropped as repeating US-039-AC-03); US-053 merged into US-029 (US-053-AC-01 -> US-029-AC-05, US-053-AC-02 -> US-029-AC-06, PER-BUYER); US-054 merged into US-043 (US-054-AC-01 -> US-043-AC-06, PER-BUYER, replacing US-043-AC-01; US-054-AC-02 dropped as repeating US-042-AC-02); US-023-AC-03 dropped as repeating US-022-AC-03. Deleted IDs are not reused: US-053, US-054, US-055, US-056, US-053-AC-01, US-053-AC-02, US-054-AC-01, US-054-AC-02, US-055-AC-01, US-055-AC-02, US-056-AC-01, US-056-AC-02, US-043-AC-01, US-023-AC-03.",
+      "owner": "Rajeev",
+      "date": "2026-12-30",
+      "status": "Accepted",
       "authority": "Owner decision"
     }
   ],
@@ -19427,8 +19542,8 @@ window.DELIVERY_GUIDE_DATA = {
       "title": "Case Object Reference",
       "url": "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_case.htm",
       "versionOrState": "Captured in DataModel workbook; snapshot 2026-11-13",
-      "lastChecked": "2026-12-27",
-      "supports": "Official Salesforce Object Reference entry for Case records used for customer issues and requests.",
+      "lastChecked": "2026-12-30",
+      "supports": "CaseNumber properties Autonumber, Defaulted on create; 'Assigned automatically when each case is inserted. It can’t be set directly, and it can’t be modified after the case is created.'",
       "limits": "Object reference only; not proof of case process, sharing or org enablement.",
       "category": "Salesforce B2B Commerce",
       "useFor": [
@@ -21415,6 +21530,123 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "authorityTier": "primary-official",
       "status": "active"
+    },
+    {
+      "id": "SRC-193",
+      "title": "Contact Support Form (Experience Cloud)",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.rss_contact_support_form.htm&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-30",
+      "supports": "Confirmation Title default text is 'Your case was created.'; Case Summary 'Shows the case subject and case number for the user’s future reference.'",
+      "limits": "Documentation only; not proven in the target org; confirmation text and case summary are Experience Builder component properties that depend on site setup.",
+      "category": "Salesforce Service",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "service",
+        "case",
+        "contact-support-form",
+        "confirmation",
+        "case-number"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-194",
+      "title": "Automate Case Processing with Rules",
+      "url": "https://help.salesforce.com/s/articleView?id=service.automation_rules_queues_parent.htm&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-30",
+      "supports": "'Auto-response rules let you automatically send email responses to lead or case submissions based on the record’s attributes.'",
+      "limits": "Documentation only; not proven in the target org; rule entries, email templates and activation depend on org configuration.",
+      "category": "Salesforce Service",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "service",
+        "auto-response-rules",
+        "email",
+        "case"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-195",
+      "title": "Send an Email in a Flow (Send Email action)",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.automate_flow_build_send_email_from_a_flow.htm&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-30",
+      "supports": "'Compose your email's subject and body directly in the Send Email action element, without an email template. You can send to any email address and use merge fields from any object in your org.' Steps include 'to create a record-triggered flow, click Triggered | Record-Triggered Flow' and 'Add and configure a Send Email action element.'",
+      "limits": "Documentation only; not proven in the target org; the Send Email action requires domain-level and user-level email verification and depends on org configuration.",
+      "category": "Salesforce Service",
+      "useFor": [
+        "capability-catalog",
+        "solution-design",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "service",
+        "flow",
+        "send-email",
+        "record-triggered-flow",
+        "email"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-196",
+      "title": "How to Use Data Cloud AI Model Predictions in Flow",
+      "url": "https://developer.salesforce.com/blogs/2024/08/how-to-use-data-cloud-ai-model-predictions-in-flow",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-30",
+      "supports": "\"We can drive the process flow based on the output of the AI prediction. In this case, we want to take action if the chance of adoption falls below 50%.\"",
+      "limits": "Documentation only; blog example uses an animal adoption model and Slack; not proven in the target org.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "capability-catalog",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "data-cloud",
+        "prediction",
+        "flow",
+        "decision",
+        "threshold"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-197",
+      "title": "Using AI Model Output in Data Cloud with Prediction Jobs",
+      "url": "https://developer.salesforce.com/blogs/2024/12/using-ai-model-output-in-data-cloud-with-prediction-jobs",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-30",
+      "supports": "\"Since the output is a data model object, we can join it with the parent source to view details about each animal.\" \"Batch data transforms: Incorporate predictive output into data transformations to filter and aggregate relevant records\"",
+      "limits": "Documentation only; blog example uses an animal adoption model and prediction jobs; not proven in the target org.",
+      "category": "Salesforce Data 360",
+      "useFor": [
+        "capability-catalog",
+        "acceptance-criteria"
+      ],
+      "topics": [
+        "data-cloud",
+        "prediction-job",
+        "data-model-object",
+        "filter",
+        "flow"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
     }
   ],
   "kpis": [
@@ -21511,7 +21743,6 @@ window.DELIVERY_GUIDE_DATA = {
         "US-030",
         "US-031",
         "US-033",
-        "US-053",
         "US-066",
         "US-067"
       ],
@@ -21763,7 +21994,6 @@ window.DELIVERY_GUIDE_DATA = {
         "US-027",
         "US-028",
         "US-029",
-        "US-053",
         "US-066"
       ],
       "capabilityIds": [
@@ -21826,7 +22056,6 @@ window.DELIVERY_GUIDE_DATA = {
         "US-030",
         "US-031",
         "US-033",
-        "US-053",
         "US-066",
         "US-067"
       ],
@@ -21871,8 +22100,7 @@ window.DELIVERY_GUIDE_DATA = {
       "storyIds": [
         "US-023",
         "US-024",
-        "US-025",
-        "US-055"
+        "US-025"
       ],
       "capabilityIds": [
         "CAP-024",
@@ -22017,7 +22245,6 @@ window.DELIVERY_GUIDE_DATA = {
         "US-050",
         "US-051",
         "US-052",
-        "US-056",
         "US-068"
       ],
       "capabilityIds": [
@@ -22133,8 +22360,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-041",
         "US-042",
         "US-043",
-        "US-044",
-        "US-054"
+        "US-044"
       ],
       "capabilityIds": [
         "CAP-034",
@@ -22218,8 +22444,6 @@ window.DELIVERY_GUIDE_DATA = {
         "US-071",
         "US-072",
         "US-073",
-        "US-075",
-        "US-076",
         "US-085",
         "US-089",
         "US-090"
@@ -22302,8 +22526,6 @@ window.DELIVERY_GUIDE_DATA = {
         "US-071",
         "US-072",
         "US-073",
-        "US-075",
-        "US-076",
         "US-085",
         "US-089",
         "US-090"
@@ -22667,8 +22889,7 @@ window.DELIVERY_GUIDE_DATA = {
       "reason": "",
       "decisionId": "DEC-004",
       "storyIds": [
-        "US-024",
-        "US-055"
+        "US-024"
       ],
       "gapFlag": false,
       "gapReasons": []
@@ -22752,8 +22973,7 @@ window.DELIVERY_GUIDE_DATA = {
       "reason": "",
       "decisionId": "DEC-004",
       "storyIds": [
-        "US-029",
-        "US-053"
+        "US-029"
       ],
       "gapFlag": false,
       "gapReasons": []
@@ -22801,8 +23021,7 @@ window.DELIVERY_GUIDE_DATA = {
       "reason": "",
       "decisionId": "DEC-004",
       "storyIds": [
-        "US-039",
-        "US-056"
+        "US-039"
       ],
       "gapFlag": false,
       "gapReasons": []
@@ -22850,8 +23069,7 @@ window.DELIVERY_GUIDE_DATA = {
       "reason": "",
       "decisionId": "DEC-004",
       "storyIds": [
-        "US-043",
-        "US-054"
+        "US-043"
       ],
       "gapFlag": false,
       "gapReasons": []
@@ -23092,8 +23310,7 @@ window.DELIVERY_GUIDE_DATA = {
       "reason": "",
       "decisionId": "DEC-004",
       "storyIds": [
-        "US-066",
-        "US-075"
+        "US-066"
       ],
       "gapFlag": false,
       "gapReasons": []
@@ -23118,7 +23335,7 @@ window.DELIVERY_GUIDE_DATA = {
       "decisionId": "DEC-004",
       "storyIds": [
         "US-068",
-        "US-076"
+        "US-073"
       ],
       "gapFlag": false,
       "gapReasons": []
@@ -23166,8 +23383,7 @@ window.DELIVERY_GUIDE_DATA = {
       "reason": "",
       "decisionId": "DEC-004",
       "storyIds": [
-        "US-073",
-        "US-075"
+        "US-073"
       ],
       "gapFlag": false,
       "gapReasons": []
@@ -23296,7 +23512,7 @@ window.DELIVERY_GUIDE_DATA = {
         "US-002",
         "US-022",
         "US-021",
-        "US-053",
+        "US-029",
         "US-036",
         "US-042",
         "US-003",
@@ -23337,7 +23553,6 @@ window.DELIVERY_GUIDE_DATA = {
       "narrative": "A buyer requests a quote from the cart, reviews it once approved, accepts it into the cart at the approved prices and checks out.",
       "storyIds": [
         "US-023",
-        "US-055",
         "US-024",
         "US-025",
         "US-003",
@@ -23366,7 +23581,6 @@ window.DELIVERY_GUIDE_DATA = {
       "storyIds": [
         "US-038",
         "US-037",
-        "US-056",
         "US-039",
         "US-041",
         "US-043",
@@ -23542,8 +23756,9 @@ window.DELIVERY_GUIDE_DATA = {
       "storyIds": [
         "US-011",
         "US-002",
-        "US-053",
-        "US-054",
+        "US-029",
+        "US-042",
+        "US-043",
         "US-030"
       ],
       "demoScenario": "A signed-in buyer reviews cart lines, chooses a shipping address and delivery method, selects card payment and pays by card at checkout; the card payment is accepted and an order summary is created.",
@@ -23668,7 +23883,7 @@ window.DELIVERY_GUIDE_DATA = {
       "predictionSource": "none",
       "thresholdOwner": "none",
       "humanCheck": "buyer confirms before the case is created",
-      "fallback": "GAP: buyer response after case creation pending DEC-020",
+      "fallback": "Buyer sees case number in the agent reply and gets a confirmation email (DEC-020)",
       "feedbackMeasure": "KPI-012",
       "stepCount": 1,
       "stageIds": [
@@ -23724,18 +23939,16 @@ window.DELIVERY_GUIDE_DATA = {
       "id": "JRN-19",
       "name": "Predicted reorder",
       "personaId": "PER-REP",
-      "narrative": "An account rep sees accounts flagged as likely due to reorder, receives a drafted follow-up note and cart for a flagged account, and confirms before the agent changes anything.",
+      "narrative": "An account rep sees accounts flagged as likely due to reorder and confirms before the agent changes anything.",
       "storyIds": [
-        "US-073",
-        "US-075",
-        "US-076"
+        "US-073"
       ],
       "demoScenario": "At ABC Med, an account rep sees a hospital account flagged as likely due to reorder, reviews the flagged account, and confirms before the agent changes anything.",
       "journeyType": "ai",
       "trigger": "an account is flagged as likely due to reorder",
       "predictionSource": "Data 360 predictive model (US-073)",
-      "thresholdOwner": "DEC-021",
-      "humanCheck": "rep confirms before any record change (US-076)",
+      "thresholdOwner": "Sales manager (DEC-021)",
+      "humanCheck": "rep confirms before any record change (US-073)",
       "fallback": "GAP: cited sources do not describe a fallback when no account is flagged as likely due to reorder",
       "feedbackMeasure": "GAP: no KPI measures follow-up results yet",
       "stepCount": 3,
@@ -23938,8 +24151,8 @@ window.DELIVERY_GUIDE_DATA = {
       "journeyId": "JRN-02",
       "stepNo": 9,
       "stageId": "STG-CART",
-      "storyId": "US-053",
-      "acId": "US-053-AC-01",
+      "storyId": "US-029",
+      "acId": "US-029-AC-05",
       "personaId": "PER-BUYER",
       "handoff": "delivery address and method"
     },
@@ -24064,8 +24277,8 @@ window.DELIVERY_GUIDE_DATA = {
       "journeyId": "JRN-03",
       "stepNo": 2,
       "stageId": "STG-QUOTES",
-      "storyId": "US-055",
-      "acId": "US-055-AC-01",
+      "storyId": "US-024",
+      "acId": "US-024-AC-05",
       "personaId": "PER-ADMIN",
       "handoff": "approved quote"
     },
@@ -24127,8 +24340,8 @@ window.DELIVERY_GUIDE_DATA = {
       "journeyId": "JRN-04",
       "stepNo": 3,
       "stageId": "STG-RETURNS",
-      "storyId": "US-056",
-      "acId": "US-056-AC-01",
+      "storyId": "US-039",
+      "acId": "US-039-AC-05",
       "personaId": "PER-BUYER",
       "handoff": "return request"
     },
@@ -24586,8 +24799,8 @@ window.DELIVERY_GUIDE_DATA = {
       "journeyId": "JRN-11",
       "stepNo": 3,
       "stageId": "STG-CART",
-      "storyId": "US-053",
-      "acId": "US-053-AC-01",
+      "storyId": "US-029",
+      "acId": "US-029-AC-05",
       "personaId": "PER-BUYER",
       "handoff": "delivery address and method"
     },
@@ -24595,8 +24808,8 @@ window.DELIVERY_GUIDE_DATA = {
       "journeyId": "JRN-11",
       "stepNo": 4,
       "stageId": "STG-PAYMENTS",
-      "storyId": "US-054",
-      "acId": "US-054-AC-02",
+      "storyId": "US-042",
+      "acId": "US-042-AC-02",
       "personaId": "PER-BUYER",
       "handoff": "card payment option"
     },
@@ -24604,8 +24817,8 @@ window.DELIVERY_GUIDE_DATA = {
       "journeyId": "JRN-11",
       "stepNo": 5,
       "stageId": "STG-PAYMENTS",
-      "storyId": "US-054",
-      "acId": "US-054-AC-01",
+      "storyId": "US-043",
+      "acId": "US-043-AC-06",
       "personaId": "PER-BUYER",
       "handoff": "card payment"
     },
@@ -24785,25 +24998,25 @@ window.DELIVERY_GUIDE_DATA = {
       "stepNo": 1,
       "stageId": "STG-OPERATIONS",
       "storyId": "US-073",
+      "acId": "US-073-AC-06",
+      "personaId": "PER-MANAGER",
+      "handoff": "reorder threshold set"
+    },
+    {
+      "journeyId": "JRN-19",
+      "stepNo": 2,
+      "stageId": "STG-OPERATIONS",
+      "storyId": "US-073",
       "acId": "US-073-AC-01",
       "personaId": "PER-REP",
       "handoff": "accounts flagged as likely due to reorder"
     },
     {
       "journeyId": "JRN-19",
-      "stepNo": 2,
-      "stageId": "STG-OPERATIONS",
-      "storyId": "US-075",
-      "acId": "US-075-AC-01",
-      "personaId": "PER-REP",
-      "handoff": "flagged account follow-up"
-    },
-    {
-      "journeyId": "JRN-19",
       "stepNo": 3,
       "stageId": "STG-OPERATIONS",
-      "storyId": "US-076",
-      "acId": "US-076-AC-02",
+      "storyId": "US-073",
+      "acId": "US-073-AC-04",
       "personaId": "PER-REP",
       "handoff": "confirmed record change"
     }
@@ -24831,7 +25044,7 @@ window.DELIVERY_GUIDE_DATA = {
     "export.button": "Use with AI",
     "export.caret": "▾",
     "export.menu.label": "Use with AI",
-    "footer.disclaimer": "ABC Med · Delivery Guide · v{version} — Fictional ABC Med demo content, DRAFT, NOT RUN, no warranty. Not a real company, not approved requirements, not org-verified.",
+    "footer.disclaimer": "ABC Med · Delivery Guide · v{version} — Fictional ABC Med demo content, candidate data, NOT RUN, no warranty. Not a real company, not approved requirements, not org-verified.",
     "footer.csvSource": "Source CSVs",
     "footer.sources": "Sources",
     "dialog.close": "Close",
@@ -24847,7 +25060,7 @@ window.DELIVERY_GUIDE_DATA = {
     "overview.title": "B2B Commerce Delivery Guide",
     "overview.lead": "ABC Med is a fictional medical-device provider used as a worked example for a reusable industry reference. It covers the full buying journey in {stages} stages, with {stories} user stories, {acceptanceCriteria} Gherkin acceptance criteria and {journeys} end to end journeys, each tied to official Salesforce sources.",
     "overview.note.title": "Read this correctly",
-    "overview.note.body": "All rows are DRAFT candidates with verification NOT RUN — adapt them; do not treat them as accepted policy.",
+    "overview.note.body": "All rows are candidate records with verification NOT RUN — adapt them; do not treat them as accepted policy.",
     "overview.banner.label": "Coverage:",
     "overview.banner.ok": "{covered}/{inScope} in-scope capabilities mapped to stories. Every story appears in at least one end to end journey.",
     "overview.banner.gap": "Gaps present — not complete. {gapCount} capability gap(s) require attention before coverage can be considered complete. Every story appears in at least one end to end journey.",
@@ -24904,7 +25117,7 @@ window.DELIVERY_GUIDE_DATA = {
     "journeys.persona": "Persona: {persona}",
     "stories.eyebrow": "Story catalogue",
     "stories.title": "Stories",
-    "stories.lead": "All stories are DRAFT candidates with requirement sources and Gherkin acceptance criteria.",
+    "stories.lead": "Stories carry a lifecycle status and a short reason",
     "stories.search.label": "Search stories",
     "stories.search.placeholder": "Search story, actor, capability...",
     "stories.filter.stage": "Stage",
@@ -24915,12 +25128,15 @@ window.DELIVERY_GUIDE_DATA = {
     "stories.filter.allPersonas": "All personas",
     "stories.filter.allCapabilities": "All capabilities",
     "stories.filter.allJourneys": "All journeys",
+    "stories.filter.status": "Status",
+    "stories.filter.allStatuses": "All statuses",
+    "stories.statusCounts": "Stories by status",
+    "stories.statusCountItem": "{status}: {count}",
     "stories.count": "{visible} of {total} stories",
     "stories.empty": "No stories match your filters.",
     "stories.clearFilters": "Clear filters",
     "stories.legend.title": "Badge legend",
     "stories.legend.route": "Route",
-    "stories.legend.draft": "DRAFT story",
     "stories.legend.notRun": "Verification NOT RUN",
     "stories.legend.acPositive": "Positive AC",
     "stories.legend.acNegative": "Negative AC",
@@ -24934,12 +25150,13 @@ window.DELIVERY_GUIDE_DATA = {
     "story.traceability": "Traceability",
     "story.copyGherkin": "Copy Gherkin",
     "story.copyMarkdown": "Copy Markdown",
+    "ac.asA": "As a {persona}",
     "ac.given": "Given",
     "ac.when": "When",
     "ac.then": "Then",
     "ac.and": "And",
     "ac.showGherkin": "Show Gherkin",
-    "ac.evidence": "Evidence:",
+    "ac.expectedResult": "Expected result:",
     "ac.verification": "Verification:",
     "trace.stage": "Stage",
     "trace.screens": "Screens",
@@ -25029,7 +25246,7 @@ window.DELIVERY_GUIDE_DATA = {
     "copy.label.storyLink": "Story link for {id}",
     "copy.label.journeyMarkdown": "Journey Markdown for {id}",
     "copy.label.buildSpec": "Build spec for {id}",
-    "llms.summary": "Fictional ABC Med worked example for the B2B Commerce Delivery Guide. All stories are DRAFT and verification is NOT RUN.",
+    "llms.summary": "Fictional ABC Med worked example for the B2B Commerce Delivery Guide. Stories carry a lifecycle status and verification is NOT RUN.",
     "llms.schema": "Schema",
     "llms.buildReadme": "Build spec README",
     "llms.section.data": "Data",
@@ -25073,6 +25290,12 @@ window.DELIVERY_GUIDE_DATA = {
     "persona.journeys": "Journeys",
     "persona.stories": "Stories",
     "persona.details": "Persona details",
-    "error.persona": "Persona not found: {id}"
+    "error.persona": "Persona not found: {id}",
+    "status.draft": "DRAFT",
+    "status.readyToDesign": "READY TO DESIGN",
+    "status.readyToBuild": "READY TO BUILD",
+    "status.blocked": "BLOCKED",
+    "status.built": "BUILT",
+    "status.tested": "TESTED"
   }
 };

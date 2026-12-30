@@ -108,11 +108,12 @@ def build_markdown(payload):
 
     def gherkin_for_ac(ac):
         tags = " ".join(["@" + ac["id"]] + [x for x in (ac.get("tags") or []) if x != "@" + ac["id"]])
-        lines = [tags, "Scenario: " + ac["scenario"]]
+        persona_name = (personas.get(ac.get("personaId")) or {}).get("name") or ac.get("personaId", "")
+        lines = [tags, "As a " + persona_name, "Scenario: " + ac["scenario"]]
         for prefix, key in (("  Given ", "given"), ("  When ", "when"), ("  Then ", "then")):
             for i, item in enumerate(ac[key]):
                 lines.append((prefix if i == 0 else "  And ") + item)
-        lines.append("  # " + payload["ui"]["ac.evidence"] + " " + ac["evidence"] + "  " + payload["ui"]["ac.verification"] + " " + ac["verificationStatus"])
+        lines.append("  # " + payload["ui"]["ac.expectedResult"] + " " + ac["expectedResult"] + "  " + payload["ui"]["ac.verification"] + " " + ac["verificationStatus"])
         return "\n".join(lines)
 
     def story_markdown(story):
@@ -130,6 +131,7 @@ def build_markdown(payload):
             "- Applicability: " + story["applicability"],
             "- Evidence status: " + story["evidenceStatus"] + " · Verification: " + story["verificationStatus"],
             "- Status: " + story["status"],
+            "- Status reason: " + (story.get("statusReason") or "—"),
             "",
             "## User story",
             story["userStory"],
@@ -289,6 +291,8 @@ def main():
     for r in data["stories"]:
         for field in ("capabilityIds", "screenIds"):
             r[field] = split_semicolon(r.get(field, ""))
+        r["status"] = (r.get("status") or "").strip()
+        r["statusReason"] = (r.get("statusReason") or "").strip()
     for r in data["acceptanceCriteria"]:
         r["sourceIds"] = split_semicolon(r.get("sourceIds", ""))
         r["tags"] = [t for t in (r.get("tags") or "").split() if t]

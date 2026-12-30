@@ -1,2 +1,2 @@
-id,storyId,type,tags,scenario,given,when,then,evidence,sourceIds,verificationStatus,status
-EXAMPLE-US-002-AC-04,US-002,Positive,@positive @opt-cap005-01,Remove the last cart line,a cart with one cart line,the buyer removes the last line,the line is removed | the empty-cart state appears,Empty-cart state and cart line count of zero,SRC-002;SRC-004,NOT RUN,
+id,storyId,personaId,type,tags,scenario,given,when,then,expectedResult,sourceIds,verificationStatus,status
+EXAMPLE-US-002-AC-04,US-002,PER-BUYER,Positive,@positive @opt-cap005-01,Remove the last cart line,a cart with one cart line,the buyer removes the last line,the line is removed | the empty-cart state appears,Empty-cart state and cart line count of zero,SRC-002;SRC-004,NOT RUN,

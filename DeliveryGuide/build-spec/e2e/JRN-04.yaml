@@ -1,4 +1,4 @@
-# JRN-04 setup.provides deliveredOrderId: fixture delivers an order for US-056 and US-039; US-035 is a prerequisite for fulfillment.
+# JRN-04 setup.provides deliveredOrderId: fixture delivers an order for US-039; US-035 is a prerequisite for fulfillment.
 # Fixture action after step 4: activate the managed RMA return order created in step 4 and mark returned items received before step 5.
 e2eVersion: 0.1
 profile: build-profile.yaml
@@ -7,18 +7,21 @@ name: Cancel, return and refund
 status: DRAFT
 prerequisiteStories:
 - US-003
+- US-004
+- US-011
 - US-030
 - US-034
 - US-035
 - US-039
 - US-040
+- US-042
 users:
 - alias: service_agent
   fromStory: US-038
 - alias: finance_ops
   fromStory: US-037
 - alias: buyer_a
-  fromStory: US-056
+  fromStory: US-039
 setup:
   create: scripts/fixture.py --journey JRN-04
   reset: scripts/reset.py --journey JRN-04
@@ -47,8 +50,8 @@ steps:
   carries: []
   evidence: Record Tax Reversals flow run log and tax reversal request
 - stepNo: 3
-  storyId: US-056
-  acId: US-056-AC-01
+  storyId: US-039
+  acId: US-039-AC-05
   actor: buyer_a
   uses:
   - deliveredOrderId

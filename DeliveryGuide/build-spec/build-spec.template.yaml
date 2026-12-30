@@ -17,7 +17,7 @@ devDocs:                       # developer sources the builder must read before 
   # Cover: object reference, setup or config guide, API or metadata reference, tool setup.
   - sourceId: SRC-000
     use: TODO                  # what the builder takes from it (fields, setup steps, API call)
-    section: TODO              # page section or anchor; excerpt goes in excerpts/<storyId>.md
+    section: TODO              # page section or anchor; quoted wording goes in sourceQuotes
 
 components:                    # exact Salesforce pieces, by API name, in build order
   - id: C-01
@@ -47,12 +47,18 @@ steps:                         # ordered; one executor each
     expect: ""                 # machine checkable
     maxAttempts: 3
 
-checks:                        # one or more per AC; a script decides pass or fail
+checks:                        # one or more per AC; reference the acId only (wording comes from acceptance-criteria.csv)
   - acId: US-000-AC-01
     tool: cli                  # cli | mcp | browser
     asUser: TODO               # alias from testData.users; required for browser checks
     command: ""                # e.g. sf data query --query "..." --json
     expect: ""                 # exact value, count or exit code
+
+sourceQuotes:                  # justification for every checked acId: official page wording, word for word
+  - acId: US-000-AC-01         # at least one entry per AC in checks, or an openQuestions line naming the gap
+    sourceId: SRC-000          # active source from sources.csv
+    section: TODO              # page section or anchor
+    quote: ""                  # up to 300 characters, copied word for word from the official page
 
 knownPitfalls: []              # lessons from earlier attempts, one line each
 openQuestions: []              # anything TODO the builder must not guess

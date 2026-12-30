@@ -20,10 +20,22 @@ Collections: `stages`, `personas`, `capabilities`, `enablers`, `stories`, `accep
 `id` (STG-...), `name`, `narrative`, `primaryPersonaIds` -> personas, `capabilityIds` -> capabilities, `storyIds` -> stories, `screenIds` -> screens, `dataEntityIds` -> dataEntities.
 
 ### stories
-`id` (US-NNN), `title`, `stageId` -> stages, `capabilityIds` -> capabilities, `screenIds` -> screens, `personaId` -> personas, `asA`, `iWant`, `soThat`, `userStory`, `scope`, `outOfScope`, `route`, `requirementSource` -> decisions, `applicability`, `evidenceStatus`, `verificationStatus`, `status`, `acceptanceCriteriaIds` -> acceptanceCriteria, `docRefs` -> sources, `dataEntityIds` -> dataEntities.
+`id` (US-NNN), `title`, `stageId` -> stages, `capabilityIds` -> capabilities, `screenIds` -> screens, `personaId` -> personas, `asA`, `iWant`, `soThat`, `userStory`, `scope`, `outOfScope`, `route`, `requirementSource` -> decisions, `applicability`, `evidenceStatus`, `verificationStatus`, `status`, `statusReason`, `acceptanceCriteriaIds` -> acceptanceCriteria, `docRefs` -> sources, `dataEntityIds` -> dataEntities.
+
+Story `status` is a closed list: `DRAFT` | `READY TO DESIGN` | `READY TO BUILD` | `BLOCKED` | `BUILT` | `TESTED`.
+- `DRAFT`: story or acceptance criteria are still changing.
+- `READY TO DESIGN`: acceptance criteria are settled and there is no valid build spec.
+- `READY TO BUILD`: a valid build spec exists, every acceptance criterion has a quoted excerpt in `sourceQuotes`, there is no open decision, and `evidenceStatus` is `Documented`.
+- `BLOCKED`: waiting on an open decision, a named source gap, or another story.
+- `BUILT`: deployed to the sandbox and unit checks pass.
+- `TESTED`: every acceptance criterion passed an end-to-end or check run with recorded evidence.
+
+`statusReason` is one short line naming the single biggest blocker, with an ID where one exists (for example `No build spec yet`, `Source quotes not added`, `Waiting on DEC-020`). It starts with what is missing or who it waits on, has no sentences or explanations, is required for every status except `TESTED`, and is at most 60 characters.
 
 ### acceptanceCriteria
-`id` (US-NNN-AC-NN), `storyId` -> stories, `type` (Positive, Negative, Permission, Failure, Boundary), `tags` (array), `scenario`, `given`, `when`, `then` (arrays of Gherkin lines), `evidence`, `sourceIds` -> sources, `verificationStatus`, `status`.
+`id` (US-NNN-AC-NN), `storyId` -> stories, `personaId` -> personas, `type` (Positive, Negative, Permission, Failure, Boundary), `tags` (array), `scenario`, `given`, `when`, `then` (arrays of Gherkin lines), `expectedResult` (what the tester should see), `sourceIds` -> sources, `verificationStatus`, `status`.
+
+`personaId` is the AC's "As a": it names the persona who acts in the When. It defaults to the story persona and may differ from it when executing the story needs another persona. AC format is As a / Given / When / Then.
 
 ### capabilities
 `id` (CAP-NNN), `name`, `primaryStageId` -> stages, `route`, `whatItDoes`, `prerequisites`, `limits`, `relatedObjects`, `sourceIds` -> sources, `disposition`, `reason`, `decisionId` -> decisions, `evidenceStatus`, `verificationStatus`, `storyIds` -> stories, `screenIds` -> screens, `enablerIds` -> enablers.

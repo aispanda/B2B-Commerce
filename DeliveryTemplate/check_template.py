@@ -20,7 +20,7 @@ BASE = Path(__file__).resolve().parent
 REPO = BASE.parent
 
 EXPECTED_HEADERS = {
-    "acceptance-criteria.csv": ["id", "storyId", "type", "tags", "scenario", "given", "when", "then", "evidence", "sourceIds", "verificationStatus", "status"],
+    "acceptance-criteria.csv": ["id", "storyId", "personaId", "type", "tags", "scenario", "given", "when", "then", "expectedResult", "sourceIds", "verificationStatus", "status"],
     "capabilities.csv": ["id", "name", "primaryStageId", "route", "whatItDoes", "prerequisites", "limits", "relatedObjects", "sourceIds", "disposition", "reason", "decisionId", "evidenceStatus", "verificationStatus"],
     "dashboards.csv": ["id", "name", "audience", "purpose", "kpiIds", "reports", "sourceIds"],
     "data-entities.csv": ["id", "name", "apiName", "primaryStageId", "subcategory", "classification", "role", "meaning", "example", "notes", "sourceIds", "sourceUrl", "status"],
@@ -33,7 +33,7 @@ EXPECTED_HEADERS = {
     "personas.csv": ["id", "name", "role", "goals", "challenges", "businessQuestions"],
     "sources.csv": ["id", "title", "url", "versionOrState", "lastChecked", "supports", "limits", "category", "useFor", "topics", "authorityTier", "status"],
     "stages.csv": ["id", "name", "narrative", "primaryPersonaIds"],
-    "stories.csv": ["id", "title", "stageId", "capabilityIds", "screenIds", "personaId", "asA", "iWant", "soThat", "scope", "outOfScope", "route", "requirementSource", "applicability", "evidenceStatus", "verificationStatus", "status"],
+    "stories.csv": ["id", "title", "stageId", "capabilityIds", "screenIds", "personaId", "asA", "iWant", "soThat", "scope", "outOfScope", "route", "requirementSource", "applicability", "evidenceStatus", "verificationStatus", "status", "statusReason"],
     "ui-copy.csv": ["key", "text", "notes"],
 }
 

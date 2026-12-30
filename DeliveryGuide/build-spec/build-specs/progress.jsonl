@@ -47,9 +47,5 @@
 {"story": "US-048", "errors": 0, "todo": 15, "tries": 2, "status": "done", "note": "P01-P03 applied"}
 {"story": "US-051", "errors": 0, "todo": 8, "tries": 2, "status": "done", "note": "P01-P03 applied"}
 {"story": "US-052", "errors": 0, "todo": 12, "tries": 2, "status": "done", "note": "P01-P03 applied"}
-{"story": "US-053", "errors": 0, "todo": 8, "tries": 1, "status": "done", "note": ""}
-{"story": "US-054", "errors": 0, "todo": 8, "tries": 1, "status": "done", "note": ""}
-{"story": "US-055", "errors": 0, "todo": 8, "tries": 1, "status": "done", "note": ""}
-{"story": "US-056", "errors": 0, "todo": 8, "tries": 1, "status": "done", "note": ""}
 {"story": "US-002", "errors": 0, "todo": 8, "tries": 1, "status": "done", "note": "reference example copied into build-specs for e2e check"}
 {"story": "US-039", "errors": 0, "todo": 11, "tries": 1, "status": "done", "note": "reference example copied into build-specs for e2e check"}

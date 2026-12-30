@@ -140,7 +140,9 @@ stages:
       - templates/stories.csv
     rules:
       - Every in scope capability has at least one story. Delete wrong stories; do not keep Deferred clutter.
-      - Stories stay DRAFT with NOT RUN verification, evidenceStatus Documented or Candidate and a fictional or industry applicability.
+      - Stories use status DRAFT, READY TO DESIGN, READY TO BUILD, BLOCKED, BUILT or TESTED; every status except TESTED carries statusReason, one line under 60 characters naming the single biggest blocker with an ID where one exists.
+      - DRAFT means story or ACs still change; READY TO DESIGN means ACs settled and no valid build spec; READY TO BUILD means valid build spec, quoted excerpt for every AC, no open decision and evidenceStatus Documented; BLOCKED means waiting on an open decision, named source gap or another story; BUILT means sandbox deployed with passing unit checks; TESTED means every AC passed a run with recorded evidence.
+      - Public stories keep NOT RUN verification, evidenceStatus Documented or Candidate and a fictional or industry applicability.
       - Each story has stage, persona, capabilityIds, screenIds, asA, iWant, soThat, scope, outOfScope, route and an Accepted requirementSource decision.
       - Empty states are Positive. Stay standard first; reuse standard features before custom.
       - Fictional company only, no real client names.
@@ -153,9 +155,10 @@ stages:
       - "Every brief states: business framing only; technical mechanisms go to enablers."
     gate:
       - check_template.py PASS and story ids are unique; stage, persona, capabilities, screens and requirementSource resolve.
+      - Every story status is in the closed vocabulary and statusReason is present unless TESTED and at most 60 characters.
       - Reviewer checks standard reporting and analytics coverage before S5 closes.
       - Every requirementSource decision is Accepted.
-      - Every in scope capability has at least one story; every story has 2 to 5 acceptance criteria at S6 with at least one Positive.
+      - Every in scope capability has at least one story; every story has 2 to 5 acceptance criteria per capability per persona at S6 with at least one Positive.
       - Duet review.
   - id: S6
     name: acceptance criteria
@@ -169,8 +172,9 @@ stages:
     template:
       - templates/acceptance-criteria.csv
     rules:
-      - Each AC has id, storyId, type, tags, scenario, given, when, then, evidence, sourceIds, verificationStatus NOT RUN and status.
-      - Given, When, Then and evidence are non empty. One When per AC. Multiple lines use |.
+      - Each AC has id, storyId, personaId, type, tags, scenario, given, when, then, expectedResult, sourceIds, verificationStatus NOT RUN and status.
+      - AC format is As a / Given / When / Then; personaId names who acts in the When; default is the story persona; another persona is allowed when executing the story needs it.
+      - Given, When, Then and expectedResult are non empty. One When per AC. Multiple lines use |.
       - Negative, Permission, Failure and Boundary only where a cited excerpt supports one; otherwise record a named gap.
       - Empty states are Positive. AC sourceIds resolve to active sources in the story capability and screen source union.
       - No invented numbers, fields, URLs or behavior; verificationStatus stays NOT RUN until a sandbox run.
@@ -181,7 +185,7 @@ stages:
       - "Enabler: the platform mechanism, setup, integration, test tooling, deploy step or NFR that makes a capability work. Goes to enablers.csv, later build specs. Never a capability, story or journey step."
       - "Every brief states: business framing only; technical mechanisms go to enablers."
     gate:
-      - check_template.py PASS and every story has 2 to 5 ACs with at least one Positive.
+      - check_template.py PASS and every story has 2 to 5 ACs per capability with at least one Positive.
       - Plain language pass proposals reviewed and decided by the reviewer.
       - Types, tags and fields are valid; sourceIds resolve and are active; Positive covers empty states.
       - Negative, Permission, Failure and Boundary are supported by a cited excerpt or recorded as a named gap.
@@ -249,6 +253,7 @@ stages:
       - build-spec/build-spec.template.yaml
     rules:
       - One build spec per story, DRAFT, with steps, checks for every acceptance criterion, testData, requires and open questions.
+      - Spec references ACs by acId only; wording comes from acceptance-criteria.csv. sourceQuotes lists at least one word-for-word quote (at most 300 characters) for every checked acId, or an openQuestions line names the gap.
       - Never invent an API name, id, flow, field or URL. Unknown is TODO plus an open question.
       - Every AC has at least one check with exact expected values. Prefer CLI or MCP reads where an API path exists.
       - Never write credentials, tokens, passwords, org IDs, real customer emails or private paths.

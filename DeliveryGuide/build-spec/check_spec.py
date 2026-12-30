@@ -30,6 +30,7 @@ def main(path, src=None):
         if st.get("tool") not in TOOLS: errs.append(f"{st.get('id')}: bad tool")
         if not st.get("expect"): errs.append(f"{st.get('id')}: expect empty")
         if st.get("tool") == "browser" and not st.get("asUser"): errs.append(f"{st.get('id')}: browser step needs asUser")
+    known = {}
     if src:
         known = {r["id"]: r["url"] for r in csv.DictReader(open(os.path.join(src,"sources.csv")))}
         for d in s.get("devDocs") or []:
@@ -54,12 +55,55 @@ def main(path, src=None):
             skipped.add(acc.get("acId"))
         else:
             errs.append(f"{acc.get('acId')}: acceptance mode must be skip")
+    ac_ids = None
     if src:
         acs = [r["id"] for r in csv.DictReader(open(os.path.join(src,"acceptance-criteria.csv"))) if r["storyId"] == s.get("storyId")]
+        ac_ids = set(acs)
         for a in acs:
             if a not in checked and a not in skipped: errs.append(f"no check for {a}")
         for a in checked - set(acs): errs.append(f"check for unknown AC {a}")
         for a in skipped - set(acs): errs.append(f"skip for unknown AC {a}")
+    else:
+        ac_ids = {a for a in checked | skipped if a}
+
+    quotes = s.get("sourceQuotes")
+    if quotes is None:
+        quotes = []
+    elif not isinstance(quotes, list):
+        errs.append("sourceQuotes must be a list")
+        quotes = []
+    quoted = set()
+    for q in quotes:
+        if not isinstance(q, dict):
+            errs.append("sourceQuotes entry must be a mapping")
+            continue
+        aid = q.get("acId")
+        quoted.add(aid)
+        if not aid or aid not in ac_ids:
+            errs.append(f"sourceQuotes {aid or '<empty>'}: unknown AC")
+        sid = q.get("sourceId")
+        if src and sid not in known:
+            errs.append(f"sourceQuotes {aid}: sourceId {sid} not in sources.csv")
+        if not str(q.get("section") or "").strip():
+            errs.append(f"sourceQuotes {aid}: section empty")
+        quote = str(q.get("quote") or "")
+        if not quote.strip():
+            errs.append(f"sourceQuotes {aid}: quote empty")
+        if len(quote) > 300:
+            errs.append(f"sourceQuotes {aid}: quote over 300 characters")
+    story_id = str(s.get("storyId") or "")
+    questions = [str(q) for q in (s.get("openQuestions") or [])]
+    def names_gap(aid):
+        for q in questions:
+            low = q.lower()
+            if aid in q:
+                return True
+            if story_id and story_id in q and ("quote" in low or "source" in low):
+                return True
+        return False
+    for aid in sorted(a for a in checked if a):
+        if aid not in quoted and not names_gap(aid):
+            errs.append(f"no sourceQuotes for {aid} and no openQuestions gap line")
     text = open(path).read()
     todos = text.count("TODO")
     if todos and not s.get("openQuestions"): errs.append(f"{todos} TODO but openQuestions empty")

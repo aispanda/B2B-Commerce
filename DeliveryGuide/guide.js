@@ -35,7 +35,9 @@
   });
   document.title = t("site.title");
 
-  const { esc, badge, routeBadge, chip, card, statTile, sectionHead, kv, acCard, journeyStep, emptyState, banner, button } = UIC;
+  const { esc, badge, routeBadge, statusLabel, statusBadge, chip, card, statTile, sectionHead, kv, acCard, journeyStep, emptyState, banner, button } = UIC;
+
+  const STATUS_ORDER = ["DRAFT", "READY TO DESIGN", "READY TO BUILD", "BLOCKED", "BUILT", "TESTED"];
 
   const byId = (arr) => Object.fromEntries(arr.map((x) => [x.id, x]));
   const stages = byId(DATA.stages);
@@ -117,13 +119,18 @@
     return d ? '<a href="#/sources">' + esc(id) + "</a> " + esc(t("trace.dash")) + " " + esc(d.statement) : esc(id);
   }
 
+  function acActor(ac) {
+    const p = personas[ac.personaId];
+    return t("ac.asA", { persona: p ? p.name : (ac.personaId || "") });
+  }
+
   function gherkinForAc(ac) {
     const tags = ["@" + ac.id].concat((ac.tags || []).filter((tag) => tag !== "@" + ac.id)).join(" ");
-    const lines = [tags, "Scenario: " + ac.scenario];
+    const lines = [tags, acActor(ac), "Scenario: " + ac.scenario];
     ac.given.forEach((s, i) => lines.push((i === 0 ? "  Given " : "  And ") + s));
     ac.when.forEach((s, i) => lines.push((i === 0 ? "  When " : "  And ") + s));
     ac.then.forEach((s, i) => lines.push((i === 0 ? "  Then " : "  And ") + s));
-    lines.push("  # " + t("ac.evidence") + " " + ac.evidence + "  " + t("ac.verification") + " " + ac.verificationStatus);
+    lines.push("  # " + t("ac.expectedResult") + " " + ac.expectedResult + "  " + t("ac.verification") + " " + ac.verificationStatus);
     return lines.join("\n");
   }
 
@@ -170,6 +177,7 @@
       "- Applicability: " + story.applicability,
       "- Evidence status: " + story.evidenceStatus + " · Verification: " + story.verificationStatus,
       "- Status: " + story.status,
+      "- Status reason: " + (story.statusReason || "—"),
       "",
       "## User story",
       story.userStory,
@@ -469,8 +477,8 @@
     const journeyIds = journeysFor("storyId", story.id).map((x) => x.journey.id);
     const meta = routeBadge(story.route) +
       badge(UIC.plural("unit.acs", acsFor(story.id).length)) +
-      badge(story.status, "badge-draft") +
       story.capabilityIds.map((cid) => chip(cid, null, capabilities[cid] ? capabilities[cid].name : cid)).join(" ");
+    const statusLine = '<span class="story-status-line">' + statusBadge(story.status) + '<span class="story-status-reason">' + esc(story.statusReason || "") + "</span></span>";
     return card({
       href: "#/stories/" + encodeURIComponent(story.id),
       className: "story-card",
@@ -480,13 +488,14 @@
       titleClass: "story-title",
       text: story.userStory,
       textClass: "story-goal",
-      meta: meta,
+      meta: statusLine + meta,
       attrs: {
         "data-search": (story.id + " " + story.title + " " + story.userStory + " " + story.scope + " " + capNames).toLowerCase(),
         "data-stage": story.stageId,
         "data-persona": story.personaId,
         "data-capabilities": story.capabilityIds.join(" "),
-        "data-journeys": journeyIds.join(" ")
+        "data-journeys": journeyIds.join(" "),
+        "data-status": story.status
       }
     });
   }
@@ -503,23 +512,31 @@
         persona: params.get("persona") || "",
         capability: params.get("capability") || "",
         journey: params.get("journey") || "",
+        status: params.get("status") || "",
         q: params.get("q") || ""
       };
       const stageOpts = DATA.stages.map((s) => [s.id, s.name]);
       const personaOpts = DATA.personas.map((p) => [p.id, p.name]);
       const capOpts = DATA.capabilities.map((c) => [c.id, c.id + " — " + c.name]);
       const journeyOpts = journeys.map((j) => [j.id, j.id + " — " + j.name]);
+      const statusOpts = STATUS_ORDER.map((s) => [s, statusLabel(s)]);
+      const statusCounts = '<div class="legend status-counts"><span class="legend-title">' + esc(t("stories.statusCounts")) + "</span>" +
+        STATUS_ORDER.map((s) => {
+          const n = DATA.stories.filter((x) => x.status === s).length;
+          return statusBadge(s, t("stories.statusCountItem", { status: statusLabel(s), count: n }));
+        }).join("") + "</div>";
       const legend = '<div class="legend"><span class="legend-title">' + esc(t("stories.legend.title")) + "</span>" +
-        badge(t("stories.legend.route"), "badge-route") + badge(t("stories.legend.draft"), "badge-draft") + badge(t("stories.legend.notRun"), "badge-notrun") +
+        badge(t("stories.legend.route"), "badge-route") + badge(t("stories.legend.notRun"), "badge-notrun") +
         badge(t("stories.legend.acPositive"), "badge-ac-positive") + badge(t("stories.legend.acNegative"), "badge-ac-negative") +
         badge(t("stories.legend.acBoundary"), "badge-ac-boundary") + badge(t("stories.legend.acFailure"), "badge-ac-failure") +
         badge(t("stories.legend.acPermission"), "badge-ac-permission") + "</div>";
       view.innerHTML = `
         <a class="back-link" href="#/overview">${esc(t("back.overview"))}</a>
         ${sectionHead({ eyebrow: t("stories.eyebrow"), title: t("stories.title"), lead: t("stories.lead") })}
+        ${statusCounts}
         ${legend}
         <div class="story-list-tools"><label class="search"><span class="muted">${esc(t("stories.search.label"))}</span><input id="storySearch" type="search" placeholder="${esc(t("stories.search.placeholder"))}" aria-label="${esc(t("stories.search.label"))}" value="${esc(state.q)}"></label><span id="storyCount" class="muted small"></span></div>
-        <div class="filters">${filterSelect("filterStage", t("stories.filter.stage"), t("stories.filter.allStages"), stageOpts, state.stage)}${filterSelect("filterPersona", t("stories.filter.persona"), t("stories.filter.allPersonas"), personaOpts, state.persona)}${filterSelect("filterCapability", t("stories.filter.capability"), t("stories.filter.allCapabilities"), capOpts, state.capability)}${filterSelect("filterJourney", t("stories.filter.journey"), t("stories.filter.allJourneys"), journeyOpts, state.journey)}</div>
+        <div class="filters">${filterSelect("filterStage", t("stories.filter.stage"), t("stories.filter.allStages"), stageOpts, state.stage)}${filterSelect("filterPersona", t("stories.filter.persona"), t("stories.filter.allPersonas"), personaOpts, state.persona)}${filterSelect("filterCapability", t("stories.filter.capability"), t("stories.filter.allCapabilities"), capOpts, state.capability)}${filterSelect("filterJourney", t("stories.filter.journey"), t("stories.filter.allJourneys"), journeyOpts, state.journey)}${filterSelect("filterStatus", t("stories.filter.status"), t("stories.filter.allStatuses"), statusOpts, state.status)}</div>
         <div id="storyCards" class="card-grid">${DATA.stories.map(storyCard).join("")}</div>
         <div id="storyEmpty" hidden>${emptyState({ message: t("stories.empty"), actionLabel: t("stories.clearFilters") })}</div>`;
       const input = document.getElementById("storySearch");
@@ -530,7 +547,8 @@
         stage: document.getElementById("filterStage"),
         persona: document.getElementById("filterPersona"),
         capability: document.getElementById("filterCapability"),
-        journey: document.getElementById("filterJourney")
+        journey: document.getElementById("filterJourney"),
+        status: document.getElementById("filterStatus")
       };
       function syncHash() {
         const p = new URLSearchParams();
@@ -538,6 +556,7 @@
         if (selects.persona.value) p.set("persona", selects.persona.value);
         if (selects.capability.value) p.set("capability", selects.capability.value);
         if (selects.journey.value) p.set("journey", selects.journey.value);
+        if (selects.status.value) p.set("status", selects.status.value);
         if (input.value.trim()) p.set("q", input.value.trim());
         const qs = p.toString();
         history.replaceState(null, "", "#/stories" + (qs ? "?" + qs : ""));
@@ -548,13 +567,15 @@
         const persona = selects.persona.value;
         const capability = selects.capability.value;
         const journey = selects.journey.value;
+        const status = selects.status.value;
         let visible = 0;
         cards.forEach((c) => {
           const match = (!q || (c.getAttribute("data-search") || "").includes(q)) &&
             (!stage || c.getAttribute("data-stage") === stage) &&
             (!persona || c.getAttribute("data-persona") === persona) &&
             (!capability || (" " + (c.getAttribute("data-capabilities") || "") + " ").includes(" " + capability + " ")) &&
-            (!journey || (" " + (c.getAttribute("data-journeys") || "") + " ").includes(" " + journey + " "));
+            (!journey || (" " + (c.getAttribute("data-journeys") || "") + " ").includes(" " + journey + " ")) &&
+            (!status || c.getAttribute("data-status") === status);
           c.style.display = match ? "" : "none";
           if (match) visible++;
         });
@@ -597,14 +618,14 @@
         <div class="eyebrow">${esc(t("story.eyebrow", { id: story.id, status: story.status }))}</div>
         <h1>${esc(story.title)}</h1>
         <p class="muted">${esc(story.userStory)}</p>
-        <div class="story-meta">${routeBadge(story.route)}${badge(story.evidenceStatus)}${badge(story.verificationStatus, "badge-notrun")}</div>
+        <div class="story-meta"><span class="story-status-line">${statusBadge(story.status)}<span class="story-status-reason">${esc(story.statusReason || "")}</span></span>${routeBadge(story.route)}${badge(story.evidenceStatus)}${badge(story.verificationStatus, "badge-notrun")}</div>
         <div class="story-actions">${button({ label: t("story.copyGherkin"), attrs: { "data-copy-gherkin": story.id } })}${button({ label: t("story.copyMarkdown"), attrs: { "data-copy-markdown": story.id } })}${button({ label: t("story.copyLink"), attrs: { "data-copy-story-link": story.id } })}${button({ label: t("story.openBuildSpec"), href: t("site.githubBase") + "build-spec/build-specs/" + story.id + ".yaml", target: "_blank", rel: "noopener" })}${button({ label: t("story.copyBuildSpec"), attrs: { "data-copy-build-spec": story.id } })}</div>
       </div>
       <div class="detail-grid">
         <div>
           <div class="detail-section"><h2>${esc(t("story.scope"))}</h2><p>${esc(story.scope)}</p><h3>${esc(t("story.outOfScope"))}</h3><p>${esc(story.outOfScope)}</p></div>
           <div class="detail-section"><h2>${esc(t("story.acs"))}</h2>
-            ${acs.map((ac) => acCard({ id: ac.id, type: ac.type, verification: ac.verificationStatus, scenario: ac.scenario, given: ac.given, when: ac.when, then: ac.then, gherkin: gherkinForAc(ac) })).join("")}
+            ${acs.map((ac) => acCard({ id: ac.id, type: ac.type, verification: ac.verificationStatus, asA: acActor(ac), scenario: ac.scenario, given: ac.given, when: ac.when, then: ac.then, gherkin: gherkinForAc(ac) })).join("")}
           </div>
         </div>
         <aside>

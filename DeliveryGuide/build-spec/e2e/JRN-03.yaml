@@ -14,7 +14,7 @@ users:
 - alias: buyer_a
   fromStory: US-023
 - alias: quote_seller
-  fromStory: US-055
+  fromStory: US-024
 - alias: commerce_admin
   fromStory: US-030
 setup:
@@ -39,8 +39,8 @@ steps:
   - quoteId
   evidence: Quote and QuoteLineItem query result
 - stepNo: 2
-  storyId: US-055
-  acId: US-055-AC-01
+  storyId: US-024
+  acId: US-024-AC-05
   actor: quote_seller
   uses:
   - quoteId

@@ -7,7 +7,7 @@ Plan only. No live calls now. Anything not yet known about the sandbox stays TOD
 * Salesforce MCP: records and API.
 * sf CLI logged in to the sandbox: metadata deploy and retrieve, Apex tests and SOQL.
 * sf-skills: Salesforce platform patterns for Apex, Flow, LWC, SOQL, objects and fields, and permission sets. Install with `npx skills add forcedotcom/sf-skills` in the build repo, with the version pinned in the build repo. Loaded by BUILDER and ESCALATION sessions; testers do not need it. Does not replace sf CLI steps for deploy, retrieve and Apex tests. Source: https://github.com/forcedotcom/sf-skills
-* Local models: context window 32k to 64k tokens for medium roles; tool schemas, spec and excerpts must fit.
+* Local models: context window 32k to 64k tokens for medium roles; tool schemas, spec and sourceQuotes must fit.
 * Browser with Playwright: user checks and screenshots.
 * GitHub: branches, pull requests, CI status and deploy on merge.
 
@@ -60,7 +60,7 @@ One story at a time holds the sandbox. ORCH records the holder in `runs/sandbox.
 
 ## Handoff and context
 
-ORCH stores handoff for each story under `runs/<storyId>/`: `run.jsonl` (append only event log), `handoff.yaml` (latest bundle: spec, excerpts, branch, diff, touched files, attempt log, exact errors, gate and attempt number) and `unit-results.yaml` (tester output). Give each role only its spec, cited excerpts and its own task; for fixes add the branch diff and exact errors. Never send the full repo, unrelated specs, credentials, tokens or private paths. Local agentic IDEs do the loop; escalate only by the ladder.
+ORCH stores handoff for each story under `runs/<storyId>/`: `run.jsonl` (append only event log), `handoff.yaml` (latest bundle: spec, sourceQuotes, branch, diff, touched files, attempt log, exact errors, gate and attempt number) and `unit-results.yaml` (tester output). Give each role only its spec, sourceQuotes and its own task; for fixes add the branch diff and exact errors. Never send the full repo, unrelated specs, credentials, tokens or private paths. Local agentic IDEs do the loop; escalate only by the ladder.
 
 ## Journey state
 

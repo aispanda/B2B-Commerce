@@ -23,6 +23,8 @@ Use `sourceIds` to find the original pages in [sources.csv](data/source/sources.
 
 Edit the guide records in [data/source](data/source/) using the [schema](data/SCHEMA.md). Store each relationship on the child row. For example, an acceptance criterion holds its story ID. The exporter builds the reverse links and coverage summaries.
 
+Stories carry a lifecycle status (`DRAFT`, `READY TO DESIGN`, `READY TO BUILD`, `BLOCKED`, `BUILT`, `TESTED`) and a short `statusReason`. An acceptance criterion reads As a / Given / When / Then and has its own persona. The acceptance criterion column formerly called `evidence` is `expectedResult`.
+
 Page labels come from [the page copy file](data/source/ui-copy.csv) and design values come from [tokens.json](design/tokens.json). The [exporter](export_delivery_guide.py) generates the [site data](data/delivery-guide-data.json), its script version, the token stylesheet, the [Markdown guide](delivery-guide.md) and the [agent index](llms.txt). Edit the inputs so the next export preserves your changes.
 
 ## Regenerate and check the guide

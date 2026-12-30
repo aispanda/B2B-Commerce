@@ -11,8 +11,9 @@ requires:                      # story specific features, checked after profile 
   - scheduled path with workflow user
   - API version confirmed in the sandbox
   - python3 run.py preflight --org SANDBOX exits 0
+  - return eligibility and return order configuration
 
-dependsOn: []
+dependsOn: [US-003]            # delivered order fixture
 
 devDocs:
   - {sourceId: SRC-034, use: Order Management objects and APIs for returns, section: TODO}
@@ -20,6 +21,7 @@ devDocs:
   - {sourceId: SRC-126, use: managed vs unmanaged RMA behavior, section: TODO}
   - {sourceId: SRC-127, use: close step and quantity fields, section: TODO}
   - {sourceId: SRC-117, use: return fee setup, section: TODO}
+  - {sourceId: SRC-144, use: Order Self-Service order history, cancellations and return management, section: TODO}
 
 components:
   - id: C-01
@@ -49,6 +51,20 @@ components:
     tool: cli
     source: demo-kit/layouts.json          # merged with merge-layouts.py; deploy changed layouts only
     observed: true
+  - id: C-05
+    type: Order Self-Service buyer return entry
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-144]
+    observed: false
+  - id: C-06
+    type: Return and RMA return order workflow
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-035]
+    observed: false
 
 testData:
   create: python3 run.py fixture --org SANDBOX --isolated --entry TODO --delivery TODO --location TODO
@@ -59,10 +75,15 @@ testData:
     - one test only Warehouse Location (id supplied)
     - fixture creates 2 units at 12.50, fulfills 1, invoices it, applies simulated payment
     - delivered order id written to .run-state.json as deliveredOrderId for the return journey
+    - buyer_a delivered order visible in order history with one eligible item to return
+    - self service return entry enabled and store validation configured
   users:
     - alias: service_agent
       persona: PER-SERVICE
       permissionSets: [TODO]               # intended user never verified
+    - alias: buyer_a
+      persona: PER-BUYER
+      permissionSets: [TODO]
 
 steps:
   - id: S-01
@@ -84,6 +105,17 @@ steps:
     asUser: service_agent
     expect: one Return Order; expected 1, received 1, rejected 0
     maxAttempts: 2
+  - id: S-04
+    do: Open order history, select the eligible item and submit a return request as buyer_a
+    tool: browser
+    asUser: buyer_a
+    expect: return request is created and awaits store validation
+    maxAttempts: 2
+  - id: S-05
+    do: Validate the submitted return as the store before refund processing
+    tool: mcp
+    expect: return validation recorded before refund
+    maxAttempts: 2
 
 checks:
   - acId: US-039-AC-01
@@ -102,12 +134,26 @@ checks:
     tool: cli
     command: TODO
     expect: no refund while RMA not Closed
+  - acId: US-039-AC-05
+    tool: browser
+    asUser: buyer_a
+    expect: buyer starts a return request from order history for the eligible item and sees it awaits store validation
+  - acId: US-039-AC-05
+    tool: cli
+    command: TODO                # query ReturnOrder/return request linked to the buyer order
+    expect: one return request exists for the selected eligible item
 
 knownPitfalls:                             # from earlier notes
   - Missing invoice payment application leaves a posted credit memo with no refund.
   - Payment summary without a payment method gives paymentMethodId_nullOrEmpty.
   - Fulfillment line must be Type Order Product.
   - Refund runs on the scheduled path; verify waits for it, it is not instant.
+  - Order Self-Service is documented as an SFRA Order Management Self-Service plug-in; B2B LWR buyer return UI is not documented and needs a verified extension.
+  - Store validates the return before issuing a refund.
+  - Return receipt and inspection, refund settlement and label provider setup are out of scope.
 openQuestions:
   - Which permission sets does the intended service agent need?
   - Reset script for returns fixtures.
+  - Sandbox buyer account, return flow configuration, delivered order fixture, buyer portal entry and store validation step.
+  - Exact ReturnOrder/return request/refund query fields and permissions.
+  - Whether the target B2B store has a supported buyer return UI or requires a custom extension.

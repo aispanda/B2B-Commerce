@@ -9,7 +9,7 @@ Plan only. No live calls now. Anything not yet known about the sandbox stays TOD
 * `mcp.name` from the platform profile: records and API; probe is `mcp.probe` from the platform profile.
 * `cli.name` from the platform profile, logged in to the sandbox: metadata deploy and retrieve, tests and queries; `cli.loginCheck` and `cli.limitsCheck` come from the platform profile.
 * `patternSkills` from the platform profile: platform patterns. Install with `patternSkills.installCommand` from the platform profile in the build repo, with `patternSkills.pinnedVersion` from the platform profile. Loaded by `patternSkills.loadedBy` from the platform profile; testers do not need it. Does not replace `cli.name` steps for deploy, retrieve and tests. Source: `patternSkills.repo` from the platform profile.
-* Local models: context window 32k to 64k tokens for medium roles; tool schemas, spec and excerpts must fit.
+* Local models: context window 32k to 64k tokens for medium roles; tool schemas, spec and sourceQuotes must fit.
 * Browser with Playwright: user checks and screenshots.
 * GitHub: branches, pull requests, CI status and deploy on merge.
 
@@ -62,7 +62,7 @@ One story at a time holds the sandbox. ORCH records the holder in `runs/sandbox.
 
 ## Handoff and context
 
-ORCH stores handoff for each story under `runs/<storyId>/`: `run.jsonl` (append only event log), `handoff.yaml` (latest bundle: spec, excerpts, branch, diff, touched files, attempt log, exact errors, gate and attempt number) and `unit-results.yaml` (tester output). Give each role only its spec, cited excerpts and its own task; for fixes add the branch diff and exact errors. Never send the full repo, unrelated specs, credentials, tokens or private paths. Local agentic IDEs do the loop; escalate only by the ladder.
+ORCH stores handoff for each story under `runs/<storyId>/`: `run.jsonl` (append only event log), `handoff.yaml` (latest bundle: spec, sourceQuotes, branch, diff, touched files, attempt log, exact errors, gate and attempt number) and `unit-results.yaml` (tester output). Give each role only its spec, sourceQuotes and its own task; for fixes add the branch diff and exact errors. Never send the full repo, unrelated specs, credentials, tokens or private paths. Local agentic IDEs do the loop; escalate only by the ladder.
 
 ## Journey state
 

@@ -24,15 +24,16 @@ description: Write one build spec YAML for one DeliveryGuide story, from the tem
 4. components: one row per Salesforce piece the ACs need, from relatedObjects and the excerpts. Use the exact API name only if an excerpt or an older run gives it; else `apiName: TODO`. Prefer `tool: mcp` for reads and verify, `cli` for deploys and data. Use `browser` only when no API path exists, and say why in a comment.
 5. testData: name every record and user the ACs need, including a second account or user for any Permission AC. Point to fixture and reset scripts; never describe manual setup.
 6. steps: ordered, one tool each, each with a machine checkable `expect` and `maxAttempts`.
-7. checks: at least one per AC id. Prefer a `sf data query` or MCP read with an exact expected value. Use a browser check only for what a user must see, and set `asUser`.
+7. checks: at least one per AC id. Reference the acId only; wording comes from acceptance-criteria.csv. Prefer a `sf data query` or MCP read with an exact expected value. Use a browser check only for what a user must see, and set `asUser`.
 8. knownPitfalls: lessons from older runs of this feature only; general ones live in the profile.
-9. openQuestions: every TODO that a person must answer.
-10. Run `python3 check_spec.py build-specs/<storyId>.yaml`. Fix every ERROR before handing over.
+9. sourceQuotes: for every acId in checks, at least one `{acId, sourceId, section, quote}` entry quoting the official page word for word, at most 300 characters. If a quote is missing, add a line in openQuestions naming the gap.
+10. openQuestions: every TODO that a person must answer.
+11. Run `python3 check_spec.py build-specs/<storyId>.yaml`. Fix every ERROR before handing over.
 
 ## Rules
 - Never invent an API name, id, field, flow name or setting. Unknown means TODO.
 - Every component cites a devDocs source or an observed run.
-- Every component and check traces to an AC, an excerpt or an observed run.
+- Every component and check traces to an AC, a sourceQuotes entry or an observed run.
 - `observed: true` only when an older run's evidence shows it in an org.
 - No credentials, org ids or user names in the file. Aliases only.
 - No writes to ClickUp or any tracker. `outsideWrites: none`.

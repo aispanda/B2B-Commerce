@@ -1,9 +1,9 @@
-# Build spec: review quotes and notes. No earlier run observed; all org values are TODO.
+# Build spec: review quotes and notes and seller quote approval. No earlier run observed; all org values are TODO.
 specVersion: 0.2
 profile: build-profile.yaml
 storyId: US-024
 capabilityIds: [CAP-025]
-title: Review quote details, line items and notes
+title: Review quote details and approve buyer quotes
 status: DRAFT
 requires:                      # story-specific features from CAP-025 prerequisites
   - Quote object page layouts and Notes related list
@@ -12,8 +12,8 @@ requires:                      # story-specific features from CAP-025 prerequisi
 dependsOn: [US-004, US-011, US-023]    # buyer login and quote request fixtures
 
 devDocs:
-  - {sourceId: SRC-080, use: quote pages, Notes related list and status picklist setup, section: TODO}
-  - {sourceId: SRC-091, use: buyer quote visibility and seller-controlled status updates, section: TODO}
+  - {sourceId: SRC-080, use: quote setup, quote pages, Notes related list and status picklist values, section: TODO}
+  - {sourceId: SRC-091, use: buyer quote visibility, seller quote review, pricing changes and status updates, section: TODO}
   - {sourceId: SRC-004, use: LWR quote page components and empty states, section: TODO}
 
 components:
@@ -38,6 +38,20 @@ components:
     tool: mcp
     sourceIds: [SRC-080]
     observed: false
+  - id: C-04
+    type: Quote object page layout and Status picklist
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-080]
+    observed: false
+  - id: C-05
+    type: Quotes app review workflow
+    apiName: TODO
+    action: verify_exists
+    tool: mcp
+    sourceIds: [SRC-091]
+    observed: false
 
 testData:
   create: scripts/fixture.py --story US-024
@@ -45,12 +59,16 @@ testData:
   records:
     - buyer_a with one quote containing line items, notes and status for review
     - buyer_empty with no quotes for the empty Quote List check
+    - seller user with access to review buyer quotes in the Quotes app
   users:
     - alias: buyer_a
       persona: PER-BUYER
       permissionSets: [TODO]
     - alias: buyer_empty
       persona: PER-BUYER
+      permissionSets: [TODO]
+    - alias: quote_seller
+      persona: PER-ADMIN
       permissionSets: [TODO]
 
 steps:
@@ -78,6 +96,24 @@ steps:
     asUser: buyer_empty
     expect: Quote List page shows empty state
     maxAttempts: 2
+  - id: S-05
+    do: Open the quote in the Quotes app as quote_seller and review its line items
+    tool: browser
+    asUser: quote_seller
+    expect: quote details and line items are shown
+    maxAttempts: 2
+  - id: S-06
+    do: Update the quote status to Approved as quote_seller
+    tool: browser
+    asUser: quote_seller
+    expect: quote status is Approved
+    maxAttempts: 2
+  - id: S-07
+    do: Open the quote as buyer_a to see the updated status in the store
+    tool: browser
+    asUser: buyer_a
+    expect: quote shows the approved status to the buyer
+    maxAttempts: 2
 
 checks:
   - acId: US-024-AC-01
@@ -96,13 +132,29 @@ checks:
     tool: browser
     asUser: buyer_a
     expect: Quote Details page offers no action for buyer to change quote status
+  - acId: US-024-AC-05
+    tool: cli
+    command: TODO                # query Quote status for the reviewed quote
+    expect: Quote status equals Approved
+  - acId: US-024-AC-05
+    tool: browser
+    asUser: buyer_a
+    expect: buyer sees the approved quote status in the store
+  - acId: US-024-AC-06
+    tool: browser
+    asUser: quote_seller
+    expect: quote details and line items are shown for seller review
 
 knownPitfalls:
   - Quote List page and empty state are inferred from the screen map; confirm the storefront pages in the sandbox.
   - Seller side quote management occurs in Sales Cloud or Revenue Cloud; buyer status editing is not expected.
   - Access and status visibility must be configured for the buyer.
+  - Quote status picklist must include Approved for Request for Quote.
+  - Do not change quote pricing without checking the configured pricing procedure.
 
 openQuestions:
   - Sandbox store, buyer accounts, quote records with notes and statuses, and quote page routes.
   - Exact Quote/QuoteLineItem query fields and buyer permission sets.
   - How the fixture creates quotes with notes and statuses for buyer_a.
+  - Sandbox Quotes/Revenue Cloud seller access, quote status picklist and fixture quote IDs.
+  - Exact Quotes app route and seller quote review permissions.
