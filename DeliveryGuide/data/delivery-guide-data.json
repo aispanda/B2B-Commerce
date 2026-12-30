@@ -27281,6 +27281,7 @@
     "table.dataPoints.states": "Shown in states",
     "table.dataPoints.components": "Components",
     "table.dataPoints.acs": "Acceptance criteria",
-    "table.dataPoints.notes": "Notes"
+    "table.dataPoints.notes": "Notes",
+    "storefront.preview.synthetic.notice": "All preview data is synthetic. This preview has no Salesforce connection and does not touch a live org. It is a fictional demo and learning resource."
   }
 }

@@ -355,3 +355,4 @@ table.dataPoints.states,Shown in states,table header
 table.dataPoints.components,Components,table header
 table.dataPoints.acs,Acceptance criteria,table header
 table.dataPoints.notes,Notes,table header
+storefront.preview.synthetic.notice,All preview data is synthetic. This preview has no Salesforce connection and does not touch a live org. It is a fictional demo and learning resource.,global notice shown above every Storybook preview story
