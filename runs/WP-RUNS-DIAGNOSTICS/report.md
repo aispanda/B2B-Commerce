@@ -1,7 +1,7 @@
 run: WP-RUNS-DIAGNOSTICS
 result: done
 base: 125a128a1d49a5c32a26678745fde966548133f6
-merged: pending
+merged: see runs/status.csv
 decisions applied: DEC-035, DEC-036
 changed:
   DeliveryGuide/data/source/decisions.csv

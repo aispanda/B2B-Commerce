@@ -14,7 +14,7 @@ window.DELIVERY_GUIDE_DATA = {
       "acceptanceCriteria": 229,
       "screens": 30,
       "dataEntities": 186,
-      "decisions": 37,
+      "decisions": 39,
       "sources": 202,
       "inScopeCapabilities": 68,
       "coveredCapabilities": 68,
@@ -18173,6 +18173,22 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "id": "DEC-037",
       "statement": "The operating model, brief template and RAID log live in the repo, so any agent can take over coordination from the repo alone.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-038",
+      "statement": "Handoff files live in one shared folder per project with inbox, done (one folder per UTC day), handover and archive. File names are <UTC time>_<from>-to-<to>_<subject>, using roles. An agent opens only files addressed to its role or to any-agent, and moves a file to done once it has handled it.",
+      "owner": "Rajeev (BA + SA)",
+      "date": "2026-12-30",
+      "status": "Accepted",
+      "authority": "Owner decision"
+    },
+    {
+      "id": "DEC-039",
+      "statement": "Run status comes only from GitHub and the repo. A run opens its pull request first, titled with the run id, so an open pull request means running. runs/status.csv records each run with its result, pull request and merge commit, and each run fills in the previous run merge commit as its first edit. Local mirrors and state files are not status.",
       "owner": "Rajeev (BA + SA)",
       "date": "2026-12-30",
       "status": "Accepted",

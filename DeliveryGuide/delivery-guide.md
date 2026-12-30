@@ -5743,3 +5743,5 @@ Scenario: No Slack notification for account field updates
 - DEC-035 — Each run commits its brief and its run report under runs/<run id>/ in this repo, so the history stays with the work.
 - DEC-036 — Checkers print each finding in one shape: severity, code, target, message and fix.
 - DEC-037 — The operating model, brief template and RAID log live in the repo, so any agent can take over coordination from the repo alone.
+- DEC-038 — Handoff files live in one shared folder per project with inbox, done (one folder per UTC day), handover and archive. File names are <UTC time>_<from>-to-<to>_<subject>, using roles. An agent opens only files addressed to its role or to any-agent, and moves a file to done once it has handled it.
+- DEC-039 — Run status comes only from GitHub and the repo. A run opens its pull request first, titled with the run id, so an open pull request means running. runs/status.csv records each run with its result, pull request and merge commit, and each run fills in the previous run merge commit as its first edit. Local mirrors and state files are not status.
