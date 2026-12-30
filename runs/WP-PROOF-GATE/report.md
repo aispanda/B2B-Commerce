@@ -40,6 +40,7 @@ checks:
   check_template.py --reference ../DeliveryGuide: PASS
   check_repo_files.py: PASS (437 files)
   page gate: PASS 30 checks
+  PR #20 checks: PASS; proof-gate is required in the main ruleset with no bypass
   names, local paths and Unicode dash grep: none
 skipped or proposed: full-repo check_spec still has 52/57 pre-existing missing_source_quotes errors on main; the gate checks changed specs and seeded fixtures instead.
 stopped on: none
