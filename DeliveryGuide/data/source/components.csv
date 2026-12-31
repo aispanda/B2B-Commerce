@@ -37,3 +37,75 @@ CMP-144,Order list,SCR-027,Order List,Order rows,configure,SRC-004;SRC-076,Lists
 CMP-145,Reorder button,CMP-144,Reorder Button,Reorder action,configure,SRC-004,Starts a new order from a previous order
 CMP-146,Order details,SCR-028,Order Details,Order detail,configure,SRC-004;SRC-076,Shows one previous order
 CMP-147,Order summary,CMP-146,Order Summary,Amounts status and products,configure,SRC-004;SRC-076,Shows order amounts status and products
+CMP-148,Checkout page content,SCR-002,Content,Standard page content,configure,SRC-002;SRC-003;SRC-004,Standard preview content layout for Checkout page; synthetic preview mapping.
+CMP-149,Screen state notice,SCR-002,Page,State message,gap,SRC-002;SRC-003;SRC-004,GAP: preview-only state notice for Checkout page; standard Salesforce component mapping is pending source-specific verification.
+CMP-150,Primary action,SCR-002,Button,Primary action,configure,SRC-002;SRC-003;SRC-004,Preview primary action for Checkout page; disabled states follow the screen-state register.
+CMP-151,Order confirmation page content,SCR-003,Content,Standard page content,configure,SRC-002;SRC-003;SRC-004,Standard preview content layout for Order confirmation page; synthetic preview mapping.
+CMP-152,Screen state notice,SCR-003,Page,State message,gap,SRC-002;SRC-003;SRC-004,GAP: preview-only state notice for Order confirmation page; standard Salesforce component mapping is pending source-specific verification.
+CMP-153,Primary action,SCR-003,Button,Primary action,configure,SRC-002;SRC-003;SRC-004,Preview primary action for Order confirmation page; disabled states follow the screen-state register.
+CMP-154,Login page content,SCR-004,Content,Standard page content,configure,SRC-083;SRC-004,Standard preview content layout for Login page; synthetic preview mapping.
+CMP-155,Screen state notice,SCR-004,Page,State message,gap,SRC-083;SRC-004,GAP: preview-only state notice for Login page; standard Salesforce component mapping is pending source-specific verification.
+CMP-156,Primary action,SCR-004,Button,Primary action,configure,SRC-083;SRC-004,Preview primary action for Login page; disabled states follow the screen-state register.
+CMP-157,Register / Self-Registration page content,SCR-005,Content,Standard page content,configure,SRC-030;SRC-083;SRC-004,Standard preview content layout for Register / Self-Registration page; synthetic preview mapping.
+CMP-158,Screen state notice,SCR-005,Page,State message,gap,SRC-030;SRC-083;SRC-004,GAP: preview-only state notice for Register / Self-Registration page; standard Salesforce component mapping is pending source-specific verification.
+CMP-159,Primary action,SCR-005,Button,Primary action,configure,SRC-030;SRC-083;SRC-004,Preview primary action for Register / Self-Registration page; disabled states follow the screen-state register.
+CMP-160,Forgot Password page content,SCR-006,Content,Standard page content,configure,SRC-083;SRC-004,Standard preview content layout for Forgot Password page; synthetic preview mapping.
+CMP-161,Screen state notice,SCR-006,Page,State message,gap,SRC-083;SRC-004,GAP: preview-only state notice for Forgot Password page; standard Salesforce component mapping is pending source-specific verification.
+CMP-162,Primary action,SCR-006,Button,Primary action,configure,SRC-083;SRC-004,Preview primary action for Forgot Password page; disabled states follow the screen-state register.
+CMP-163,Change Password page content,SCR-007,Content,Standard page content,configure,SRC-004;SRC-083,Standard preview content layout for Change Password page; synthetic preview mapping.
+CMP-164,Screen state notice,SCR-007,Page,State message,gap,SRC-004;SRC-083,GAP: preview-only state notice for Change Password page; standard Salesforce component mapping is pending source-specific verification.
+CMP-165,Primary action,SCR-007,Button,Primary action,configure,SRC-004;SRC-083,Preview primary action for Change Password page; disabled states follow the screen-state register.
+CMP-166,My Account page content,SCR-008,Content,Standard page content,configure,SRC-004;SRC-076;SRC-083,Standard preview content layout for My Account page; synthetic preview mapping.
+CMP-167,Screen state notice,SCR-008,Page,State message,gap,SRC-004;SRC-076;SRC-083,GAP: preview-only state notice for My Account page; standard Salesforce component mapping is pending source-specific verification.
+CMP-168,Primary action,SCR-008,Button,Primary action,configure,SRC-004;SRC-076;SRC-083,Preview primary action for My Account page; disabled states follow the screen-state register.
+CMP-169,Profile page content,SCR-009,Content,Standard page content,configure,SRC-004;SRC-076;SRC-083,Standard preview content layout for Profile page; synthetic preview mapping.
+CMP-170,Screen state notice,SCR-009,Page,State message,gap,SRC-004;SRC-076;SRC-083,GAP: preview-only state notice for Profile page; standard Salesforce component mapping is pending source-specific verification.
+CMP-171,Primary action,SCR-009,Button,Primary action,configure,SRC-004;SRC-076;SRC-083,Preview primary action for Profile page; disabled states follow the screen-state register.
+CMP-172,Address List page content,SCR-010,Content,Standard page content,configure,SRC-004;SRC-076,Standard preview content layout for Address List page; synthetic preview mapping.
+CMP-173,Screen state notice,SCR-010,Page,State message,gap,SRC-004;SRC-076,GAP: preview-only state notice for Address List page; standard Salesforce component mapping is pending source-specific verification.
+CMP-174,Primary action,SCR-010,Button,Primary action,configure,SRC-004;SRC-076,Preview primary action for Address List page; disabled states follow the screen-state register.
+CMP-175,Address Form page content,SCR-011,Content,Standard page content,configure,SRC-004;SRC-076,Standard preview content layout for Address Form page; synthetic preview mapping.
+CMP-176,Screen state notice,SCR-011,Page,State message,gap,SRC-004;SRC-076,GAP: preview-only state notice for Address Form page; standard Salesforce component mapping is pending source-specific verification.
+CMP-177,Primary action,SCR-011,Button,Primary action,configure,SRC-004;SRC-076,Preview primary action for Address Form page; disabled states follow the screen-state register.
+CMP-178,Commerce Storefront (Home) page content,SCR-012,Content,Standard page content,configure,SRC-004;SRC-006;SRC-075,Standard preview content layout for Commerce Storefront (Home) page; synthetic preview mapping.
+CMP-179,Screen state notice,SCR-012,Page,State message,gap,SRC-004;SRC-006;SRC-075,GAP: preview-only state notice for Commerce Storefront (Home) page; standard Salesforce component mapping is pending source-specific verification.
+CMP-180,Primary action,SCR-012,Button,Primary action,configure,SRC-004;SRC-006;SRC-075,Preview primary action for Commerce Storefront (Home) page; disabled states follow the screen-state register.
+CMP-181,My Lists / Wishlist page content,SCR-016,Content,Standard page content,configure,SRC-004;SRC-075,Standard preview content layout for My Lists / Wishlist page; synthetic preview mapping.
+CMP-182,Screen state notice,SCR-016,Page,State message,gap,SRC-004;SRC-075,GAP: preview-only state notice for My Lists / Wishlist page; standard Salesforce component mapping is pending source-specific verification.
+CMP-183,Primary action,SCR-016,Button,Primary action,configure,SRC-004;SRC-075,Preview primary action for My Lists / Wishlist page; disabled states follow the screen-state register.
+CMP-184,Cart List page content,SCR-017,Content,Standard page content,configure,SRC-004;SRC-077,Standard preview content layout for Cart List page; synthetic preview mapping.
+CMP-185,Screen state notice,SCR-017,Page,State message,gap,SRC-004;SRC-077,GAP: preview-only state notice for Cart List page; standard Salesforce component mapping is pending source-specific verification.
+CMP-186,Primary action,SCR-017,Button,Primary action,configure,SRC-004;SRC-077,Preview primary action for Cart List page; disabled states follow the screen-state register.
+CMP-187,Cart Detail page content,SCR-018,Content,Standard page content,configure,SRC-004;SRC-075;SRC-077,Standard preview content layout for Cart Detail page; synthetic preview mapping.
+CMP-188,Screen state notice,SCR-018,Page,State message,gap,SRC-004;SRC-075;SRC-077,GAP: preview-only state notice for Cart Detail page; standard Salesforce component mapping is pending source-specific verification.
+CMP-189,Primary action,SCR-018,Button,Primary action,configure,SRC-004;SRC-075;SRC-077,Preview primary action for Cart Detail page; disabled states follow the screen-state register.
+CMP-190,Quick Order page content,SCR-019,Content,Standard page content,configure,SRC-004;SRC-075,Standard preview content layout for Quick Order page; synthetic preview mapping.
+CMP-191,Screen state notice,SCR-019,Page,State message,gap,SRC-004;SRC-075,GAP: preview-only state notice for Quick Order page; standard Salesforce component mapping is pending source-specific verification.
+CMP-192,Primary action,SCR-019,Button,Primary action,configure,SRC-004;SRC-075,Preview primary action for Quick Order page; disabled states follow the screen-state register.
+CMP-193,Split Shipment page content,SCR-020,Content,Standard page content,configure,SRC-004;SRC-082,Standard preview content layout for Split Shipment page; synthetic preview mapping.
+CMP-194,Screen state notice,SCR-020,Page,State message,gap,SRC-004;SRC-082,GAP: preview-only state notice for Split Shipment page; standard Salesforce component mapping is pending source-specific verification.
+CMP-195,Primary action,SCR-020,Button,Primary action,configure,SRC-004;SRC-082,Preview primary action for Split Shipment page; disabled states follow the screen-state register.
+CMP-196,Order Templates list page content,SCR-021,Content,Standard page content,configure,SRC-004;SRC-081,Standard preview content layout for Order Templates list page; synthetic preview mapping.
+CMP-197,Screen state notice,SCR-021,Page,State message,gap,SRC-004;SRC-081,GAP: preview-only state notice for Order Templates list page; standard Salesforce component mapping is pending source-specific verification.
+CMP-198,Primary action,SCR-021,Button,Primary action,configure,SRC-004;SRC-081,Preview primary action for Order Templates list page; disabled states follow the screen-state register.
+CMP-199,Order Template Detail page content,SCR-022,Content,Standard page content,configure,SRC-004;SRC-081,Standard preview content layout for Order Template Detail page; synthetic preview mapping.
+CMP-200,Screen state notice,SCR-022,Page,State message,gap,SRC-004;SRC-081,GAP: preview-only state notice for Order Template Detail page; standard Salesforce component mapping is pending source-specific verification.
+CMP-201,Primary action,SCR-022,Button,Primary action,configure,SRC-004;SRC-081,Preview primary action for Order Template Detail page; disabled states follow the screen-state register.
+CMP-202,Quote List page content,SCR-023,Content,Standard page content,configure,SRC-004;SRC-080,Standard preview content layout for Quote List page; synthetic preview mapping.
+CMP-203,Screen state notice,SCR-023,Page,State message,gap,SRC-004;SRC-080,GAP: preview-only state notice for Quote List page; standard Salesforce component mapping is pending source-specific verification.
+CMP-204,Primary action,SCR-023,Button,Primary action,configure,SRC-004;SRC-080,Preview primary action for Quote List page; disabled states follow the screen-state register.
+CMP-205,Quote Details page content,SCR-024,Content,Standard page content,configure,SRC-004;SRC-080,Standard preview content layout for Quote Details page; synthetic preview mapping.
+CMP-206,Screen state notice,SCR-024,Page,State message,gap,SRC-004;SRC-080,GAP: preview-only state notice for Quote Details page; standard Salesforce component mapping is pending source-specific verification.
+CMP-207,Primary action,SCR-024,Button,Primary action,configure,SRC-004;SRC-080,Preview primary action for Quote Details page; disabled states follow the screen-state register.
+CMP-208,Quote Summary Details page content,SCR-025,Content,Standard page content,configure,SRC-004;SRC-080,Standard preview content layout for Quote Summary Details page; synthetic preview mapping.
+CMP-209,Screen state notice,SCR-025,Page,State message,gap,SRC-004;SRC-080,GAP: preview-only state notice for Quote Summary Details page; standard Salesforce component mapping is pending source-specific verification.
+CMP-210,Primary action,SCR-025,Button,Primary action,configure,SRC-004;SRC-080,Preview primary action for Quote Summary Details page; disabled states follow the screen-state register.
+CMP-211,Quote Confirmation page content,SCR-026,Content,Standard page content,configure,SRC-004;SRC-080,Standard preview content layout for Quote Confirmation page; synthetic preview mapping.
+CMP-212,Screen state notice,SCR-026,Page,State message,gap,SRC-004;SRC-080,GAP: preview-only state notice for Quote Confirmation page; standard Salesforce component mapping is pending source-specific verification.
+CMP-213,Primary action,SCR-026,Button,Primary action,configure,SRC-004;SRC-080,Preview primary action for Quote Confirmation page; disabled states follow the screen-state register.
+CMP-214,Subscriptions page content,SCR-030,Content,Standard page content,configure,SRC-004;SRC-080,Standard preview content layout for Subscriptions page; synthetic preview mapping.
+CMP-215,Screen state notice,SCR-030,Page,State message,gap,SRC-004;SRC-080,GAP: preview-only state notice for Subscriptions page; standard Salesforce component mapping is pending source-specific verification.
+CMP-216,Primary action,SCR-030,Button,Primary action,configure,SRC-004;SRC-080,Preview primary action for Subscriptions page; disabled states follow the screen-state register.
+CMP-217,Profile menu (Account Switcher) content,SCR-031,Content,Standard page content,configure,SRC-004;SRC-090,Standard preview content layout for Profile menu (Account Switcher); synthetic preview mapping.
+CMP-218,Screen state notice,SCR-031,Page,State message,gap,SRC-004;SRC-090,GAP: preview-only state notice for Profile menu (Account Switcher); standard Salesforce component mapping is pending source-specific verification.
+CMP-219,Primary action,SCR-031,Button,Primary action,configure,SRC-004;SRC-090,Preview primary action for Profile menu (Account Switcher); disabled states follow the screen-state register.

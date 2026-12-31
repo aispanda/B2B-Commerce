@@ -383,3 +383,110 @@ storefront.orderDetail.loading.message,Loading order details,state message
 storefront.orderDetail.ready.message,Review the order details,state message
 storefront.orderDetail.denied.message,You cannot view this order,state message
 storefront.orderDetail.error.message,Order details could not be loaded,state message
+storefront.checkout-page.loading.message,Loading Checkout,Synthetic preview state message for SCR-002 loading
+storefront.checkout-page.ready.message,Review checkout,Synthetic preview state message for SCR-002 ready
+storefront.checkout-page.recalculating.message,Review checkout,Synthetic preview state message for SCR-002 recalculating
+storefront.checkout-page.validationError.message,Check the highlighted fields and try again,Synthetic preview state message for SCR-002 validation-error
+storefront.checkout-page.submitted.message,Your request was submitted,Synthetic preview state message for SCR-002 submitted
+storefront.order-confirmation-page.confirmed.message,Review order confirmation,Synthetic preview state message for SCR-003 confirmed
+storefront.order-confirmation-page.pending.message,Review order confirmation,Synthetic preview state message for SCR-003 pending
+storefront.order-confirmation-page.error.message,Order confirmation could not be loaded,Synthetic preview state message for SCR-003 error
+storefront.login-page.signedOut.message,Review login,Synthetic preview state message for SCR-004 signed-out
+storefront.login-page.authenticating.message,Review login,Synthetic preview state message for SCR-004 authenticating
+storefront.login-page.validationError.message,Check the highlighted fields and try again,Synthetic preview state message for SCR-004 validation-error
+storefront.login-page.redirected.message,Review login,Synthetic preview state message for SCR-004 redirected
+storefront.register-self-registration-page.form.message,Review register / self-registration,Synthetic preview state message for SCR-005 form
+storefront.register-self-registration-page.validating.message,Review register / self-registration,Synthetic preview state message for SCR-005 validating
+storefront.register-self-registration-page.submitting.message,Review register / self-registration,Synthetic preview state message for SCR-005 submitting
+storefront.register-self-registration-page.verificationPending.message,Check your email to continue verification,Synthetic preview state message for SCR-005 verification-pending
+storefront.register-self-registration-page.error.message,Register / Self-Registration could not be loaded,Synthetic preview state message for SCR-005 error
+storefront.register-self-registration-page.success.message,Saved successfully,Synthetic preview state message for SCR-005 success
+storefront.forgot-password-page.form.message,Review forgot password,Synthetic preview state message for SCR-006 form
+storefront.forgot-password-page.validationError.message,Check the highlighted fields and try again,Synthetic preview state message for SCR-006 validation-error
+storefront.forgot-password-page.submitted.message,Your request was submitted,Synthetic preview state message for SCR-006 submitted
+storefront.forgot-password-page.error.message,Forgot Password could not be loaded,Synthetic preview state message for SCR-006 error
+storefront.change-password-page.form.message,Review change password,Synthetic preview state message for SCR-007 form
+storefront.change-password-page.validationError.message,Check the highlighted fields and try again,Synthetic preview state message for SCR-007 validation-error
+storefront.change-password-page.submitting.message,Review change password,Synthetic preview state message for SCR-007 submitting
+storefront.change-password-page.success.message,Saved successfully,Synthetic preview state message for SCR-007 success
+storefront.my-account-page.loading.message,Loading My Account,Synthetic preview state message for SCR-008 loading
+storefront.my-account-page.ready.message,Review my account,Synthetic preview state message for SCR-008 ready
+storefront.my-account-page.empty.message,No my account to show,Synthetic preview state message for SCR-008 empty
+storefront.my-account-page.denied.message,You cannot view this my account,Synthetic preview state message for SCR-008 denied
+storefront.my-account-page.error.message,My Account could not be loaded,Synthetic preview state message for SCR-008 error
+storefront.profile-page.loading.message,Loading Profile,Synthetic preview state message for SCR-009 loading
+storefront.profile-page.view.message,Review profile,Synthetic preview state message for SCR-009 view
+storefront.profile-page.edit.message,Review profile,Synthetic preview state message for SCR-009 edit
+storefront.profile-page.validationError.message,Check the highlighted fields and try again,Synthetic preview state message for SCR-009 validation-error
+storefront.profile-page.saved.message,Saved successfully,Synthetic preview state message for SCR-009 saved
+storefront.address-list-page.loading.message,Loading Address List,Synthetic preview state message for SCR-010 loading
+storefront.address-list-page.empty.message,No address list to show,Synthetic preview state message for SCR-010 empty
+storefront.address-list-page.populated.message,Review address list,Synthetic preview state message for SCR-010 populated
+storefront.address-list-page.deleteConfirm.message,Review address list,Synthetic preview state message for SCR-010 delete-confirm
+storefront.address-list-page.error.message,Address List could not be loaded,Synthetic preview state message for SCR-010 error
+storefront.address-form-page.form.message,Review address form,Synthetic preview state message for SCR-011 form
+storefront.address-form-page.validating.message,Review address form,Synthetic preview state message for SCR-011 validating
+storefront.address-form-page.saveError.message,The changes could not be saved,Synthetic preview state message for SCR-011 save-error
+storefront.address-form-page.saved.message,Saved successfully,Synthetic preview state message for SCR-011 saved
+storefront.commerce-storefront-home-page.loading.message,Loading Commerce Storefront (Home),Synthetic preview state message for SCR-012 loading
+storefront.commerce-storefront-home-page.ready.message,Review commerce storefront (home),Synthetic preview state message for SCR-012 ready
+storefront.commerce-storefront-home-page.empty.message,No commerce storefront (home) to show,Synthetic preview state message for SCR-012 empty
+storefront.commerce-storefront-home-page.error.message,Commerce Storefront (Home) could not be loaded,Synthetic preview state message for SCR-012 error
+storefront.my-lists-wishlist-page.loading.message,Loading My Lists / Wishlist,Synthetic preview state message for SCR-016 loading
+storefront.my-lists-wishlist-page.empty.message,No my lists / wishlist to show,Synthetic preview state message for SCR-016 empty
+storefront.my-lists-wishlist-page.populated.message,Review my lists / wishlist,Synthetic preview state message for SCR-016 populated
+storefront.my-lists-wishlist-page.error.message,My Lists / Wishlist could not be loaded,Synthetic preview state message for SCR-016 error
+storefront.cart-list-page.loading.message,Loading Cart List,Synthetic preview state message for SCR-017 loading
+storefront.cart-list-page.empty.message,No cart list to show,Synthetic preview state message for SCR-017 empty
+storefront.cart-list-page.populated.message,Review cart list,Synthetic preview state message for SCR-017 populated
+storefront.cart-list-page.error.message,Cart List could not be loaded,Synthetic preview state message for SCR-017 error
+storefront.cart-detail-page.loading.message,Loading Cart Detail,Synthetic preview state message for SCR-018 loading
+storefront.cart-detail-page.ready.message,Review cart detail,Synthetic preview state message for SCR-018 ready
+storefront.cart-detail-page.empty.message,No cart detail to show,Synthetic preview state message for SCR-018 empty
+storefront.cart-detail-page.locked.message,Review cart detail,Synthetic preview state message for SCR-018 locked
+storefront.cart-detail-page.error.message,Cart Detail could not be loaded,Synthetic preview state message for SCR-018 error
+storefront.quick-order-page.form.message,Review quick order,Synthetic preview state message for SCR-019 form
+storefront.quick-order-page.validating.message,Review quick order,Synthetic preview state message for SCR-019 validating
+storefront.quick-order-page.partialSuccess.message,Review quick order,Synthetic preview state message for SCR-019 partial-success
+storefront.quick-order-page.error.message,Quick Order could not be loaded,Synthetic preview state message for SCR-019 error
+storefront.split-shipment-page.loading.message,Loading Split Shipment,Synthetic preview state message for SCR-020 loading
+storefront.split-shipment-page.editing.message,Review split shipment,Synthetic preview state message for SCR-020 editing
+storefront.split-shipment-page.validating.message,Review split shipment,Synthetic preview state message for SCR-020 validating
+storefront.split-shipment-page.error.message,Split Shipment could not be loaded,Synthetic preview state message for SCR-020 error
+storefront.split-shipment-page.ready.message,Review split shipment,Synthetic preview state message for SCR-020 ready
+storefront.split-shipment-page.placeholder.message,Split shipment preview is pending source-verified behavior,Synthetic preview state message for SCR-020 placeholder
+storefront.order-templates-list-page.loading.message,Loading Order Templates list,Synthetic preview state message for SCR-021 loading
+storefront.order-templates-list-page.empty.message,No order templates list to show,Synthetic preview state message for SCR-021 empty
+storefront.order-templates-list-page.populated.message,Review order templates list,Synthetic preview state message for SCR-021 populated
+storefront.order-templates-list-page.error.message,Order Templates list could not be loaded,Synthetic preview state message for SCR-021 error
+storefront.order-template-detail-page.loading.message,Loading Order Template Detail,Synthetic preview state message for SCR-022 loading
+storefront.order-template-detail-page.ready.message,Review order template detail,Synthetic preview state message for SCR-022 ready
+storefront.order-template-detail-page.empty.message,No order template detail to show,Synthetic preview state message for SCR-022 empty
+storefront.order-template-detail-page.error.message,Order Template Detail could not be loaded,Synthetic preview state message for SCR-022 error
+storefront.quote-list-page.loading.message,Loading Quote List,Synthetic preview state message for SCR-023 loading
+storefront.quote-list-page.empty.message,No quote list to show,Synthetic preview state message for SCR-023 empty
+storefront.quote-list-page.populated.message,Review quote list,Synthetic preview state message for SCR-023 populated
+storefront.quote-list-page.error.message,Quote List could not be loaded,Synthetic preview state message for SCR-023 error
+storefront.quote-details-page.loading.message,Loading Quote Details,Synthetic preview state message for SCR-024 loading
+storefront.quote-details-page.open.message,Review quote details,Synthetic preview state message for SCR-024 open
+storefront.quote-details-page.pending.message,Review quote details,Synthetic preview state message for SCR-024 pending
+storefront.quote-details-page.renegotiated.message,Review quote details,Synthetic preview state message for SCR-024 renegotiated
+storefront.quote-details-page.error.message,Quote Details could not be loaded,Synthetic preview state message for SCR-024 error
+storefront.quote-summary-details-page.loading.message,Loading Quote Summary Details,Synthetic preview state message for SCR-025 loading
+storefront.quote-summary-details-page.ready.message,Review quote summary details,Synthetic preview state message for SCR-025 ready
+storefront.quote-summary-details-page.accepting.message,Review quote summary details,Synthetic preview state message for SCR-025 accepting
+storefront.quote-summary-details-page.renegotiating.message,Review quote summary details,Synthetic preview state message for SCR-025 renegotiating
+storefront.quote-summary-details-page.error.message,Quote Summary Details could not be loaded,Synthetic preview state message for SCR-025 error
+storefront.quote-confirmation-page.submitted.message,Your request was submitted,Synthetic preview state message for SCR-026 submitted
+storefront.quote-confirmation-page.pending.message,Review quote confirmation,Synthetic preview state message for SCR-026 pending
+storefront.quote-confirmation-page.error.message,Quote Confirmation could not be loaded,Synthetic preview state message for SCR-026 error
+storefront.subscriptions-page.loading.message,Loading Subscriptions,Synthetic preview state message for SCR-030 loading
+storefront.subscriptions-page.empty.message,No subscriptions to show,Synthetic preview state message for SCR-030 empty
+storefront.subscriptions-page.active.message,Review subscriptions,Synthetic preview state message for SCR-030 active
+storefront.subscriptions-page.changePending.message,Review subscriptions,Synthetic preview state message for SCR-030 change-pending
+storefront.subscriptions-page.error.message,Subscriptions could not be loaded,Synthetic preview state message for SCR-030 error
+storefront.profile-menu-account-switcher.closed.message,Review profile menu (account switcher),Synthetic preview state message for SCR-031 closed
+storefront.profile-menu-account-switcher.open.message,Review profile menu (account switcher),Synthetic preview state message for SCR-031 open
+storefront.profile-menu-account-switcher.switching.message,Review profile menu (account switcher),Synthetic preview state message for SCR-031 switching
+storefront.profile-menu-account-switcher.switched.message,Review profile menu (account switcher),Synthetic preview state message for SCR-031 switched
+storefront.profile-menu-account-switcher.error.message,Profile menu (Account Switcher) could not be loaded,Synthetic preview state message for SCR-031 error
