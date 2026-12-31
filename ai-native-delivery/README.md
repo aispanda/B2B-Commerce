@@ -20,7 +20,7 @@ The script uses the Python standard library. Commit the changed sources alongsid
 | [marks](src/marks/) | Third-party product marks and their sources |
 | [build.py](src/build.py) | Fictional download templates and the page build |
 
-Product marks identify the corresponding tools. The artwork comes from [CodeRabbit](https://www.coderabbit.ai/press-kit), [Greptile](https://www.greptile.com/design), [Gitar](https://gitar.ai), [Muse](https://muse.ai/images/favicon/app-squiggle.svg), [Devicon](https://github.com/devicons/devicon), [Simple Icons](https://github.com/simple-icons/simple-icons) and [Lobe Icons](https://github.com/lobehub/lobe-icons).
+Product marks identify the corresponding tools. The artwork comes from [CodeRabbit](https://www.coderabbit.ai/press-kit), [Greptile](https://www.greptile.com/design), [Gitar](https://gitar.ai), [Muse](https://muse.ai/images/favicon/app-squiggle.svg), [Devicon](https://github.com/devicons/devicon), [Simple Icons](https://github.com/simple-icons/simple-icons), [Lobe Icons](https://github.com/lobehub/lobe-icons), [Google Antigravity press assets](https://antigravity.google/press/) and the [TypeSafe AI](https://typesafe.ai/) site icon.
 
 ## Benchmark preview
 

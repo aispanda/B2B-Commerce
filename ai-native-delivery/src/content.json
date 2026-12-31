@@ -311,7 +311,7 @@
         ["Codex", "text", "CX"],
         ["OpenCode", "brand", "opencode"],
         ["Grok Bot", "brand", "grok"],
-        ["ChatGPT", "brand", "openai"]
+        ["Antigravity", "brand", "antigravity"]
       ]
     ],
     [
@@ -658,9 +658,9 @@
         "anthropic",
         "Anthropic",
         [
-          "Claude Opus 5.6",
-          "Claude Sonnet 5.6",
-          "Claude Haiku 5.5"
+          ["Claude Opus 5.6", "anthropic"],
+          ["Claude Sonnet 5.6", "anthropic"],
+          ["Claude Haiku 5.5", "anthropic"]
         ],
         "",
         "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
@@ -670,9 +670,9 @@
         "openai",
         "OpenAI",
         [
-          "GPT-6.3 Astra",
-          "GPT-6.2 Sol",
-          "GPT-6.1 Terra"
+          ["GPT-6.3 Astra", "openai"],
+          ["GPT-6.2 Sol", "openai"],
+          ["GPT-6.1 Terra", "openai"]
         ],
         "",
         "https://developers.openai.com/api/docs/guides/model-selection",
@@ -682,9 +682,9 @@
         "google",
         "Google",
         [
-          "Gemini 4 Carbon",
-          "Gemini 4 Neon",
-          "Gemini Helium"
+          ["Gemini 4 Carbon", "google"],
+          ["Gemini 4 Neon", "google"],
+          ["Gemini Helium", "google"]
         ],
         "",
         "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
@@ -694,9 +694,9 @@
         "code",
         "Local deployment",
         [
-          "Meta Muse Glimmer 1.5",
-          "Qwen4",
-          "Mistral 5 Nano Preview"
+          ["Meta Muse Glimmer 1.5", "meta"],
+          ["Qwen4", "qwen"],
+          ["Mistral 5 Nano", "mistralai"]
         ],
         "Match the model to your hardware.",
         "https://huggingface.co/models",
@@ -706,7 +706,7 @@
         "book",
         "Public research",
         [
-          "Hosted DeepSeek"
+          ["Hosted DeepSeek", "deepseek"]
         ],
         "Use hosted research tools for public material.",
         "https://api-docs.deepseek.com/",
@@ -716,7 +716,7 @@
         "check",
         "Structured evaluation",
         [
-          "TypeSafe Jev"
+          ["TypeSafe Jev", "typesafe"]
         ],
         "Check structured judgments against trusted examples.",
         "https://docs.typesafe.ai/introduction",
