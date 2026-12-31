@@ -290,7 +290,7 @@
     ]
   ],
   "ecosystem": [
-    "Tools and providers",
+    "Tools and technologies",
     [
       "Anthropic",
       "Google",
@@ -300,6 +300,63 @@
       "OpenCode"
     ],
     "Tools and models are illustrative. The storefront demo shows what the pilot verifies."
+  ],
+  "toolGroups": [
+    [
+      "AI roles",
+      "ai",
+      [
+        ["Muse", "brand", "muse"],
+        ["Claude Duet", "text", "CD"],
+        ["Codex", "text", "CX"],
+        ["OpenCode", "brand", "opencode"],
+        ["Grok Bot", "brand", "grok"],
+        ["ChatGPT", "brand", "openai"]
+      ]
+    ],
+    [
+      "Local control",
+      "local",
+      [
+        ["Desktop Commander", "text", "DC"],
+        ["Peekaboo", "text", "PB"],
+        ["CUA Driver", "text", "CUA"],
+        ["OpenSky", "text", "OS"]
+      ]
+    ],
+    [
+      "Build and proof",
+      "build",
+      [
+        ["GitHub", "brand", "github"],
+        ["GitHub Pages", "brand", "github"],
+        ["Storybook", "brand", "storybook"],
+        ["Playwright", "brand", "playwright"],
+        ["React", "brand", "react"],
+        ["Vite", "text", "V"]
+      ]
+    ],
+    [
+      "Delivery",
+      "delivery",
+      [
+        ["YAML", "text", "YAML"],
+        ["CSV", "text", "CSV"],
+        ["JSON", "text", "JSON"],
+        ["Markdown", "text", "MD"],
+        ["Shared Drive handover", "glyph", "folder"],
+        ["Webhooks", "glyph", "route"]
+      ]
+    ],
+    [
+      "Platform",
+      "platform",
+      [
+        ["Salesforce B2B Commerce", "text", "SF"],
+        ["LWR", "text", "LWR"],
+        ["SLDS", "text", "SLDS"]
+      ]
+    ]
   ],
   "architecture": {
     "label": "Delivery architecture",
