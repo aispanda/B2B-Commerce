@@ -130,9 +130,40 @@
 .pending-heading{font-size:18px;letter-spacing:-.02em;margin:22px 0 0}
 .gate .pending{margin-top:10px}
 .gate-close{margin:22px 0 0;text-align:center;font-size:20px;font-weight:760;letter-spacing:-.03em;color:var(--ink)}
-@media(max-width:980px){.proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.proof-strip li>svg{display:none}}
-@media(max-width:780px){.gate{padding:20px 16px;border-radius:18px}.ladder-rung{grid-template-columns:38px 1fr;gap:12px;padding:15px}.ladder-num{width:36px;height:36px;border-radius:10px;font-size:12px}.ladder-body h3{font-size:17px}.proof-stats,.proof-points{grid-template-columns:1fr}.synthetic-proof{padding:18px 16px}.gate-close{font-size:18px}.gate article{padding:19px}}
+.register-map{margin-top:20px;background:var(--paper);border-radius:16px;padding:24px}
+.register-map h3{font-size:24px;margin:6px 0 0}
+.register-map-lead{font-size:15px;margin:10px 0 0;max-width:860px}
+.register-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;align-items:stretch}
+.register-group{--rg:#174ab2;--rg-wash:#f0f5ff;background:var(--rg-wash);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.register-group.tone-design{--rg:#006059;--rg-wash:#ebf8f4}
+.register-group.tone-build{--rg:#523495;--rg-wash:#f5efff}
+.register-group.tone-governance{--rg:#7a4106;--rg-wash:#fff5e6}
+.register-group h4{margin:0;display:flex;align-items:center;gap:8px;font-size:17px;color:var(--rg);letter-spacing:-.02em}
+.register-count{margin-left:auto;font:600 11px ui-monospace,monospace;letter-spacing:0;background:rgb(255 255 255 / 72%);color:var(--rg);padding:3px 7px;border-radius:999px}
+.register-subtitle{margin:2px 0 0;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--rg)}
+.register-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.register-list code{display:inline-block;background:white;border:1px solid color-mix(in srgb,var(--rg) 18%,white);color:var(--ink);border-radius:7px;padding:5px 8px;font:600 12px ui-monospace,monospace;line-height:1.2}
+.register-extra-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.register-extra-list li{display:flex;align-items:center;gap:8px;background:rgb(255 255 255 / 76%);border-radius:7px;padding:6px 8px;font-size:13px;font-weight:600;color:var(--ink)}
+.register-extra-list svg{color:var(--rg);flex:none}
+.register-governance{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.register-governance li{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.35;color:var(--ink);font-weight:600}
+.register-governance svg{color:var(--rg);flex:none;margin-top:1px}
+.register-group p{font-size:13px;line-height:1.5}
+.register-group p b{color:var(--rg);font-weight:750}
+.register-missing{margin-top:16px;border-top:1px solid #dbe6f7;padding-top:14px}
+.register-missing h4{margin:0 0 2px;font-size:16px;letter-spacing:-.02em}
+.register-missing-lead{font-size:13px;margin:0 0 10px}
+.missing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.missing-register{background:var(--tint);border-radius:12px;padding:12px 14px}
+.missing-register .row{justify-content:space-between;gap:8px;flex-wrap:wrap}
+.missing-register b{font-size:14px;color:var(--pending)}
+.missing-register p{font-size:13px;line-height:1.45;margin-top:5px;color:var(--text)}
+.missing-register .gate-pending{background:rgb(255 255 255 / 68%)}
+@media(max-width:980px){.proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.proof-strip li>svg{display:none}.register-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.gate{padding:20px 16px;border-radius:18px}.ladder-rung{grid-template-columns:38px 1fr;gap:12px;padding:15px}.ladder-num{width:36px;height:36px;border-radius:10px;font-size:12px}.ladder-body h3{font-size:17px}.proof-stats,.proof-points{grid-template-columns:1fr}.synthetic-proof,.register-map{padding:18px 16px}.gate-close{font-size:18px}.gate article{padding:19px}.missing-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.proof-strip{grid-template-columns:1fr;padding:12px}.synthetic-pending{flex-direction:column;gap:8px}}
+@media(max-width:480px){.register-groups{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -407,6 +438,117 @@ const d={
         "https://github.com/aispanda/abc-b2b-storefront-preview/actions/runs/52854995207"
       ]
     ],
+    "registers": {
+      "tag": [
+        "Register map",
+        "19 registers"
+      ],
+      "title": "Direction, Design, Build and Governance",
+      "lead": "The guide's 19 CSV registers fall into three groups. Governance keeps the loop honest with checks, tests and human gates.",
+      "groups": [
+        {
+          "name": "Direction",
+          "tone": "direction",
+          "items": [
+            "personas.csv",
+            "kpis.csv",
+            "decisions.csv"
+          ]
+        },
+        {
+          "name": "Design",
+          "tone": "design",
+          "items": [
+            "stages.csv",
+            "capabilities.csv",
+            "journeys.csv",
+            "journey-steps.csv",
+            "stories.csv",
+            "acceptance-criteria.csv"
+          ]
+        },
+        {
+          "name": "Build",
+          "tone": "build",
+          "items": [
+            "docsources.csv",
+            "external-screens.csv",
+            "components.csv",
+            "screen-states.csv",
+            "data-entities.csv",
+            "data-points.csv",
+            "ui-copy.csv",
+            "dashboards.csv",
+            "enablers.csv",
+            "om-template-map.csv"
+          ],
+          "extrasTitle": "Build steps",
+          "extras": [
+            "Generated stories",
+            "Fixtures",
+            "Implementation",
+            "Browser walk"
+          ]
+        }
+      ],
+      "governance": {
+        "name": "Governance",
+        "tone": "governance",
+        "subs": [
+          {
+            "title": "Checks",
+            "items": [
+              [
+                "checklist",
+                "Scripted checker"
+              ],
+              [
+                "check",
+                "Acceptance-criteria tests"
+              ],
+              [
+                "target",
+                "Seeded failures"
+              ],
+              [
+                "eye",
+                "AI judge on acceptance criteria only"
+              ],
+              [
+                "person",
+                "Human gates"
+              ]
+            ]
+          },
+          {
+            "title": "Loop",
+            "items": [
+              [
+                "route",
+                "Loop back: sources → stages → capabilities"
+              ]
+            ]
+          }
+        ],
+        "note": "Frontier models set the pattern, efficient models run it, governance learns from every loop."
+      },
+      "missingTitle": "Missing registers",
+      "missingLead": "Planned registers, not in the repositories yet.",
+      "missing": [
+        [
+          "Products/fixtures register",
+          "Product and price data plus synthetic fixtures used by previews."
+        ],
+        [
+          "Tokens register",
+          "Design token values and theme mappings used by the build."
+        ],
+        [
+          "Gates register",
+          "The checks and gates each change must pass before merge."
+        ]
+      ]
+    },
     "product": {
       "tag": [
         "Synthetic",
@@ -1519,6 +1661,12 @@ const modelOptions=`<div class="model-options" id="model-options">
 ${description?`<p>${description}</p>`:''}${url?link(label,url,'textlink'):''}</div>`)}</div>
 ${benchmark}</div>`
 const g=d.gate
+const reg=g.registers
+const registerMap=`<div class="register-map" id="register-map">
+<div class="tag"><b>${reg.tag[0]}</b>${reg.tag[1]}</div><h3>${reg.title}</h3><p class="register-map-lead">${reg.lead}</p>
+<div class="register-groups">${join(reg.groups,grp=>`<div class="register-group tone-${grp.tone}"><h4>${grp.name}<span class="register-count">${grp.items.length}</span></h4><ul class="register-list">${join(grp.items,item=>`<li><code>${item}</code></li>`)}</ul>${grp.extras?`<p class="register-subtitle">${grp.extrasTitle}</p><ul class="register-extra-list">${join(grp.extras,(label,i)=>`<li>${icon(['screen','table','code','eye'][i],16)}<span>${label}</span></li>`)}</ul>`:''}</div>`)}<div class="register-group tone-${reg.governance.tone}"><h4>${reg.governance.name}<span class="register-count">loop</span></h4>${join(reg.governance.subs,sub=>`<p class="register-subtitle">${sub.title}</p><ul class="${sub.title==='Checks'?'register-governance':'register-extra-list'}">${join(sub.items,([sym,label])=>`<li>${icon(sym,17)}<span>${label}</span></li>`)}</ul>`)}<p><b>Learn to govern:</b> ${reg.governance.note}</p></div></div>
+<div class="register-missing"><h4>${reg.missingTitle}</h4><p class="register-missing-lead">${reg.missingLead}</p><div class="missing-grid">${join(reg.missing,([title,text])=>`<div class="missing-register"><div class="row"><b>${title}</b><span class="gate-pending">Pending</span></div><p>${text}</p></div>`)}</div></div>
+</div>`
 const proofGate=`<div class="gate" id="proof">
 <div class="gate-head"><div class="tag"><b>${g.tag[0]}</b>${g.tag[1]}</div><h2 class="gate-title">${g.title}</h2><p class="gate-lead">${g.lead}</p></div>
 <ol class="ladder" aria-label="The human gate ladder">${join(g.ladder,r=>`<li class="ladder-rung">
@@ -1530,6 +1678,7 @@ ${cards(g.beats)}
 <div class="proof-strip-wrap"><h3 class="proof-strip-title">${g.stripTitle}</h3><p class="proof-strip-lead">${g.stripLead}</p>
 <ol class="proof-strip" aria-label="${g.stripTitle}">${join(g.strip,([title,body,symbol],i)=>`<li><span class="proof-strip-icon" aria-hidden="true">${icon(symbol,20)}</span><h4>${title}</h4><p>${body}</p>${i<g.strip.length-1?icon('right',18):''}</li>`)}</ol>
 <div class="proof-strip-links">${join(g.stripLinks,([label,url])=>link(label,url,'textlink'))}</div></div>
+${registerMap}
 <div class="synthetic-proof">
 <div class="synthetic-head"><div><div class="tag"><b>${g.product.tag[0]}</b>${g.product.tag[1]}</div><h3>${g.product.title}</h3></div></div>
 <p class="synthetic-lead">${g.product.lead}</p>

@@ -1,0 +1,44 @@
+reviewStatus: COMPLETE
+run: WP-DELIVERY-PAGE-FRAMEWORK-SHOWCASE (addendum 1 — register map / SDLC update; followed by frontier-model handoff)
+applies_to: runs/WP-DELIVERY-PAGE-FRAMEWORK-SHOWCASE/brief.yaml
+base: 6c0006baf8f0e95122a21d41168d3a388faac3f3
+branch: wp-delivery-page-framework-showcase
+pr: 52
+owner_words: >
+  Owner framework mapping 2026-12-31 by the actual 19 CSV registers: incorporate clean
+  top-level categories, not a tactical template list; creative new elements gelling with
+  the existing page design; enhance, do not rebuild. Owner 2026-12-31: webpage changes
+  already created, so update whatever was created with the SDLC and human-gate framework
+  and send that also to the existing Mac app frontier-model thread.
+order:
+  - Update the created changes on PR 52 branch with the integrated SDLC register map.
+  - Regenerate the page, run gates, push to PR 52, do not merge.
+  - Hand off updated PR 52 head, thinking packet and the frontier-model message to the existing Mac app thread; executor supports only.
+edits:
+  1:
+    file: ai-native-delivery/src/content.json
+    action: Add gate.registers map with Direction, Design, Build, Governance, build steps and three pending missing registers.
+  2:
+    file: ai-native-delivery/src/page.html
+    action: Render the register map inside the proof section with existing visual language.
+  3:
+    file: ai-native-delivery/index.html
+    action: Regenerate from source with ai-native-delivery/src/build.py.
+  4:
+    file: runs/WP-DELIVERY-PAGE-FRAMEWORK-SHOWCASE/report.md
+    action: Record amendment, register-name verification and new checks.
+gates:
+  - proof gate and PR checks green
+  - register names match repo CSVs exactly; 19 covered across Direction (3), Design (6), Build (10)
+  - three missing registers pending-coded, not claimed as existing
+  - no banned names in new copy; a vision wording kept; roles only
+  - accessibility and responsive checks pass on the new element
+stop_and_report_if:
+  - frontier-model thread cannot be reached in the Mac app or thread ID does not match
+  - any instruction would require a new thread
+  - checks fail twice with the same error
+notes: >
+  Brief's "sources" register maps to the repository file docsources.csv; the page uses
+  the repository name. Governance copy includes the exact learn-to-govern sentence:
+  "Frontier models set the pattern, efficient models run it, governance learns from every loop."
+  PR 52 stays unmerged until coordinator review and the frontier-model update are complete.

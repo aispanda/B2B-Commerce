@@ -227,6 +227,60 @@
       ["Read the proof matrix", "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"],
       ["View the test run", "https://github.com/aispanda/abc-b2b-storefront-preview/actions/runs/52854995207"]
     ],
+    "registers": {
+      "tag": ["Register map", "19 registers"],
+      "title": "Direction, Design, Build and Governance",
+      "lead": "The guide's 19 CSV registers fall into three groups. Governance keeps the loop honest with checks, tests and human gates.",
+      "groups": [
+        {
+          "name": "Direction",
+          "tone": "direction",
+          "items": ["personas.csv", "kpis.csv", "decisions.csv"]
+        },
+        {
+          "name": "Design",
+          "tone": "design",
+          "items": ["stages.csv", "capabilities.csv", "journeys.csv", "journey-steps.csv", "stories.csv", "acceptance-criteria.csv"]
+        },
+        {
+          "name": "Build",
+          "tone": "build",
+          "items": ["docsources.csv", "external-screens.csv", "components.csv", "screen-states.csv", "data-entities.csv", "data-points.csv", "ui-copy.csv", "dashboards.csv", "enablers.csv", "om-template-map.csv"],
+          "extrasTitle": "Build steps",
+          "extras": ["Generated stories", "Fixtures", "Implementation", "Browser walk"]
+        }
+      ],
+      "governance": {
+        "name": "Governance",
+        "tone": "governance",
+        "subs": [
+          {
+            "title": "Checks",
+            "items": [
+              ["checklist", "Scripted checker"],
+              ["check", "Acceptance-criteria tests"],
+              ["target", "Seeded failures"],
+              ["eye", "AI judge on acceptance criteria only"],
+              ["person", "Human gates"]
+            ]
+          },
+          {
+            "title": "Loop",
+            "items": [
+              ["route", "Loop back: sources → stages → capabilities"]
+            ]
+          }
+        ],
+        "note": "Frontier models set the pattern, efficient models run it, governance learns from every loop."
+      },
+      "missingTitle": "Missing registers",
+      "missingLead": "Planned registers, not in the repositories yet.",
+      "missing": [
+        ["Products/fixtures register", "Product and price data plus synthetic fixtures used by previews."],
+        ["Tokens register", "Design token values and theme mappings used by the build."],
+        ["Gates register", "The checks and gates each change must pass before merge."]
+      ]
+    },
     "product": {
       "tag": ["Synthetic", "Example only"],
       "title": "What the synthetic proof covers",
