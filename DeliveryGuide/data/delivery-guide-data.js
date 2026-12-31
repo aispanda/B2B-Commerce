@@ -18,7 +18,7 @@ window.DELIVERY_GUIDE_DATA = {
       "dataPoints": 185,
       "dataEntities": 186,
       "decisions": 39,
-      "sources": 202,
+      "sources": 218,
       "inScopeCapabilities": 68,
       "coveredCapabilities": 68,
       "gapCount": 0,
@@ -13233,7 +13233,10 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-079",
+            "SRC-203",
+            "SRC-217"
           ],
           "notes": "Standard preview content layout for Checkout page; synthetic preview mapping.",
           "children": []
@@ -13250,7 +13253,10 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-079",
+            "SRC-203",
+            "SRC-217"
           ],
           "notes": "GAP: preview-only state notice for Checkout page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -13267,7 +13273,10 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-079",
+            "SRC-203",
+            "SRC-217"
           ],
           "notes": "Preview primary action for Checkout page; disabled states follow the screen-state register.",
           "children": []
@@ -13522,7 +13531,10 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-075",
+            "SRC-205",
+            "SRC-204"
           ],
           "notes": "Standard preview content layout for Order confirmation page; synthetic preview mapping.",
           "children": []
@@ -13539,7 +13551,10 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-075",
+            "SRC-205",
+            "SRC-204"
           ],
           "notes": "GAP: preview-only state notice for Order confirmation page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -13556,7 +13571,10 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-075",
+            "SRC-205",
+            "SRC-204"
           ],
           "notes": "Preview primary action for Order confirmation page; disabled states follow the screen-state register.",
           "children": []
@@ -13738,7 +13756,10 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-085",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "Standard preview content layout for Login page; synthetic preview mapping.",
           "children": []
@@ -13754,7 +13775,10 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-085",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "GAP: preview-only state notice for Login page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -13770,7 +13794,10 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-085",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "Preview primary action for Login page; disabled states follow the screen-state register.",
           "children": []
@@ -13992,7 +14019,8 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-030",
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206"
           ],
           "notes": "Standard preview content layout for Register / Self-Registration page; synthetic preview mapping.",
           "children": []
@@ -14009,7 +14037,8 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-030",
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206"
           ],
           "notes": "GAP: preview-only state notice for Register / Self-Registration page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -14026,7 +14055,8 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-030",
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206"
           ],
           "notes": "Preview primary action for Register / Self-Registration page; disabled states follow the screen-state register.",
           "children": []
@@ -14314,7 +14344,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "Standard preview content layout for Forgot Password page; synthetic preview mapping.",
           "children": []
@@ -14330,7 +14362,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "GAP: preview-only state notice for Forgot Password page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -14346,7 +14380,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "Preview primary action for Forgot Password page; disabled states follow the screen-state register.",
           "children": []
@@ -14564,7 +14600,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208"
           ],
           "notes": "Standard preview content layout for Change Password page; synthetic preview mapping.",
           "children": []
@@ -14580,7 +14617,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208"
           ],
           "notes": "GAP: preview-only state notice for Change Password page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -14596,7 +14634,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208"
           ],
           "notes": "Preview primary action for Change Password page; disabled states follow the screen-state register.",
           "children": []
@@ -14821,7 +14860,8 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-207"
           ],
           "notes": "Standard preview content layout for My Account page; synthetic preview mapping.",
           "children": []
@@ -14838,7 +14878,8 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-207"
           ],
           "notes": "GAP: preview-only state notice for My Account page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -14855,7 +14896,8 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-207"
           ],
           "notes": "Preview primary action for My Account page; disabled states follow the screen-state register.",
           "children": []
@@ -15115,7 +15157,9 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208",
+            "SRC-207"
           ],
           "notes": "Standard preview content layout for Profile page; synthetic preview mapping.",
           "children": []
@@ -15132,7 +15176,9 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208",
+            "SRC-207"
           ],
           "notes": "GAP: preview-only state notice for Profile page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -15149,7 +15195,9 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208",
+            "SRC-207"
           ],
           "notes": "Preview primary action for Profile page; disabled states follow the screen-state register.",
           "children": []
@@ -15404,7 +15452,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-209"
           ],
           "notes": "Standard preview content layout for Address List page; synthetic preview mapping.",
           "children": []
@@ -15420,7 +15470,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-209"
           ],
           "notes": "GAP: preview-only state notice for Address List page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -15436,7 +15488,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-209"
           ],
           "notes": "Preview primary action for Address List page; disabled states follow the screen-state register.",
           "children": []
@@ -15691,7 +15745,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-210"
           ],
           "notes": "Standard preview content layout for Address Form page; synthetic preview mapping.",
           "children": []
@@ -15707,7 +15763,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-210"
           ],
           "notes": "GAP: preview-only state notice for Address Form page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -15723,7 +15781,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-210"
           ],
           "notes": "Preview primary action for Address Form page; disabled states follow the screen-state register.",
           "children": []
@@ -15951,7 +16011,8 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-006",
-            "SRC-075"
+            "SRC-075",
+            "SRC-211"
           ],
           "notes": "Standard preview content layout for Commerce Storefront (Home) page; synthetic preview mapping.",
           "children": []
@@ -15968,7 +16029,8 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-006",
-            "SRC-075"
+            "SRC-075",
+            "SRC-211"
           ],
           "notes": "GAP: preview-only state notice for Commerce Storefront (Home) page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -15985,7 +16047,8 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-006",
-            "SRC-075"
+            "SRC-075",
+            "SRC-211"
           ],
           "notes": "Preview primary action for Commerce Storefront (Home) page; disabled states follow the screen-state register.",
           "children": []
@@ -17738,7 +17801,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-075"
+            "SRC-075",
+            "SRC-018",
+            "SRC-081"
           ],
           "notes": "Standard preview content layout for My Lists / Wishlist page; synthetic preview mapping.",
           "children": []
@@ -17754,7 +17819,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-075"
+            "SRC-075",
+            "SRC-018",
+            "SRC-081"
           ],
           "notes": "GAP: preview-only state notice for My Lists / Wishlist page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -17770,7 +17837,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-075"
+            "SRC-075",
+            "SRC-018",
+            "SRC-081"
           ],
           "notes": "Preview primary action for My Lists / Wishlist page; disabled states follow the screen-state register.",
           "children": []
@@ -17991,7 +18060,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "Standard preview content layout for Cart List page; synthetic preview mapping.",
           "children": []
@@ -18007,7 +18078,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "GAP: preview-only state notice for Cart List page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -18023,7 +18096,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "Preview primary action for Cart List page; disabled states follow the screen-state register.",
           "children": []
@@ -18249,7 +18324,9 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-075",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "Standard preview content layout for Cart Detail page; synthetic preview mapping.",
           "children": []
@@ -18266,7 +18343,9 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-075",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "GAP: preview-only state notice for Cart Detail page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -18283,7 +18362,9 @@ window.DELIVERY_GUIDE_DATA = {
           "sourceIds": [
             "SRC-004",
             "SRC-075",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "Preview primary action for Cart Detail page; disabled states follow the screen-state register.",
           "children": []
@@ -18792,7 +18873,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-082"
+            "SRC-082",
+            "SRC-213"
           ],
           "notes": "Standard preview content layout for Split Shipment page; synthetic preview mapping.",
           "children": []
@@ -18808,7 +18890,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-082"
+            "SRC-082",
+            "SRC-213"
           ],
           "notes": "GAP: preview-only state notice for Split Shipment page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -18824,7 +18907,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-082"
+            "SRC-082",
+            "SRC-213"
           ],
           "notes": "Preview primary action for Split Shipment page; disabled states follow the screen-state register.",
           "children": []
@@ -19085,7 +19169,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-081"
+            "SRC-081",
+            "SRC-204"
           ],
           "notes": "Standard preview content layout for Order Templates list page; synthetic preview mapping.",
           "children": []
@@ -19101,7 +19186,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-081"
+            "SRC-081",
+            "SRC-204"
           ],
           "notes": "GAP: preview-only state notice for Order Templates list page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -19117,7 +19203,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-081"
+            "SRC-081",
+            "SRC-204"
           ],
           "notes": "Preview primary action for Order Templates list page; disabled states follow the screen-state register.",
           "children": []
@@ -19592,7 +19679,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Standard preview content layout for Quote List page; synthetic preview mapping.",
           "children": []
@@ -19608,7 +19696,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "GAP: preview-only state notice for Quote List page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -19624,7 +19713,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Preview primary action for Quote List page; disabled states follow the screen-state register.",
           "children": []
@@ -19847,7 +19937,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Standard preview content layout for Quote Details page; synthetic preview mapping.",
           "children": []
@@ -19863,7 +19954,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "GAP: preview-only state notice for Quote Details page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -19879,7 +19971,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Preview primary action for Quote Details page; disabled states follow the screen-state register.",
           "children": []
@@ -20136,7 +20229,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Standard preview content layout for Quote Summary Details page; synthetic preview mapping.",
           "children": []
@@ -20152,7 +20246,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "GAP: preview-only state notice for Quote Summary Details page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -20168,7 +20263,8 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Preview primary action for Quote Summary Details page; disabled states follow the screen-state register.",
           "children": []
@@ -21070,7 +21166,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-100",
+            "SRC-214"
           ],
           "notes": "Standard preview content layout for Subscriptions page; synthetic preview mapping.",
           "children": []
@@ -21086,7 +21184,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-100",
+            "SRC-214"
           ],
           "notes": "GAP: preview-only state notice for Subscriptions page; standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -21102,7 +21202,9 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-100",
+            "SRC-214"
           ],
           "notes": "Preview primary action for Subscriptions page; disabled states follow the screen-state register.",
           "children": []
@@ -21356,7 +21458,10 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-090"
+            "SRC-090",
+            "SRC-032",
+            "SRC-215",
+            "SRC-216"
           ],
           "notes": "Standard preview content layout for Profile menu (Account Switcher); synthetic preview mapping.",
           "children": []
@@ -21372,7 +21477,10 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-090"
+            "SRC-090",
+            "SRC-032",
+            "SRC-215",
+            "SRC-216"
           ],
           "notes": "GAP: preview-only state notice for Profile menu (Account Switcher); standard Salesforce component mapping is pending source-specific verification.",
           "children": []
@@ -21388,7 +21496,10 @@ window.DELIVERY_GUIDE_DATA = {
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-090"
+            "SRC-090",
+            "SRC-032",
+            "SRC-215",
+            "SRC-216"
           ],
           "notes": "Preview primary action for Profile menu (Account Switcher); disabled states follow the screen-state register.",
           "children": []
@@ -29909,6 +30020,355 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "authorityTier": "primary-official",
       "status": "active"
+    },
+    {
+      "id": "SRC-203",
+      "title": "Design the Checkout Page in a Commerce Store",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_edit_checkout_sections_for_a_b2c_store.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Checkout page preset layouts (one-page and accordion), custom sections, checkout summary, and Checkout Notification for checkout errors.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. Aura stores edit checkout with flows. New D2C stores show a locked Checkout Layout: Salesforce component. Stores before Winter 24 may need Place Order Button and Checkout Error Notification added; B2B stores with guest checkout must replace legacy components.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "checkout",
+        "experience-builder",
+        "lwr-storefront",
+        "validation"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-204",
+      "title": "Commerce Cart, Checkout, and Shipping (Release 264)",
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_comm_cart_checkout_shipping.htm&language=en_US&release=264&type=5",
+      "versionOrState": "Release 264",
+      "lastChecked": "2026-12-31",
+      "supports": "Release notes: pending and failed orders are visible immediately after placing an order; saved carts can request quotes or check out; cart list sorting; CSV cart import and export; order templates.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. Release notes, not a component reference. B2B features; order templates are automatic in new B2B stores and need the component added to existing stores. Pending orders before this release do not appear in Order History.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "order-confirmation",
+        "cart",
+        "saved-carts",
+        "order-templates",
+        "release-notes"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-205",
+      "title": "Order Confirmation",
+      "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-comm-headless-order-confirmation.html",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Order Confirmation page is shown immediately after successful checkout and shows order number, purchased line items, pricing totals, shipping address and payment summary; the order summary is retrieved by order reference number or order summary ID.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. Headless storefront implementation guide. It does not document the Experience Builder LWR component layout.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "order-confirmation",
+        "orders",
+        "api"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-206",
+      "title": "Customize Login, Self-Registration, and Password Management for Your Experience Cloud Site",
+      "url": "https://help.salesforce.com/s/articleView?id=experience.networks_customize_login.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Each Experience Cloud site has default login, logout, password management and self-registration pages; Forgot Password and Reset Password pages can be customized from the Administration workspace.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. Generic Experience Cloud documentation, not specific to B2B Commerce or LWR. Several customization options refer to Apex, Visualforce or Site.com Studio. Recommends only standard or vetted components on login pages.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "login",
+        "password",
+        "registration",
+        "experience-cloud"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-207",
+      "title": "Update the My Account Theme Layout for a Commerce Store",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_my_account_theme_layout.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "My Account theme layout gives persistent left-side navigation with page content on the right; navigation links appear on all pages using that layout.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. B2B LWR stores have this layout on My Profile by default. My Account uses a different theme layout from pages such as Home, so header changes must be repeated. The instructions refer to opening a D2C Commerce store.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "my-account",
+        "profile",
+        "navigation",
+        "experience-builder"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-208",
+      "title": "Secure Buyer Contact Updates with Two-Step Verification",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_two_factor_authentication.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Profile Details component on the My Profile page; verification of buyer email and phone changes with one-time passcodes.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. B2B store. The earlier My Profile and My Account Password components are deprecated. Two-factor verification is an optional store setting. Changing email also changes the username.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "profile",
+        "buyer-access",
+        "verification",
+        "password"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-209",
+      "title": "Customize the Address List Page in a Commerce Store",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_address_list_page.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Admin customization of the B2B Address List page and its Show Address Type property.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. Address-type setting must match Show all address types on the Address Form page. The page describes defaults for D2C stores only and repeats D2C; check the actual default in the store.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "addresses",
+        "my-account",
+        "experience-builder"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-210",
+      "title": "Customize the Address Form Page in a Commerce Store",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_address_form_page.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Address Form page property Show all address types lets buyers add or edit shipping and billing addresses; otherwise only shipping addresses.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. Selected by default for B2B stores and deselected by default for D2C stores. Must match the Show Address Type setting on the Address List page.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "addresses",
+        "my-account",
+        "experience-builder"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-211",
+      "title": "Configure Default Store Navigation",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_store_navigation.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Default B2B store navigation from product categories, plus links to other store pages.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. Categories must be marked for inclusion and the search index updated. Showing only categories with entitled products requires contacting Salesforce customer support. Does not describe the Home page layout.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "navigation",
+        "categories",
+        "home",
+        "storefront"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-212",
+      "title": "New and Changed Commerce LWR Store Components (Release 258)",
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_comm_lwr_store_components.htm&language=en_US&release=258&type=5",
+      "versionOrState": "Release 258",
+      "lastChecked": "2026-12-31",
+      "supports": "Advanced cart components for Cart List and Cart Detail pages, including Cart List with empty and error states, Cart Detail, Cart Options and shared cart components.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. B2B Commerce in Enterprise, Unlimited and Developer editions. Advanced cart management is not enabled by default; contact the Salesforce account team. Multiple Carts List, Detail, Container and Menu are deprecated or renamed.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "cart",
+        "saved-carts",
+        "cart-list",
+        "cart-detail",
+        "lwr-storefront",
+        "release-notes"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-213",
+      "title": "Enable Shipping to Multiple Addresses for Custom Checkout",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_enable_split_shipping_for_commerce_stores.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Enabling split shipping so one cart can be split into multiple shipments at checkout, using WebStore OptionsSplitShipmentEnabled.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. B2B stores or Pay Now sites with custom checkout. Not supported with managed checkout or for digital or subscription products. Enablement is through an Apex update by an admin; stores created before Spring 24 need shipping integration updates.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "split-shipping",
+        "checkout",
+        "delivery"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-214",
+      "title": "Configure Subscription Shopping in a Commerce Store",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_subscriptions_configure_shopper_experience.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Adding the Subscriptions page to the My Profile navigation so shoppers view and manage subscriptions; List Repeater and payment method settings on the Subscriptions page.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. B2B Commerce in Enterprise, Unlimited and Developer editions. Selling subscriptions requires Salesforce Payments and up-to-date product and checkout components.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "subscriptions",
+        "my-account",
+        "payments",
+        "experience-builder"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-215",
+      "title": "Customize the Profile Menu in a B2B Commerce Store",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_user_profile_menu.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Customizing, adding, reordering and deleting items in the Profile Menu component of the store header.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. In B2B Aura stores the component is called Customizable User Profile Menu. Does not itself describe switching accounts.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "profile-menu",
+        "account-switcher",
+        "navigation",
+        "header"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-216",
+      "title": "Create a Buyer Manager Profile Menu for B2B Stores",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_buyer_manager_user_profile_menu.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Separate profile menu for buyer manager audience and a default profile menu for buyers.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. Uses audience personalization in Experience Builder. In B2B Aura stores the component is called Customizable User Profile Menu.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "profile-menu",
+        "buyer-manager",
+        "navigation",
+        "header"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-217",
+      "title": "LWR and Aura Store Templates",
+      "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_lwr_aura_comps.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Since Summer 23 all new B2B stores are built on LWR; LWR components use smaller building blocks that can be replaced individually.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. Overview only. Some older B2B stores and parts of the documentation still refer to Aura features and components.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "lwr-storefront",
+        "aura",
+        "components"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
+    },
+    {
+      "id": "SRC-218",
+      "title": "Customize Login, Logout, and Password Management Pages",
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.external_identity_login_page_use_cases.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Experience Cloud templates handle the login process; admins configure the login page and can customize logout, Reset Password and Forgot Password pages.",
+      "limits": "Candidate: ready for owner/coordinator review. Documentation only; not org proof. Generic Experience Cloud overview, not specific to B2B Commerce or LWR.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "login",
+        "password",
+        "experience-cloud"
+      ],
+      "authorityTier": "primary-official",
+      "status": "deferred"
     }
   ],
   "kpis": [
@@ -31482,7 +31942,10 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-002",
         "SRC-003",
-        "SRC-004"
+        "SRC-004",
+        "SRC-079",
+        "SRC-203",
+        "SRC-217"
       ],
       "notes": "Standard preview content layout for Checkout page; synthetic preview mapping."
     },
@@ -31498,7 +31961,10 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-002",
         "SRC-003",
-        "SRC-004"
+        "SRC-004",
+        "SRC-079",
+        "SRC-203",
+        "SRC-217"
       ],
       "notes": "GAP: preview-only state notice for Checkout page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -31514,7 +31980,10 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-002",
         "SRC-003",
-        "SRC-004"
+        "SRC-004",
+        "SRC-079",
+        "SRC-203",
+        "SRC-217"
       ],
       "notes": "Preview primary action for Checkout page; disabled states follow the screen-state register."
     },
@@ -31530,7 +31999,10 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-002",
         "SRC-003",
-        "SRC-004"
+        "SRC-004",
+        "SRC-075",
+        "SRC-205",
+        "SRC-204"
       ],
       "notes": "Standard preview content layout for Order confirmation page; synthetic preview mapping."
     },
@@ -31546,7 +32018,10 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-002",
         "SRC-003",
-        "SRC-004"
+        "SRC-004",
+        "SRC-075",
+        "SRC-205",
+        "SRC-204"
       ],
       "notes": "GAP: preview-only state notice for Order confirmation page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -31562,7 +32037,10 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-002",
         "SRC-003",
-        "SRC-004"
+        "SRC-004",
+        "SRC-075",
+        "SRC-205",
+        "SRC-204"
       ],
       "notes": "Preview primary action for Order confirmation page; disabled states follow the screen-state register."
     },
@@ -31577,7 +32055,10 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-083",
-        "SRC-004"
+        "SRC-004",
+        "SRC-085",
+        "SRC-206",
+        "SRC-218"
       ],
       "notes": "Standard preview content layout for Login page; synthetic preview mapping."
     },
@@ -31592,7 +32073,10 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-083",
-        "SRC-004"
+        "SRC-004",
+        "SRC-085",
+        "SRC-206",
+        "SRC-218"
       ],
       "notes": "GAP: preview-only state notice for Login page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -31607,7 +32091,10 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-083",
-        "SRC-004"
+        "SRC-004",
+        "SRC-085",
+        "SRC-206",
+        "SRC-218"
       ],
       "notes": "Preview primary action for Login page; disabled states follow the screen-state register."
     },
@@ -31623,7 +32110,8 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-030",
         "SRC-083",
-        "SRC-004"
+        "SRC-004",
+        "SRC-206"
       ],
       "notes": "Standard preview content layout for Register / Self-Registration page; synthetic preview mapping."
     },
@@ -31639,7 +32127,8 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-030",
         "SRC-083",
-        "SRC-004"
+        "SRC-004",
+        "SRC-206"
       ],
       "notes": "GAP: preview-only state notice for Register / Self-Registration page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -31655,7 +32144,8 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-030",
         "SRC-083",
-        "SRC-004"
+        "SRC-004",
+        "SRC-206"
       ],
       "notes": "Preview primary action for Register / Self-Registration page; disabled states follow the screen-state register."
     },
@@ -31670,7 +32160,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-083",
-        "SRC-004"
+        "SRC-004",
+        "SRC-206",
+        "SRC-218"
       ],
       "notes": "Standard preview content layout for Forgot Password page; synthetic preview mapping."
     },
@@ -31685,7 +32177,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-083",
-        "SRC-004"
+        "SRC-004",
+        "SRC-206",
+        "SRC-218"
       ],
       "notes": "GAP: preview-only state notice for Forgot Password page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -31700,7 +32194,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-083",
-        "SRC-004"
+        "SRC-004",
+        "SRC-206",
+        "SRC-218"
       ],
       "notes": "Preview primary action for Forgot Password page; disabled states follow the screen-state register."
     },
@@ -31715,7 +32211,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-083"
+        "SRC-083",
+        "SRC-208"
       ],
       "notes": "Standard preview content layout for Change Password page; synthetic preview mapping."
     },
@@ -31730,7 +32227,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-083"
+        "SRC-083",
+        "SRC-208"
       ],
       "notes": "GAP: preview-only state notice for Change Password page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -31745,7 +32243,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-083"
+        "SRC-083",
+        "SRC-208"
       ],
       "notes": "Preview primary action for Change Password page; disabled states follow the screen-state register."
     },
@@ -31761,7 +32260,8 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-076",
-        "SRC-083"
+        "SRC-083",
+        "SRC-207"
       ],
       "notes": "Standard preview content layout for My Account page; synthetic preview mapping."
     },
@@ -31777,7 +32277,8 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-076",
-        "SRC-083"
+        "SRC-083",
+        "SRC-207"
       ],
       "notes": "GAP: preview-only state notice for My Account page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -31793,7 +32294,8 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-076",
-        "SRC-083"
+        "SRC-083",
+        "SRC-207"
       ],
       "notes": "Preview primary action for My Account page; disabled states follow the screen-state register."
     },
@@ -31809,7 +32311,9 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-076",
-        "SRC-083"
+        "SRC-083",
+        "SRC-208",
+        "SRC-207"
       ],
       "notes": "Standard preview content layout for Profile page; synthetic preview mapping."
     },
@@ -31825,7 +32329,9 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-076",
-        "SRC-083"
+        "SRC-083",
+        "SRC-208",
+        "SRC-207"
       ],
       "notes": "GAP: preview-only state notice for Profile page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -31841,7 +32347,9 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-076",
-        "SRC-083"
+        "SRC-083",
+        "SRC-208",
+        "SRC-207"
       ],
       "notes": "Preview primary action for Profile page; disabled states follow the screen-state register."
     },
@@ -31856,7 +32364,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-076"
+        "SRC-076",
+        "SRC-089",
+        "SRC-209"
       ],
       "notes": "Standard preview content layout for Address List page; synthetic preview mapping."
     },
@@ -31871,7 +32381,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-076"
+        "SRC-076",
+        "SRC-089",
+        "SRC-209"
       ],
       "notes": "GAP: preview-only state notice for Address List page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -31886,7 +32398,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-076"
+        "SRC-076",
+        "SRC-089",
+        "SRC-209"
       ],
       "notes": "Preview primary action for Address List page; disabled states follow the screen-state register."
     },
@@ -31901,7 +32415,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-076"
+        "SRC-076",
+        "SRC-089",
+        "SRC-210"
       ],
       "notes": "Standard preview content layout for Address Form page; synthetic preview mapping."
     },
@@ -31916,7 +32432,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-076"
+        "SRC-076",
+        "SRC-089",
+        "SRC-210"
       ],
       "notes": "GAP: preview-only state notice for Address Form page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -31931,7 +32449,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-076"
+        "SRC-076",
+        "SRC-089",
+        "SRC-210"
       ],
       "notes": "Preview primary action for Address Form page; disabled states follow the screen-state register."
     },
@@ -31947,7 +32467,8 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-006",
-        "SRC-075"
+        "SRC-075",
+        "SRC-211"
       ],
       "notes": "Standard preview content layout for Commerce Storefront (Home) page; synthetic preview mapping."
     },
@@ -31963,7 +32484,8 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-006",
-        "SRC-075"
+        "SRC-075",
+        "SRC-211"
       ],
       "notes": "GAP: preview-only state notice for Commerce Storefront (Home) page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -31979,7 +32501,8 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-006",
-        "SRC-075"
+        "SRC-075",
+        "SRC-211"
       ],
       "notes": "Preview primary action for Commerce Storefront (Home) page; disabled states follow the screen-state register."
     },
@@ -31994,7 +32517,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-075"
+        "SRC-075",
+        "SRC-018",
+        "SRC-081"
       ],
       "notes": "Standard preview content layout for My Lists / Wishlist page; synthetic preview mapping."
     },
@@ -32009,7 +32534,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-075"
+        "SRC-075",
+        "SRC-018",
+        "SRC-081"
       ],
       "notes": "GAP: preview-only state notice for My Lists / Wishlist page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -32024,7 +32551,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-075"
+        "SRC-075",
+        "SRC-018",
+        "SRC-081"
       ],
       "notes": "Preview primary action for My Lists / Wishlist page; disabled states follow the screen-state register."
     },
@@ -32039,7 +32568,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-077"
+        "SRC-077",
+        "SRC-212",
+        "SRC-204"
       ],
       "notes": "Standard preview content layout for Cart List page; synthetic preview mapping."
     },
@@ -32054,7 +32585,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-077"
+        "SRC-077",
+        "SRC-212",
+        "SRC-204"
       ],
       "notes": "GAP: preview-only state notice for Cart List page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -32069,7 +32602,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-077"
+        "SRC-077",
+        "SRC-212",
+        "SRC-204"
       ],
       "notes": "Preview primary action for Cart List page; disabled states follow the screen-state register."
     },
@@ -32085,7 +32620,9 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-075",
-        "SRC-077"
+        "SRC-077",
+        "SRC-212",
+        "SRC-204"
       ],
       "notes": "Standard preview content layout for Cart Detail page; synthetic preview mapping."
     },
@@ -32101,7 +32638,9 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-075",
-        "SRC-077"
+        "SRC-077",
+        "SRC-212",
+        "SRC-204"
       ],
       "notes": "GAP: preview-only state notice for Cart Detail page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -32117,7 +32656,9 @@ window.DELIVERY_GUIDE_DATA = {
       "sourceIds": [
         "SRC-004",
         "SRC-075",
-        "SRC-077"
+        "SRC-077",
+        "SRC-212",
+        "SRC-204"
       ],
       "notes": "Preview primary action for Cart Detail page; disabled states follow the screen-state register."
     },
@@ -32177,7 +32718,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-082"
+        "SRC-082",
+        "SRC-213"
       ],
       "notes": "Standard preview content layout for Split Shipment page; synthetic preview mapping."
     },
@@ -32192,7 +32734,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-082"
+        "SRC-082",
+        "SRC-213"
       ],
       "notes": "GAP: preview-only state notice for Split Shipment page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -32207,7 +32750,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-082"
+        "SRC-082",
+        "SRC-213"
       ],
       "notes": "Preview primary action for Split Shipment page; disabled states follow the screen-state register."
     },
@@ -32222,7 +32766,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-081"
+        "SRC-081",
+        "SRC-204"
       ],
       "notes": "Standard preview content layout for Order Templates list page; synthetic preview mapping."
     },
@@ -32237,7 +32782,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-081"
+        "SRC-081",
+        "SRC-204"
       ],
       "notes": "GAP: preview-only state notice for Order Templates list page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -32252,7 +32798,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-081"
+        "SRC-081",
+        "SRC-204"
       ],
       "notes": "Preview primary action for Order Templates list page; disabled states follow the screen-state register."
     },
@@ -32312,7 +32859,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-091"
       ],
       "notes": "Standard preview content layout for Quote List page; synthetic preview mapping."
     },
@@ -32327,7 +32875,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-091"
       ],
       "notes": "GAP: preview-only state notice for Quote List page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -32342,7 +32891,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-091"
       ],
       "notes": "Preview primary action for Quote List page; disabled states follow the screen-state register."
     },
@@ -32357,7 +32907,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-091"
       ],
       "notes": "Standard preview content layout for Quote Details page; synthetic preview mapping."
     },
@@ -32372,7 +32923,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-091"
       ],
       "notes": "GAP: preview-only state notice for Quote Details page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -32387,7 +32939,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-091"
       ],
       "notes": "Preview primary action for Quote Details page; disabled states follow the screen-state register."
     },
@@ -32402,7 +32955,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-091"
       ],
       "notes": "Standard preview content layout for Quote Summary Details page; synthetic preview mapping."
     },
@@ -32417,7 +32971,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-091"
       ],
       "notes": "GAP: preview-only state notice for Quote Summary Details page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -32432,7 +32987,8 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-091"
       ],
       "notes": "Preview primary action for Quote Summary Details page; disabled states follow the screen-state register."
     },
@@ -32492,7 +33048,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-100",
+        "SRC-214"
       ],
       "notes": "Standard preview content layout for Subscriptions page; synthetic preview mapping."
     },
@@ -32507,7 +33065,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-100",
+        "SRC-214"
       ],
       "notes": "GAP: preview-only state notice for Subscriptions page; standard Salesforce component mapping is pending source-specific verification."
     },
@@ -32522,7 +33082,9 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-080"
+        "SRC-080",
+        "SRC-100",
+        "SRC-214"
       ],
       "notes": "Preview primary action for Subscriptions page; disabled states follow the screen-state register."
     },
@@ -32537,7 +33099,10 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-090"
+        "SRC-090",
+        "SRC-032",
+        "SRC-215",
+        "SRC-216"
       ],
       "notes": "Standard preview content layout for Profile menu (Account Switcher); synthetic preview mapping."
     },
@@ -32552,7 +33117,10 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "gap",
       "sourceIds": [
         "SRC-004",
-        "SRC-090"
+        "SRC-090",
+        "SRC-032",
+        "SRC-215",
+        "SRC-216"
       ],
       "notes": "GAP: preview-only state notice for Profile menu (Account Switcher); standard Salesforce component mapping is pending source-specific verification."
     },
@@ -32567,7 +33135,10 @@ window.DELIVERY_GUIDE_DATA = {
       "disposition": "configure",
       "sourceIds": [
         "SRC-004",
-        "SRC-090"
+        "SRC-090",
+        "SRC-032",
+        "SRC-215",
+        "SRC-216"
       ],
       "notes": "Preview primary action for Profile menu (Account Switcher); disabled states follow the screen-state register."
     }
