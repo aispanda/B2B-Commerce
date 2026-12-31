@@ -1,0 +1,3 @@
+screenId,stateId,trigger,disabledComponentIds,messageKey,nextAction,acIds
+SCR-902,ready,Item is ready,,item.ready,View item,US-902-AC-01
+SCR-902,unavailable,Item is unavailable,,item.unavailable,Show notice,US-902-AC-01

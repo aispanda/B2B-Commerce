@@ -423,6 +423,10 @@ def self_test() -> int:
     cases.append(("state-filler-trigger", rc, out, "ERROR state_filler_trigger"))
     cases.append(("state-filler-next-action", rc, out, "ERROR state_filler_next_action"))
 
+    state_gap_text = FIXTURES / "state-gap-text"
+    rc, out = run_child([CHECK_SCREENS, "--root", rel(state_gap_text), "--mode", "draft"])
+    cases.append(("state-gap-text", rc, out, "ERROR state_gap_text"))
+
     bad_spec = FIXTURES / "bad-spec.yaml"
     rc, out = run_child([CHECK_SPEC, rel(bad_spec)])
     cases.append(("bad-spec", rc, out, "ERROR invalid_tool"))

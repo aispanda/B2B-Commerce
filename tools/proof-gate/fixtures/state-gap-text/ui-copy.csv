@@ -1,0 +1,8 @@
+key,text,notes
+item.title,Item title,synthetic label
+item.image.alt,Item image,synthetic label
+item.price.help,Price includes tax,synthetic help
+item.message.loading,Loading item,synthetic message
+item.message.ready,Item ready,synthetic message
+item.message.unavailable,Item unavailable,synthetic message
+item.message.error,Item could not load,synthetic message

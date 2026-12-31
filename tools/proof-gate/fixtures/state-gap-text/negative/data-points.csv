@@ -1,0 +1,10 @@
+id,name,kind,sourceSystem,sourceObject,sourceField,apiStatus,apiSourceId,copyKey,helpTextKey,shownInStateIds,componentIds,acIds,notes
+DP-901,Item title,text,salesforce,Product2,Name,verified,SRC-902,,,ready,CMP-901,US-902-AC-01,valid row
+DP-902,Duplicate title,text,salesforce,Product2,Name,verified,SRC-902,,,ready,CMP-901,US-902-AC-01,duplicate source key
+DP-903,Verified without source,text,salesforce,Product2,Description,verified,,,,ready,CMP-901,US-902-AC-01,missing apiSourceId
+DP-904,Unknown system row,text,warehouse,Item,code,,,,,ready,CMP-901,US-902-AC-01,unknown sourceSystem
+DP-905,Unknown AC row,text,ui-copy,,,,,item.title,,ready,CMP-901,US-902-AC-99,unknown AC
+DP-906,Missing copy row,text,ui-copy,,,,,item.missing,,ready,CMP-901,US-902-AC-01,missing copy key
+DP-907,Orphan message,message,ui-copy,,,,,item.orphan,,,CMP-901,US-902-AC-01,message without shown state
+DP-908,Ready message,message,ui-copy,,,,,item.ready,,ready,CMP-901,US-902-AC-01,valid message
+DP-909,Unavailable message,message,ui-copy,,,,,item.unavailable,,unavailable,CMP-901,US-902-AC-01,valid message

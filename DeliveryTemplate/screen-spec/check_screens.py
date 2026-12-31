@@ -66,6 +66,7 @@ def classify_screen_finding(prop: str, detail: str) -> tuple[str, str]:
         ("unknown acceptance criterion", "unknown_ac", "Add the AC to acceptance-criteria.csv or fix the reference."),
         ("filler trigger", "state_filler_trigger", "Describe the event that causes this state."),
         ("filler next action", "state_filler_next_action", "Describe the buyer's next step."),
+        ("named gap marker", "state_gap_text", "Record a named gap by leaving acIds empty; keep nextAction to the buyer's next step only."),
         ("does not list a screen reached by componentids", "ac_screen_mismatch", "Link the AC to the screen reached by the component."),
         ("does not list", "ac_screen_mismatch", "Link the story to the screen or fix the reference."),
         ("missing data point id", "missing_data_point_id", "Add a DP id to the data point row."),
@@ -266,6 +267,10 @@ def main() -> int:
             issues.add(rel["screen-states"], label, "trigger", f"filler trigger '{trigger}' does not name the event; describe the event that causes this state")
         if next_action.lower().startswith("continue from the"):
             issues.add(rel["screen-states"], label, "nextAction", f"filler next action '{next_action}' does not name the buyer's next step; describe the next step")
+        # Empty acIds is the named-gap convention: no acceptance criterion covers this state.
+        # Keep nextAction to the buyer's next step only; do not add a free-text Named gap marker.
+        if "named gap" in next_action.lower():
+            issues.add(rel["screen-states"], label, "nextAction", f"named gap marker '{next_action}' belongs in empty acIds, not nextAction; keep the buyer's next step only")
         for ac_id in split_semicolon(row.get("acIds")):
             ac = acs.get(ac_id)
             if ac is None:
