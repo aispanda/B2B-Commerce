@@ -2,7 +2,7 @@
 
 - Version: 0.1 · Snapshot: 2026-12-27
 - ABC Med — fictional illustrative example · Release: unverified
-- Counts: 14 stages, 68 capabilities, 20 enablers, 71 stories, 229 acceptance criteria, 218 sources, 16 KPIs, 5 dashboards
+- Counts: 14 stages, 68 capabilities, 20 enablers, 71 stories, 229 acceptance criteria, 223 sources, 16 KPIs, 5 dashboards
 - Fictional illustrative example — synthetic data; not a real company, not approved requirements, not org-verified.
 
 ## Stages
@@ -5746,6 +5746,11 @@ Source-specific behavior is pending verification.
 - SRC-216 — Create a Buyer Manager Profile Menu for B2B Stores — https://help.salesforce.com/s/articleView?id=commerce.comm_buyer_manager_user_profile_menu.htm&language=en_US&type=5 (last checked 2026-12-31)
 - SRC-217 — LWR and Aura Store Templates — https://help.salesforce.com/s/articleView?id=commerce.comm_lwr_aura_comps.htm&language=en_US&type=5 (last checked 2026-12-31)
 - SRC-218 — Customize Login, Logout, and Password Management Pages — https://help.salesforce.com/s/articleView?id=xcloud.external_identity_login_page_use_cases.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-219 — Salesforce Lightning Design System (SLDS) GitHub — https://github.com/salesforce-ux/design-system (last checked 2026-12-31)
+- SRC-220 — Salesforce Public Commerce LWR Library — https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-public-lwr-library.html (last checked 2026-12-31)
+- SRC-221 — B2B Marketplace Design System (Community Figma) — https://www.figma.com/design/6vQytVEZW30WU3yrSHApPu/B2B-Marketplace-Design-System--Community-?m=auto&is-community-duplicate=1&fuid=702510440615004082 (last checked 2026-12-31)
+- SRC-222 — Improve Your Browse Experience with the Redesigned Product List Page — https://help.salesforce.com/s/articleView?id=release-notes.rn_comm_redesigned_product_list_page.htm&language=en_US&release=250&type=5 (last checked 2026-12-31)
+- SRC-223 — Enable Product Cards on Search and Category Pages in a B2B Commerce Store — https://help.salesforce.com/s/articleView?id=comm_configure_product_cards_to_display.htm&language=en_US&type=5 (last checked 2026-12-31)
 
 ## Decisions
 

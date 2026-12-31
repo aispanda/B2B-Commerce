@@ -18,7 +18,7 @@
       "dataPoints": 185,
       "dataEntities": 186,
       "decisions": 39,
-      "sources": 218,
+      "sources": 223,
       "inScopeCapabilities": 68,
       "coveredCapabilities": 68,
       "gapCount": 0,
@@ -30388,6 +30388,116 @@
       ],
       "authorityTier": "primary-official",
       "status": "deferred"
+    },
+    {
+      "id": "SRC-219",
+      "title": "Salesforce Lightning Design System (SLDS) GitHub",
+      "url": "https://github.com/salesforce-ux/design-system",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "SLDS design tokens, components, blue palette, spacing, typography and accessibility patterns for Salesforce-look storefront UI.",
+      "limits": "Design system reference only; not B2B Commerce LWR component proof or org theme values.",
+      "category": "Salesforce GitHub",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "slds",
+        "design-tokens",
+        "ui",
+        "accessibility"
+      ],
+      "authorityTier": "official-github",
+      "status": "active"
+    },
+    {
+      "id": "SRC-220",
+      "title": "Salesforce Public Commerce LWR Library",
+      "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-public-lwr-library.html",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Public LWR commerce component library: standard storefront components, properties and composition for B2B/B2C LWR stores.",
+      "limits": "Documentation only; release and org component availability require verification.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "lwr-components",
+        "storefront",
+        "components"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-221",
+      "title": "B2B Marketplace Design System (Community Figma)",
+      "url": "https://www.figma.com/design/6vQytVEZW30WU3yrSHApPu/B2B-Marketplace-Design-System--Community-?m=auto&is-community-duplicate=1&fuid=702510440615004082",
+      "versionOrState": "Community file",
+      "lastChecked": "2026-12-31",
+      "supports": "Community B2B marketplace design-system reference for layout, cards, filters and storefront patterns.",
+      "limits": "Community file only; not Salesforce official, not org proof, verify licence and currency before reuse.",
+      "category": "Project reference",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "figma",
+        "design-system",
+        "b2b",
+        "storefront"
+      ],
+      "authorityTier": "practitioner",
+      "status": "active"
+    },
+    {
+      "id": "SRC-222",
+      "title": "Improve Your Browse Experience with the Redesigned Product List Page",
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_comm_redesigned_product_list_page.htm&language=en_US&release=250&type=5",
+      "versionOrState": "Release 250",
+      "lastChecked": "2026-12-31",
+      "supports": "Redesigned PLP: sort options, category navigation, filter selections, accordion filter sections, responsive Results component in B2B stores.",
+      "limits": "Release-note documentation only; verify current release and org template.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "plp",
+        "category",
+        "filters",
+        "sort",
+        "results"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
+    },
+    {
+      "id": "SRC-223",
+      "title": "Enable Product Cards on Search and Category Pages in a B2B Commerce Store",
+      "url": "https://help.salesforce.com/s/articleView?id=comm_configure_product_cards_to_display.htm&language=en_US&type=5",
+      "versionOrState": "Current",
+      "lastChecked": "2026-12-31",
+      "supports": "Results Grid and Product Card components on PLP; grid columns/spacing, limited displayable product fields, quick view and image hover.",
+      "limits": "Documentation only; actual fields and layout depend on store configuration and release.",
+      "category": "Salesforce B2B Commerce",
+      "useFor": [
+        "solution-design",
+        "story-authoring"
+      ],
+      "topics": [
+        "plp",
+        "product-card",
+        "results-grid",
+        "category"
+      ],
+      "authorityTier": "primary-official",
+      "status": "active"
     }
   ],
   "kpis": [
