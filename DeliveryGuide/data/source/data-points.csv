@@ -21,3 +21,35 @@ DP-119,Out of stock message,message,ui-copy,,,,,storefront.pdp.outOfStock.messag
 DP-120,Invalid quantity message,message,ui-copy,,,,,storefront.pdp.invalidQuantity.message,,invalid-quantity,CMP-114,US-001-AC-01,Invalid quantity state copy
 DP-121,Error state message,message,ui-copy,,,,,storefront.pdp.error.message,,error,CMP-114,US-015-AC-01,Error state copy
 DP-122,Unavailable state message,message,ui-copy,,,,,storefront.pdp.unavailable.message,,unavailable,CMP-114,US-015-AC-03,Unavailable state copy
+DP-124,Cart line quantity,number,salesforce,CartItem,Quantity,proposed,,,storefront.cart.quantity.help,populated;invalid-quantity,CMP-118,US-001-AC-02;US-002-AC-01;US-002-AC-02,GAP: no CartItem object-reference source id in sources.csv
+DP-125,Cart line total,currency,computed,CartItem,TotalPrice,,,,,populated,CMP-117,US-002-AC-01,computed by Salesforce cart pricing
+DP-127,Coupon code placeholder,placeholder,ui-copy,,,,,storefront.cart.coupon.placeholder,,populated,CMP-122,US-022-AC-01,Coupon field placeholder
+DP-130,Cart quote help,text,ui-copy,,,,,storefront.cart.quote.help,,populated,CMP-125,US-023-AC-02,Help for cart quote request
+DP-123,Cart line product name,text,salesforce,CartItem,Name,proposed,,,,populated;invalid-quantity,CMP-117,US-002-AC-01,GAP: no CartItem object-reference source id in sources.csv
+DP-126,Cart product subtotal,currency,computed,WebCart,TotalProductAmount,,,,,populated,CMP-120,US-002-AC-01;US-002-AC-02,computed by Salesforce cart pricing
+DP-128,Applied promotion adjustment,currency,computed,WebCart,TotalPromoAdjustmentAmount,,,,,populated,CMP-123,US-022-AC-01;US-022-AC-02,computed by Salesforce promotions
+DP-129,Quoted cart coupon blocked message,message,ui-copy,,,,,storefront.cart.quotedCoupon.message,,populated,CMP-126,US-022-AC-03,Quoted cart coupon rejection
+DP-132,Cart empty message,message,ui-copy,,,,,storefront.cart.empty.message,,empty,CMP-126,US-002-AC-04,Empty cart state copy
+DP-133,Cart populated message,message,ui-copy,,,,,storefront.cart.populated.message,,populated,CMP-126,US-002-AC-01,Populated cart state copy
+DP-134,Cart invalid quantity message,message,ui-copy,,,,,storefront.cart.invalidQuantity.message,,invalid-quantity,CMP-126,US-001-AC-02,Invalid quantity state copy
+DP-135,Cart denied message,message,ui-copy,,,,,storefront.cart.denied.message,,denied,CMP-126,US-002-AC-03,Denied cart state copy
+DP-131,Cart loading message,message,ui-copy,,,,,storefront.cart.loading.message,,loading,CMP-126,US-002-AC-01,GAP: no AC for cart loading
+DP-149,Product list loading message,message,ui-copy,,,,,storefront.plp.loading.message,,loading,CMP-136,US-014-AC-01,GAP: no AC for category page loading
+DP-150,Product list populated message,message,ui-copy,,,,,storefront.plp.populated.message,,populated,CMP-136,US-014-AC-01,Populated category page state copy
+DP-151,Product list empty message,message,ui-copy,,,,,storefront.plp.empty.message,,empty,CMP-136,US-014-AC-01,GAP: no AC for an empty category
+DP-152,Product list no results message,message,ui-copy,,,,,storefront.plp.noResults.message,,no-results,CMP-136,US-014-AC-01,GAP: US-014-AC-04 names the Search Results page; category no-results copy
+DP-153,Product list error message,message,ui-copy,,,,,storefront.plp.error.message,,error,CMP-136,US-014-AC-01,GAP: no AC for category page error
+DP-154,Search loading message,message,ui-copy,,,,,storefront.search.loading.message,,loading,CMP-139,US-014-AC-02,GAP: no AC for search loading
+DP-155,Search results message,message,ui-copy,,,,,storefront.search.results.message,,results,CMP-139,US-014-AC-02,Search results state copy
+DP-156,Search no results message,message,ui-copy,,,,,storefront.search.noResults.message,,no-results,CMP-143,US-014-AC-04,No results state copy
+DP-157,Search error message,message,ui-copy,,,,,storefront.search.error.message,,error,CMP-139,US-014-AC-02,GAP: no AC for search error
+DP-147,Product card product code,text,salesforce,Product2,ProductCode,verified,SRC-198,,,populated;results,CMP-137;CMP-140,US-014-AC-03,Product code on the product card; card field selection is configured per store
+DP-148,Product card field label,text,ui-copy,,,,,storefront.productCard.field.label,,populated;results,CMP-137;CMP-140,US-014-AC-03,Label for a configured product card field
+DP-159,Orders loading message,message,ui-copy,,,,,storefront.orders.loading.message,,loading,CMP-144,US-031-AC-01,GAP: no AC for order list loading
+DP-160,Orders empty message,message,ui-copy,,,,,storefront.orders.empty.message,,empty,CMP-144,US-031-AC-03,Empty Orders page state copy
+DP-161,Orders populated message,message,ui-copy,,,,,storefront.orders.populated.message,,populated,CMP-144,US-031-AC-01,Populated Orders page state copy
+DP-162,Orders error message,message,ui-copy,,,,,storefront.orders.error.message,,error,CMP-144,US-031-AC-01,GAP: no AC for order list error
+DP-163,Order detail loading message,message,ui-copy,,,,,storefront.orderDetail.loading.message,,loading,CMP-146,US-031-AC-02,GAP: no AC for order detail loading
+DP-164,Order detail ready message,message,ui-copy,,,,,storefront.orderDetail.ready.message,,ready,CMP-146,US-031-AC-02,Ready order detail state copy
+DP-165,Order detail denied message,message,ui-copy,,,,,storefront.orderDetail.denied.message,,denied,CMP-146,US-031-AC-02,GAP: no AC for denied order detail access
+DP-166,Order detail error message,message,ui-copy,,,,,storefront.orderDetail.error.message,,error,CMP-146,US-031-AC-02,GAP: no AC for order detail error

@@ -6,3 +6,25 @@ SCR-015,invalid-quantity,"The entered quantity is not a valid multiple of the in
 SCR-015,error,The catalog or pricing request failed.,CMP-109;CMP-110,storefront.pdp.error.message,Retry later or contact support.,US-015-AC-01
 SCR-015,unavailable,The product is not returned for the buyer.,CMP-109;CMP-110,storefront.pdp.unavailable.message,Show a not found message; no product detail or buy actions.,US-015-AC-03
 SCR-015,price-missing,The price is missing for the selected variation.,CMP-109;CMP-110,storefront.pdp.price.missing,Show the missing price message and disable buy actions. Named gap: no acceptance criterion covers missing price.,
+SCR-001,populated,The authorized buyer has one or more cart lines.,,storefront.cart.populated.message,"Review lines, change a valid quantity, apply a coupon, request a quote or start checkout.",US-001-AC-01;US-002-AC-01;US-002-AC-02;US-022-AC-01;US-022-AC-02;US-023-AC-02
+SCR-001,empty,The cart has no lines.,CMP-118;CMP-119;CMP-124;CMP-125,storefront.cart.empty.message,Add a product to the cart.,US-002-AC-04
+SCR-001,invalid-quantity,The entered cart line quantity is not allowed by the purchase quantity rule.,CMP-124,storefront.cart.invalidQuantity.message,Correct the quantity within the rule range.,US-001-AC-02
+SCR-001,denied,The buyer is not authorized for the cart account.,CMP-118;CMP-119;CMP-122;CMP-124;CMP-125,storefront.cart.denied.message,"Access is denied without exposing product, price or quantity.",US-002-AC-03
+SCR-001,loading,The cart page is fetching or recalculating cart lines.,CMP-118;CMP-119;CMP-122;CMP-124;CMP-125,storefront.cart.loading.message,Wait for the cart.,US-002-AC-01
+SCR-013,loading,The category page is fetching its products.,CMP-137;CMP-138,storefront.plp.loading.message,Wait for the product list.,US-014-AC-01
+SCR-013,populated,The category has products the buyer is entitled to see.,,storefront.plp.populated.message,Open a product or refine the list with filters.,US-014-AC-01;US-010-AC-01
+SCR-013,empty,The category has no products assigned.,CMP-138,storefront.plp.empty.message,Browse another category.,US-014-AC-01
+SCR-013,no-results,The selected filters match no products in the category.,,storefront.plp.noResults.message,Clear or change the filters.,US-014-AC-01
+SCR-013,error,The category product request failed.,CMP-137;CMP-138,storefront.plp.error.message,Retry later or contact support.,US-014-AC-01
+SCR-014,loading,The search is running.,CMP-140;CMP-141;CMP-142,storefront.search.loading.message,Wait for the search results.,US-014-AC-02
+SCR-014,results,The search term matches one or more products.,,storefront.search.results.message,Open a product or refine the results with filters and sorting.,US-014-AC-02;US-014-AC-03
+SCR-014,no-results,No products match the search term.,CMP-141;CMP-142,storefront.search.noResults.message,Try another search term.,US-014-AC-04
+SCR-014,error,The search request failed.,CMP-140;CMP-141;CMP-142,storefront.search.error.message,Retry later or contact support.,US-014-AC-02
+SCR-027,loading,The Orders page is fetching previous orders.,CMP-145,storefront.orders.loading.message,Wait for the order list.,US-031-AC-01
+SCR-027,empty,The buyer has no previous orders.,CMP-145,storefront.orders.empty.message,Place an order to see it here.,US-031-AC-03
+SCR-027,populated,The buyer has one or more previous orders.,,storefront.orders.populated.message,Open an order or start a new order from a previous order.,US-031-AC-01;US-031-AC-04;US-031-AC-05
+SCR-027,error,The order history request failed.,CMP-145,storefront.orders.error.message,Retry later or contact support.,US-031-AC-01
+SCR-028,loading,The order detail page is fetching the order.,,storefront.orderDetail.loading.message,Wait for the order details.,US-031-AC-02
+SCR-028,ready,The buyer opened an order they are allowed to see.,,storefront.orderDetail.ready.message,Review the order amounts status and products.,US-031-AC-02
+SCR-028,denied,The buyer is not allowed to see this order.,,storefront.orderDetail.denied.message,Return to the Orders page.,US-031-AC-02
+SCR-028,error,The order detail request failed.,,storefront.orderDetail.error.message,Retry later or contact support.,US-031-AC-02
