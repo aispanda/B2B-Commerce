@@ -10,7 +10,7 @@ window.DELIVERY_GUIDE_DATA = {
       "personas": 8,
       "capabilities": 68,
       "enablers": 20,
-      "stories": 70,
+      "stories": 71,
       "acceptanceCriteria": 229,
       "screens": 30,
       "screenStates": 136,
@@ -297,7 +297,8 @@ window.DELIVERY_GUIDE_DATA = {
         "US-027",
         "US-028",
         "US-029",
-        "US-066"
+        "US-066",
+        "US-091"
       ],
       "screenIds": [
         "SCR-001",
@@ -1505,7 +1506,8 @@ window.DELIVERY_GUIDE_DATA = {
       "evidenceStatus": "Documented",
       "verificationStatus": "NOT RUN",
       "storyIds": [
-        "US-029"
+        "US-029",
+        "US-091"
       ],
       "screenIds": [
         "SCR-002",
@@ -5813,6 +5815,39 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-153"
       ],
       "dataEntityIds": []
+    },
+    {
+      "id": "US-091",
+      "title": "Split cart items across shipment groups",
+      "stageId": "STG-CART",
+      "capabilityIds": [
+        "CAP-033"
+      ],
+      "screenIds": [
+        "SCR-020"
+      ],
+      "personaId": "PER-BUYER",
+      "asA": "a hospital buyer",
+      "iWant": "to split cart items across delivery addresses and shipping groups",
+      "soThat": "I can arrange delivery for each group during checkout",
+      "scope": "Split cart items across multiple delivery addresses and shipping groups during checkout.",
+      "outOfScope": "Source-specific behavior is pending verification.",
+      "route": "Configurable",
+      "requirementSource": "DEC-006",
+      "applicability": "Fictional example",
+      "evidenceStatus": "Candidate",
+      "verificationStatus": "NOT RUN",
+      "status": "BLOCKED",
+      "statusReason": "no AC",
+      "userStory": "As a hospital buyer, I want to split cart items across delivery addresses and shipping groups, so that I can arrange delivery for each group during checkout.",
+      "acceptanceCriteriaIds": [],
+      "docRefs": [],
+      "dataEntityIds": [
+        "J002",
+        "J004",
+        "J005",
+        "J006"
+      ]
     }
   ],
   "acceptanceCriteria": [
@@ -13229,7 +13264,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-002",
             "SRC-003",
@@ -13238,7 +13273,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-203",
             "SRC-217"
           ],
-          "notes": "Standard preview content layout for Checkout page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Checkout page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -13269,7 +13304,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-002",
             "SRC-003",
@@ -13278,7 +13313,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-203",
             "SRC-217"
           ],
-          "notes": "Preview primary action for Checkout page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Checkout page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -13424,12 +13459,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-002",
           "stateId": "loading",
-          "trigger": "The checkout is in the loading state.",
+          "trigger": "Loading checkout while the page fetches its data (Source: SRC-002).",
           "disabledComponentIds": [
             "CMP-150"
           ],
           "messageKey": "storefront.checkout-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for checkout to finish loading.",
           "acIds": [
             "US-003-AC-01"
           ]
@@ -13437,10 +13472,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-002",
           "stateId": "ready",
-          "trigger": "The checkout is in the ready state.",
+          "trigger": "Checkout data is available for the buyer to review (Source: SRC-002).",
           "disabledComponentIds": [],
           "messageKey": "storefront.checkout-page.ready.message",
-          "nextAction": "Continue from the ready state.",
+          "nextAction": "Review checkout details or take the next action.",
           "acIds": [
             "US-003-AC-01"
           ]
@@ -13448,12 +13483,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-002",
           "stateId": "recalculating",
-          "trigger": "The checkout is in the recalculating state.",
+          "trigger": "Checkout totals are recalculating after a cart or delivery change (Source: SRC-002).",
           "disabledComponentIds": [
             "CMP-150"
           ],
           "messageKey": "storefront.checkout-page.recalculating.message",
-          "nextAction": "Continue from the recalculating state.",
+          "nextAction": "Wait for updated totals before submitting.",
           "acIds": [
             "US-003-AC-01"
           ]
@@ -13461,12 +13496,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-002",
           "stateId": "validation-error",
-          "trigger": "The checkout is in the validation-error state.",
+          "trigger": "The submitted checkout values failed validation (Source: SRC-002).",
           "disabledComponentIds": [
             "CMP-150"
           ],
           "messageKey": "storefront.checkout-page.validationError.message",
-          "nextAction": "Continue from the validation-error state.",
+          "nextAction": "Correct the highlighted fields and submit again.",
           "acIds": [
             "US-003-AC-01"
           ]
@@ -13474,10 +13509,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-002",
           "stateId": "submitted",
-          "trigger": "The checkout is in the submitted state.",
+          "trigger": "The buyer submitted the checkout request (Source: SRC-002).",
           "disabledComponentIds": [],
           "messageKey": "storefront.checkout-page.submitted.message",
-          "nextAction": "Continue from the submitted state.",
+          "nextAction": "Wait for confirmation or review the submitted details.",
           "acIds": [
             "US-003-AC-01"
           ]
@@ -13527,7 +13562,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-002",
             "SRC-003",
@@ -13536,7 +13571,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-205",
             "SRC-204"
           ],
-          "notes": "Standard preview content layout for Order confirmation page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Order confirmation page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -13567,7 +13602,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-002",
             "SRC-003",
@@ -13576,7 +13611,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-205",
             "SRC-204"
           ],
-          "notes": "Preview primary action for Order confirmation page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Order confirmation page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -13676,41 +13711,41 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-003",
           "stateId": "confirmed",
-          "trigger": "The order confirmation is in the confirmed state.",
+          "trigger": "The order confirmation state changed (Source: SRC-002).",
           "disabledComponentIds": [],
           "messageKey": "storefront.order-confirmation-page.confirmed.message",
-          "nextAction": "Continue from the confirmed state.",
-          "acIds": [
-            "US-003-AC-01"
-          ]
+          "nextAction": "Review the order confirmation page. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         },
         {
           "screenId": "SCR-003",
           "stateId": "pending",
-          "trigger": "The order confirmation is in the pending state.",
+          "trigger": "The order confirmation is waiting for an external status update (Source: SRC-002).",
           "disabledComponentIds": [],
           "messageKey": "storefront.order-confirmation-page.pending.message",
-          "nextAction": "Continue from the pending state.",
+          "nextAction": "Wait for the status to update.",
           "acIds": [
-            "US-003-AC-01"
+            "US-003-AC-03"
           ]
         },
         {
           "screenId": "SCR-003",
           "stateId": "error",
-          "trigger": "The order confirmation is in the error state.",
+          "trigger": "The order confirmation request failed (Source: SRC-002).",
           "disabledComponentIds": [
             "CMP-153"
           ],
           "messageKey": "storefront.order-confirmation-page.error.message",
-          "nextAction": "Continue from the error state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [
-            "US-003-AC-01"
+            "US-003-AC-02"
           ]
         }
       ],
       "screenAcIds": [
-        "US-003-AC-01"
+        "US-003-AC-01",
+        "US-003-AC-02",
+        "US-003-AC-03"
       ]
     },
     {
@@ -13753,7 +13788,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-083",
             "SRC-004",
@@ -13761,7 +13796,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-206",
             "SRC-218"
           ],
-          "notes": "Standard preview content layout for Login page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Login page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -13791,7 +13826,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-083",
             "SRC-004",
@@ -13799,7 +13834,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-206",
             "SRC-218"
           ],
-          "notes": "Preview primary action for Login page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Login page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -13922,10 +13957,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-004",
           "stateId": "signed-out",
-          "trigger": "The login is in the signed-out state.",
+          "trigger": "The buyer opened the sign-in form while signed out (Source: SRC-083).",
           "disabledComponentIds": [],
           "messageKey": "storefront.login-page.signedOut.message",
-          "nextAction": "Continue from the signed-out state.",
+          "nextAction": "Enter credentials and sign in.",
           "acIds": [
             "US-011-AC-01"
           ]
@@ -13933,12 +13968,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-004",
           "stateId": "authenticating",
-          "trigger": "The login is in the authenticating state.",
+          "trigger": "The buyer submitted credentials and sign-in is processing (Source: SRC-083).",
           "disabledComponentIds": [
             "CMP-156"
           ],
           "messageKey": "storefront.login-page.authenticating.message",
-          "nextAction": "Continue from the authenticating state.",
+          "nextAction": "Wait for sign-in to finish.",
           "acIds": [
             "US-011-AC-01"
           ]
@@ -13946,30 +13981,31 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-004",
           "stateId": "validation-error",
-          "trigger": "The login is in the validation-error state.",
+          "trigger": "The submitted login values failed validation (Source: SRC-083).",
           "disabledComponentIds": [
             "CMP-156"
           ],
           "messageKey": "storefront.login-page.validationError.message",
-          "nextAction": "Continue from the validation-error state.",
+          "nextAction": "Correct the highlighted fields and submit again.",
           "acIds": [
-            "US-011-AC-01"
+            "US-011-AC-03"
           ]
         },
         {
           "screenId": "SCR-004",
           "stateId": "redirected",
-          "trigger": "The login is in the redirected state.",
+          "trigger": "Sign-in succeeded and the buyer is being redirected (Source: SRC-083).",
           "disabledComponentIds": [],
           "messageKey": "storefront.login-page.redirected.message",
-          "nextAction": "Continue from the redirected state.",
+          "nextAction": "Continue to the destination page.",
           "acIds": [
             "US-011-AC-01"
           ]
         }
       ],
       "screenAcIds": [
-        "US-011-AC-01"
+        "US-011-AC-01",
+        "US-011-AC-03"
       ]
     },
     {
@@ -14015,14 +14051,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-030",
             "SRC-083",
             "SRC-004",
             "SRC-206"
           ],
-          "notes": "Standard preview content layout for Register / Self-Registration page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Register / Self-Registration page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -14051,14 +14087,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-030",
             "SRC-083",
             "SRC-004",
             "SRC-206"
           ],
-          "notes": "Preview primary action for Register / Self-Registration page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Register / Self-Registration page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -14227,10 +14263,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-005",
           "stateId": "form",
-          "trigger": "The register / self-registration is in the form state.",
+          "trigger": "The register / self-registration form opened for buyer input (Source: SRC-030).",
           "disabledComponentIds": [],
           "messageKey": "storefront.register-self-registration-page.form.message",
-          "nextAction": "Continue from the form state.",
+          "nextAction": "Complete the fields and submit the form.",
           "acIds": [
             "US-009-AC-01"
           ]
@@ -14238,12 +14274,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-005",
           "stateId": "validating",
-          "trigger": "The register / self-registration is in the validating state.",
+          "trigger": "The buyer submitted the register / self-registration form and validation is running (Source: SRC-030).",
           "disabledComponentIds": [
             "CMP-159"
           ],
           "messageKey": "storefront.register-self-registration-page.validating.message",
-          "nextAction": "Continue from the validating state.",
+          "nextAction": "Wait for validation or correct highlighted fields.",
           "acIds": [
             "US-009-AC-01"
           ]
@@ -14251,12 +14287,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-005",
           "stateId": "submitting",
-          "trigger": "The register / self-registration is in the submitting state.",
+          "trigger": "The buyer submitted the register / self-registration request (Source: SRC-030).",
           "disabledComponentIds": [
             "CMP-159"
           ],
           "messageKey": "storefront.register-self-registration-page.submitting.message",
-          "nextAction": "Continue from the submitting state.",
+          "nextAction": "Wait for the request to complete.",
           "acIds": [
             "US-009-AC-01"
           ]
@@ -14264,12 +14300,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-005",
           "stateId": "verification-pending",
-          "trigger": "The register / self-registration is in the verification-pending state.",
+          "trigger": "Registration submitted and email verification is pending (Source: SRC-030).",
           "disabledComponentIds": [
             "CMP-159"
           ],
           "messageKey": "storefront.register-self-registration-page.verificationPending.message",
-          "nextAction": "Continue from the verification-pending state.",
+          "nextAction": "Check email and complete verification.",
           "acIds": [
             "US-009-AC-01"
           ]
@@ -14277,30 +14313,31 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-005",
           "stateId": "error",
-          "trigger": "The register / self-registration is in the error state.",
+          "trigger": "The register / self-registration request failed (Source: SRC-030).",
           "disabledComponentIds": [
             "CMP-159"
           ],
           "messageKey": "storefront.register-self-registration-page.error.message",
-          "nextAction": "Continue from the error state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [
-            "US-009-AC-01"
+            "US-009-AC-03"
           ]
         },
         {
           "screenId": "SCR-005",
           "stateId": "success",
-          "trigger": "The register / self-registration is in the success state.",
+          "trigger": "The register / self-registration action completed successfully (Source: SRC-030).",
           "disabledComponentIds": [],
           "messageKey": "storefront.register-self-registration-page.success.message",
-          "nextAction": "Continue from the success state.",
+          "nextAction": "Continue to the next step.",
           "acIds": [
             "US-009-AC-01"
           ]
         }
       ],
       "screenAcIds": [
-        "US-009-AC-01"
+        "US-009-AC-01",
+        "US-009-AC-03"
       ]
     },
     {
@@ -14341,14 +14378,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-083",
             "SRC-004",
             "SRC-206",
             "SRC-218"
           ],
-          "notes": "Standard preview content layout for Forgot Password page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Forgot Password page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -14377,14 +14414,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-083",
             "SRC-004",
             "SRC-206",
             "SRC-218"
           ],
-          "notes": "Preview primary action for Forgot Password page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Forgot Password page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -14507,10 +14544,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-006",
           "stateId": "form",
-          "trigger": "The forgot password is in the form state.",
+          "trigger": "The forgot password form opened for buyer input (Source: SRC-083).",
           "disabledComponentIds": [],
           "messageKey": "storefront.forgot-password-page.form.message",
-          "nextAction": "Continue from the form state.",
+          "nextAction": "Complete the fields and submit the form.",
           "acIds": [
             "US-011-AC-01"
           ]
@@ -14518,23 +14555,23 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-006",
           "stateId": "validation-error",
-          "trigger": "The forgot password is in the validation-error state.",
+          "trigger": "The submitted forgot password values failed validation (Source: SRC-083).",
           "disabledComponentIds": [
             "CMP-162"
           ],
           "messageKey": "storefront.forgot-password-page.validationError.message",
-          "nextAction": "Continue from the validation-error state.",
+          "nextAction": "Correct the highlighted fields and submit again.",
           "acIds": [
-            "US-011-AC-01"
+            "US-011-AC-03"
           ]
         },
         {
           "screenId": "SCR-006",
           "stateId": "submitted",
-          "trigger": "The forgot password is in the submitted state.",
+          "trigger": "The buyer submitted the forgot password request (Source: SRC-083).",
           "disabledComponentIds": [],
           "messageKey": "storefront.forgot-password-page.submitted.message",
-          "nextAction": "Continue from the submitted state.",
+          "nextAction": "Wait for confirmation or review the submitted details.",
           "acIds": [
             "US-011-AC-01"
           ]
@@ -14542,19 +14579,20 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-006",
           "stateId": "error",
-          "trigger": "The forgot password is in the error state.",
+          "trigger": "The forgot password request failed (Source: SRC-083).",
           "disabledComponentIds": [
             "CMP-162"
           ],
           "messageKey": "storefront.forgot-password-page.error.message",
-          "nextAction": "Continue from the error state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [
-            "US-011-AC-01"
+            "US-011-AC-03"
           ]
         }
       ],
       "screenAcIds": [
-        "US-011-AC-01"
+        "US-011-AC-01",
+        "US-011-AC-03"
       ]
     },
     {
@@ -14597,13 +14635,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-083",
             "SRC-208"
           ],
-          "notes": "Standard preview content layout for Change Password page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Change Password page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -14631,13 +14669,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-083",
             "SRC-208"
           ],
-          "notes": "Preview primary action for Change Password page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Change Password page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -14760,54 +14798,55 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-007",
           "stateId": "form",
-          "trigger": "The change password is in the form state.",
+          "trigger": "The change password form opened for buyer input (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.change-password-page.form.message",
-          "nextAction": "Continue from the form state.",
+          "nextAction": "Complete the fields and submit the form.",
           "acIds": [
-            "US-006-AC-01"
+            "US-006-AC-02"
           ]
         },
         {
           "screenId": "SCR-007",
           "stateId": "validation-error",
-          "trigger": "The change password is in the validation-error state.",
+          "trigger": "The submitted change password values failed validation (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-165"
           ],
           "messageKey": "storefront.change-password-page.validationError.message",
-          "nextAction": "Continue from the validation-error state.",
+          "nextAction": "Correct the highlighted fields and submit again.",
           "acIds": [
-            "US-006-AC-01"
+            "US-006-AC-02"
           ]
         },
         {
           "screenId": "SCR-007",
           "stateId": "submitting",
-          "trigger": "The change password is in the submitting state.",
+          "trigger": "The buyer submitted the change password request (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-165"
           ],
           "messageKey": "storefront.change-password-page.submitting.message",
-          "nextAction": "Continue from the submitting state.",
+          "nextAction": "Wait for the request to complete.",
           "acIds": [
-            "US-006-AC-01"
+            "US-006-AC-02"
           ]
         },
         {
           "screenId": "SCR-007",
           "stateId": "success",
-          "trigger": "The change password is in the success state.",
+          "trigger": "The change password action completed successfully (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.change-password-page.success.message",
-          "nextAction": "Continue from the success state.",
+          "nextAction": "Continue to the next step.",
           "acIds": [
             "US-006-AC-01"
           ]
         }
       ],
       "screenAcIds": [
-        "US-006-AC-01"
+        "US-006-AC-01",
+        "US-006-AC-02"
       ]
     },
     {
@@ -14856,14 +14895,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-076",
             "SRC-083",
             "SRC-207"
           ],
-          "notes": "Standard preview content layout for My Account page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for My Account page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -14892,14 +14931,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-076",
             "SRC-083",
             "SRC-207"
           ],
-          "notes": "Preview primary action for My Account page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for My Account page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -15045,12 +15084,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-008",
           "stateId": "loading",
-          "trigger": "The my account is in the loading state.",
+          "trigger": "Loading my account while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-168"
           ],
           "messageKey": "storefront.my-account-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for my account to finish loading.",
           "acIds": [
             "US-006-AC-01"
           ]
@@ -15058,10 +15097,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-008",
           "stateId": "ready",
-          "trigger": "The my account is in the ready state.",
+          "trigger": "My Account data is available for the buyer to review (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.my-account-page.ready.message",
-          "nextAction": "Continue from the ready state.",
+          "nextAction": "Review my account details or take the next action.",
           "acIds": [
             "US-006-AC-01"
           ]
@@ -15069,45 +15108,42 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-008",
           "stateId": "empty",
-          "trigger": "The my account is in the empty state.",
+          "trigger": "The my account returned no records for this buyer (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-168"
           ],
           "messageKey": "storefront.my-account-page.empty.message",
-          "nextAction": "Continue from the empty state.",
-          "acIds": [
-            "US-006-AC-01"
-          ]
+          "nextAction": "Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         },
         {
           "screenId": "SCR-008",
           "stateId": "denied",
-          "trigger": "The my account is in the denied state.",
+          "trigger": "The buyer is not authorized to view this my account (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-168"
           ],
           "messageKey": "storefront.my-account-page.denied.message",
-          "nextAction": "Continue from the denied state.",
-          "acIds": [
-            "US-006-AC-01"
-          ]
+          "nextAction": "Return to the previous page or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         },
         {
           "screenId": "SCR-008",
           "stateId": "error",
-          "trigger": "The my account is in the error state.",
+          "trigger": "The my account request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-168"
           ],
           "messageKey": "storefront.my-account-page.error.message",
-          "nextAction": "Continue from the error state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [
-            "US-006-AC-01"
+            "US-006-AC-03"
           ]
         }
       ],
       "screenAcIds": [
-        "US-006-AC-01"
+        "US-006-AC-01",
+        "US-006-AC-03"
       ]
     },
     {
@@ -15153,7 +15189,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-076",
@@ -15161,7 +15197,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-208",
             "SRC-207"
           ],
-          "notes": "Standard preview content layout for Profile page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Profile page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -15191,7 +15227,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-076",
@@ -15199,7 +15235,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-208",
             "SRC-207"
           ],
-          "notes": "Preview primary action for Profile page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Profile page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -15345,12 +15381,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-009",
           "stateId": "loading",
-          "trigger": "The profile is in the loading state.",
+          "trigger": "Loading profile while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-171"
           ],
           "messageKey": "storefront.profile-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for profile to finish loading.",
           "acIds": [
             "US-006-AC-01"
           ]
@@ -15358,10 +15394,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-009",
           "stateId": "view",
-          "trigger": "The profile is in the view state.",
+          "trigger": "The profile state changed (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.profile-page.view.message",
-          "nextAction": "Continue from the view state.",
+          "nextAction": "Review the profile page.",
           "acIds": [
             "US-006-AC-01"
           ]
@@ -15369,41 +15405,40 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-009",
           "stateId": "edit",
-          "trigger": "The profile is in the edit state.",
+          "trigger": "The profile state changed (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.profile-page.edit.message",
-          "nextAction": "Continue from the edit state.",
-          "acIds": [
-            "US-006-AC-01"
-          ]
+          "nextAction": "Review the profile page. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         },
         {
           "screenId": "SCR-009",
           "stateId": "validation-error",
-          "trigger": "The profile is in the validation-error state.",
+          "trigger": "The submitted profile values failed validation (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-171"
           ],
           "messageKey": "storefront.profile-page.validationError.message",
-          "nextAction": "Continue from the validation-error state.",
+          "nextAction": "Correct the highlighted fields and submit again.",
           "acIds": [
-            "US-006-AC-01"
+            "US-006-AC-02"
           ]
         },
         {
           "screenId": "SCR-009",
           "stateId": "saved",
-          "trigger": "The profile is in the saved state.",
+          "trigger": "The profile changes were saved (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.profile-page.saved.message",
-          "nextAction": "Continue from the saved state.",
+          "nextAction": "Review the saved details or continue.",
           "acIds": [
             "US-006-AC-01"
           ]
         }
       ],
       "screenAcIds": [
-        "US-006-AC-01"
+        "US-006-AC-01",
+        "US-006-AC-02"
       ]
     },
     {
@@ -15449,14 +15484,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-076",
             "SRC-089",
             "SRC-209"
           ],
-          "notes": "Standard preview content layout for Address List page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Address List page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -15485,14 +15520,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-076",
             "SRC-089",
             "SRC-209"
           ],
-          "notes": "Preview primary action for Address List page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Address List page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -15638,36 +15673,36 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-010",
           "stateId": "loading",
-          "trigger": "The address list is in the loading state.",
+          "trigger": "Loading address list while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-174"
           ],
           "messageKey": "storefront.address-list-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for address list to finish loading.",
           "acIds": [
-            "US-007-AC-01"
+            "US-008-AC-01"
           ]
         },
         {
           "screenId": "SCR-010",
           "stateId": "empty",
-          "trigger": "The address list is in the empty state.",
+          "trigger": "The address list returned no records for this buyer (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-174"
           ],
           "messageKey": "storefront.address-list-page.empty.message",
-          "nextAction": "Continue from the empty state.",
+          "nextAction": "Add a record or return to the previous page.",
           "acIds": [
-            "US-007-AC-01"
+            "US-007-AC-03"
           ]
         },
         {
           "screenId": "SCR-010",
           "stateId": "populated",
-          "trigger": "The address list is in the populated state.",
+          "trigger": "Address List returned one or more records (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.address-list-page.populated.message",
-          "nextAction": "Continue from the populated state.",
+          "nextAction": "Select a record or continue with the next step.",
           "acIds": [
             "US-007-AC-01"
           ]
@@ -15675,30 +15710,30 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-010",
           "stateId": "delete-confirm",
-          "trigger": "The address list is in the delete-confirm state.",
+          "trigger": "The buyer chose to delete an address and confirmation is shown (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.address-list-page.deleteConfirm.message",
-          "nextAction": "Continue from the delete-confirm state.",
+          "nextAction": "Confirm or cancel the deletion.",
           "acIds": [
-            "US-007-AC-01"
+            "US-008-AC-01"
           ]
         },
         {
           "screenId": "SCR-010",
           "stateId": "error",
-          "trigger": "The address list is in the error state.",
+          "trigger": "The address list request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-174"
           ],
           "messageKey": "storefront.address-list-page.error.message",
-          "nextAction": "Continue from the error state.",
-          "acIds": [
-            "US-007-AC-01"
-          ]
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
-        "US-007-AC-01"
+        "US-007-AC-01",
+        "US-008-AC-01",
+        "US-007-AC-03"
       ]
     },
     {
@@ -15742,14 +15777,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-076",
             "SRC-089",
             "SRC-210"
           ],
-          "notes": "Standard preview content layout for Address Form page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Address Form page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -15778,14 +15813,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-076",
             "SRC-089",
             "SRC-210"
           ],
-          "notes": "Preview primary action for Address Form page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Address Form page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -15908,10 +15943,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-011",
           "stateId": "form",
-          "trigger": "The address form is in the form state.",
+          "trigger": "The address form form opened for buyer input (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.address-form-page.form.message",
-          "nextAction": "Continue from the form state.",
+          "nextAction": "Complete the fields and submit the form.",
           "acIds": [
             "US-007-AC-01"
           ]
@@ -15919,12 +15954,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-011",
           "stateId": "validating",
-          "trigger": "The address form is in the validating state.",
+          "trigger": "The buyer submitted the address form form and validation is running (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-177"
           ],
           "messageKey": "storefront.address-form-page.validating.message",
-          "nextAction": "Continue from the validating state.",
+          "nextAction": "Wait for validation or correct highlighted fields.",
           "acIds": [
             "US-007-AC-01"
           ]
@@ -15932,23 +15967,21 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-011",
           "stateId": "save-error",
-          "trigger": "The address form is in the save-error state.",
+          "trigger": "The address form state changed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-177"
           ],
           "messageKey": "storefront.address-form-page.saveError.message",
-          "nextAction": "Continue from the save-error state.",
-          "acIds": [
-            "US-007-AC-01"
-          ]
+          "nextAction": "Review the address form page. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         },
         {
           "screenId": "SCR-011",
           "stateId": "saved",
-          "trigger": "The address form is in the saved state.",
+          "trigger": "The address form changes were saved (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.address-form-page.saved.message",
-          "nextAction": "Continue from the saved state.",
+          "nextAction": "Review the saved details or continue.",
           "acIds": [
             "US-007-AC-01"
           ]
@@ -16007,14 +16040,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-006",
             "SRC-075",
             "SRC-211"
           ],
-          "notes": "Standard preview content layout for Commerce Storefront (Home) page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Commerce Storefront (Home) page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -16043,14 +16076,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-006",
             "SRC-075",
             "SRC-211"
           ],
-          "notes": "Preview primary action for Commerce Storefront (Home) page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Commerce Storefront (Home) page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -16173,12 +16206,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-012",
           "stateId": "loading",
-          "trigger": "The commerce storefront (home) is in the loading state.",
+          "trigger": "Loading commerce storefront (home) while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-180"
           ],
           "messageKey": "storefront.commerce-storefront-home-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for commerce storefront (home) to finish loading.",
           "acIds": [
             "US-010-AC-01"
           ]
@@ -16186,10 +16219,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-012",
           "stateId": "ready",
-          "trigger": "The commerce storefront (home) is in the ready state.",
+          "trigger": "Commerce Storefront (Home) data is available for the buyer to review (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.commerce-storefront-home-page.ready.message",
-          "nextAction": "Continue from the ready state.",
+          "nextAction": "Review commerce storefront (home) details or take the next action.",
           "acIds": [
             "US-010-AC-01"
           ]
@@ -16197,32 +16230,31 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-012",
           "stateId": "empty",
-          "trigger": "The commerce storefront (home) is in the empty state.",
+          "trigger": "The commerce storefront (home) returned no records for this buyer (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-180"
           ],
           "messageKey": "storefront.commerce-storefront-home-page.empty.message",
-          "nextAction": "Continue from the empty state.",
+          "nextAction": "Add a record or return to the previous page.",
           "acIds": [
-            "US-010-AC-01"
+            "US-010-AC-03"
           ]
         },
         {
           "screenId": "SCR-012",
           "stateId": "error",
-          "trigger": "The commerce storefront (home) is in the error state.",
+          "trigger": "The commerce storefront (home) request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-180"
           ],
           "messageKey": "storefront.commerce-storefront-home-page.error.message",
-          "nextAction": "Continue from the error state.",
-          "acIds": [
-            "US-010-AC-01"
-          ]
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
-        "US-010-AC-01"
+        "US-010-AC-01",
+        "US-010-AC-03"
       ]
     },
     {
@@ -17798,14 +17830,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-075",
             "SRC-018",
             "SRC-081"
           ],
-          "notes": "Standard preview content layout for My Lists / Wishlist page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for My Lists / Wishlist page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -17834,14 +17866,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-075",
             "SRC-018",
             "SRC-081"
           ],
-          "notes": "Preview primary action for My Lists / Wishlist page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for My Lists / Wishlist page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -17964,36 +17996,36 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-016",
           "stateId": "loading",
-          "trigger": "The my lists / wishlist is in the loading state.",
+          "trigger": "Loading my lists / wishlist while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-183"
           ],
           "messageKey": "storefront.my-lists-wishlist-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for my lists / wishlist to finish loading.",
           "acIds": [
-            "US-017-AC-01"
+            "US-017-AC-03"
           ]
         },
         {
           "screenId": "SCR-016",
           "stateId": "empty",
-          "trigger": "The my lists / wishlist is in the empty state.",
+          "trigger": "The my lists / wishlist returned no records for this buyer (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-183"
           ],
           "messageKey": "storefront.my-lists-wishlist-page.empty.message",
-          "nextAction": "Continue from the empty state.",
+          "nextAction": "Add a record or return to the previous page.",
           "acIds": [
-            "US-017-AC-01"
+            "US-017-AC-02"
           ]
         },
         {
           "screenId": "SCR-016",
           "stateId": "populated",
-          "trigger": "The my lists / wishlist is in the populated state.",
+          "trigger": "My Lists / Wishlist returned one or more records (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.my-lists-wishlist-page.populated.message",
-          "nextAction": "Continue from the populated state.",
+          "nextAction": "Select a record or continue with the next step.",
           "acIds": [
             "US-017-AC-01"
           ]
@@ -18001,19 +18033,19 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-016",
           "stateId": "error",
-          "trigger": "The my lists / wishlist is in the error state.",
+          "trigger": "The my lists / wishlist request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-183"
           ],
           "messageKey": "storefront.my-lists-wishlist-page.error.message",
-          "nextAction": "Continue from the error state.",
-          "acIds": [
-            "US-017-AC-01"
-          ]
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
-        "US-017-AC-01"
+        "US-017-AC-01",
+        "US-017-AC-02",
+        "US-017-AC-03"
       ]
     },
     {
@@ -18057,14 +18089,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-077",
             "SRC-212",
             "SRC-204"
           ],
-          "notes": "Standard preview content layout for Cart List page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Cart List page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -18093,14 +18125,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-077",
             "SRC-212",
             "SRC-204"
           ],
-          "notes": "Preview primary action for Cart List page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Cart List page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -18223,36 +18255,34 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-017",
           "stateId": "loading",
-          "trigger": "The cart list is in the loading state.",
+          "trigger": "Loading cart list while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-186"
           ],
           "messageKey": "storefront.cart-list-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for cart list to finish loading.",
           "acIds": [
-            "US-026-AC-01"
+            "US-026-AC-02"
           ]
         },
         {
           "screenId": "SCR-017",
           "stateId": "empty",
-          "trigger": "The cart list is in the empty state.",
+          "trigger": "The cart list returned no records for this buyer (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-186"
           ],
           "messageKey": "storefront.cart-list-page.empty.message",
-          "nextAction": "Continue from the empty state.",
-          "acIds": [
-            "US-026-AC-01"
-          ]
+          "nextAction": "Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         },
         {
           "screenId": "SCR-017",
           "stateId": "populated",
-          "trigger": "The cart list is in the populated state.",
+          "trigger": "Cart List returned one or more records (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.cart-list-page.populated.message",
-          "nextAction": "Continue from the populated state.",
+          "nextAction": "Select a record or continue with the next step.",
           "acIds": [
             "US-026-AC-01"
           ]
@@ -18260,19 +18290,21 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-017",
           "stateId": "error",
-          "trigger": "The cart list is in the error state.",
+          "trigger": "The cart list request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-186"
           ],
           "messageKey": "storefront.cart-list-page.error.message",
-          "nextAction": "Continue from the error state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [
-            "US-026-AC-01"
+            "US-026-AC-04"
           ]
         }
       ],
       "screenAcIds": [
-        "US-026-AC-01"
+        "US-026-AC-01",
+        "US-026-AC-02",
+        "US-026-AC-04"
       ]
     },
     {
@@ -18320,7 +18352,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-075",
@@ -18328,7 +18360,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-212",
             "SRC-204"
           ],
-          "notes": "Standard preview content layout for Cart Detail page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Cart Detail page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -18358,7 +18390,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-075",
@@ -18366,7 +18398,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-212",
             "SRC-204"
           ],
-          "notes": "Preview primary action for Cart Detail page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Cart Detail page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -18512,23 +18544,23 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-018",
           "stateId": "loading",
-          "trigger": "The cart detail is in the loading state.",
+          "trigger": "Loading cart detail while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-189"
           ],
           "messageKey": "storefront.cart-detail-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for cart detail to finish loading.",
           "acIds": [
-            "US-026-AC-01"
+            "US-026-AC-02"
           ]
         },
         {
           "screenId": "SCR-018",
           "stateId": "ready",
-          "trigger": "The cart detail is in the ready state.",
+          "trigger": "Cart Detail data is available for the buyer to review (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.cart-detail-page.ready.message",
-          "nextAction": "Continue from the ready state.",
+          "nextAction": "Review cart detail details or take the next action.",
           "acIds": [
             "US-026-AC-01"
           ]
@@ -18536,25 +18568,23 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-018",
           "stateId": "empty",
-          "trigger": "The cart detail is in the empty state.",
+          "trigger": "The cart detail returned no records for this buyer (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-189"
           ],
           "messageKey": "storefront.cart-detail-page.empty.message",
-          "nextAction": "Continue from the empty state.",
-          "acIds": [
-            "US-026-AC-01"
-          ]
+          "nextAction": "Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         },
         {
           "screenId": "SCR-018",
           "stateId": "locked",
-          "trigger": "The cart detail is in the locked state.",
+          "trigger": "The saved cart is locked and cannot be edited (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-189"
           ],
           "messageKey": "storefront.cart-detail-page.locked.message",
-          "nextAction": "Continue from the locked state.",
+          "nextAction": "Return to the cart list or contact support.",
           "acIds": [
             "US-026-AC-01"
           ]
@@ -18562,19 +18592,21 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-018",
           "stateId": "error",
-          "trigger": "The cart detail is in the error state.",
+          "trigger": "The cart detail request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-189"
           ],
           "messageKey": "storefront.cart-detail-page.error.message",
-          "nextAction": "Continue from the error state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [
-            "US-026-AC-01"
+            "US-026-AC-04"
           ]
         }
       ],
       "screenAcIds": [
-        "US-026-AC-01"
+        "US-026-AC-01",
+        "US-026-AC-02",
+        "US-026-AC-04"
       ]
     },
     {
@@ -18618,12 +18650,12 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-075"
           ],
-          "notes": "Standard preview content layout for Quick Order page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Quick Order page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -18650,12 +18682,12 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-075"
           ],
-          "notes": "Preview primary action for Quick Order page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Quick Order page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -18778,10 +18810,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-019",
           "stateId": "form",
-          "trigger": "The quick order is in the form state.",
+          "trigger": "The quick order form opened for buyer input (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.quick-order-page.form.message",
-          "nextAction": "Continue from the form state.",
+          "nextAction": "Complete the fields and submit the form.",
           "acIds": [
             "US-027-AC-01"
           ]
@@ -18789,12 +18821,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-019",
           "stateId": "validating",
-          "trigger": "The quick order is in the validating state.",
+          "trigger": "The buyer submitted the quick order form and validation is running (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-192"
           ],
           "messageKey": "storefront.quick-order-page.validating.message",
-          "nextAction": "Continue from the validating state.",
+          "nextAction": "Wait for validation or correct highlighted fields.",
           "acIds": [
             "US-027-AC-01"
           ]
@@ -18802,10 +18834,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-019",
           "stateId": "partial-success",
-          "trigger": "The quick order is in the partial-success state.",
+          "trigger": "Some quick-order rows were added and some failed (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.quick-order-page.partialSuccess.message",
-          "nextAction": "Continue from the partial-success state.",
+          "nextAction": "Review the failed rows and correct them.",
           "acIds": [
             "US-027-AC-01"
           ]
@@ -18813,19 +18845,20 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-019",
           "stateId": "error",
-          "trigger": "The quick order is in the error state.",
+          "trigger": "The quick order request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-192"
           ],
           "messageKey": "storefront.quick-order-page.error.message",
-          "nextAction": "Continue from the error state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [
-            "US-027-AC-01"
+            "US-027-AC-02"
           ]
         }
       ],
       "screenAcIds": [
-        "US-027-AC-01"
+        "US-027-AC-01",
+        "US-027-AC-02"
       ]
     },
     {
@@ -18859,7 +18892,9 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-082"
       ],
       "status": "draft",
-      "storyIds": [],
+      "storyIds": [
+        "US-091"
+      ],
       "hasScreenSpec": true,
       "componentTree": [
         {
@@ -18870,13 +18905,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-082",
             "SRC-213"
           ],
-          "notes": "Standard preview content layout for Split Shipment page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Split Shipment page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -18904,13 +18939,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-082",
             "SRC-213"
           ],
-          "notes": "Preview primary action for Split Shipment page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Split Shipment page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -19065,61 +19100,61 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-020",
           "stateId": "loading",
-          "trigger": "The split shipment is in the loading state.",
+          "trigger": "Loading split shipment while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-195"
           ],
           "messageKey": "storefront.split-shipment-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for split shipment to finish loading. Named gap: no acceptance criterion covers this state.",
           "acIds": []
         },
         {
           "screenId": "SCR-020",
           "stateId": "editing",
-          "trigger": "The split shipment is in the editing state.",
+          "trigger": "The buyer is editing a split shipment delivery group (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.split-shipment-page.editing.message",
-          "nextAction": "Continue from the editing state.",
+          "nextAction": "Save or cancel the shipment changes. Named gap: no acceptance criterion covers this state.",
           "acIds": []
         },
         {
           "screenId": "SCR-020",
           "stateId": "validating",
-          "trigger": "The split shipment is in the validating state.",
+          "trigger": "The buyer submitted the split shipment form and validation is running (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-195"
           ],
           "messageKey": "storefront.split-shipment-page.validating.message",
-          "nextAction": "Continue from the validating state.",
+          "nextAction": "Wait for validation or correct highlighted fields. Named gap: no acceptance criterion covers this state.",
           "acIds": []
         },
         {
           "screenId": "SCR-020",
           "stateId": "error",
-          "trigger": "The split shipment is in the error state.",
+          "trigger": "The split shipment request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-195"
           ],
           "messageKey": "storefront.split-shipment-page.error.message",
-          "nextAction": "Continue from the error state.",
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
           "acIds": []
         },
         {
           "screenId": "SCR-020",
           "stateId": "ready",
-          "trigger": "The split shipment is in the ready state.",
+          "trigger": "Split Shipment data is available for the buyer to review (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.split-shipment-page.ready.message",
-          "nextAction": "Continue from the ready state.",
+          "nextAction": "Review split shipment details or take the next action. Named gap: no acceptance criterion covers this state.",
           "acIds": []
         },
         {
           "screenId": "SCR-020",
           "stateId": "placeholder",
-          "trigger": "The split shipment is in the placeholder state.",
+          "trigger": "Split shipment preview is pending source-verified behavior (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.split-shipment-page.placeholder.message",
-          "nextAction": "Continue from the placeholder state.",
+          "nextAction": "Wait for source verification before configuring this state. Named gap: no acceptance criterion covers this state.",
           "acIds": []
         }
       ],
@@ -19166,13 +19201,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-081",
             "SRC-204"
           ],
-          "notes": "Standard preview content layout for Order Templates list page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Order Templates list page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -19200,13 +19235,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-081",
             "SRC-204"
           ],
-          "notes": "Preview primary action for Order Templates list page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Order Templates list page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -19329,36 +19364,36 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-021",
           "stateId": "loading",
-          "trigger": "The order templates list is in the loading state.",
+          "trigger": "Loading order templates list while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-198"
           ],
           "messageKey": "storefront.order-templates-list-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for order templates list to finish loading.",
           "acIds": [
-            "US-028-AC-01"
+            "US-028-AC-03"
           ]
         },
         {
           "screenId": "SCR-021",
           "stateId": "empty",
-          "trigger": "The order templates list is in the empty state.",
+          "trigger": "The order templates list returned no records for this buyer (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-198"
           ],
           "messageKey": "storefront.order-templates-list-page.empty.message",
-          "nextAction": "Continue from the empty state.",
+          "nextAction": "Add a record or return to the previous page.",
           "acIds": [
-            "US-028-AC-01"
+            "US-028-AC-03"
           ]
         },
         {
           "screenId": "SCR-021",
           "stateId": "populated",
-          "trigger": "The order templates list is in the populated state.",
+          "trigger": "Order Templates list returned one or more records (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.order-templates-list-page.populated.message",
-          "nextAction": "Continue from the populated state.",
+          "nextAction": "Select a record or continue with the next step.",
           "acIds": [
             "US-028-AC-01"
           ]
@@ -19366,19 +19401,18 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-021",
           "stateId": "error",
-          "trigger": "The order templates list is in the error state.",
+          "trigger": "The order templates list request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-198"
           ],
           "messageKey": "storefront.order-templates-list-page.error.message",
-          "nextAction": "Continue from the error state.",
-          "acIds": [
-            "US-028-AC-01"
-          ]
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
-        "US-028-AC-01"
+        "US-028-AC-01",
+        "US-028-AC-03"
       ]
     },
     {
@@ -19422,12 +19456,12 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-081"
           ],
-          "notes": "Standard preview content layout for Order Template Detail page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Order Template Detail page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -19454,12 +19488,12 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-081"
           ],
-          "notes": "Preview primary action for Order Template Detail page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Order Template Detail page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -19582,23 +19616,23 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-022",
           "stateId": "loading",
-          "trigger": "The order template detail is in the loading state.",
+          "trigger": "Loading order template detail while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-201"
           ],
           "messageKey": "storefront.order-template-detail-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for order template detail to finish loading.",
           "acIds": [
-            "US-028-AC-01"
+            "US-028-AC-03"
           ]
         },
         {
           "screenId": "SCR-022",
           "stateId": "ready",
-          "trigger": "The order template detail is in the ready state.",
+          "trigger": "Order Template Detail data is available for the buyer to review (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.order-template-detail-page.ready.message",
-          "nextAction": "Continue from the ready state.",
+          "nextAction": "Review order template detail details or take the next action.",
           "acIds": [
             "US-028-AC-01"
           ]
@@ -19606,32 +19640,31 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-022",
           "stateId": "empty",
-          "trigger": "The order template detail is in the empty state.",
+          "trigger": "The order template detail returned no records for this buyer (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-201"
           ],
           "messageKey": "storefront.order-template-detail-page.empty.message",
-          "nextAction": "Continue from the empty state.",
+          "nextAction": "Add a record or return to the previous page.",
           "acIds": [
-            "US-028-AC-01"
+            "US-028-AC-03"
           ]
         },
         {
           "screenId": "SCR-022",
           "stateId": "error",
-          "trigger": "The order template detail is in the error state.",
+          "trigger": "The order template detail request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-201"
           ],
           "messageKey": "storefront.order-template-detail-page.error.message",
-          "nextAction": "Continue from the error state.",
-          "acIds": [
-            "US-028-AC-01"
-          ]
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
-        "US-028-AC-01"
+        "US-028-AC-01",
+        "US-028-AC-03"
       ]
     },
     {
@@ -19676,13 +19709,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-080",
             "SRC-091"
           ],
-          "notes": "Standard preview content layout for Quote List page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Quote List page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -19710,13 +19743,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-080",
             "SRC-091"
           ],
-          "notes": "Preview primary action for Quote List page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Quote List page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -19839,12 +19872,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-023",
           "stateId": "loading",
-          "trigger": "The quote list is in the loading state.",
+          "trigger": "Loading quote list while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-204"
           ],
           "messageKey": "storefront.quote-list-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for quote list to finish loading.",
           "acIds": [
             "US-024-AC-01"
           ]
@@ -19852,23 +19885,23 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-023",
           "stateId": "empty",
-          "trigger": "The quote list is in the empty state.",
+          "trigger": "The quote list returned no records for this buyer (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-204"
           ],
           "messageKey": "storefront.quote-list-page.empty.message",
-          "nextAction": "Continue from the empty state.",
+          "nextAction": "Add a record or return to the previous page.",
           "acIds": [
-            "US-024-AC-01"
+            "US-024-AC-03"
           ]
         },
         {
           "screenId": "SCR-023",
           "stateId": "populated",
-          "trigger": "The quote list is in the populated state.",
+          "trigger": "Quote List returned one or more records (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.quote-list-page.populated.message",
-          "nextAction": "Continue from the populated state.",
+          "nextAction": "Select a record or continue with the next step.",
           "acIds": [
             "US-024-AC-01"
           ]
@@ -19876,19 +19909,18 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-023",
           "stateId": "error",
-          "trigger": "The quote list is in the error state.",
+          "trigger": "The quote list request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-204"
           ],
           "messageKey": "storefront.quote-list-page.error.message",
-          "nextAction": "Continue from the error state.",
-          "acIds": [
-            "US-024-AC-01"
-          ]
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
-        "US-024-AC-01"
+        "US-024-AC-01",
+        "US-024-AC-03"
       ]
     },
     {
@@ -19934,13 +19966,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-080",
             "SRC-091"
           ],
-          "notes": "Standard preview content layout for Quote Details page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Quote Details page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -19968,13 +20000,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-080",
             "SRC-091"
           ],
-          "notes": "Preview primary action for Quote Details page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Quote Details page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -20120,12 +20152,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-024",
           "stateId": "loading",
-          "trigger": "The quote details is in the loading state.",
+          "trigger": "Loading quote details while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-207"
           ],
           "messageKey": "storefront.quote-details-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for quote details to finish loading.",
           "acIds": [
             "US-024-AC-01"
           ]
@@ -20133,10 +20165,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-024",
           "stateId": "open",
-          "trigger": "The quote details is in the open state.",
+          "trigger": "The buyer opened the quote to review (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.quote-details-page.open.message",
-          "nextAction": "Continue from the open state.",
+          "nextAction": "Review quote lines and choose the next action.",
           "acIds": [
             "US-024-AC-01"
           ]
@@ -20144,10 +20176,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-024",
           "stateId": "pending",
-          "trigger": "The quote details is in the pending state.",
+          "trigger": "The quote details is waiting for an external status update (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.quote-details-page.pending.message",
-          "nextAction": "Continue from the pending state.",
+          "nextAction": "Wait for the status to update.",
           "acIds": [
             "US-024-AC-01"
           ]
@@ -20155,10 +20187,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-024",
           "stateId": "renegotiated",
-          "trigger": "The quote details is in the renegotiated state.",
+          "trigger": "The seller updated the quote terms (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.quote-details-page.renegotiated.message",
-          "nextAction": "Continue from the renegotiated state.",
+          "nextAction": "Review the updated quote and respond.",
           "acIds": [
             "US-024-AC-01"
           ]
@@ -20166,15 +20198,13 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-024",
           "stateId": "error",
-          "trigger": "The quote details is in the error state.",
+          "trigger": "The quote details request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-207"
           ],
           "messageKey": "storefront.quote-details-page.error.message",
-          "nextAction": "Continue from the error state.",
-          "acIds": [
-            "US-024-AC-01"
-          ]
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
@@ -20226,13 +20256,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-080",
             "SRC-091"
           ],
-          "notes": "Standard preview content layout for Quote Summary Details page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Quote Summary Details page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -20260,13 +20290,13 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-080",
             "SRC-091"
           ],
-          "notes": "Preview primary action for Quote Summary Details page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Quote Summary Details page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -20412,12 +20442,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-025",
           "stateId": "loading",
-          "trigger": "The quote summary details is in the loading state.",
+          "trigger": "Loading quote summary details while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-210"
           ],
           "messageKey": "storefront.quote-summary-details-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for quote summary details to finish loading.",
           "acIds": [
             "US-024-AC-01"
           ]
@@ -20425,10 +20455,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-025",
           "stateId": "ready",
-          "trigger": "The quote summary details is in the ready state.",
+          "trigger": "Quote Summary Details data is available for the buyer to review (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.quote-summary-details-page.ready.message",
-          "nextAction": "Continue from the ready state.",
+          "nextAction": "Review quote summary details details or take the next action.",
           "acIds": [
             "US-024-AC-01"
           ]
@@ -20436,12 +20466,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-025",
           "stateId": "accepting",
-          "trigger": "The quote summary details is in the accepting state.",
+          "trigger": "The buyer chose to accept the quote (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-210"
           ],
           "messageKey": "storefront.quote-summary-details-page.accepting.message",
-          "nextAction": "Continue from the accepting state.",
+          "nextAction": "Wait for the quote acceptance to complete.",
           "acIds": [
             "US-024-AC-01"
           ]
@@ -20449,12 +20479,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-025",
           "stateId": "renegotiating",
-          "trigger": "The quote summary details is in the renegotiating state.",
+          "trigger": "The buyer started renegotiating the quote (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-210"
           ],
           "messageKey": "storefront.quote-summary-details-page.renegotiating.message",
-          "nextAction": "Continue from the renegotiating state.",
+          "nextAction": "Submit the renegotiation request.",
           "acIds": [
             "US-024-AC-01"
           ]
@@ -20462,15 +20492,13 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-025",
           "stateId": "error",
-          "trigger": "The quote summary details is in the error state.",
+          "trigger": "The quote summary details request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-210"
           ],
           "messageKey": "storefront.quote-summary-details-page.error.message",
-          "nextAction": "Continue from the error state.",
-          "acIds": [
-            "US-024-AC-01"
-          ]
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
@@ -20517,12 +20545,12 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-080"
           ],
-          "notes": "Standard preview content layout for Quote Confirmation page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Quote Confirmation page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -20549,12 +20577,12 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-080"
           ],
-          "notes": "Preview primary action for Quote Confirmation page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Quote Confirmation page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -20654,10 +20682,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-026",
           "stateId": "submitted",
-          "trigger": "The quote confirmation is in the submitted state.",
+          "trigger": "The buyer submitted the quote confirmation request (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.quote-confirmation-page.submitted.message",
-          "nextAction": "Continue from the submitted state.",
+          "nextAction": "Wait for confirmation or review the submitted details.",
           "acIds": [
             "US-023-AC-01"
           ]
@@ -20665,26 +20693,22 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-026",
           "stateId": "pending",
-          "trigger": "The quote confirmation is in the pending state.",
+          "trigger": "The quote confirmation is waiting for an external status update (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.quote-confirmation-page.pending.message",
-          "nextAction": "Continue from the pending state.",
-          "acIds": [
-            "US-023-AC-01"
-          ]
+          "nextAction": "Wait for the status to update. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         },
         {
           "screenId": "SCR-026",
           "stateId": "error",
-          "trigger": "The quote confirmation is in the error state.",
+          "trigger": "The quote confirmation request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-213"
           ],
           "messageKey": "storefront.quote-confirmation-page.error.message",
-          "nextAction": "Continue from the error state.",
-          "acIds": [
-            "US-023-AC-01"
-          ]
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
@@ -21163,14 +21187,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-080",
             "SRC-100",
             "SRC-214"
           ],
-          "notes": "Standard preview content layout for Subscriptions page; synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Subscriptions page; synthetic preview mapping.",
           "children": []
         },
         {
@@ -21199,14 +21223,14 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-080",
             "SRC-100",
             "SRC-214"
           ],
-          "notes": "Preview primary action for Subscriptions page; disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Subscriptions page; disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -21352,12 +21376,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-030",
           "stateId": "loading",
-          "trigger": "The subscriptions is in the loading state.",
+          "trigger": "Loading subscriptions while the page fetches its data (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-216"
           ],
           "messageKey": "storefront.subscriptions-page.loading.message",
-          "nextAction": "Continue from the loading state.",
+          "nextAction": "Wait for subscriptions to finish loading.",
           "acIds": [
             "US-033-AC-01"
           ]
@@ -21365,23 +21389,23 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-030",
           "stateId": "empty",
-          "trigger": "The subscriptions is in the empty state.",
+          "trigger": "The subscriptions returned no records for this buyer (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-216"
           ],
           "messageKey": "storefront.subscriptions-page.empty.message",
-          "nextAction": "Continue from the empty state.",
+          "nextAction": "Add a record or return to the previous page.",
           "acIds": [
-            "US-033-AC-01"
+            "US-033-AC-03"
           ]
         },
         {
           "screenId": "SCR-030",
           "stateId": "active",
-          "trigger": "The subscriptions is in the active state.",
+          "trigger": "The buyer has one or more active subscriptions (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.subscriptions-page.active.message",
-          "nextAction": "Continue from the active state.",
+          "nextAction": "Review or manage the active subscriptions.",
           "acIds": [
             "US-033-AC-01"
           ]
@@ -21389,10 +21413,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-030",
           "stateId": "change-pending",
-          "trigger": "The subscriptions is in the change-pending state.",
+          "trigger": "A subscription change is pending confirmation (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.subscriptions-page.changePending.message",
-          "nextAction": "Continue from the change-pending state.",
+          "nextAction": "Wait for the change to complete.",
           "acIds": [
             "US-033-AC-01"
           ]
@@ -21400,19 +21424,18 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-030",
           "stateId": "error",
-          "trigger": "The subscriptions is in the error state.",
+          "trigger": "The subscriptions request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-216"
           ],
           "messageKey": "storefront.subscriptions-page.error.message",
-          "nextAction": "Continue from the error state.",
-          "acIds": [
-            "US-033-AC-01"
-          ]
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
-        "US-033-AC-01"
+        "US-033-AC-01",
+        "US-033-AC-03"
       ]
     },
     {
@@ -21455,7 +21478,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Content",
           "lwrSetting": "Standard page content",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-090",
@@ -21463,7 +21486,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-215",
             "SRC-216"
           ],
-          "notes": "Standard preview content layout for Profile menu (Account Switcher); synthetic preview mapping.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Profile menu (Account Switcher); synthetic preview mapping.",
           "children": []
         },
         {
@@ -21493,7 +21516,7 @@ window.DELIVERY_GUIDE_DATA = {
           ],
           "lwrComponent": "Button",
           "lwrSetting": "Primary action",
-          "disposition": "configure",
+          "disposition": "gap",
           "sourceIds": [
             "SRC-004",
             "SRC-090",
@@ -21501,7 +21524,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-215",
             "SRC-216"
           ],
-          "notes": "Preview primary action for Profile menu (Account Switcher); disabled states follow the screen-state register.",
+          "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Profile menu (Account Switcher); disabled states follow the screen-state register.",
           "children": []
         }
       ],
@@ -21647,12 +21670,12 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-031",
           "stateId": "closed",
-          "trigger": "The profile menu (account switcher) is in the closed state.",
+          "trigger": "The profile menu is closed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-219"
           ],
           "messageKey": "storefront.profile-menu-account-switcher.closed.message",
-          "nextAction": "Continue from the closed state.",
+          "nextAction": "Open the profile menu to choose an account.",
           "acIds": [
             "US-012-AC-01"
           ]
@@ -21660,23 +21683,21 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-031",
           "stateId": "open",
-          "trigger": "The profile menu (account switcher) is in the open state.",
+          "trigger": "The buyer opened the quote to review (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.profile-menu-account-switcher.open.message",
-          "nextAction": "Continue from the open state.",
-          "acIds": [
-            "US-012-AC-01"
-          ]
+          "nextAction": "Review quote lines and choose the next action. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         },
         {
           "screenId": "SCR-031",
           "stateId": "switching",
-          "trigger": "The profile menu (account switcher) is in the switching state.",
+          "trigger": "The buyer selected another account and the switch is processing (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-219"
           ],
           "messageKey": "storefront.profile-menu-account-switcher.switching.message",
-          "nextAction": "Continue from the switching state.",
+          "nextAction": "Wait for the account switch to complete.",
           "acIds": [
             "US-012-AC-01"
           ]
@@ -21684,10 +21705,10 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-031",
           "stateId": "switched",
-          "trigger": "The profile menu (account switcher) is in the switched state.",
+          "trigger": "The buyer switched to another account (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.profile-menu-account-switcher.switched.message",
-          "nextAction": "Continue from the switched state.",
+          "nextAction": "Continue in the selected account.",
           "acIds": [
             "US-012-AC-01"
           ]
@@ -21695,15 +21716,13 @@ window.DELIVERY_GUIDE_DATA = {
         {
           "screenId": "SCR-031",
           "stateId": "error",
-          "trigger": "The profile menu (account switcher) is in the error state.",
+          "trigger": "The profile menu (account switcher) request failed (Source: SRC-004).",
           "disabledComponentIds": [
             "CMP-219"
           ],
           "messageKey": "storefront.profile-menu-account-switcher.error.message",
-          "nextAction": "Continue from the error state.",
-          "acIds": [
-            "US-012-AC-01"
-          ]
+          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "acIds": []
         }
       ],
       "screenAcIds": [
@@ -30466,7 +30485,8 @@ window.DELIVERY_GUIDE_DATA = {
         "US-031",
         "US-033",
         "US-066",
-        "US-067"
+        "US-067",
+        "US-091"
       ],
       "capabilityIds": [
         "CAP-005",
@@ -30716,7 +30736,8 @@ window.DELIVERY_GUIDE_DATA = {
         "US-027",
         "US-028",
         "US-029",
-        "US-066"
+        "US-066",
+        "US-091"
       ],
       "capabilityIds": [
         "CAP-005",
@@ -30779,7 +30800,8 @@ window.DELIVERY_GUIDE_DATA = {
         "US-031",
         "US-033",
         "US-066",
-        "US-067"
+        "US-067",
+        "US-091"
       ],
       "capabilityIds": [
         "CAP-005",
@@ -31938,7 +31960,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-002",
         "SRC-003",
@@ -31947,7 +31969,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-203",
         "SRC-217"
       ],
-      "notes": "Standard preview content layout for Checkout page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Checkout page; synthetic preview mapping."
     },
     {
       "id": "CMP-149",
@@ -31976,7 +31998,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-002",
         "SRC-003",
@@ -31985,7 +32007,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-203",
         "SRC-217"
       ],
-      "notes": "Preview primary action for Checkout page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Checkout page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-151",
@@ -31995,7 +32017,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-002",
         "SRC-003",
@@ -32004,7 +32026,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-205",
         "SRC-204"
       ],
-      "notes": "Standard preview content layout for Order confirmation page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Order confirmation page; synthetic preview mapping."
     },
     {
       "id": "CMP-152",
@@ -32033,7 +32055,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-002",
         "SRC-003",
@@ -32042,7 +32064,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-205",
         "SRC-204"
       ],
-      "notes": "Preview primary action for Order confirmation page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Order confirmation page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-154",
@@ -32052,7 +32074,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-083",
         "SRC-004",
@@ -32060,7 +32082,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-206",
         "SRC-218"
       ],
-      "notes": "Standard preview content layout for Login page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Login page; synthetic preview mapping."
     },
     {
       "id": "CMP-155",
@@ -32088,7 +32110,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-083",
         "SRC-004",
@@ -32096,7 +32118,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-206",
         "SRC-218"
       ],
-      "notes": "Preview primary action for Login page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Login page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-157",
@@ -32106,14 +32128,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-030",
         "SRC-083",
         "SRC-004",
         "SRC-206"
       ],
-      "notes": "Standard preview content layout for Register / Self-Registration page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Register / Self-Registration page; synthetic preview mapping."
     },
     {
       "id": "CMP-158",
@@ -32140,14 +32162,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-030",
         "SRC-083",
         "SRC-004",
         "SRC-206"
       ],
-      "notes": "Preview primary action for Register / Self-Registration page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Register / Self-Registration page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-160",
@@ -32157,14 +32179,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-083",
         "SRC-004",
         "SRC-206",
         "SRC-218"
       ],
-      "notes": "Standard preview content layout for Forgot Password page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Forgot Password page; synthetic preview mapping."
     },
     {
       "id": "CMP-161",
@@ -32191,14 +32213,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-083",
         "SRC-004",
         "SRC-206",
         "SRC-218"
       ],
-      "notes": "Preview primary action for Forgot Password page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Forgot Password page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-163",
@@ -32208,13 +32230,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-083",
         "SRC-208"
       ],
-      "notes": "Standard preview content layout for Change Password page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Change Password page; synthetic preview mapping."
     },
     {
       "id": "CMP-164",
@@ -32240,13 +32262,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-083",
         "SRC-208"
       ],
-      "notes": "Preview primary action for Change Password page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Change Password page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-166",
@@ -32256,14 +32278,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
         "SRC-083",
         "SRC-207"
       ],
-      "notes": "Standard preview content layout for My Account page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for My Account page; synthetic preview mapping."
     },
     {
       "id": "CMP-167",
@@ -32290,14 +32312,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
         "SRC-083",
         "SRC-207"
       ],
-      "notes": "Preview primary action for My Account page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for My Account page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-169",
@@ -32307,7 +32329,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
@@ -32315,7 +32337,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-208",
         "SRC-207"
       ],
-      "notes": "Standard preview content layout for Profile page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Profile page; synthetic preview mapping."
     },
     {
       "id": "CMP-170",
@@ -32343,7 +32365,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
@@ -32351,7 +32373,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-208",
         "SRC-207"
       ],
-      "notes": "Preview primary action for Profile page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Profile page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-172",
@@ -32361,14 +32383,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
         "SRC-089",
         "SRC-209"
       ],
-      "notes": "Standard preview content layout for Address List page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Address List page; synthetic preview mapping."
     },
     {
       "id": "CMP-173",
@@ -32395,14 +32417,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
         "SRC-089",
         "SRC-209"
       ],
-      "notes": "Preview primary action for Address List page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Address List page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-175",
@@ -32412,14 +32434,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
         "SRC-089",
         "SRC-210"
       ],
-      "notes": "Standard preview content layout for Address Form page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Address Form page; synthetic preview mapping."
     },
     {
       "id": "CMP-176",
@@ -32446,14 +32468,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-076",
         "SRC-089",
         "SRC-210"
       ],
-      "notes": "Preview primary action for Address Form page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Address Form page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-178",
@@ -32463,14 +32485,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-006",
         "SRC-075",
         "SRC-211"
       ],
-      "notes": "Standard preview content layout for Commerce Storefront (Home) page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Commerce Storefront (Home) page; synthetic preview mapping."
     },
     {
       "id": "CMP-179",
@@ -32497,14 +32519,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-006",
         "SRC-075",
         "SRC-211"
       ],
-      "notes": "Preview primary action for Commerce Storefront (Home) page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Commerce Storefront (Home) page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-181",
@@ -32514,14 +32536,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-075",
         "SRC-018",
         "SRC-081"
       ],
-      "notes": "Standard preview content layout for My Lists / Wishlist page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for My Lists / Wishlist page; synthetic preview mapping."
     },
     {
       "id": "CMP-182",
@@ -32548,14 +32570,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-075",
         "SRC-018",
         "SRC-081"
       ],
-      "notes": "Preview primary action for My Lists / Wishlist page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for My Lists / Wishlist page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-184",
@@ -32565,14 +32587,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-077",
         "SRC-212",
         "SRC-204"
       ],
-      "notes": "Standard preview content layout for Cart List page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Cart List page; synthetic preview mapping."
     },
     {
       "id": "CMP-185",
@@ -32599,14 +32621,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-077",
         "SRC-212",
         "SRC-204"
       ],
-      "notes": "Preview primary action for Cart List page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Cart List page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-187",
@@ -32616,7 +32638,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-075",
@@ -32624,7 +32646,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-212",
         "SRC-204"
       ],
-      "notes": "Standard preview content layout for Cart Detail page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Cart Detail page; synthetic preview mapping."
     },
     {
       "id": "CMP-188",
@@ -32652,7 +32674,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-075",
@@ -32660,7 +32682,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-212",
         "SRC-204"
       ],
-      "notes": "Preview primary action for Cart Detail page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Cart Detail page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-190",
@@ -32670,12 +32692,12 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-075"
       ],
-      "notes": "Standard preview content layout for Quick Order page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Quick Order page; synthetic preview mapping."
     },
     {
       "id": "CMP-191",
@@ -32700,12 +32722,12 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-075"
       ],
-      "notes": "Preview primary action for Quick Order page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Quick Order page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-193",
@@ -32715,13 +32737,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-082",
         "SRC-213"
       ],
-      "notes": "Standard preview content layout for Split Shipment page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Split Shipment page; synthetic preview mapping."
     },
     {
       "id": "CMP-194",
@@ -32747,13 +32769,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-082",
         "SRC-213"
       ],
-      "notes": "Preview primary action for Split Shipment page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Split Shipment page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-196",
@@ -32763,13 +32785,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-081",
         "SRC-204"
       ],
-      "notes": "Standard preview content layout for Order Templates list page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Order Templates list page; synthetic preview mapping."
     },
     {
       "id": "CMP-197",
@@ -32795,13 +32817,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-081",
         "SRC-204"
       ],
-      "notes": "Preview primary action for Order Templates list page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Order Templates list page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-199",
@@ -32811,12 +32833,12 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-081"
       ],
-      "notes": "Standard preview content layout for Order Template Detail page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Order Template Detail page; synthetic preview mapping."
     },
     {
       "id": "CMP-200",
@@ -32841,12 +32863,12 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-081"
       ],
-      "notes": "Preview primary action for Order Template Detail page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Order Template Detail page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-202",
@@ -32856,13 +32878,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-080",
         "SRC-091"
       ],
-      "notes": "Standard preview content layout for Quote List page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Quote List page; synthetic preview mapping."
     },
     {
       "id": "CMP-203",
@@ -32888,13 +32910,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-080",
         "SRC-091"
       ],
-      "notes": "Preview primary action for Quote List page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Quote List page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-205",
@@ -32904,13 +32926,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-080",
         "SRC-091"
       ],
-      "notes": "Standard preview content layout for Quote Details page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Quote Details page; synthetic preview mapping."
     },
     {
       "id": "CMP-206",
@@ -32936,13 +32958,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-080",
         "SRC-091"
       ],
-      "notes": "Preview primary action for Quote Details page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Quote Details page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-208",
@@ -32952,13 +32974,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-080",
         "SRC-091"
       ],
-      "notes": "Standard preview content layout for Quote Summary Details page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Quote Summary Details page; synthetic preview mapping."
     },
     {
       "id": "CMP-209",
@@ -32984,13 +33006,13 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-080",
         "SRC-091"
       ],
-      "notes": "Preview primary action for Quote Summary Details page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Quote Summary Details page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-211",
@@ -33000,12 +33022,12 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-080"
       ],
-      "notes": "Standard preview content layout for Quote Confirmation page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Quote Confirmation page; synthetic preview mapping."
     },
     {
       "id": "CMP-212",
@@ -33030,12 +33052,12 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-080"
       ],
-      "notes": "Preview primary action for Quote Confirmation page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Quote Confirmation page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-214",
@@ -33045,14 +33067,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-080",
         "SRC-100",
         "SRC-214"
       ],
-      "notes": "Standard preview content layout for Subscriptions page; synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Subscriptions page; synthetic preview mapping."
     },
     {
       "id": "CMP-215",
@@ -33079,14 +33101,14 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-080",
         "SRC-100",
         "SRC-214"
       ],
-      "notes": "Preview primary action for Subscriptions page; disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Subscriptions page; disabled states follow the screen-state register."
     },
     {
       "id": "CMP-217",
@@ -33096,7 +33118,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Content",
       "lwrSetting": "Standard page content",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-090",
@@ -33104,7 +33126,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-215",
         "SRC-216"
       ],
-      "notes": "Standard preview content layout for Profile menu (Account Switcher); synthetic preview mapping."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Standard preview content layout for Profile menu (Account Switcher); synthetic preview mapping."
     },
     {
       "id": "CMP-218",
@@ -33132,7 +33154,7 @@ window.DELIVERY_GUIDE_DATA = {
       ],
       "lwrComponent": "Button",
       "lwrSetting": "Primary action",
-      "disposition": "configure",
+      "disposition": "gap",
       "sourceIds": [
         "SRC-004",
         "SRC-090",
@@ -33140,7 +33162,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-215",
         "SRC-216"
       ],
-      "notes": "Preview primary action for Profile menu (Account Switcher); disabled states follow the screen-state register."
+      "notes": "GAP: placeholder until the LWR component is named from an active source. Preview primary action for Profile menu (Account Switcher); disabled states follow the screen-state register."
     }
   ],
   "dataPoints": [
@@ -37712,12 +37734,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-002",
       "stateId": "loading",
-      "trigger": "The checkout is in the loading state.",
+      "trigger": "Loading checkout while the page fetches its data (Source: SRC-002).",
       "disabledComponentIds": [
         "CMP-150"
       ],
       "messageKey": "storefront.checkout-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for checkout to finish loading.",
       "acIds": [
         "US-003-AC-01"
       ]
@@ -37725,10 +37747,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-002",
       "stateId": "ready",
-      "trigger": "The checkout is in the ready state.",
+      "trigger": "Checkout data is available for the buyer to review (Source: SRC-002).",
       "disabledComponentIds": [],
       "messageKey": "storefront.checkout-page.ready.message",
-      "nextAction": "Continue from the ready state.",
+      "nextAction": "Review checkout details or take the next action.",
       "acIds": [
         "US-003-AC-01"
       ]
@@ -37736,12 +37758,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-002",
       "stateId": "recalculating",
-      "trigger": "The checkout is in the recalculating state.",
+      "trigger": "Checkout totals are recalculating after a cart or delivery change (Source: SRC-002).",
       "disabledComponentIds": [
         "CMP-150"
       ],
       "messageKey": "storefront.checkout-page.recalculating.message",
-      "nextAction": "Continue from the recalculating state.",
+      "nextAction": "Wait for updated totals before submitting.",
       "acIds": [
         "US-003-AC-01"
       ]
@@ -37749,12 +37771,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-002",
       "stateId": "validation-error",
-      "trigger": "The checkout is in the validation-error state.",
+      "trigger": "The submitted checkout values failed validation (Source: SRC-002).",
       "disabledComponentIds": [
         "CMP-150"
       ],
       "messageKey": "storefront.checkout-page.validationError.message",
-      "nextAction": "Continue from the validation-error state.",
+      "nextAction": "Correct the highlighted fields and submit again.",
       "acIds": [
         "US-003-AC-01"
       ]
@@ -37762,10 +37784,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-002",
       "stateId": "submitted",
-      "trigger": "The checkout is in the submitted state.",
+      "trigger": "The buyer submitted the checkout request (Source: SRC-002).",
       "disabledComponentIds": [],
       "messageKey": "storefront.checkout-page.submitted.message",
-      "nextAction": "Continue from the submitted state.",
+      "nextAction": "Wait for confirmation or review the submitted details.",
       "acIds": [
         "US-003-AC-01"
       ]
@@ -37773,45 +37795,43 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-003",
       "stateId": "confirmed",
-      "trigger": "The order confirmation is in the confirmed state.",
+      "trigger": "The order confirmation state changed (Source: SRC-002).",
       "disabledComponentIds": [],
       "messageKey": "storefront.order-confirmation-page.confirmed.message",
-      "nextAction": "Continue from the confirmed state.",
-      "acIds": [
-        "US-003-AC-01"
-      ]
+      "nextAction": "Review the order confirmation page. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-003",
       "stateId": "pending",
-      "trigger": "The order confirmation is in the pending state.",
+      "trigger": "The order confirmation is waiting for an external status update (Source: SRC-002).",
       "disabledComponentIds": [],
       "messageKey": "storefront.order-confirmation-page.pending.message",
-      "nextAction": "Continue from the pending state.",
+      "nextAction": "Wait for the status to update.",
       "acIds": [
-        "US-003-AC-01"
+        "US-003-AC-03"
       ]
     },
     {
       "screenId": "SCR-003",
       "stateId": "error",
-      "trigger": "The order confirmation is in the error state.",
+      "trigger": "The order confirmation request failed (Source: SRC-002).",
       "disabledComponentIds": [
         "CMP-153"
       ],
       "messageKey": "storefront.order-confirmation-page.error.message",
-      "nextAction": "Continue from the error state.",
+      "nextAction": "Retry the request or contact support.",
       "acIds": [
-        "US-003-AC-01"
+        "US-003-AC-02"
       ]
     },
     {
       "screenId": "SCR-004",
       "stateId": "signed-out",
-      "trigger": "The login is in the signed-out state.",
+      "trigger": "The buyer opened the sign-in form while signed out (Source: SRC-083).",
       "disabledComponentIds": [],
       "messageKey": "storefront.login-page.signedOut.message",
-      "nextAction": "Continue from the signed-out state.",
+      "nextAction": "Enter credentials and sign in.",
       "acIds": [
         "US-011-AC-01"
       ]
@@ -37819,12 +37839,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-004",
       "stateId": "authenticating",
-      "trigger": "The login is in the authenticating state.",
+      "trigger": "The buyer submitted credentials and sign-in is processing (Source: SRC-083).",
       "disabledComponentIds": [
         "CMP-156"
       ],
       "messageKey": "storefront.login-page.authenticating.message",
-      "nextAction": "Continue from the authenticating state.",
+      "nextAction": "Wait for sign-in to finish.",
       "acIds": [
         "US-011-AC-01"
       ]
@@ -37832,23 +37852,23 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-004",
       "stateId": "validation-error",
-      "trigger": "The login is in the validation-error state.",
+      "trigger": "The submitted login values failed validation (Source: SRC-083).",
       "disabledComponentIds": [
         "CMP-156"
       ],
       "messageKey": "storefront.login-page.validationError.message",
-      "nextAction": "Continue from the validation-error state.",
+      "nextAction": "Correct the highlighted fields and submit again.",
       "acIds": [
-        "US-011-AC-01"
+        "US-011-AC-03"
       ]
     },
     {
       "screenId": "SCR-004",
       "stateId": "redirected",
-      "trigger": "The login is in the redirected state.",
+      "trigger": "Sign-in succeeded and the buyer is being redirected (Source: SRC-083).",
       "disabledComponentIds": [],
       "messageKey": "storefront.login-page.redirected.message",
-      "nextAction": "Continue from the redirected state.",
+      "nextAction": "Continue to the destination page.",
       "acIds": [
         "US-011-AC-01"
       ]
@@ -37856,10 +37876,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-005",
       "stateId": "form",
-      "trigger": "The register / self-registration is in the form state.",
+      "trigger": "The register / self-registration form opened for buyer input (Source: SRC-030).",
       "disabledComponentIds": [],
       "messageKey": "storefront.register-self-registration-page.form.message",
-      "nextAction": "Continue from the form state.",
+      "nextAction": "Complete the fields and submit the form.",
       "acIds": [
         "US-009-AC-01"
       ]
@@ -37867,12 +37887,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-005",
       "stateId": "validating",
-      "trigger": "The register / self-registration is in the validating state.",
+      "trigger": "The buyer submitted the register / self-registration form and validation is running (Source: SRC-030).",
       "disabledComponentIds": [
         "CMP-159"
       ],
       "messageKey": "storefront.register-self-registration-page.validating.message",
-      "nextAction": "Continue from the validating state.",
+      "nextAction": "Wait for validation or correct highlighted fields.",
       "acIds": [
         "US-009-AC-01"
       ]
@@ -37880,12 +37900,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-005",
       "stateId": "submitting",
-      "trigger": "The register / self-registration is in the submitting state.",
+      "trigger": "The buyer submitted the register / self-registration request (Source: SRC-030).",
       "disabledComponentIds": [
         "CMP-159"
       ],
       "messageKey": "storefront.register-self-registration-page.submitting.message",
-      "nextAction": "Continue from the submitting state.",
+      "nextAction": "Wait for the request to complete.",
       "acIds": [
         "US-009-AC-01"
       ]
@@ -37893,12 +37913,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-005",
       "stateId": "verification-pending",
-      "trigger": "The register / self-registration is in the verification-pending state.",
+      "trigger": "Registration submitted and email verification is pending (Source: SRC-030).",
       "disabledComponentIds": [
         "CMP-159"
       ],
       "messageKey": "storefront.register-self-registration-page.verificationPending.message",
-      "nextAction": "Continue from the verification-pending state.",
+      "nextAction": "Check email and complete verification.",
       "acIds": [
         "US-009-AC-01"
       ]
@@ -37906,23 +37926,23 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-005",
       "stateId": "error",
-      "trigger": "The register / self-registration is in the error state.",
+      "trigger": "The register / self-registration request failed (Source: SRC-030).",
       "disabledComponentIds": [
         "CMP-159"
       ],
       "messageKey": "storefront.register-self-registration-page.error.message",
-      "nextAction": "Continue from the error state.",
+      "nextAction": "Retry the request or contact support.",
       "acIds": [
-        "US-009-AC-01"
+        "US-009-AC-03"
       ]
     },
     {
       "screenId": "SCR-005",
       "stateId": "success",
-      "trigger": "The register / self-registration is in the success state.",
+      "trigger": "The register / self-registration action completed successfully (Source: SRC-030).",
       "disabledComponentIds": [],
       "messageKey": "storefront.register-self-registration-page.success.message",
-      "nextAction": "Continue from the success state.",
+      "nextAction": "Continue to the next step.",
       "acIds": [
         "US-009-AC-01"
       ]
@@ -37930,10 +37950,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-006",
       "stateId": "form",
-      "trigger": "The forgot password is in the form state.",
+      "trigger": "The forgot password form opened for buyer input (Source: SRC-083).",
       "disabledComponentIds": [],
       "messageKey": "storefront.forgot-password-page.form.message",
-      "nextAction": "Continue from the form state.",
+      "nextAction": "Complete the fields and submit the form.",
       "acIds": [
         "US-011-AC-01"
       ]
@@ -37941,23 +37961,23 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-006",
       "stateId": "validation-error",
-      "trigger": "The forgot password is in the validation-error state.",
+      "trigger": "The submitted forgot password values failed validation (Source: SRC-083).",
       "disabledComponentIds": [
         "CMP-162"
       ],
       "messageKey": "storefront.forgot-password-page.validationError.message",
-      "nextAction": "Continue from the validation-error state.",
+      "nextAction": "Correct the highlighted fields and submit again.",
       "acIds": [
-        "US-011-AC-01"
+        "US-011-AC-03"
       ]
     },
     {
       "screenId": "SCR-006",
       "stateId": "submitted",
-      "trigger": "The forgot password is in the submitted state.",
+      "trigger": "The buyer submitted the forgot password request (Source: SRC-083).",
       "disabledComponentIds": [],
       "messageKey": "storefront.forgot-password-page.submitted.message",
-      "nextAction": "Continue from the submitted state.",
+      "nextAction": "Wait for confirmation or review the submitted details.",
       "acIds": [
         "US-011-AC-01"
       ]
@@ -37965,60 +37985,60 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-006",
       "stateId": "error",
-      "trigger": "The forgot password is in the error state.",
+      "trigger": "The forgot password request failed (Source: SRC-083).",
       "disabledComponentIds": [
         "CMP-162"
       ],
       "messageKey": "storefront.forgot-password-page.error.message",
-      "nextAction": "Continue from the error state.",
+      "nextAction": "Retry the request or contact support.",
       "acIds": [
-        "US-011-AC-01"
+        "US-011-AC-03"
       ]
     },
     {
       "screenId": "SCR-007",
       "stateId": "form",
-      "trigger": "The change password is in the form state.",
+      "trigger": "The change password form opened for buyer input (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.change-password-page.form.message",
-      "nextAction": "Continue from the form state.",
+      "nextAction": "Complete the fields and submit the form.",
       "acIds": [
-        "US-006-AC-01"
+        "US-006-AC-02"
       ]
     },
     {
       "screenId": "SCR-007",
       "stateId": "validation-error",
-      "trigger": "The change password is in the validation-error state.",
+      "trigger": "The submitted change password values failed validation (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-165"
       ],
       "messageKey": "storefront.change-password-page.validationError.message",
-      "nextAction": "Continue from the validation-error state.",
+      "nextAction": "Correct the highlighted fields and submit again.",
       "acIds": [
-        "US-006-AC-01"
+        "US-006-AC-02"
       ]
     },
     {
       "screenId": "SCR-007",
       "stateId": "submitting",
-      "trigger": "The change password is in the submitting state.",
+      "trigger": "The buyer submitted the change password request (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-165"
       ],
       "messageKey": "storefront.change-password-page.submitting.message",
-      "nextAction": "Continue from the submitting state.",
+      "nextAction": "Wait for the request to complete.",
       "acIds": [
-        "US-006-AC-01"
+        "US-006-AC-02"
       ]
     },
     {
       "screenId": "SCR-007",
       "stateId": "success",
-      "trigger": "The change password is in the success state.",
+      "trigger": "The change password action completed successfully (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.change-password-page.success.message",
-      "nextAction": "Continue from the success state.",
+      "nextAction": "Continue to the next step.",
       "acIds": [
         "US-006-AC-01"
       ]
@@ -38026,12 +38046,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-008",
       "stateId": "loading",
-      "trigger": "The my account is in the loading state.",
+      "trigger": "Loading my account while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-168"
       ],
       "messageKey": "storefront.my-account-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for my account to finish loading.",
       "acIds": [
         "US-006-AC-01"
       ]
@@ -38039,10 +38059,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-008",
       "stateId": "ready",
-      "trigger": "The my account is in the ready state.",
+      "trigger": "My Account data is available for the buyer to review (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.my-account-page.ready.message",
-      "nextAction": "Continue from the ready state.",
+      "nextAction": "Review my account details or take the next action.",
       "acIds": [
         "US-006-AC-01"
       ]
@@ -38050,51 +38070,47 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-008",
       "stateId": "empty",
-      "trigger": "The my account is in the empty state.",
+      "trigger": "The my account returned no records for this buyer (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-168"
       ],
       "messageKey": "storefront.my-account-page.empty.message",
-      "nextAction": "Continue from the empty state.",
-      "acIds": [
-        "US-006-AC-01"
-      ]
+      "nextAction": "Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-008",
       "stateId": "denied",
-      "trigger": "The my account is in the denied state.",
+      "trigger": "The buyer is not authorized to view this my account (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-168"
       ],
       "messageKey": "storefront.my-account-page.denied.message",
-      "nextAction": "Continue from the denied state.",
-      "acIds": [
-        "US-006-AC-01"
-      ]
+      "nextAction": "Return to the previous page or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-008",
       "stateId": "error",
-      "trigger": "The my account is in the error state.",
+      "trigger": "The my account request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-168"
       ],
       "messageKey": "storefront.my-account-page.error.message",
-      "nextAction": "Continue from the error state.",
+      "nextAction": "Retry the request or contact support.",
       "acIds": [
-        "US-006-AC-01"
+        "US-006-AC-03"
       ]
     },
     {
       "screenId": "SCR-009",
       "stateId": "loading",
-      "trigger": "The profile is in the loading state.",
+      "trigger": "Loading profile while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-171"
       ],
       "messageKey": "storefront.profile-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for profile to finish loading.",
       "acIds": [
         "US-006-AC-01"
       ]
@@ -38102,10 +38118,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-009",
       "stateId": "view",
-      "trigger": "The profile is in the view state.",
+      "trigger": "The profile state changed (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.profile-page.view.message",
-      "nextAction": "Continue from the view state.",
+      "nextAction": "Review the profile page.",
       "acIds": [
         "US-006-AC-01"
       ]
@@ -38113,34 +38129,32 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-009",
       "stateId": "edit",
-      "trigger": "The profile is in the edit state.",
+      "trigger": "The profile state changed (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.profile-page.edit.message",
-      "nextAction": "Continue from the edit state.",
-      "acIds": [
-        "US-006-AC-01"
-      ]
+      "nextAction": "Review the profile page. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-009",
       "stateId": "validation-error",
-      "trigger": "The profile is in the validation-error state.",
+      "trigger": "The submitted profile values failed validation (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-171"
       ],
       "messageKey": "storefront.profile-page.validationError.message",
-      "nextAction": "Continue from the validation-error state.",
+      "nextAction": "Correct the highlighted fields and submit again.",
       "acIds": [
-        "US-006-AC-01"
+        "US-006-AC-02"
       ]
     },
     {
       "screenId": "SCR-009",
       "stateId": "saved",
-      "trigger": "The profile is in the saved state.",
+      "trigger": "The profile changes were saved (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.profile-page.saved.message",
-      "nextAction": "Continue from the saved state.",
+      "nextAction": "Review the saved details or continue.",
       "acIds": [
         "US-006-AC-01"
       ]
@@ -38148,36 +38162,36 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-010",
       "stateId": "loading",
-      "trigger": "The address list is in the loading state.",
+      "trigger": "Loading address list while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-174"
       ],
       "messageKey": "storefront.address-list-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for address list to finish loading.",
       "acIds": [
-        "US-007-AC-01"
+        "US-008-AC-01"
       ]
     },
     {
       "screenId": "SCR-010",
       "stateId": "empty",
-      "trigger": "The address list is in the empty state.",
+      "trigger": "The address list returned no records for this buyer (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-174"
       ],
       "messageKey": "storefront.address-list-page.empty.message",
-      "nextAction": "Continue from the empty state.",
+      "nextAction": "Add a record or return to the previous page.",
       "acIds": [
-        "US-007-AC-01"
+        "US-007-AC-03"
       ]
     },
     {
       "screenId": "SCR-010",
       "stateId": "populated",
-      "trigger": "The address list is in the populated state.",
+      "trigger": "Address List returned one or more records (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.address-list-page.populated.message",
-      "nextAction": "Continue from the populated state.",
+      "nextAction": "Select a record or continue with the next step.",
       "acIds": [
         "US-007-AC-01"
       ]
@@ -38185,34 +38199,32 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-010",
       "stateId": "delete-confirm",
-      "trigger": "The address list is in the delete-confirm state.",
+      "trigger": "The buyer chose to delete an address and confirmation is shown (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.address-list-page.deleteConfirm.message",
-      "nextAction": "Continue from the delete-confirm state.",
+      "nextAction": "Confirm or cancel the deletion.",
       "acIds": [
-        "US-007-AC-01"
+        "US-008-AC-01"
       ]
     },
     {
       "screenId": "SCR-010",
       "stateId": "error",
-      "trigger": "The address list is in the error state.",
+      "trigger": "The address list request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-174"
       ],
       "messageKey": "storefront.address-list-page.error.message",
-      "nextAction": "Continue from the error state.",
-      "acIds": [
-        "US-007-AC-01"
-      ]
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-011",
       "stateId": "form",
-      "trigger": "The address form is in the form state.",
+      "trigger": "The address form form opened for buyer input (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.address-form-page.form.message",
-      "nextAction": "Continue from the form state.",
+      "nextAction": "Complete the fields and submit the form.",
       "acIds": [
         "US-007-AC-01"
       ]
@@ -38220,12 +38232,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-011",
       "stateId": "validating",
-      "trigger": "The address form is in the validating state.",
+      "trigger": "The buyer submitted the address form form and validation is running (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-177"
       ],
       "messageKey": "storefront.address-form-page.validating.message",
-      "nextAction": "Continue from the validating state.",
+      "nextAction": "Wait for validation or correct highlighted fields.",
       "acIds": [
         "US-007-AC-01"
       ]
@@ -38233,23 +38245,21 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-011",
       "stateId": "save-error",
-      "trigger": "The address form is in the save-error state.",
+      "trigger": "The address form state changed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-177"
       ],
       "messageKey": "storefront.address-form-page.saveError.message",
-      "nextAction": "Continue from the save-error state.",
-      "acIds": [
-        "US-007-AC-01"
-      ]
+      "nextAction": "Review the address form page. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-011",
       "stateId": "saved",
-      "trigger": "The address form is in the saved state.",
+      "trigger": "The address form changes were saved (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.address-form-page.saved.message",
-      "nextAction": "Continue from the saved state.",
+      "nextAction": "Review the saved details or continue.",
       "acIds": [
         "US-007-AC-01"
       ]
@@ -38257,12 +38267,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-012",
       "stateId": "loading",
-      "trigger": "The commerce storefront (home) is in the loading state.",
+      "trigger": "Loading commerce storefront (home) while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-180"
       ],
       "messageKey": "storefront.commerce-storefront-home-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for commerce storefront (home) to finish loading.",
       "acIds": [
         "US-010-AC-01"
       ]
@@ -38270,10 +38280,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-012",
       "stateId": "ready",
-      "trigger": "The commerce storefront (home) is in the ready state.",
+      "trigger": "Commerce Storefront (Home) data is available for the buyer to review (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.commerce-storefront-home-page.ready.message",
-      "nextAction": "Continue from the ready state.",
+      "nextAction": "Review commerce storefront (home) details or take the next action.",
       "acIds": [
         "US-010-AC-01"
       ]
@@ -38281,62 +38291,60 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-012",
       "stateId": "empty",
-      "trigger": "The commerce storefront (home) is in the empty state.",
+      "trigger": "The commerce storefront (home) returned no records for this buyer (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-180"
       ],
       "messageKey": "storefront.commerce-storefront-home-page.empty.message",
-      "nextAction": "Continue from the empty state.",
+      "nextAction": "Add a record or return to the previous page.",
       "acIds": [
-        "US-010-AC-01"
+        "US-010-AC-03"
       ]
     },
     {
       "screenId": "SCR-012",
       "stateId": "error",
-      "trigger": "The commerce storefront (home) is in the error state.",
+      "trigger": "The commerce storefront (home) request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-180"
       ],
       "messageKey": "storefront.commerce-storefront-home-page.error.message",
-      "nextAction": "Continue from the error state.",
-      "acIds": [
-        "US-010-AC-01"
-      ]
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-016",
       "stateId": "loading",
-      "trigger": "The my lists / wishlist is in the loading state.",
+      "trigger": "Loading my lists / wishlist while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-183"
       ],
       "messageKey": "storefront.my-lists-wishlist-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for my lists / wishlist to finish loading.",
       "acIds": [
-        "US-017-AC-01"
+        "US-017-AC-03"
       ]
     },
     {
       "screenId": "SCR-016",
       "stateId": "empty",
-      "trigger": "The my lists / wishlist is in the empty state.",
+      "trigger": "The my lists / wishlist returned no records for this buyer (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-183"
       ],
       "messageKey": "storefront.my-lists-wishlist-page.empty.message",
-      "nextAction": "Continue from the empty state.",
+      "nextAction": "Add a record or return to the previous page.",
       "acIds": [
-        "US-017-AC-01"
+        "US-017-AC-02"
       ]
     },
     {
       "screenId": "SCR-016",
       "stateId": "populated",
-      "trigger": "The my lists / wishlist is in the populated state.",
+      "trigger": "My Lists / Wishlist returned one or more records (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.my-lists-wishlist-page.populated.message",
-      "nextAction": "Continue from the populated state.",
+      "nextAction": "Select a record or continue with the next step.",
       "acIds": [
         "US-017-AC-01"
       ]
@@ -38344,49 +38352,45 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-016",
       "stateId": "error",
-      "trigger": "The my lists / wishlist is in the error state.",
+      "trigger": "The my lists / wishlist request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-183"
       ],
       "messageKey": "storefront.my-lists-wishlist-page.error.message",
-      "nextAction": "Continue from the error state.",
-      "acIds": [
-        "US-017-AC-01"
-      ]
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-017",
       "stateId": "loading",
-      "trigger": "The cart list is in the loading state.",
+      "trigger": "Loading cart list while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-186"
       ],
       "messageKey": "storefront.cart-list-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for cart list to finish loading.",
       "acIds": [
-        "US-026-AC-01"
+        "US-026-AC-02"
       ]
     },
     {
       "screenId": "SCR-017",
       "stateId": "empty",
-      "trigger": "The cart list is in the empty state.",
+      "trigger": "The cart list returned no records for this buyer (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-186"
       ],
       "messageKey": "storefront.cart-list-page.empty.message",
-      "nextAction": "Continue from the empty state.",
-      "acIds": [
-        "US-026-AC-01"
-      ]
+      "nextAction": "Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-017",
       "stateId": "populated",
-      "trigger": "The cart list is in the populated state.",
+      "trigger": "Cart List returned one or more records (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.cart-list-page.populated.message",
-      "nextAction": "Continue from the populated state.",
+      "nextAction": "Select a record or continue with the next step.",
       "acIds": [
         "US-026-AC-01"
       ]
@@ -38394,36 +38398,36 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-017",
       "stateId": "error",
-      "trigger": "The cart list is in the error state.",
+      "trigger": "The cart list request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-186"
       ],
       "messageKey": "storefront.cart-list-page.error.message",
-      "nextAction": "Continue from the error state.",
+      "nextAction": "Retry the request or contact support.",
       "acIds": [
-        "US-026-AC-01"
+        "US-026-AC-04"
       ]
     },
     {
       "screenId": "SCR-018",
       "stateId": "loading",
-      "trigger": "The cart detail is in the loading state.",
+      "trigger": "Loading cart detail while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-189"
       ],
       "messageKey": "storefront.cart-detail-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for cart detail to finish loading.",
       "acIds": [
-        "US-026-AC-01"
+        "US-026-AC-02"
       ]
     },
     {
       "screenId": "SCR-018",
       "stateId": "ready",
-      "trigger": "The cart detail is in the ready state.",
+      "trigger": "Cart Detail data is available for the buyer to review (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.cart-detail-page.ready.message",
-      "nextAction": "Continue from the ready state.",
+      "nextAction": "Review cart detail details or take the next action.",
       "acIds": [
         "US-026-AC-01"
       ]
@@ -38431,25 +38435,23 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-018",
       "stateId": "empty",
-      "trigger": "The cart detail is in the empty state.",
+      "trigger": "The cart detail returned no records for this buyer (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-189"
       ],
       "messageKey": "storefront.cart-detail-page.empty.message",
-      "nextAction": "Continue from the empty state.",
-      "acIds": [
-        "US-026-AC-01"
-      ]
+      "nextAction": "Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-018",
       "stateId": "locked",
-      "trigger": "The cart detail is in the locked state.",
+      "trigger": "The saved cart is locked and cannot be edited (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-189"
       ],
       "messageKey": "storefront.cart-detail-page.locked.message",
-      "nextAction": "Continue from the locked state.",
+      "nextAction": "Return to the cart list or contact support.",
       "acIds": [
         "US-026-AC-01"
       ]
@@ -38457,23 +38459,23 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-018",
       "stateId": "error",
-      "trigger": "The cart detail is in the error state.",
+      "trigger": "The cart detail request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-189"
       ],
       "messageKey": "storefront.cart-detail-page.error.message",
-      "nextAction": "Continue from the error state.",
+      "nextAction": "Retry the request or contact support.",
       "acIds": [
-        "US-026-AC-01"
+        "US-026-AC-04"
       ]
     },
     {
       "screenId": "SCR-019",
       "stateId": "form",
-      "trigger": "The quick order is in the form state.",
+      "trigger": "The quick order form opened for buyer input (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.quick-order-page.form.message",
-      "nextAction": "Continue from the form state.",
+      "nextAction": "Complete the fields and submit the form.",
       "acIds": [
         "US-027-AC-01"
       ]
@@ -38481,12 +38483,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-019",
       "stateId": "validating",
-      "trigger": "The quick order is in the validating state.",
+      "trigger": "The buyer submitted the quick order form and validation is running (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-192"
       ],
       "messageKey": "storefront.quick-order-page.validating.message",
-      "nextAction": "Continue from the validating state.",
+      "nextAction": "Wait for validation or correct highlighted fields.",
       "acIds": [
         "US-027-AC-01"
       ]
@@ -38494,10 +38496,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-019",
       "stateId": "partial-success",
-      "trigger": "The quick order is in the partial-success state.",
+      "trigger": "Some quick-order rows were added and some failed (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.quick-order-page.partialSuccess.message",
-      "nextAction": "Continue from the partial-success state.",
+      "nextAction": "Review the failed rows and correct them.",
       "acIds": [
         "US-027-AC-01"
       ]
@@ -38505,109 +38507,109 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-019",
       "stateId": "error",
-      "trigger": "The quick order is in the error state.",
+      "trigger": "The quick order request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-192"
       ],
       "messageKey": "storefront.quick-order-page.error.message",
-      "nextAction": "Continue from the error state.",
+      "nextAction": "Retry the request or contact support.",
       "acIds": [
-        "US-027-AC-01"
+        "US-027-AC-02"
       ]
     },
     {
       "screenId": "SCR-020",
       "stateId": "loading",
-      "trigger": "The split shipment is in the loading state.",
+      "trigger": "Loading split shipment while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-195"
       ],
       "messageKey": "storefront.split-shipment-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for split shipment to finish loading. Named gap: no acceptance criterion covers this state.",
       "acIds": []
     },
     {
       "screenId": "SCR-020",
       "stateId": "editing",
-      "trigger": "The split shipment is in the editing state.",
+      "trigger": "The buyer is editing a split shipment delivery group (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.split-shipment-page.editing.message",
-      "nextAction": "Continue from the editing state.",
+      "nextAction": "Save or cancel the shipment changes. Named gap: no acceptance criterion covers this state.",
       "acIds": []
     },
     {
       "screenId": "SCR-020",
       "stateId": "validating",
-      "trigger": "The split shipment is in the validating state.",
+      "trigger": "The buyer submitted the split shipment form and validation is running (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-195"
       ],
       "messageKey": "storefront.split-shipment-page.validating.message",
-      "nextAction": "Continue from the validating state.",
+      "nextAction": "Wait for validation or correct highlighted fields. Named gap: no acceptance criterion covers this state.",
       "acIds": []
     },
     {
       "screenId": "SCR-020",
       "stateId": "error",
-      "trigger": "The split shipment is in the error state.",
+      "trigger": "The split shipment request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-195"
       ],
       "messageKey": "storefront.split-shipment-page.error.message",
-      "nextAction": "Continue from the error state.",
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
       "acIds": []
     },
     {
       "screenId": "SCR-020",
       "stateId": "ready",
-      "trigger": "The split shipment is in the ready state.",
+      "trigger": "Split Shipment data is available for the buyer to review (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.split-shipment-page.ready.message",
-      "nextAction": "Continue from the ready state.",
+      "nextAction": "Review split shipment details or take the next action. Named gap: no acceptance criterion covers this state.",
       "acIds": []
     },
     {
       "screenId": "SCR-020",
       "stateId": "placeholder",
-      "trigger": "The split shipment is in the placeholder state.",
+      "trigger": "Split shipment preview is pending source-verified behavior (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.split-shipment-page.placeholder.message",
-      "nextAction": "Continue from the placeholder state.",
+      "nextAction": "Wait for source verification before configuring this state. Named gap: no acceptance criterion covers this state.",
       "acIds": []
     },
     {
       "screenId": "SCR-021",
       "stateId": "loading",
-      "trigger": "The order templates list is in the loading state.",
+      "trigger": "Loading order templates list while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-198"
       ],
       "messageKey": "storefront.order-templates-list-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for order templates list to finish loading.",
       "acIds": [
-        "US-028-AC-01"
+        "US-028-AC-03"
       ]
     },
     {
       "screenId": "SCR-021",
       "stateId": "empty",
-      "trigger": "The order templates list is in the empty state.",
+      "trigger": "The order templates list returned no records for this buyer (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-198"
       ],
       "messageKey": "storefront.order-templates-list-page.empty.message",
-      "nextAction": "Continue from the empty state.",
+      "nextAction": "Add a record or return to the previous page.",
       "acIds": [
-        "US-028-AC-01"
+        "US-028-AC-03"
       ]
     },
     {
       "screenId": "SCR-021",
       "stateId": "populated",
-      "trigger": "The order templates list is in the populated state.",
+      "trigger": "Order Templates list returned one or more records (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.order-templates-list-page.populated.message",
-      "nextAction": "Continue from the populated state.",
+      "nextAction": "Select a record or continue with the next step.",
       "acIds": [
         "US-028-AC-01"
       ]
@@ -38615,36 +38617,34 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-021",
       "stateId": "error",
-      "trigger": "The order templates list is in the error state.",
+      "trigger": "The order templates list request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-198"
       ],
       "messageKey": "storefront.order-templates-list-page.error.message",
-      "nextAction": "Continue from the error state.",
-      "acIds": [
-        "US-028-AC-01"
-      ]
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-022",
       "stateId": "loading",
-      "trigger": "The order template detail is in the loading state.",
+      "trigger": "Loading order template detail while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-201"
       ],
       "messageKey": "storefront.order-template-detail-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for order template detail to finish loading.",
       "acIds": [
-        "US-028-AC-01"
+        "US-028-AC-03"
       ]
     },
     {
       "screenId": "SCR-022",
       "stateId": "ready",
-      "trigger": "The order template detail is in the ready state.",
+      "trigger": "Order Template Detail data is available for the buyer to review (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.order-template-detail-page.ready.message",
-      "nextAction": "Continue from the ready state.",
+      "nextAction": "Review order template detail details or take the next action.",
       "acIds": [
         "US-028-AC-01"
       ]
@@ -38652,38 +38652,36 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-022",
       "stateId": "empty",
-      "trigger": "The order template detail is in the empty state.",
+      "trigger": "The order template detail returned no records for this buyer (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-201"
       ],
       "messageKey": "storefront.order-template-detail-page.empty.message",
-      "nextAction": "Continue from the empty state.",
+      "nextAction": "Add a record or return to the previous page.",
       "acIds": [
-        "US-028-AC-01"
+        "US-028-AC-03"
       ]
     },
     {
       "screenId": "SCR-022",
       "stateId": "error",
-      "trigger": "The order template detail is in the error state.",
+      "trigger": "The order template detail request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-201"
       ],
       "messageKey": "storefront.order-template-detail-page.error.message",
-      "nextAction": "Continue from the error state.",
-      "acIds": [
-        "US-028-AC-01"
-      ]
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-023",
       "stateId": "loading",
-      "trigger": "The quote list is in the loading state.",
+      "trigger": "Loading quote list while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-204"
       ],
       "messageKey": "storefront.quote-list-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for quote list to finish loading.",
       "acIds": [
         "US-024-AC-01"
       ]
@@ -38691,23 +38689,23 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-023",
       "stateId": "empty",
-      "trigger": "The quote list is in the empty state.",
+      "trigger": "The quote list returned no records for this buyer (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-204"
       ],
       "messageKey": "storefront.quote-list-page.empty.message",
-      "nextAction": "Continue from the empty state.",
+      "nextAction": "Add a record or return to the previous page.",
       "acIds": [
-        "US-024-AC-01"
+        "US-024-AC-03"
       ]
     },
     {
       "screenId": "SCR-023",
       "stateId": "populated",
-      "trigger": "The quote list is in the populated state.",
+      "trigger": "Quote List returned one or more records (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.quote-list-page.populated.message",
-      "nextAction": "Continue from the populated state.",
+      "nextAction": "Select a record or continue with the next step.",
       "acIds": [
         "US-024-AC-01"
       ]
@@ -38715,25 +38713,23 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-023",
       "stateId": "error",
-      "trigger": "The quote list is in the error state.",
+      "trigger": "The quote list request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-204"
       ],
       "messageKey": "storefront.quote-list-page.error.message",
-      "nextAction": "Continue from the error state.",
-      "acIds": [
-        "US-024-AC-01"
-      ]
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-024",
       "stateId": "loading",
-      "trigger": "The quote details is in the loading state.",
+      "trigger": "Loading quote details while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-207"
       ],
       "messageKey": "storefront.quote-details-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for quote details to finish loading.",
       "acIds": [
         "US-024-AC-01"
       ]
@@ -38741,10 +38737,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-024",
       "stateId": "open",
-      "trigger": "The quote details is in the open state.",
+      "trigger": "The buyer opened the quote to review (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.quote-details-page.open.message",
-      "nextAction": "Continue from the open state.",
+      "nextAction": "Review quote lines and choose the next action.",
       "acIds": [
         "US-024-AC-01"
       ]
@@ -38752,10 +38748,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-024",
       "stateId": "pending",
-      "trigger": "The quote details is in the pending state.",
+      "trigger": "The quote details is waiting for an external status update (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.quote-details-page.pending.message",
-      "nextAction": "Continue from the pending state.",
+      "nextAction": "Wait for the status to update.",
       "acIds": [
         "US-024-AC-01"
       ]
@@ -38763,10 +38759,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-024",
       "stateId": "renegotiated",
-      "trigger": "The quote details is in the renegotiated state.",
+      "trigger": "The seller updated the quote terms (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.quote-details-page.renegotiated.message",
-      "nextAction": "Continue from the renegotiated state.",
+      "nextAction": "Review the updated quote and respond.",
       "acIds": [
         "US-024-AC-01"
       ]
@@ -38774,25 +38770,23 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-024",
       "stateId": "error",
-      "trigger": "The quote details is in the error state.",
+      "trigger": "The quote details request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-207"
       ],
       "messageKey": "storefront.quote-details-page.error.message",
-      "nextAction": "Continue from the error state.",
-      "acIds": [
-        "US-024-AC-01"
-      ]
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-025",
       "stateId": "loading",
-      "trigger": "The quote summary details is in the loading state.",
+      "trigger": "Loading quote summary details while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-210"
       ],
       "messageKey": "storefront.quote-summary-details-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for quote summary details to finish loading.",
       "acIds": [
         "US-024-AC-01"
       ]
@@ -38800,10 +38794,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-025",
       "stateId": "ready",
-      "trigger": "The quote summary details is in the ready state.",
+      "trigger": "Quote Summary Details data is available for the buyer to review (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.quote-summary-details-page.ready.message",
-      "nextAction": "Continue from the ready state.",
+      "nextAction": "Review quote summary details details or take the next action.",
       "acIds": [
         "US-024-AC-01"
       ]
@@ -38811,12 +38805,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-025",
       "stateId": "accepting",
-      "trigger": "The quote summary details is in the accepting state.",
+      "trigger": "The buyer chose to accept the quote (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-210"
       ],
       "messageKey": "storefront.quote-summary-details-page.accepting.message",
-      "nextAction": "Continue from the accepting state.",
+      "nextAction": "Wait for the quote acceptance to complete.",
       "acIds": [
         "US-024-AC-01"
       ]
@@ -38824,12 +38818,12 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-025",
       "stateId": "renegotiating",
-      "trigger": "The quote summary details is in the renegotiating state.",
+      "trigger": "The buyer started renegotiating the quote (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-210"
       ],
       "messageKey": "storefront.quote-summary-details-page.renegotiating.message",
-      "nextAction": "Continue from the renegotiating state.",
+      "nextAction": "Submit the renegotiation request.",
       "acIds": [
         "US-024-AC-01"
       ]
@@ -38837,23 +38831,21 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-025",
       "stateId": "error",
-      "trigger": "The quote summary details is in the error state.",
+      "trigger": "The quote summary details request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-210"
       ],
       "messageKey": "storefront.quote-summary-details-page.error.message",
-      "nextAction": "Continue from the error state.",
-      "acIds": [
-        "US-024-AC-01"
-      ]
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-026",
       "stateId": "submitted",
-      "trigger": "The quote confirmation is in the submitted state.",
+      "trigger": "The buyer submitted the quote confirmation request (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.quote-confirmation-page.submitted.message",
-      "nextAction": "Continue from the submitted state.",
+      "nextAction": "Wait for confirmation or review the submitted details.",
       "acIds": [
         "US-023-AC-01"
       ]
@@ -38861,36 +38853,32 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-026",
       "stateId": "pending",
-      "trigger": "The quote confirmation is in the pending state.",
+      "trigger": "The quote confirmation is waiting for an external status update (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.quote-confirmation-page.pending.message",
-      "nextAction": "Continue from the pending state.",
-      "acIds": [
-        "US-023-AC-01"
-      ]
+      "nextAction": "Wait for the status to update. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-026",
       "stateId": "error",
-      "trigger": "The quote confirmation is in the error state.",
+      "trigger": "The quote confirmation request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-213"
       ],
       "messageKey": "storefront.quote-confirmation-page.error.message",
-      "nextAction": "Continue from the error state.",
-      "acIds": [
-        "US-023-AC-01"
-      ]
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-030",
       "stateId": "loading",
-      "trigger": "The subscriptions is in the loading state.",
+      "trigger": "Loading subscriptions while the page fetches its data (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-216"
       ],
       "messageKey": "storefront.subscriptions-page.loading.message",
-      "nextAction": "Continue from the loading state.",
+      "nextAction": "Wait for subscriptions to finish loading.",
       "acIds": [
         "US-033-AC-01"
       ]
@@ -38898,23 +38886,23 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-030",
       "stateId": "empty",
-      "trigger": "The subscriptions is in the empty state.",
+      "trigger": "The subscriptions returned no records for this buyer (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-216"
       ],
       "messageKey": "storefront.subscriptions-page.empty.message",
-      "nextAction": "Continue from the empty state.",
+      "nextAction": "Add a record or return to the previous page.",
       "acIds": [
-        "US-033-AC-01"
+        "US-033-AC-03"
       ]
     },
     {
       "screenId": "SCR-030",
       "stateId": "active",
-      "trigger": "The subscriptions is in the active state.",
+      "trigger": "The buyer has one or more active subscriptions (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.subscriptions-page.active.message",
-      "nextAction": "Continue from the active state.",
+      "nextAction": "Review or manage the active subscriptions.",
       "acIds": [
         "US-033-AC-01"
       ]
@@ -38922,10 +38910,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-030",
       "stateId": "change-pending",
-      "trigger": "The subscriptions is in the change-pending state.",
+      "trigger": "A subscription change is pending confirmation (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.subscriptions-page.changePending.message",
-      "nextAction": "Continue from the change-pending state.",
+      "nextAction": "Wait for the change to complete.",
       "acIds": [
         "US-033-AC-01"
       ]
@@ -38933,25 +38921,23 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-030",
       "stateId": "error",
-      "trigger": "The subscriptions is in the error state.",
+      "trigger": "The subscriptions request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-216"
       ],
       "messageKey": "storefront.subscriptions-page.error.message",
-      "nextAction": "Continue from the error state.",
-      "acIds": [
-        "US-033-AC-01"
-      ]
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-031",
       "stateId": "closed",
-      "trigger": "The profile menu (account switcher) is in the closed state.",
+      "trigger": "The profile menu is closed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-219"
       ],
       "messageKey": "storefront.profile-menu-account-switcher.closed.message",
-      "nextAction": "Continue from the closed state.",
+      "nextAction": "Open the profile menu to choose an account.",
       "acIds": [
         "US-012-AC-01"
       ]
@@ -38959,23 +38945,21 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-031",
       "stateId": "open",
-      "trigger": "The profile menu (account switcher) is in the open state.",
+      "trigger": "The buyer opened the quote to review (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.profile-menu-account-switcher.open.message",
-      "nextAction": "Continue from the open state.",
-      "acIds": [
-        "US-012-AC-01"
-      ]
+      "nextAction": "Review quote lines and choose the next action. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     },
     {
       "screenId": "SCR-031",
       "stateId": "switching",
-      "trigger": "The profile menu (account switcher) is in the switching state.",
+      "trigger": "The buyer selected another account and the switch is processing (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-219"
       ],
       "messageKey": "storefront.profile-menu-account-switcher.switching.message",
-      "nextAction": "Continue from the switching state.",
+      "nextAction": "Wait for the account switch to complete.",
       "acIds": [
         "US-012-AC-01"
       ]
@@ -38983,10 +38967,10 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-031",
       "stateId": "switched",
-      "trigger": "The profile menu (account switcher) is in the switched state.",
+      "trigger": "The buyer switched to another account (Source: SRC-004).",
       "disabledComponentIds": [],
       "messageKey": "storefront.profile-menu-account-switcher.switched.message",
-      "nextAction": "Continue from the switched state.",
+      "nextAction": "Continue in the selected account.",
       "acIds": [
         "US-012-AC-01"
       ]
@@ -38994,15 +38978,13 @@ window.DELIVERY_GUIDE_DATA = {
     {
       "screenId": "SCR-031",
       "stateId": "error",
-      "trigger": "The profile menu (account switcher) is in the error state.",
+      "trigger": "The profile menu (account switcher) request failed (Source: SRC-004).",
       "disabledComponentIds": [
         "CMP-219"
       ],
       "messageKey": "storefront.profile-menu-account-switcher.error.message",
-      "nextAction": "Continue from the error state.",
-      "acIds": [
-        "US-012-AC-01"
-      ]
+      "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+      "acIds": []
     }
   ],
   "coverage": [
@@ -39340,7 +39322,8 @@ window.DELIVERY_GUIDE_DATA = {
       "reason": "",
       "decisionId": "DEC-004",
       "storyIds": [
-        "US-029"
+        "US-029",
+        "US-091"
       ],
       "gapFlag": false,
       "gapReasons": []
@@ -41775,19 +41758,19 @@ window.DELIVERY_GUIDE_DATA = {
     "storefront.orderDetail.error.message": "Order details could not be loaded",
     "storefront.checkout-page.loading.message": "Loading Checkout",
     "storefront.checkout-page.ready.message": "Review checkout",
-    "storefront.checkout-page.recalculating.message": "Review checkout",
+    "storefront.checkout-page.recalculating.message": "Updating totals",
     "storefront.checkout-page.validationError.message": "Check the highlighted fields and try again",
     "storefront.checkout-page.submitted.message": "Your request was submitted",
-    "storefront.order-confirmation-page.confirmed.message": "Review order confirmation",
-    "storefront.order-confirmation-page.pending.message": "Review order confirmation",
+    "storefront.order-confirmation-page.confirmed.message": "Order confirmed",
+    "storefront.order-confirmation-page.pending.message": "Order confirmation pending",
     "storefront.order-confirmation-page.error.message": "Order confirmation could not be loaded",
-    "storefront.login-page.signedOut.message": "Review login",
-    "storefront.login-page.authenticating.message": "Review login",
+    "storefront.login-page.signedOut.message": "Sign in to your account",
+    "storefront.login-page.authenticating.message": "Signing you in",
     "storefront.login-page.validationError.message": "Check the highlighted fields and try again",
-    "storefront.login-page.redirected.message": "Review login",
-    "storefront.register-self-registration-page.form.message": "Review register / self-registration",
-    "storefront.register-self-registration-page.validating.message": "Review register / self-registration",
-    "storefront.register-self-registration-page.submitting.message": "Review register / self-registration",
+    "storefront.login-page.redirected.message": "Signed in — redirecting",
+    "storefront.register-self-registration-page.form.message": "Register your account",
+    "storefront.register-self-registration-page.validating.message": "Checking your registration details",
+    "storefront.register-self-registration-page.submitting.message": "Creating your account",
     "storefront.register-self-registration-page.verificationPending.message": "Check your email to continue verification",
     "storefront.register-self-registration-page.error.message": "Register / Self-Registration could not be loaded",
     "storefront.register-self-registration-page.success.message": "Saved successfully",
@@ -41795,9 +41778,9 @@ window.DELIVERY_GUIDE_DATA = {
     "storefront.forgot-password-page.validationError.message": "Check the highlighted fields and try again",
     "storefront.forgot-password-page.submitted.message": "Your request was submitted",
     "storefront.forgot-password-page.error.message": "Forgot Password could not be loaded",
-    "storefront.change-password-page.form.message": "Review change password",
+    "storefront.change-password-page.form.message": "Change your password",
     "storefront.change-password-page.validationError.message": "Check the highlighted fields and try again",
-    "storefront.change-password-page.submitting.message": "Review change password",
+    "storefront.change-password-page.submitting.message": "Updating your password",
     "storefront.change-password-page.success.message": "Saved successfully",
     "storefront.my-account-page.loading.message": "Loading My Account",
     "storefront.my-account-page.ready.message": "Review my account",
@@ -41805,17 +41788,17 @@ window.DELIVERY_GUIDE_DATA = {
     "storefront.my-account-page.denied.message": "You cannot view this my account",
     "storefront.my-account-page.error.message": "My Account could not be loaded",
     "storefront.profile-page.loading.message": "Loading Profile",
-    "storefront.profile-page.view.message": "Review profile",
-    "storefront.profile-page.edit.message": "Review profile",
+    "storefront.profile-page.view.message": "Review your profile",
+    "storefront.profile-page.edit.message": "Edit your profile",
     "storefront.profile-page.validationError.message": "Check the highlighted fields and try again",
     "storefront.profile-page.saved.message": "Saved successfully",
     "storefront.address-list-page.loading.message": "Loading Address List",
     "storefront.address-list-page.empty.message": "No address list to show",
-    "storefront.address-list-page.populated.message": "Review address list",
-    "storefront.address-list-page.deleteConfirm.message": "Review address list",
+    "storefront.address-list-page.populated.message": "Review your addresses",
+    "storefront.address-list-page.deleteConfirm.message": "Confirm address deletion",
     "storefront.address-list-page.error.message": "Address List could not be loaded",
-    "storefront.address-form-page.form.message": "Review address form",
-    "storefront.address-form-page.validating.message": "Review address form",
+    "storefront.address-form-page.form.message": "Enter an address",
+    "storefront.address-form-page.validating.message": "Checking the address",
     "storefront.address-form-page.saveError.message": "The changes could not be saved",
     "storefront.address-form-page.saved.message": "Saved successfully",
     "storefront.commerce-storefront-home-page.loading.message": "Loading Commerce Storefront (Home)",
@@ -41831,19 +41814,19 @@ window.DELIVERY_GUIDE_DATA = {
     "storefront.cart-list-page.populated.message": "Review cart list",
     "storefront.cart-list-page.error.message": "Cart List could not be loaded",
     "storefront.cart-detail-page.loading.message": "Loading Cart Detail",
-    "storefront.cart-detail-page.ready.message": "Review cart detail",
+    "storefront.cart-detail-page.ready.message": "Review saved cart",
     "storefront.cart-detail-page.empty.message": "No cart detail to show",
-    "storefront.cart-detail-page.locked.message": "Review cart detail",
+    "storefront.cart-detail-page.locked.message": "This saved cart is locked",
     "storefront.cart-detail-page.error.message": "Cart Detail could not be loaded",
-    "storefront.quick-order-page.form.message": "Review quick order",
-    "storefront.quick-order-page.validating.message": "Review quick order",
-    "storefront.quick-order-page.partialSuccess.message": "Review quick order",
+    "storefront.quick-order-page.form.message": "Enter SKUs to add",
+    "storefront.quick-order-page.validating.message": "Checking SKU rows",
+    "storefront.quick-order-page.partialSuccess.message": "Some SKU rows need attention",
     "storefront.quick-order-page.error.message": "Quick Order could not be loaded",
     "storefront.split-shipment-page.loading.message": "Loading Split Shipment",
-    "storefront.split-shipment-page.editing.message": "Review split shipment",
-    "storefront.split-shipment-page.validating.message": "Review split shipment",
+    "storefront.split-shipment-page.editing.message": "Editing shipment groups",
+    "storefront.split-shipment-page.validating.message": "Checking shipment groups",
     "storefront.split-shipment-page.error.message": "Split Shipment could not be loaded",
-    "storefront.split-shipment-page.ready.message": "Review split shipment",
+    "storefront.split-shipment-page.ready.message": "Review shipment groups",
     "storefront.split-shipment-page.placeholder.message": "Split shipment preview is pending source-verified behavior",
     "storefront.order-templates-list-page.loading.message": "Loading Order Templates list",
     "storefront.order-templates-list-page.empty.message": "No order templates list to show",
@@ -41859,26 +41842,26 @@ window.DELIVERY_GUIDE_DATA = {
     "storefront.quote-list-page.error.message": "Quote List could not be loaded",
     "storefront.quote-details-page.loading.message": "Loading Quote Details",
     "storefront.quote-details-page.open.message": "Review quote details",
-    "storefront.quote-details-page.pending.message": "Review quote details",
-    "storefront.quote-details-page.renegotiated.message": "Review quote details",
+    "storefront.quote-details-page.pending.message": "Quote is pending review",
+    "storefront.quote-details-page.renegotiated.message": "Quote updated by your rep",
     "storefront.quote-details-page.error.message": "Quote Details could not be loaded",
     "storefront.quote-summary-details-page.loading.message": "Loading Quote Summary Details",
-    "storefront.quote-summary-details-page.ready.message": "Review quote summary details",
-    "storefront.quote-summary-details-page.accepting.message": "Review quote summary details",
-    "storefront.quote-summary-details-page.renegotiating.message": "Review quote summary details",
+    "storefront.quote-summary-details-page.ready.message": "Review quote summary",
+    "storefront.quote-summary-details-page.accepting.message": "Accepting your quote",
+    "storefront.quote-summary-details-page.renegotiating.message": "Starting quote renegotiation",
     "storefront.quote-summary-details-page.error.message": "Quote Summary Details could not be loaded",
     "storefront.quote-confirmation-page.submitted.message": "Your request was submitted",
     "storefront.quote-confirmation-page.pending.message": "Review quote confirmation",
     "storefront.quote-confirmation-page.error.message": "Quote Confirmation could not be loaded",
     "storefront.subscriptions-page.loading.message": "Loading Subscriptions",
     "storefront.subscriptions-page.empty.message": "No subscriptions to show",
-    "storefront.subscriptions-page.active.message": "Review subscriptions",
-    "storefront.subscriptions-page.changePending.message": "Review subscriptions",
+    "storefront.subscriptions-page.active.message": "Review active subscriptions",
+    "storefront.subscriptions-page.changePending.message": "Subscription change pending",
     "storefront.subscriptions-page.error.message": "Subscriptions could not be loaded",
-    "storefront.profile-menu-account-switcher.closed.message": "Review profile menu (account switcher)",
-    "storefront.profile-menu-account-switcher.open.message": "Review profile menu (account switcher)",
-    "storefront.profile-menu-account-switcher.switching.message": "Review profile menu (account switcher)",
-    "storefront.profile-menu-account-switcher.switched.message": "Review profile menu (account switcher)",
+    "storefront.profile-menu-account-switcher.closed.message": "Open profile menu",
+    "storefront.profile-menu-account-switcher.open.message": "Profile menu options",
+    "storefront.profile-menu-account-switcher.switching.message": "Switching account",
+    "storefront.profile-menu-account-switcher.switched.message": "Account switched",
     "storefront.profile-menu-account-switcher.error.message": "Profile menu (Account Switcher) could not be loaded"
   }
 };

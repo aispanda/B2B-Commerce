@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -63,6 +64,8 @@ def classify_screen_finding(prop: str, detail: str) -> tuple[str, str]:
         ("missing message key", "missing_message_key", "Use a ui-copy message row copyKey."),
         ("missing copy key", "missing_copy_key", "Add the key to ui-copy.csv or fix the reference."),
         ("unknown acceptance criterion", "unknown_ac", "Add the AC to acceptance-criteria.csv or fix the reference."),
+        ("filler trigger", "state_filler_trigger", "Describe the event that causes this state."),
+        ("filler next action", "state_filler_next_action", "Describe the buyer's next step."),
         ("does not list a screen reached by componentids", "ac_screen_mismatch", "Link the AC to the screen reached by the component."),
         ("does not list", "ac_screen_mismatch", "Link the story to the screen or fix the reference."),
         ("missing data point id", "missing_data_point_id", "Add a DP id to the data point row."),
@@ -257,6 +260,12 @@ def main() -> int:
             issues.add(rel["screen-states"], label, "messageKey", "missing message key; use a ui-copy message row copyKey")
         elif message_key not in ui_keys:
             issues.add(rel["screen-states"], label, "messageKey", f"missing copy key {message_key}; add it to ui-copy.csv or fix the reference")
+        trigger = str(row.get("trigger") or "").strip()
+        next_action = str(row.get("nextAction") or "").strip()
+        if re.search(r"\bis in the .+ state\.", trigger, re.IGNORECASE):
+            issues.add(rel["screen-states"], label, "trigger", f"filler trigger '{trigger}' does not name the event; describe the event that causes this state")
+        if next_action.lower().startswith("continue from the"):
+            issues.add(rel["screen-states"], label, "nextAction", f"filler next action '{next_action}' does not name the buyer's next step; describe the next step")
         for ac_id in split_semicolon(row.get("acIds")):
             ac = acs.get(ac_id)
             if ac is None:

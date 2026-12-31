@@ -28,110 +28,110 @@ SCR-028,loading,The order detail page is fetching the order.,,storefront.orderDe
 SCR-028,ready,The buyer opened an order they are allowed to see.,,storefront.orderDetail.ready.message,Review the order amounts status and products.,US-031-AC-02
 SCR-028,denied,The buyer is not allowed to see this order.,,storefront.orderDetail.denied.message,Return to the Orders page.,US-031-AC-02
 SCR-028,error,The order detail request failed.,,storefront.orderDetail.error.message,Retry later or contact support.,US-031-AC-02
-SCR-002,loading,The checkout is in the loading state.,CMP-150,storefront.checkout-page.loading.message,Continue from the loading state.,US-003-AC-01
-SCR-002,ready,The checkout is in the ready state.,,storefront.checkout-page.ready.message,Continue from the ready state.,US-003-AC-01
-SCR-002,recalculating,The checkout is in the recalculating state.,CMP-150,storefront.checkout-page.recalculating.message,Continue from the recalculating state.,US-003-AC-01
-SCR-002,validation-error,The checkout is in the validation-error state.,CMP-150,storefront.checkout-page.validationError.message,Continue from the validation-error state.,US-003-AC-01
-SCR-002,submitted,The checkout is in the submitted state.,,storefront.checkout-page.submitted.message,Continue from the submitted state.,US-003-AC-01
-SCR-003,confirmed,The order confirmation is in the confirmed state.,,storefront.order-confirmation-page.confirmed.message,Continue from the confirmed state.,US-003-AC-01
-SCR-003,pending,The order confirmation is in the pending state.,,storefront.order-confirmation-page.pending.message,Continue from the pending state.,US-003-AC-01
-SCR-003,error,The order confirmation is in the error state.,CMP-153,storefront.order-confirmation-page.error.message,Continue from the error state.,US-003-AC-01
-SCR-004,signed-out,The login is in the signed-out state.,,storefront.login-page.signedOut.message,Continue from the signed-out state.,US-011-AC-01
-SCR-004,authenticating,The login is in the authenticating state.,CMP-156,storefront.login-page.authenticating.message,Continue from the authenticating state.,US-011-AC-01
-SCR-004,validation-error,The login is in the validation-error state.,CMP-156,storefront.login-page.validationError.message,Continue from the validation-error state.,US-011-AC-01
-SCR-004,redirected,The login is in the redirected state.,,storefront.login-page.redirected.message,Continue from the redirected state.,US-011-AC-01
-SCR-005,form,The register / self-registration is in the form state.,,storefront.register-self-registration-page.form.message,Continue from the form state.,US-009-AC-01
-SCR-005,validating,The register / self-registration is in the validating state.,CMP-159,storefront.register-self-registration-page.validating.message,Continue from the validating state.,US-009-AC-01
-SCR-005,submitting,The register / self-registration is in the submitting state.,CMP-159,storefront.register-self-registration-page.submitting.message,Continue from the submitting state.,US-009-AC-01
-SCR-005,verification-pending,The register / self-registration is in the verification-pending state.,CMP-159,storefront.register-self-registration-page.verificationPending.message,Continue from the verification-pending state.,US-009-AC-01
-SCR-005,error,The register / self-registration is in the error state.,CMP-159,storefront.register-self-registration-page.error.message,Continue from the error state.,US-009-AC-01
-SCR-005,success,The register / self-registration is in the success state.,,storefront.register-self-registration-page.success.message,Continue from the success state.,US-009-AC-01
-SCR-006,form,The forgot password is in the form state.,,storefront.forgot-password-page.form.message,Continue from the form state.,US-011-AC-01
-SCR-006,validation-error,The forgot password is in the validation-error state.,CMP-162,storefront.forgot-password-page.validationError.message,Continue from the validation-error state.,US-011-AC-01
-SCR-006,submitted,The forgot password is in the submitted state.,,storefront.forgot-password-page.submitted.message,Continue from the submitted state.,US-011-AC-01
-SCR-006,error,The forgot password is in the error state.,CMP-162,storefront.forgot-password-page.error.message,Continue from the error state.,US-011-AC-01
-SCR-007,form,The change password is in the form state.,,storefront.change-password-page.form.message,Continue from the form state.,US-006-AC-01
-SCR-007,validation-error,The change password is in the validation-error state.,CMP-165,storefront.change-password-page.validationError.message,Continue from the validation-error state.,US-006-AC-01
-SCR-007,submitting,The change password is in the submitting state.,CMP-165,storefront.change-password-page.submitting.message,Continue from the submitting state.,US-006-AC-01
-SCR-007,success,The change password is in the success state.,,storefront.change-password-page.success.message,Continue from the success state.,US-006-AC-01
-SCR-008,loading,The my account is in the loading state.,CMP-168,storefront.my-account-page.loading.message,Continue from the loading state.,US-006-AC-01
-SCR-008,ready,The my account is in the ready state.,,storefront.my-account-page.ready.message,Continue from the ready state.,US-006-AC-01
-SCR-008,empty,The my account is in the empty state.,CMP-168,storefront.my-account-page.empty.message,Continue from the empty state.,US-006-AC-01
-SCR-008,denied,The my account is in the denied state.,CMP-168,storefront.my-account-page.denied.message,Continue from the denied state.,US-006-AC-01
-SCR-008,error,The my account is in the error state.,CMP-168,storefront.my-account-page.error.message,Continue from the error state.,US-006-AC-01
-SCR-009,loading,The profile is in the loading state.,CMP-171,storefront.profile-page.loading.message,Continue from the loading state.,US-006-AC-01
-SCR-009,view,The profile is in the view state.,,storefront.profile-page.view.message,Continue from the view state.,US-006-AC-01
-SCR-009,edit,The profile is in the edit state.,,storefront.profile-page.edit.message,Continue from the edit state.,US-006-AC-01
-SCR-009,validation-error,The profile is in the validation-error state.,CMP-171,storefront.profile-page.validationError.message,Continue from the validation-error state.,US-006-AC-01
-SCR-009,saved,The profile is in the saved state.,,storefront.profile-page.saved.message,Continue from the saved state.,US-006-AC-01
-SCR-010,loading,The address list is in the loading state.,CMP-174,storefront.address-list-page.loading.message,Continue from the loading state.,US-007-AC-01
-SCR-010,empty,The address list is in the empty state.,CMP-174,storefront.address-list-page.empty.message,Continue from the empty state.,US-007-AC-01
-SCR-010,populated,The address list is in the populated state.,,storefront.address-list-page.populated.message,Continue from the populated state.,US-007-AC-01
-SCR-010,delete-confirm,The address list is in the delete-confirm state.,,storefront.address-list-page.deleteConfirm.message,Continue from the delete-confirm state.,US-007-AC-01
-SCR-010,error,The address list is in the error state.,CMP-174,storefront.address-list-page.error.message,Continue from the error state.,US-007-AC-01
-SCR-011,form,The address form is in the form state.,,storefront.address-form-page.form.message,Continue from the form state.,US-007-AC-01
-SCR-011,validating,The address form is in the validating state.,CMP-177,storefront.address-form-page.validating.message,Continue from the validating state.,US-007-AC-01
-SCR-011,save-error,The address form is in the save-error state.,CMP-177,storefront.address-form-page.saveError.message,Continue from the save-error state.,US-007-AC-01
-SCR-011,saved,The address form is in the saved state.,,storefront.address-form-page.saved.message,Continue from the saved state.,US-007-AC-01
-SCR-012,loading,The commerce storefront (home) is in the loading state.,CMP-180,storefront.commerce-storefront-home-page.loading.message,Continue from the loading state.,US-010-AC-01
-SCR-012,ready,The commerce storefront (home) is in the ready state.,,storefront.commerce-storefront-home-page.ready.message,Continue from the ready state.,US-010-AC-01
-SCR-012,empty,The commerce storefront (home) is in the empty state.,CMP-180,storefront.commerce-storefront-home-page.empty.message,Continue from the empty state.,US-010-AC-01
-SCR-012,error,The commerce storefront (home) is in the error state.,CMP-180,storefront.commerce-storefront-home-page.error.message,Continue from the error state.,US-010-AC-01
-SCR-016,loading,The my lists / wishlist is in the loading state.,CMP-183,storefront.my-lists-wishlist-page.loading.message,Continue from the loading state.,US-017-AC-01
-SCR-016,empty,The my lists / wishlist is in the empty state.,CMP-183,storefront.my-lists-wishlist-page.empty.message,Continue from the empty state.,US-017-AC-01
-SCR-016,populated,The my lists / wishlist is in the populated state.,,storefront.my-lists-wishlist-page.populated.message,Continue from the populated state.,US-017-AC-01
-SCR-016,error,The my lists / wishlist is in the error state.,CMP-183,storefront.my-lists-wishlist-page.error.message,Continue from the error state.,US-017-AC-01
-SCR-017,loading,The cart list is in the loading state.,CMP-186,storefront.cart-list-page.loading.message,Continue from the loading state.,US-026-AC-01
-SCR-017,empty,The cart list is in the empty state.,CMP-186,storefront.cart-list-page.empty.message,Continue from the empty state.,US-026-AC-01
-SCR-017,populated,The cart list is in the populated state.,,storefront.cart-list-page.populated.message,Continue from the populated state.,US-026-AC-01
-SCR-017,error,The cart list is in the error state.,CMP-186,storefront.cart-list-page.error.message,Continue from the error state.,US-026-AC-01
-SCR-018,loading,The cart detail is in the loading state.,CMP-189,storefront.cart-detail-page.loading.message,Continue from the loading state.,US-026-AC-01
-SCR-018,ready,The cart detail is in the ready state.,,storefront.cart-detail-page.ready.message,Continue from the ready state.,US-026-AC-01
-SCR-018,empty,The cart detail is in the empty state.,CMP-189,storefront.cart-detail-page.empty.message,Continue from the empty state.,US-026-AC-01
-SCR-018,locked,The cart detail is in the locked state.,CMP-189,storefront.cart-detail-page.locked.message,Continue from the locked state.,US-026-AC-01
-SCR-018,error,The cart detail is in the error state.,CMP-189,storefront.cart-detail-page.error.message,Continue from the error state.,US-026-AC-01
-SCR-019,form,The quick order is in the form state.,,storefront.quick-order-page.form.message,Continue from the form state.,US-027-AC-01
-SCR-019,validating,The quick order is in the validating state.,CMP-192,storefront.quick-order-page.validating.message,Continue from the validating state.,US-027-AC-01
-SCR-019,partial-success,The quick order is in the partial-success state.,,storefront.quick-order-page.partialSuccess.message,Continue from the partial-success state.,US-027-AC-01
-SCR-019,error,The quick order is in the error state.,CMP-192,storefront.quick-order-page.error.message,Continue from the error state.,US-027-AC-01
-SCR-020,loading,The split shipment is in the loading state.,CMP-195,storefront.split-shipment-page.loading.message,Continue from the loading state.,
-SCR-020,editing,The split shipment is in the editing state.,,storefront.split-shipment-page.editing.message,Continue from the editing state.,
-SCR-020,validating,The split shipment is in the validating state.,CMP-195,storefront.split-shipment-page.validating.message,Continue from the validating state.,
-SCR-020,error,The split shipment is in the error state.,CMP-195,storefront.split-shipment-page.error.message,Continue from the error state.,
-SCR-020,ready,The split shipment is in the ready state.,,storefront.split-shipment-page.ready.message,Continue from the ready state.,
-SCR-020,placeholder,The split shipment is in the placeholder state.,,storefront.split-shipment-page.placeholder.message,Continue from the placeholder state.,
-SCR-021,loading,The order templates list is in the loading state.,CMP-198,storefront.order-templates-list-page.loading.message,Continue from the loading state.,US-028-AC-01
-SCR-021,empty,The order templates list is in the empty state.,CMP-198,storefront.order-templates-list-page.empty.message,Continue from the empty state.,US-028-AC-01
-SCR-021,populated,The order templates list is in the populated state.,,storefront.order-templates-list-page.populated.message,Continue from the populated state.,US-028-AC-01
-SCR-021,error,The order templates list is in the error state.,CMP-198,storefront.order-templates-list-page.error.message,Continue from the error state.,US-028-AC-01
-SCR-022,loading,The order template detail is in the loading state.,CMP-201,storefront.order-template-detail-page.loading.message,Continue from the loading state.,US-028-AC-01
-SCR-022,ready,The order template detail is in the ready state.,,storefront.order-template-detail-page.ready.message,Continue from the ready state.,US-028-AC-01
-SCR-022,empty,The order template detail is in the empty state.,CMP-201,storefront.order-template-detail-page.empty.message,Continue from the empty state.,US-028-AC-01
-SCR-022,error,The order template detail is in the error state.,CMP-201,storefront.order-template-detail-page.error.message,Continue from the error state.,US-028-AC-01
-SCR-023,loading,The quote list is in the loading state.,CMP-204,storefront.quote-list-page.loading.message,Continue from the loading state.,US-024-AC-01
-SCR-023,empty,The quote list is in the empty state.,CMP-204,storefront.quote-list-page.empty.message,Continue from the empty state.,US-024-AC-01
-SCR-023,populated,The quote list is in the populated state.,,storefront.quote-list-page.populated.message,Continue from the populated state.,US-024-AC-01
-SCR-023,error,The quote list is in the error state.,CMP-204,storefront.quote-list-page.error.message,Continue from the error state.,US-024-AC-01
-SCR-024,loading,The quote details is in the loading state.,CMP-207,storefront.quote-details-page.loading.message,Continue from the loading state.,US-024-AC-01
-SCR-024,open,The quote details is in the open state.,,storefront.quote-details-page.open.message,Continue from the open state.,US-024-AC-01
-SCR-024,pending,The quote details is in the pending state.,,storefront.quote-details-page.pending.message,Continue from the pending state.,US-024-AC-01
-SCR-024,renegotiated,The quote details is in the renegotiated state.,,storefront.quote-details-page.renegotiated.message,Continue from the renegotiated state.,US-024-AC-01
-SCR-024,error,The quote details is in the error state.,CMP-207,storefront.quote-details-page.error.message,Continue from the error state.,US-024-AC-01
-SCR-025,loading,The quote summary details is in the loading state.,CMP-210,storefront.quote-summary-details-page.loading.message,Continue from the loading state.,US-024-AC-01
-SCR-025,ready,The quote summary details is in the ready state.,,storefront.quote-summary-details-page.ready.message,Continue from the ready state.,US-024-AC-01
-SCR-025,accepting,The quote summary details is in the accepting state.,CMP-210,storefront.quote-summary-details-page.accepting.message,Continue from the accepting state.,US-024-AC-01
-SCR-025,renegotiating,The quote summary details is in the renegotiating state.,CMP-210,storefront.quote-summary-details-page.renegotiating.message,Continue from the renegotiating state.,US-024-AC-01
-SCR-025,error,The quote summary details is in the error state.,CMP-210,storefront.quote-summary-details-page.error.message,Continue from the error state.,US-024-AC-01
-SCR-026,submitted,The quote confirmation is in the submitted state.,,storefront.quote-confirmation-page.submitted.message,Continue from the submitted state.,US-023-AC-01
-SCR-026,pending,The quote confirmation is in the pending state.,,storefront.quote-confirmation-page.pending.message,Continue from the pending state.,US-023-AC-01
-SCR-026,error,The quote confirmation is in the error state.,CMP-213,storefront.quote-confirmation-page.error.message,Continue from the error state.,US-023-AC-01
-SCR-030,loading,The subscriptions is in the loading state.,CMP-216,storefront.subscriptions-page.loading.message,Continue from the loading state.,US-033-AC-01
-SCR-030,empty,The subscriptions is in the empty state.,CMP-216,storefront.subscriptions-page.empty.message,Continue from the empty state.,US-033-AC-01
-SCR-030,active,The subscriptions is in the active state.,,storefront.subscriptions-page.active.message,Continue from the active state.,US-033-AC-01
-SCR-030,change-pending,The subscriptions is in the change-pending state.,,storefront.subscriptions-page.changePending.message,Continue from the change-pending state.,US-033-AC-01
-SCR-030,error,The subscriptions is in the error state.,CMP-216,storefront.subscriptions-page.error.message,Continue from the error state.,US-033-AC-01
-SCR-031,closed,The profile menu (account switcher) is in the closed state.,CMP-219,storefront.profile-menu-account-switcher.closed.message,Continue from the closed state.,US-012-AC-01
-SCR-031,open,The profile menu (account switcher) is in the open state.,,storefront.profile-menu-account-switcher.open.message,Continue from the open state.,US-012-AC-01
-SCR-031,switching,The profile menu (account switcher) is in the switching state.,CMP-219,storefront.profile-menu-account-switcher.switching.message,Continue from the switching state.,US-012-AC-01
-SCR-031,switched,The profile menu (account switcher) is in the switched state.,,storefront.profile-menu-account-switcher.switched.message,Continue from the switched state.,US-012-AC-01
-SCR-031,error,The profile menu (account switcher) is in the error state.,CMP-219,storefront.profile-menu-account-switcher.error.message,Continue from the error state.,US-012-AC-01
+SCR-002,loading,Loading checkout while the page fetches its data (Source: SRC-002).,CMP-150,storefront.checkout-page.loading.message,Wait for checkout to finish loading.,US-003-AC-01
+SCR-002,ready,Checkout data is available for the buyer to review (Source: SRC-002).,,storefront.checkout-page.ready.message,Review checkout details or take the next action.,US-003-AC-01
+SCR-002,recalculating,Checkout totals are recalculating after a cart or delivery change (Source: SRC-002).,CMP-150,storefront.checkout-page.recalculating.message,Wait for updated totals before submitting.,US-003-AC-01
+SCR-002,validation-error,The submitted checkout values failed validation (Source: SRC-002).,CMP-150,storefront.checkout-page.validationError.message,Correct the highlighted fields and submit again.,US-003-AC-01
+SCR-002,submitted,The buyer submitted the checkout request (Source: SRC-002).,,storefront.checkout-page.submitted.message,Wait for confirmation or review the submitted details.,US-003-AC-01
+SCR-003,confirmed,The order confirmation state changed (Source: SRC-002).,,storefront.order-confirmation-page.confirmed.message,Review the order confirmation page. Named gap: no acceptance criterion covers this state.,
+SCR-003,pending,The order confirmation is waiting for an external status update (Source: SRC-002).,,storefront.order-confirmation-page.pending.message,Wait for the status to update.,US-003-AC-03
+SCR-003,error,The order confirmation request failed (Source: SRC-002).,CMP-153,storefront.order-confirmation-page.error.message,Retry the request or contact support.,US-003-AC-02
+SCR-004,signed-out,The buyer opened the sign-in form while signed out (Source: SRC-083).,,storefront.login-page.signedOut.message,Enter credentials and sign in.,US-011-AC-01
+SCR-004,authenticating,The buyer submitted credentials and sign-in is processing (Source: SRC-083).,CMP-156,storefront.login-page.authenticating.message,Wait for sign-in to finish.,US-011-AC-01
+SCR-004,validation-error,The submitted login values failed validation (Source: SRC-083).,CMP-156,storefront.login-page.validationError.message,Correct the highlighted fields and submit again.,US-011-AC-03
+SCR-004,redirected,Sign-in succeeded and the buyer is being redirected (Source: SRC-083).,,storefront.login-page.redirected.message,Continue to the destination page.,US-011-AC-01
+SCR-005,form,The register / self-registration form opened for buyer input (Source: SRC-030).,,storefront.register-self-registration-page.form.message,Complete the fields and submit the form.,US-009-AC-01
+SCR-005,validating,The buyer submitted the register / self-registration form and validation is running (Source: SRC-030).,CMP-159,storefront.register-self-registration-page.validating.message,Wait for validation or correct highlighted fields.,US-009-AC-01
+SCR-005,submitting,The buyer submitted the register / self-registration request (Source: SRC-030).,CMP-159,storefront.register-self-registration-page.submitting.message,Wait for the request to complete.,US-009-AC-01
+SCR-005,verification-pending,Registration submitted and email verification is pending (Source: SRC-030).,CMP-159,storefront.register-self-registration-page.verificationPending.message,Check email and complete verification.,US-009-AC-01
+SCR-005,error,The register / self-registration request failed (Source: SRC-030).,CMP-159,storefront.register-self-registration-page.error.message,Retry the request or contact support.,US-009-AC-03
+SCR-005,success,The register / self-registration action completed successfully (Source: SRC-030).,,storefront.register-self-registration-page.success.message,Continue to the next step.,US-009-AC-01
+SCR-006,form,The forgot password form opened for buyer input (Source: SRC-083).,,storefront.forgot-password-page.form.message,Complete the fields and submit the form.,US-011-AC-01
+SCR-006,validation-error,The submitted forgot password values failed validation (Source: SRC-083).,CMP-162,storefront.forgot-password-page.validationError.message,Correct the highlighted fields and submit again.,US-011-AC-03
+SCR-006,submitted,The buyer submitted the forgot password request (Source: SRC-083).,,storefront.forgot-password-page.submitted.message,Wait for confirmation or review the submitted details.,US-011-AC-01
+SCR-006,error,The forgot password request failed (Source: SRC-083).,CMP-162,storefront.forgot-password-page.error.message,Retry the request or contact support.,US-011-AC-03
+SCR-007,form,The change password form opened for buyer input (Source: SRC-004).,,storefront.change-password-page.form.message,Complete the fields and submit the form.,US-006-AC-02
+SCR-007,validation-error,The submitted change password values failed validation (Source: SRC-004).,CMP-165,storefront.change-password-page.validationError.message,Correct the highlighted fields and submit again.,US-006-AC-02
+SCR-007,submitting,The buyer submitted the change password request (Source: SRC-004).,CMP-165,storefront.change-password-page.submitting.message,Wait for the request to complete.,US-006-AC-02
+SCR-007,success,The change password action completed successfully (Source: SRC-004).,,storefront.change-password-page.success.message,Continue to the next step.,US-006-AC-01
+SCR-008,loading,Loading my account while the page fetches its data (Source: SRC-004).,CMP-168,storefront.my-account-page.loading.message,Wait for my account to finish loading.,US-006-AC-01
+SCR-008,ready,My Account data is available for the buyer to review (Source: SRC-004).,,storefront.my-account-page.ready.message,Review my account details or take the next action.,US-006-AC-01
+SCR-008,empty,The my account returned no records for this buyer (Source: SRC-004).,CMP-168,storefront.my-account-page.empty.message,Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.,
+SCR-008,denied,The buyer is not authorized to view this my account (Source: SRC-004).,CMP-168,storefront.my-account-page.denied.message,Return to the previous page or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-008,error,The my account request failed (Source: SRC-004).,CMP-168,storefront.my-account-page.error.message,Retry the request or contact support.,US-006-AC-03
+SCR-009,loading,Loading profile while the page fetches its data (Source: SRC-004).,CMP-171,storefront.profile-page.loading.message,Wait for profile to finish loading.,US-006-AC-01
+SCR-009,view,The profile state changed (Source: SRC-004).,,storefront.profile-page.view.message,Review the profile page.,US-006-AC-01
+SCR-009,edit,The profile state changed (Source: SRC-004).,,storefront.profile-page.edit.message,Review the profile page. Named gap: no acceptance criterion covers this state.,
+SCR-009,validation-error,The submitted profile values failed validation (Source: SRC-004).,CMP-171,storefront.profile-page.validationError.message,Correct the highlighted fields and submit again.,US-006-AC-02
+SCR-009,saved,The profile changes were saved (Source: SRC-004).,,storefront.profile-page.saved.message,Review the saved details or continue.,US-006-AC-01
+SCR-010,loading,Loading address list while the page fetches its data (Source: SRC-004).,CMP-174,storefront.address-list-page.loading.message,Wait for address list to finish loading.,US-008-AC-01
+SCR-010,empty,The address list returned no records for this buyer (Source: SRC-004).,CMP-174,storefront.address-list-page.empty.message,Add a record or return to the previous page.,US-007-AC-03
+SCR-010,populated,Address List returned one or more records (Source: SRC-004).,,storefront.address-list-page.populated.message,Select a record or continue with the next step.,US-007-AC-01
+SCR-010,delete-confirm,The buyer chose to delete an address and confirmation is shown (Source: SRC-004).,,storefront.address-list-page.deleteConfirm.message,Confirm or cancel the deletion.,US-008-AC-01
+SCR-010,error,The address list request failed (Source: SRC-004).,CMP-174,storefront.address-list-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-011,form,The address form form opened for buyer input (Source: SRC-004).,,storefront.address-form-page.form.message,Complete the fields and submit the form.,US-007-AC-01
+SCR-011,validating,The buyer submitted the address form form and validation is running (Source: SRC-004).,CMP-177,storefront.address-form-page.validating.message,Wait for validation or correct highlighted fields.,US-007-AC-01
+SCR-011,save-error,The address form state changed (Source: SRC-004).,CMP-177,storefront.address-form-page.saveError.message,Review the address form page. Named gap: no acceptance criterion covers this state.,
+SCR-011,saved,The address form changes were saved (Source: SRC-004).,,storefront.address-form-page.saved.message,Review the saved details or continue.,US-007-AC-01
+SCR-012,loading,Loading commerce storefront (home) while the page fetches its data (Source: SRC-004).,CMP-180,storefront.commerce-storefront-home-page.loading.message,Wait for commerce storefront (home) to finish loading.,US-010-AC-01
+SCR-012,ready,Commerce Storefront (Home) data is available for the buyer to review (Source: SRC-004).,,storefront.commerce-storefront-home-page.ready.message,Review commerce storefront (home) details or take the next action.,US-010-AC-01
+SCR-012,empty,The commerce storefront (home) returned no records for this buyer (Source: SRC-004).,CMP-180,storefront.commerce-storefront-home-page.empty.message,Add a record or return to the previous page.,US-010-AC-03
+SCR-012,error,The commerce storefront (home) request failed (Source: SRC-004).,CMP-180,storefront.commerce-storefront-home-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-016,loading,Loading my lists / wishlist while the page fetches its data (Source: SRC-004).,CMP-183,storefront.my-lists-wishlist-page.loading.message,Wait for my lists / wishlist to finish loading.,US-017-AC-03
+SCR-016,empty,The my lists / wishlist returned no records for this buyer (Source: SRC-004).,CMP-183,storefront.my-lists-wishlist-page.empty.message,Add a record or return to the previous page.,US-017-AC-02
+SCR-016,populated,My Lists / Wishlist returned one or more records (Source: SRC-004).,,storefront.my-lists-wishlist-page.populated.message,Select a record or continue with the next step.,US-017-AC-01
+SCR-016,error,The my lists / wishlist request failed (Source: SRC-004).,CMP-183,storefront.my-lists-wishlist-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-017,loading,Loading cart list while the page fetches its data (Source: SRC-004).,CMP-186,storefront.cart-list-page.loading.message,Wait for cart list to finish loading.,US-026-AC-02
+SCR-017,empty,The cart list returned no records for this buyer (Source: SRC-004).,CMP-186,storefront.cart-list-page.empty.message,Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.,
+SCR-017,populated,Cart List returned one or more records (Source: SRC-004).,,storefront.cart-list-page.populated.message,Select a record or continue with the next step.,US-026-AC-01
+SCR-017,error,The cart list request failed (Source: SRC-004).,CMP-186,storefront.cart-list-page.error.message,Retry the request or contact support.,US-026-AC-04
+SCR-018,loading,Loading cart detail while the page fetches its data (Source: SRC-004).,CMP-189,storefront.cart-detail-page.loading.message,Wait for cart detail to finish loading.,US-026-AC-02
+SCR-018,ready,Cart Detail data is available for the buyer to review (Source: SRC-004).,,storefront.cart-detail-page.ready.message,Review cart detail details or take the next action.,US-026-AC-01
+SCR-018,empty,The cart detail returned no records for this buyer (Source: SRC-004).,CMP-189,storefront.cart-detail-page.empty.message,Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.,
+SCR-018,locked,The saved cart is locked and cannot be edited (Source: SRC-004).,CMP-189,storefront.cart-detail-page.locked.message,Return to the cart list or contact support.,US-026-AC-01
+SCR-018,error,The cart detail request failed (Source: SRC-004).,CMP-189,storefront.cart-detail-page.error.message,Retry the request or contact support.,US-026-AC-04
+SCR-019,form,The quick order form opened for buyer input (Source: SRC-004).,,storefront.quick-order-page.form.message,Complete the fields and submit the form.,US-027-AC-01
+SCR-019,validating,The buyer submitted the quick order form and validation is running (Source: SRC-004).,CMP-192,storefront.quick-order-page.validating.message,Wait for validation or correct highlighted fields.,US-027-AC-01
+SCR-019,partial-success,Some quick-order rows were added and some failed (Source: SRC-004).,,storefront.quick-order-page.partialSuccess.message,Review the failed rows and correct them.,US-027-AC-01
+SCR-019,error,The quick order request failed (Source: SRC-004).,CMP-192,storefront.quick-order-page.error.message,Retry the request or contact support.,US-027-AC-02
+SCR-020,loading,Loading split shipment while the page fetches its data (Source: SRC-004).,CMP-195,storefront.split-shipment-page.loading.message,Wait for split shipment to finish loading. Named gap: no acceptance criterion covers this state.,
+SCR-020,editing,The buyer is editing a split shipment delivery group (Source: SRC-004).,,storefront.split-shipment-page.editing.message,Save or cancel the shipment changes. Named gap: no acceptance criterion covers this state.,
+SCR-020,validating,The buyer submitted the split shipment form and validation is running (Source: SRC-004).,CMP-195,storefront.split-shipment-page.validating.message,Wait for validation or correct highlighted fields. Named gap: no acceptance criterion covers this state.,
+SCR-020,error,The split shipment request failed (Source: SRC-004).,CMP-195,storefront.split-shipment-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-020,ready,Split Shipment data is available for the buyer to review (Source: SRC-004).,,storefront.split-shipment-page.ready.message,Review split shipment details or take the next action. Named gap: no acceptance criterion covers this state.,
+SCR-020,placeholder,Split shipment preview is pending source-verified behavior (Source: SRC-004).,,storefront.split-shipment-page.placeholder.message,Wait for source verification before configuring this state. Named gap: no acceptance criterion covers this state.,
+SCR-021,loading,Loading order templates list while the page fetches its data (Source: SRC-004).,CMP-198,storefront.order-templates-list-page.loading.message,Wait for order templates list to finish loading.,US-028-AC-03
+SCR-021,empty,The order templates list returned no records for this buyer (Source: SRC-004).,CMP-198,storefront.order-templates-list-page.empty.message,Add a record or return to the previous page.,US-028-AC-03
+SCR-021,populated,Order Templates list returned one or more records (Source: SRC-004).,,storefront.order-templates-list-page.populated.message,Select a record or continue with the next step.,US-028-AC-01
+SCR-021,error,The order templates list request failed (Source: SRC-004).,CMP-198,storefront.order-templates-list-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-022,loading,Loading order template detail while the page fetches its data (Source: SRC-004).,CMP-201,storefront.order-template-detail-page.loading.message,Wait for order template detail to finish loading.,US-028-AC-03
+SCR-022,ready,Order Template Detail data is available for the buyer to review (Source: SRC-004).,,storefront.order-template-detail-page.ready.message,Review order template detail details or take the next action.,US-028-AC-01
+SCR-022,empty,The order template detail returned no records for this buyer (Source: SRC-004).,CMP-201,storefront.order-template-detail-page.empty.message,Add a record or return to the previous page.,US-028-AC-03
+SCR-022,error,The order template detail request failed (Source: SRC-004).,CMP-201,storefront.order-template-detail-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-023,loading,Loading quote list while the page fetches its data (Source: SRC-004).,CMP-204,storefront.quote-list-page.loading.message,Wait for quote list to finish loading.,US-024-AC-01
+SCR-023,empty,The quote list returned no records for this buyer (Source: SRC-004).,CMP-204,storefront.quote-list-page.empty.message,Add a record or return to the previous page.,US-024-AC-03
+SCR-023,populated,Quote List returned one or more records (Source: SRC-004).,,storefront.quote-list-page.populated.message,Select a record or continue with the next step.,US-024-AC-01
+SCR-023,error,The quote list request failed (Source: SRC-004).,CMP-204,storefront.quote-list-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-024,loading,Loading quote details while the page fetches its data (Source: SRC-004).,CMP-207,storefront.quote-details-page.loading.message,Wait for quote details to finish loading.,US-024-AC-01
+SCR-024,open,The buyer opened the quote to review (Source: SRC-004).,,storefront.quote-details-page.open.message,Review quote lines and choose the next action.,US-024-AC-01
+SCR-024,pending,The quote details is waiting for an external status update (Source: SRC-004).,,storefront.quote-details-page.pending.message,Wait for the status to update.,US-024-AC-01
+SCR-024,renegotiated,The seller updated the quote terms (Source: SRC-004).,,storefront.quote-details-page.renegotiated.message,Review the updated quote and respond.,US-024-AC-01
+SCR-024,error,The quote details request failed (Source: SRC-004).,CMP-207,storefront.quote-details-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-025,loading,Loading quote summary details while the page fetches its data (Source: SRC-004).,CMP-210,storefront.quote-summary-details-page.loading.message,Wait for quote summary details to finish loading.,US-024-AC-01
+SCR-025,ready,Quote Summary Details data is available for the buyer to review (Source: SRC-004).,,storefront.quote-summary-details-page.ready.message,Review quote summary details details or take the next action.,US-024-AC-01
+SCR-025,accepting,The buyer chose to accept the quote (Source: SRC-004).,CMP-210,storefront.quote-summary-details-page.accepting.message,Wait for the quote acceptance to complete.,US-024-AC-01
+SCR-025,renegotiating,The buyer started renegotiating the quote (Source: SRC-004).,CMP-210,storefront.quote-summary-details-page.renegotiating.message,Submit the renegotiation request.,US-024-AC-01
+SCR-025,error,The quote summary details request failed (Source: SRC-004).,CMP-210,storefront.quote-summary-details-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-026,submitted,The buyer submitted the quote confirmation request (Source: SRC-004).,,storefront.quote-confirmation-page.submitted.message,Wait for confirmation or review the submitted details.,US-023-AC-01
+SCR-026,pending,The quote confirmation is waiting for an external status update (Source: SRC-004).,,storefront.quote-confirmation-page.pending.message,Wait for the status to update. Named gap: no acceptance criterion covers this state.,
+SCR-026,error,The quote confirmation request failed (Source: SRC-004).,CMP-213,storefront.quote-confirmation-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-030,loading,Loading subscriptions while the page fetches its data (Source: SRC-004).,CMP-216,storefront.subscriptions-page.loading.message,Wait for subscriptions to finish loading.,US-033-AC-01
+SCR-030,empty,The subscriptions returned no records for this buyer (Source: SRC-004).,CMP-216,storefront.subscriptions-page.empty.message,Add a record or return to the previous page.,US-033-AC-03
+SCR-030,active,The buyer has one or more active subscriptions (Source: SRC-004).,,storefront.subscriptions-page.active.message,Review or manage the active subscriptions.,US-033-AC-01
+SCR-030,change-pending,A subscription change is pending confirmation (Source: SRC-004).,,storefront.subscriptions-page.changePending.message,Wait for the change to complete.,US-033-AC-01
+SCR-030,error,The subscriptions request failed (Source: SRC-004).,CMP-216,storefront.subscriptions-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-031,closed,The profile menu is closed (Source: SRC-004).,CMP-219,storefront.profile-menu-account-switcher.closed.message,Open the profile menu to choose an account.,US-012-AC-01
+SCR-031,open,The buyer opened the quote to review (Source: SRC-004).,,storefront.profile-menu-account-switcher.open.message,Review quote lines and choose the next action. Named gap: no acceptance criterion covers this state.,
+SCR-031,switching,The buyer selected another account and the switch is processing (Source: SRC-004).,CMP-219,storefront.profile-menu-account-switcher.switching.message,Wait for the account switch to complete.,US-012-AC-01
+SCR-031,switched,The buyer switched to another account (Source: SRC-004).,,storefront.profile-menu-account-switcher.switched.message,Continue in the selected account.,US-012-AC-01
+SCR-031,error,The profile menu (account switcher) request failed (Source: SRC-004).,CMP-219,storefront.profile-menu-account-switcher.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,

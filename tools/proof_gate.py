@@ -418,6 +418,11 @@ def self_test() -> int:
     rc, out = run_child([CHECK_SCREENS, "--root", rel(missing_copy), "--mode", "draft"])
     cases.append(("missing-copy-key", rc, out, "ERROR missing_copy_key"))
 
+    state_filler = FIXTURES / "state-filler"
+    rc, out = run_child([CHECK_SCREENS, "--root", rel(state_filler), "--mode", "draft"])
+    cases.append(("state-filler-trigger", rc, out, "ERROR state_filler_trigger"))
+    cases.append(("state-filler-next-action", rc, out, "ERROR state_filler_next_action"))
+
     bad_spec = FIXTURES / "bad-spec.yaml"
     rc, out = run_child([CHECK_SPEC, rel(bad_spec)])
     cases.append(("bad-spec", rc, out, "ERROR invalid_tool"))

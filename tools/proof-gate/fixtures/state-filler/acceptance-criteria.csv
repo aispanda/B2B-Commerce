@@ -1,0 +1,4 @@
+id,storyId,personaId,type,scenario
+US-901-AC-01,US-901,PER-901,Positive,View item details
+US-901-AC-02,US-901,PER-901,Positive,See item price
+US-901-AC-03,US-901,PER-901,Negative,Handle an unavailable item

@@ -2,7 +2,7 @@
 
 - Version: 0.1 · Snapshot: 2026-12-27
 - ABC Med — fictional illustrative example · Release: unverified
-- Counts: 14 stages, 68 capabilities, 20 enablers, 70 stories, 229 acceptance criteria, 218 sources, 16 KPIs, 5 dashboards
+- Counts: 14 stages, 68 capabilities, 20 enablers, 71 stories, 229 acceptance criteria, 218 sources, 16 KPIs, 5 dashboards
 - Fictional illustrative example — synthetic data; not a real company, not approved requirements, not org-verified.
 
 ## Stages
@@ -5495,6 +5495,33 @@ Scenario: No Slack notification for account field updates
   Then notifications for account field updates are not available in Slack
   # Expected result: No account field update notification in Slack  Verification: NOT RUN
 ```
+
+
+---
+
+# US-091 — Split cart items across shipment groups
+
+- Stage: Cart & checkout
+- Capabilities: CAP-033 — Configure shipping methods and split shipment
+- Screens: SCR-020
+- Persona: Buyer
+- Route: Configurable
+- Requirement source: DEC-006
+- Applicability: Fictional example
+- Evidence status: Candidate · Verification: NOT RUN
+- Status: BLOCKED
+- Status reason: no AC
+
+## User story
+As a hospital buyer, I want to split cart items across delivery addresses and shipping groups, so that I can arrange delivery for each group during checkout.
+
+## Scope
+Split cart items across multiple delivery addresses and shipping groups during checkout.
+
+## Out of scope
+Source-specific behavior is pending verification.
+
+## Acceptance criteria
 
 
 ---

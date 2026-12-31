@@ -1,0 +1,5 @@
+id,name,parentIds,lwrComponent,lwrSetting,disposition,sourceIds,notes
+CMP-901,Item detail panel,SCR-902,Item Detail,Detail panel,standard,SRC-902,Top container
+CMP-902,Cycle child,SCR-902;CMP-903,Item Part,Part,standard,SRC-902,Cycle participant
+CMP-903,Cycle parent,CMP-902,Item Parent,Parent,standard,SRC-902,Cycle participant
+CMP-904,Unknown parent part,SCR-902;CMP-999,Item Unknown,Unknown part,standard,SRC-902,Has an unknown parent
