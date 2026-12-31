@@ -1,0 +1,3 @@
+# Keep local Langfuse credentials and usage state out of the repository.
+.env
+*.usage.json

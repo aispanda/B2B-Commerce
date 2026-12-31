@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aispanda.github.io/B2B-Commerce/tools/delivery-trace/schema.json",
+  "title": "Delivery run trace metadata",
+  "description": "Metadata-only delivery pipeline run event. Prompts, outputs, transcript text, secrets and private content are intentionally not part of this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "brief", "run", "roles", "checks", "merge", "caught_by"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "run_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "subject", "priority"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "priority": { "type": "string", "enum": ["high", "normal", "low"] }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["started_at", "ended_at", "status", "cycle_minutes"],
+      "properties": {
+        "started_at": { "type": "string", "format": "date-time" },
+        "ended_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["done", "stopped", "blocked", "failed"] },
+        "cycle_minutes": { "type": "number", "minimum": 0 }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "model", "tokens", "cost_usd"],
+        "properties": {
+          "role": { "type": "string", "enum": ["coordinator", "primary_implementer", "quality_engineer", "frontier_review"] },
+          "model": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "started_at": { "type": "string", "format": "date-time" },
+          "ended_at": { "type": "string", "format": "date-time" },
+          "status": { "type": "string", "enum": ["done", "stopped", "blocked", "failed"] },
+          "tokens": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["input", "output", "total"],
+            "properties": {
+              "input": { "type": "integer", "minimum": 0 },
+              "output": { "type": "integer", "minimum": 0 },
+              "total": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "cost_usd": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "status": { "type": "string", "enum": ["PASS", "FAIL", "SKIPPED", "NOT RUN"] },
+          "count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "merge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorized", "performed"],
+      "properties": {
+        "authorized": { "type": "boolean" },
+        "performed": { "type": "boolean" },
+        "commit": { "type": ["string", "null"], "maxLength": 64 }
+      }
+    },
+    "caught_by": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "finding", "phase"],
+        "properties": {
+          "role": { "type": "string", "enum": ["coordinator", "primary_implementer", "quality_engineer", "frontier_review"] },
+          "finding": { "type": "string", "minLength": 1, "maxLength": 240 },
+          "phase": { "type": "string", "minLength": 1, "maxLength": 80 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "plan": "Hobby",
+  "checked_at": "2026-12-31",
+  "pricing_source": "https://langfuse.com/pricing",
+  "billable_units_source": "https://langfuse.com/docs/administration/billable-units",
+  "limits": {
+    "monthly_units": 50000,
+    "warning_units": 40000,
+    "users": 2,
+    "data_access_days": 30,
+    "ingestion_requests_per_minute": 1000,
+    "alerts": 2,
+    "annotation_queues": 1,
+    "general_api_requests_per_minute": 30,
+    "metrics_api_v2_requests_per_day": 100
+  },
+  "features": [
+    {
+      "feature": "tracing",
+      "free_on_hobby": true,
+      "enable": "Send metadata-only delivery traces via OTLP /api/public/otel/v1/traces; Hobby includes traces, graphs, sessions, users, token and cost tracking.",
+      "limit": "Counts toward 50k units/month; 30 days data access; 1,000 ingestion requests/min."
+    },
+    {
+      "feature": "prompt_management",
+      "free_on_hobby": true,
+      "enable": "Create/version prompts in the Langfuse project; fetching is unlimited on Hobby.",
+      "limit": "Do not store private prompts or secrets in this repository; prompt content stays in the Langfuse project."
+    },
+    {
+      "feature": "datasets",
+      "free_on_hobby": true,
+      "enable": "Create datasets for evaluation runs; use the Datasets API within Hobby's rate limits.",
+      "limit": "Datasets API 100 requests/min on Hobby; dataset items/runs count toward units when traced."
+    },
+    {
+      "feature": "experiments",
+      "free_on_hobby": true,
+      "enable": "Run experiments via SDK or UI; inspect traces and scores.",
+      "limit": "Experiment traces/observations/scores count toward 50k units/month."
+    },
+    {
+      "feature": "evaluations_scores",
+      "free_on_hobby": true,
+      "enable": "Use custom scores and LLM-as-judge evaluators; view user feedback and annotation queue (1 queue on Hobby).",
+      "limit": "Scores count as billable units; judge generations also count; 1 annotation queue."
+    },
+    {
+      "feature": "dashboards_metrics",
+      "free_on_hobby": true,
+      "enable": "Create custom dashboards and query Metrics API v2; add a billable-units alert at 40k units.",
+      "limit": "2 alerts on Hobby; Metrics API v2 100 requests/day; dashboards alert reads count as units per Langfuse."
+    },
+    {
+      "feature": "mcp_api_sdk_access",
+      "free_on_hobby": true,
+      "enable": "Use Langfuse MCP, Public API, Metrics API v2 and Python/JS SDKs with project keys stored only in secure environment variables.",
+      "limit": "General API 30 requests/min; Metrics API v2 100 requests/day; keys are secrets and never belong in repo, Drive or chat."
+    }
+  ],
+  "usage_guard": {
+    "billable_formula": "Units = Traces + Observations + Scores + Facet results",
+    "trace_estimate": "One trace + root observation + each role observation = 2 + role_count units; scores/facets add more.",
+    "warning_units": 40000,
+    "hard_limit_units": 50000,
+    "recommended_langfuse_alert": "Project dashboard alert: Billable Units > 40,000 in the current month window."
+  },
+  "paid_only_outside_scope": [
+    "Core/Pro/Enterprise plans",
+    "Pro SSO/Teams features",
+    "Enterprise audit logs, SCIM, custom limits, BAA/HIPAA, private networking",
+    "Additional units beyond Hobby allowance"
+  ]
+}
