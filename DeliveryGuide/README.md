@@ -15,7 +15,7 @@ A [stage](data/source/stages.csv) groups related work such as buyer access or or
 
 Follow a story's `requirementSource` to [decisions.csv](data/source/decisions.csv) to see the business decision and its status. Follow its `capabilityIds` to [capabilities.csv](data/source/capabilities.csv) for the proposed approach, prerequisites and limits. [Enablers](data/source/enablers.csv) describe the configuration, integrations and other technical work behind those capabilities.
 
-Use `sourceIds` to find the original pages in [sources.csv](data/source/sources.csv). Read the relevant passage and compare it with the expected behavior. A source can document an available feature while the team still needs to decide how to use it. The `verificationStatus` field records whether the behavior has been tested.
+Use `sourceIds` to find the original pages in the [sources and documentation register](data/source/docsources.csv). Read the relevant passage and compare it with the expected behavior. A source can document an available feature while the team still needs to decide how to use it. The `verificationStatus` field records whether the behavior has been tested.
 
 [External screens](data/source/external-screens.csv) cover the storefront only. A stage with no mapped screen can still involve internal work. [Data entities](data/source/data-entities.csv) describe the records involved. [Performance indicators](data/source/kpis.csv) define measures and link them to [dashboards](data/source/dashboards.csv). The [Order Management map](data/source/om-template-map.csv) records how the team treated each flow template.
 

@@ -5,7 +5,7 @@ description: Use for stage S6 to write Gherkin acceptance criteria rows in accep
 # Acceptance criteria (S6)
 
 ## Inputs
-- The slice's story rows, their capability and screen rows, sources.csv, and doc-excerpts.md blocks for the cited sources.
+- The slice's story rows, their capability and screen rows, docsources.csv, and doc-excerpts.md blocks for the cited sources.
 - `gherkin-rules.md` in this folder.
 
 ## Definitions (quoted from working-rules.md)

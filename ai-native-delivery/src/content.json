@@ -46,16 +46,16 @@
   "method": [
     "03",
     "The method",
-    "From a source to a shipped change",
+    "From trusted evidence to a shipped change",
     "Follow one fictional request through the delivery cycle. Select a step to see what each stage records and download its template."
   ],
   "steps": [
     [
-      "Sources",
-      "What supports the need?",
-      "Record the source, version and exact rule. Flag assumptions for review.",
-      "A sample catalogue says gloves come in packs of five.",
-      "sources"
+      "Sources and Documentation",
+      "What evidence supports the need?",
+      "Record the authoritative source, version or state, date checked, what it supports and its limits. Flag assumptions for review.",
+      "A fictional official guide describes how quantity rules set a minimum, maximum and increment.",
+      "docsources"
     ],
     [
       "Stages",
@@ -117,7 +117,7 @@
       "Other CSV registers",
       "Which details must agree?",
       "Link data, integrations, screen states, components and decisions by stable IDs.",
-      "The catalogue supplies the pack size. A decision records what happens if it is missing.",
+      "The product data record supplies the pack size. A decision records what happens if it is missing.",
       "data"
     ],
     [
@@ -131,7 +131,7 @@
       "Job sheet",
       "What is one agent allowed to change?",
       "Specify one task, its starting version, allowed files, checks and stop conditions.",
-      "Change only the quantity control. Stop if the catalogue rule is missing.",
+      "Change only the quantity control. Stop if the product data rule is missing.",
       "job"
     ],
     [
@@ -366,7 +366,7 @@
       {
         "icon": "book",
         "title": "Capture evidence",
-        "text": "Use sources and reusable templates to record the business goal, behaviour and screen requirements.",
+        "text": "Use trusted sources and documentation plus reusable templates to record the business goal, behaviour and screen requirements.",
         "links": [
           [
             "Browse delivery CSV templates",
@@ -450,7 +450,7 @@
       [
         "Evidence and people",
         [
-          "sources.csv",
+          "docsources.csv",
           "personas.csv"
         ]
       ],
@@ -579,20 +579,28 @@
     ]
   ],
   "artifactPreviews": {
-    "sources": [
+    "docsources": [
       "Sample source row",
       [
         [
           "Source",
-          "Fictional catalogue"
+          "Fictional official guide"
         ],
         [
-          "Version",
-          "1"
+          "Version or state",
+          "Current edition"
         ],
         [
-          "Rule",
-          "Order 5 to 50 in steps of 5"
+          "Checked",
+          "2026-12-31"
+        ],
+        [
+          "Supports",
+          "Quantity rules can set minimum, maximum and increment."
+        ],
+        [
+          "Limit",
+          "Documentation only; configured behaviour still needs verification."
         ]
       ]
     ],

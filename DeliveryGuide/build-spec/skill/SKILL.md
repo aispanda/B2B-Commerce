@@ -19,7 +19,7 @@ description: Write one build spec YAML for one DeliveryGuide story, from the tem
 ## Steps
 1. Copy the template. Fill storyId, capabilityIds, title from the story row.
 2. requires: list features from the capability prerequisites only. Never copy profile content (target, preflight, escalation, outside writes, run log, common docs or pitfalls) into the spec.
-3a. devDocs: from sources.csv, list every developer source the build needs: object reference for each related object, the setup or config guide, the API or metadata reference, beyond the profile's commonDevDocs. Say what the builder takes from each. If a needed developer doc is not in sources.csv, add it to openQuestions as a source request; never paste a URL.
+3a. devDocs: from docsources.csv, list every developer source the build needs: object reference for each related object, the setup or config guide, the API or metadata reference, beyond the profile's commonDevDocs. Say what the builder takes from each. If a needed developer doc is not in docsources.csv, add it to openQuestions as a source request; never paste a URL.
 3. dependsOn: list stories whose components this story needs (store, buyer access, products).
 4. components: one row per Salesforce piece the ACs need, from relatedObjects and the excerpts. Use the exact API name only if an excerpt or an older run gives it; else `apiName: TODO`. Prefer `tool: mcp` for reads and verify, `cli` for deploys and data. Use `browser` only when no API path exists, and say why in a comment.
 5. testData: name every record and user the ACs need, including a second account or user for any Permission AC. Point to fixture and reset scripts; never describe manual setup.

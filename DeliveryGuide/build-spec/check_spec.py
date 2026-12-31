@@ -32,13 +32,13 @@ def main(path, src=None):
         if st.get("tool") == "browser" and not st.get("asUser"): errs.append(f"{st.get('id')}: browser step needs asUser")
     known = {}
     if src:
-        known = {r["id"]: r["url"] for r in csv.DictReader(open(os.path.join(src,"sources.csv")))}
+        known = {r["id"]: r["url"] for r in csv.DictReader(open(os.path.join(src,"docsources.csv")))}
         for d in s.get("devDocs") or []:
             sid = d.get("sourceId")
-            if sid not in known: errs.append(f"devDocs {sid} not in sources.csv")
+            if sid not in known: errs.append(f"devDocs {sid} not in docsources.csv")
         for c in s.get("components") or []:
             for sid in c.get("sourceIds") or []:
-                if sid not in known: errs.append(f"{c.get('id')}: sourceId {sid} not in sources.csv (one id per list item)")
+                if sid not in known: errs.append(f"{c.get('id')}: sourceId {sid} not in docsources.csv (one id per list item)")
         if not any("developer.salesforce.com" in known.get(d.get("sourceId"),"") for d in (s.get("devDocs") or []) + pdocs):
             warns.append("no developer.salesforce.com source in devDocs")
     checked = set()
@@ -83,7 +83,7 @@ def main(path, src=None):
             errs.append(f"sourceQuotes {aid or '<empty>'}: unknown AC")
         sid = q.get("sourceId")
         if src and sid not in known:
-            errs.append(f"sourceQuotes {aid}: sourceId {sid} not in sources.csv")
+            errs.append(f"sourceQuotes {aid}: sourceId {sid} not in docsources.csv")
         if not str(q.get("section") or "").strip():
             errs.append(f"sourceQuotes {aid}: section empty")
         quote = str(q.get("quote") or "")
@@ -123,7 +123,7 @@ def classify_spec_finding(text):
         ("apiName empty", "empty_api_name", "Add the component apiName or TODO.", None, None),
         ("expect empty", "empty_expect", "Add the expected result.", None, None),
         ("needs asUser", "missing_browser_user", "Add asUser to the browser step or check.", None, None),
-        ("not in sources.csv", "unknown_source", "Add the source to sources.csv or fix the id.", None, None),
+        ("not in docsources.csv", "unknown_source", "Add the source to docsources.csv or fix the id.", None, None),
         ("no developer.salesforce.com source in devDocs", "missing_developer_source", "Add a developer.salesforce.com source to devDocs.", "devDocs", None),
         ("missing acId", "missing_ac_id", "Add the missing acId.", "acceptance", None),
         ("skip needs reason", "empty_skip_reason", "Add a reason for the skipped AC.", None, None),
@@ -166,7 +166,7 @@ def classify_spec_finding(text):
                 message = "no check for this acceptance criterion"
             elif needle in ("check for unknown AC", "skip for unknown AC"):
                 message = "unknown acceptance criterion"
-            elif needle in ("missing key ", "belongs in the build profile", "bad tool", "apiName empty", "expect empty", "needs asUser", "not in sources.csv", "skip needs reason", "acceptance mode must be skip", "missing acId"):
+            elif needle in ("missing key ", "belongs in the build profile", "bad tool", "apiName empty", "expect empty", "needs asUser", "not in docsources.csv", "skip needs reason", "acceptance mode must be skip", "missing acId"):
                 if ": " in text and needle not in ("missing key ",):
                     message = text.split(": ", 1)[1]
             return code, fix, target_id, message

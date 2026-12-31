@@ -5,7 +5,7 @@ Usage: python3 check_screens.py --root <guide dir> --mode draft|publish
 
 Registers live in data/source (or at the root for the small examples):
 components.csv, data-points.csv, screen-states.csv. Supporting tables are
-external-screens.csv, acceptance-criteria.csv, stories.csv, ui-copy.csv and sources.csv.
+external-screens.csv, acceptance-criteria.csv, stories.csv, ui-copy.csv and docsources.csv.
 One line is printed per problem: file: id: property: expected fix.
 Exit 1 on any error.
 """
@@ -51,7 +51,7 @@ def classify_screen_finding(prop: str, detail: str) -> tuple[str, str]:
         ("missing component id", "missing_component_id", "Add a CMP id to the component row."),
         ("duplicate component id", "duplicate_component_id", "Make component ids unique."),
         ("must be standard, configure, custom or gap", "invalid_disposition", "Use standard, configure, custom or gap."),
-        ("unknown source", "unknown_source", "Add the source to sources.csv or fix the reference."),
+        ("unknown source", "unknown_source", "Add the source to docsources.csv or fix the reference."),
         ("missing component name", "missing_component_name", "Add a reusable part name."),
         ("unknown parent", "unknown_parent", "Use a component id or a screen id from external-screens.csv."),
         ("parent cycle", "parent_cycle", "Break the parent loop so the component chain reaches a screen."),
@@ -145,7 +145,7 @@ def main() -> int:
         for row in story_rows if row.get("id")
     }
     ui_keys = {str(row.get("key") or "").strip() for row in read_csv(csv_dir / "ui-copy.csv") if row.get("key")}
-    source_ids = {str(row.get("id") or "").strip() for row in read_csv(csv_dir / "sources.csv") if row.get("id")}
+    source_ids = {str(row.get("id") or "").strip() for row in read_csv(csv_dir / "docsources.csv") if row.get("id")}
 
     component_rows = read_csv(files["components"])
     dp_rows = read_csv(files["data-points"])
@@ -168,7 +168,7 @@ def main() -> int:
             issues.add(rel["components"], cid, "disposition", "must be standard, configure, custom or gap")
         for source_id in split_semicolon(row.get("sourceIds")):
             if source_id not in source_ids:
-                issues.add(rel["components"], cid, "sourceIds", f"unknown source {source_id}; add it to sources.csv or fix the reference")
+                issues.add(rel["components"], cid, "sourceIds", f"unknown source {source_id}; add it to docsources.csv or fix the reference")
         if not str(row.get("name") or "").strip():
             issues.add(rel["components"], cid, "name", "missing component name; add a reusable part name")
 
@@ -303,7 +303,7 @@ def main() -> int:
             if api_status == "verified" and not api_source:
                 issues.add(rel["data-points"], did, "apiSourceId", "verified API needs an apiSourceId; add the SRC id of the object reference page")
             if api_source and api_source not in source_ids:
-                issues.add(rel["data-points"], did, "apiSourceId", f"unknown source {api_source}; add it to sources.csv or fix the reference")
+                issues.add(rel["data-points"], did, "apiSourceId", f"unknown source {api_source}; add it to docsources.csv or fix the reference")
             if "__c" in (source_object + " " + source_field).lower() and api_status != "proposed":
                 issues.add(rel["data-points"], did, "apiStatus", "custom __c API names must be proposed")
         elif source_system == "computed":

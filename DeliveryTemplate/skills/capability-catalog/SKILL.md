@@ -7,7 +7,7 @@ description: Use for stage S2 to build or revise capabilities.csv and data-entit
 ## Inputs
 - `runs/<RUN_ID>/brief.md`: stage id, capability ids or family, decision ids, batch size and the exact line `Slice approved by owner: yes`. STOP if any is missing.
 - `runs/<RUN_ID>/doc-excerpts.md`: excerpts for the cited sources. No live fetching during this skill.
-- sources.csv, decisions.csv, and only the rows for the brief's stage.
+- docsources.csv, decisions.csv, and only the rows for the brief's stage.
 
 ## Definitions (quoted from working-rules.md)
 - Capability: something a persona can do or a business outcome the business gets, named in business words. Test: a business owner would ask for it by that name.

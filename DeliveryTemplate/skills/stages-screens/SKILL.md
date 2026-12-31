@@ -5,7 +5,7 @@ description: Use for stage S3 to write the journey spine in stages.csv and the i
 # Stages and screens (S3)
 
 ## Inputs
-- capabilities.csv, sources.csv, templates/stages.csv, templates/external-screens.csv.
+- capabilities.csv, docsources.csv, templates/stages.csv, templates/external-screens.csv.
 
 ## Steps
 1. Order stages as the journey spine from first contact to after sale or support. Each stage: id `STG-...`, name, narrative (2 sentences), primaryPersonaIds.

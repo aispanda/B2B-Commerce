@@ -102,7 +102,7 @@ Object.assign(paths,{
  report:'M4 3h16v18H4zM7 14h2l2-5 3 7 2-3h1',
  lessons:'M9 18h6M10 22h4M8 15a6 6 0 1 1 8 0l-1 1H9z',folder:'M3 6h7l2 2h9v11H3z'
 })
-const methodIcons={sources:'book',stages:'stack',journeys:'route',capabilities:'target',
+const methodIcons={docsources:'book',stages:'stack',journeys:'route',capabilities:'target',
  requirements:'rules',stories:'person',acceptance:'check',kpis:'chart',screens:'screen',
  data:'table',tracker:'checklist',job:'brief',tokens:'code',report:'report',lessons:'lessons',
  steps:'checklist',components:'box',states:'screen',integration:'route',decisions:'check',
@@ -151,7 +151,7 @@ const a=d.architecture
 const pinnedInput=url=>url.replace('/blob/main/', `/blob/${a.inputRevision}/`)
 const mark=(id,label,word=false)=>`<span class="mark ${word?'word':''} ${id}"><img src="${d.marks[id]}" alt="${word?label:''}">${word?'':`<em>${label}</em>`}</span>`
 const registerLabels={
- 'sources.csv':'Source evidence','personas.csv':'Personas','stages.csv':'Journey stages',
+ 'docsources.csv':'Sources and Documentation','personas.csv':'Personas','stages.csv':'Journey stages',
  'journeys.csv':'Journeys','journey-steps.csv':'Journey steps','capabilities.csv':'Capabilities',
  'enablers.csv':'Enablers','stories.csv':'User stories','acceptance-criteria.csv':'Acceptance criteria',
  'kpis.csv':'KPIs','dashboards.csv':'Dashboards','decisions.csv':'Decisions',

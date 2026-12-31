@@ -56,7 +56,7 @@ FILES = {
     "screens": "external-screens.csv",
     "dataEntities": "data-entities.csv",
     "decisions": "decisions.csv",
-    "sources": "sources.csv",
+    "sources": "docsources.csv",
     "kpis": "kpis.csv",
     "dashboards": "dashboards.csv",
 }
@@ -494,7 +494,7 @@ def main():
             for url in URL_RE.findall(val or ""):
                 check(url.startswith(ALLOWED_URLS), f"{table}.{row.get('id')}.{col}: URL on allowlist")
                 if table != "sources" and not (table == "dataEntities" and col == "sourceUrl"):
-                    check(False, f"{table}.{row.get('id')}.{col}: raw URL outside sources.csv")
+                    check(False, f"{table}.{row.get('id')}.{col}: raw URL outside docsources.csv")
             if GLOBAL_CLAIM_RE.search(val or ""):
                 check(False, f"{table}.{row.get('id')}.{col}: public-build claim term found")
             if col in ("verificationStatus", "evidenceStatus") and PASSED_RE.search(val or ""):

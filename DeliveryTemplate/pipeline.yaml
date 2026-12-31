@@ -39,15 +39,15 @@ stages:
       - run.yaml
       - allowed source domains
     output:
-      - DeliveryGuide/data/source/sources.csv
+      - DeliveryGuide/data/source/docsources.csv
       - DeliveryGuide/data/source/decisions.csv
     template:
-      - templates/sources.csv
+      - templates/docsources.csv
       - templates/decisions.csv
     rules:
       - Search allowed domains only. In official-docs-only mode research official vendor product docs and Trailhead only, on run.yaml allowedSourceDomains; every source row is one page on an allowed domain.
-      - Record each page in sources.csv with id, title, url, versionOrState, lastChecked, supports, limits, category, useFor, topics, authorityTier and status.
-      - URLs live in sources.csv. Never paste raw URLs into stories, acceptance criteria or capabilities except data-entities sourceUrl on the allowlist.
+      - Record each page in docsources.csv with id, title, url, versionOrState, lastChecked, supports, limits, category, useFor, topics, authorityTier and status.
+      - URLs live in docsources.csv. Never paste raw URLs into stories, acceptance criteria or capabilities except data-entities sourceUrl on the allowlist.
       - Never invent a URL, API name, id, flow or field. Unknown is TODO plus an open question.
       - Stop and ask the owner when a product area has no official page.
       - See sources-step.md.
@@ -59,7 +59,7 @@ stages:
     name: capabilities
     owner: Agentic IDE A, high
     input:
-      - DeliveryGuide/data/source/sources.csv
+      - DeliveryGuide/data/source/docsources.csv
       - DeliveryGuide/data/source/decisions.csv
     output:
       - DeliveryGuide/data/source/capabilities.csv
@@ -92,7 +92,7 @@ stages:
     owner: Agentic IDE A, high
     input:
       - DeliveryGuide/data/source/capabilities.csv
-      - DeliveryGuide/data/source/sources.csv
+      - DeliveryGuide/data/source/docsources.csv
     output:
       - DeliveryGuide/data/source/stages.csv
       - DeliveryGuide/data/source/external-screens.csv
@@ -166,7 +166,7 @@ stages:
     input:
       - DeliveryGuide/data/source/stories.csv
       - DeliveryGuide/data/source/capabilities.csv
-      - DeliveryGuide/data/source/sources.csv
+      - DeliveryGuide/data/source/docsources.csv
     output:
       - DeliveryGuide/data/source/acceptance-criteria.csv
     template:

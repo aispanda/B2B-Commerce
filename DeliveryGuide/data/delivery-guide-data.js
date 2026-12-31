@@ -37,6 +37,7 @@ window.DELIVERY_GUIDE_DATA = {
       "data-entities.csv",
       "data-points.csv",
       "decisions.csv",
+      "docsources.csv",
       "enablers.csv",
       "external-screens.csv",
       "journey-steps.csv",
@@ -45,7 +46,6 @@ window.DELIVERY_GUIDE_DATA = {
       "om-template-map.csv",
       "personas.csv",
       "screen-states.csv",
-      "sources.csv",
       "stages.csv",
       "stories.csv",
       "ui-copy.csv"

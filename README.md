@@ -6,7 +6,7 @@
 
 Business analysts can start with a [journey](DeliveryGuide/data/source/journeys.csv) and compare the example with their own process. Use the [decision register](DeliveryGuide/data/source/decisions.csv) to identify questions for a workshop.
 
-Solution architects can inspect a [capability](DeliveryGuide/data/source/capabilities.csv), check its prerequisites and limits, then follow its source IDs to the [documentation register](DeliveryGuide/data/source/sources.csv). The [data model](DataModel/) explains the records involved.
+Solution architects can inspect a [capability](DeliveryGuide/data/source/capabilities.csv), check its prerequisites and limits, then follow its source IDs to the [documentation register](DeliveryGuide/data/source/docsources.csv). The [data model](DataModel/) explains the records involved.
 
 Developers and testers can compare the [acceptance criteria](DeliveryGuide/data/source/acceptance-criteria.csv) with the available [build specifications and end to end scripts](DeliveryGuide/build-spec/). These drafts describe what to build and what evidence to collect.
 

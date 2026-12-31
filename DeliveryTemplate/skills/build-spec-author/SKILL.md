@@ -11,7 +11,7 @@ description: Use for stage S9 to write one build spec YAML for one story, from t
 ## Steps
 1. Copy the template; keep its keys and order.
 2. requires: features from capability prerequisites only.
-3. devDocs: every developer source the build needs, from sources.csv; a missing one is an openQuestions source request.
+3. devDocs: every developer source the build needs, from docsources.csv; a missing one is an openQuestions source request.
 4. dependsOn: stories whose components this story needs.
 5. components: one row per platform piece the criteria need. Exact API name only if an excerpt or an observed run gives it, else `TODO`. Prefer `mcp` for reads, `cli` for deploys and data, `browser` only when no API path exists, with a comment why.
 6. testData: every record and user the criteria need, including a second user for any Permission criterion; point to fixture and reset scripts.
