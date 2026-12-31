@@ -9,7 +9,7 @@ Use this before a brief goes to the executor, and again when its report comes ba
 2. Owner words: quote the owner's own words for each decision. Do not paraphrase a rule.
 3. Exact edits: every change names the file, the row or column, the old value, the new value and the source.
 4. Scope: only what was agreed. Anything extra is marked optional or removed. Include explicit scope and out_of_scope lists.
-5. Required fields: check_brief.py must pass for base SHA, branch, PR title, priority, scope, out_of_scope, acceptance, report, privacy and decisions.
+5. Required fields: check_brief.py must pass for run, base SHA, branch, PR title, priority, scope, out_of_scope, run_on (ide/thread/model/reasoning), skills, merge, edits, gates, acceptance, report, privacy, stop_and_report_if and decisions.
 6. IDs: every story, acceptance criterion, screen, source and decision ID in the brief exists at the pinned commit.
 7. Gates: the brief names the checks that must pass, including proof gate privacy scan and status cycle freshness. Changes land on main only through a pull request after all required checks pass. Any exception needs the owner's explicit authorization, quoted in the brief.
 8. Stop conditions: the brief says what makes the executor stop and report instead of guessing.

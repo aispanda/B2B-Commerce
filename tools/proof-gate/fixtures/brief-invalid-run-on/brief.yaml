@@ -1,0 +1,43 @@
+reviewStatus: COMPLETE
+run: EXAMPLE-BAD-RUN-ON
+priority: normal
+base: 0000000000000000000000000000000000000000
+branch: example-bad-run-on
+pr_title: EXAMPLE-BAD-RUN-ON
+run_on:
+  ide: REPLACE_IDE
+  thread: Example thread
+  model: example/model
+  reasoning: high
+skills:
+  - name: example-skill
+    source: example
+    version: "1"
+merge: no
+repos:
+  - example/repo
+goal: Check brief decision references.
+scope:
+  - Exercise the brief checker with a valid brief.
+out_of_scope:
+  - Product changes.
+owner_words:
+  DEC-002: "example approval"
+edits:
+  1:
+    file: example.txt
+    action: Example only.
+order:
+  - Run check_brief.py.
+acceptance:
+  - check_brief.py exits 0 for this example.
+report:
+  - Example only; no run report.
+privacy:
+  - Role names only; no private data.
+gates:
+  - check_brief.py PASS.
+decisions:
+  - DEC-002
+stop_and_report_if:
+  - A required field is missing.
