@@ -50,7 +50,8 @@ for key,label,fields in [
  add(key,label,'md','# '+label+'\n\n'+'\n\n'.join('## '+x+'\n' for x in fields.split('|')))
 data=json.loads((source_dir / 'content.json').read_text(encoding='utf-8'))
 data['files']=files
-data['marks']={p.stem: 'data:image/svg+xml;base64,' + base64.b64encode(p.read_bytes()).decode('ascii') for p in sorted((source_dir / 'marks').glob('*.svg'))}
+mark_files=[p for p in sorted((source_dir / 'marks').iterdir()) if p.suffix in {'.svg','.png'}]
+data['marks']={p.stem: ('data:image/svg+xml;base64,' if p.suffix=='.svg' else 'data:image/png;base64,') + base64.b64encode(p.read_bytes()).decode('ascii') for p in mark_files}
 chart_file = source_dir / 'assets' / data['modelOptions']['chart']['asset']
 data['modelOptions']['chartImage'] = 'data:image/png;base64,' + base64.b64encode(chart_file.read_bytes()).decode('ascii')
 keys=list(files);keys.remove('rules');keys.insert(19,'rules')
