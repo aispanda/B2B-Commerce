@@ -18,6 +18,10 @@
       "example"
     ],
     [
+      "Proof",
+      "proof"
+    ],
+    [
       "Security",
       "security"
     ],
@@ -163,33 +167,90 @@
   ],
   "example": [
     "04",
-    "Salesforce example",
-    "From structured requirements to a live component",
-    "The fictional ABC Med pilot follows one quantity rule from the delivery guide into an interactive React component. Storybook shows the same control in seven states."
+    "Worked example",
+    "From structured requirements to a clickable preview",
+    "The fictional ABC Med pilot follows one quantity rule from the delivery guide into an interactive quantity control. A component workshop shows the same control in seven states."
   ],
-  "proof": [
-    [
-      "book",
-      "Read the specification",
-      "See the product detail screen, its states and the links to the delivery records.",
-      "Open the screen spec",
-      "https://aispanda.github.io/B2B-Commerce/DeliveryGuide/#/screens/SCR-015"
+  "gate": {
+    "tag": ["Proof", "The human gate ladder"],
+    "title": "Requirements you can click. Proof you can rerun.",
+    "lead": "Five rungs carry a change from a written requirement to a merge decision. Each rung leaves visible evidence, and a person judges that evidence against the criteria.",
+    "ladder": [
+      {
+        "id": "01",
+        "title": "Spec first",
+        "text": "Spec, story, acceptance criteria and journey come first. Realistic fixtures are generated from the connected registers (CSV to JSON).",
+        "pending": ""
+      },
+      {
+        "id": "02",
+        "title": "Scripted checker and unit tests",
+        "text": "A scripted checker, acceptance-criteria unit tests and seeded failures run on every change. A change that breaks a criterion fails before merge, not in UAT.",
+        "pending": ""
+      },
+      {
+        "id": "03",
+        "title": "AI judge on acceptance criteria only",
+        "text": "An AI judge reviews the work only against the acceptance criteria, never in free-form approval.",
+        "pending": "Not yet universal: the current gates are scripted checkers, tests and a browser walk."
+      },
+      {
+        "id": "04",
+        "title": "Browser walk of the visible output",
+        "text": "Automated browser tests open the rendered output and walk the visible states, controls and feedback.",
+        "pending": "Full buyer journey checks and device checks are not universal yet."
+      },
+      {
+        "id": "05",
+        "title": "Human gate at every step",
+        "text": "At each step a person judges the visible outcome against the criteria. Judge the outcome, not the transcript.",
+        "pending": ""
+      }
     ],
-    [
-      "code",
-      "Inspect the component",
-      "See how the React quantity selector uses state and copy to render the field, guidance and actions.",
-      "Read the component source",
-      "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
+    "lessonTitle": "Cross-agent review alone is insufficient.",
+    "lesson": "A review of an empty or placeholder screen gives no feedback: there is nothing to judge against the criteria. Only visible output, compared with the acceptance criteria, shows whether the work is done.",
+    "beats": [
+      ["screen", "See it before it is built", "Every screen state is a generated story, not a hand-drawn mockup."],
+      ["checklist", "Every element carries its acceptance criteria", "Each component, state and data point links to observable criteria or names its gap."],
+      ["check", "A checker proves it", "Schema, acceptance tests and seeded failures must pass before merge."]
     ],
-    [
-      "check",
-      "Inspect the checks",
-      "See the recorded generator, component, browser and accessibility checks for a published build.",
-      "View the test run",
-      "https://github.com/aispanda/abc-b2b-storefront-preview/actions/runs/52854995207"
-    ]
-  ],
+    "stripTitle": "From registers to a merge gate",
+    "stripLead": "One proof strip connects the written requirement to the gate that blocks an unsafe merge.",
+    "strip": [
+      ["Registers", "Stories, acceptance criteria, journeys, states and data points live in linked CSV registers.", "book"],
+      ["Generated stories", "Generators turn the registers into synthetic fixtures and preview stories in the component workshop.", "screen"],
+      ["Acceptance-linked checker", "The scripted checker validates each contract item against its acceptance criteria or its named gap.", "checklist"],
+      ["Seeded-failure catch", "Deliberately broken fixtures must fail with the expected diagnostics before a green check earns trust.", "target"],
+      ["Merge gate", "The proof gate blocks the merge until every required check passes.", "lock"]
+    ],
+    "stripLinks": [
+      ["Read the proof matrix", "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"],
+      ["View the test run", "https://github.com/aispanda/abc-b2b-storefront-preview/actions/runs/52854995207"]
+    ],
+    "product": {
+      "tag": ["Synthetic", "Example only"],
+      "title": "What the synthetic proof covers",
+      "lead": "The worked example is a synthetic storefront preview on fictional data. It shows the method on registers, preview stories and browser checks; it is not a live platform build.",
+      "stats": [
+        ["666", "preview stories", "530 component-state previews + 136 full-page stories"],
+        ["530", "component-state previews", "component and screen catalogs combined"],
+        ["136", "full-page stories", "across 30 listed screens"]
+      ],
+      "points": [
+        ["Generated from registers", "Deterministic generators read the linked CSV registers and write realistic fixtures as JSON, then render them as preview stories."],
+        ["Acceptance criteria or a named gap", "Each state and data point links to observable acceptance criteria or records its gap; every component maps to its states and data points."],
+        ["Browser and accessibility checks", "Automated browser tests open every previewed state and check visible behaviour; accessibility checks report zero violations."],
+        ["Seeded failures catch regressions", "Broken contract and fixture examples must fail with the expected diagnostics; a checker without a failing fixture is not proof."],
+        ["Synthetic journey behaviour", "Browser checks cover invalid quantity handling, add to cart, remove to empty, missing-price disabling of buy actions, and checkout disabled when the cart is empty."]
+      ],
+      "pending": {
+        "title": "Acceptance-linked slice checker (10 of 10)",
+        "text": "Planned: one slice checker running ten acceptance tests across the slice. No such checker is recorded in the repositories yet; the checks above are the current evidence."
+      },
+      "note": "Coverage is not completion: these stories preview generated interfaces from a synthetic catalog. They are not proof of real platform components or live platform behaviour, and the set is not presented as complete. Known gaps stay visible as gap badges."
+    },
+    "close": "People decide. Agents build. Automation proves."
+  },
   "security": [
     "05",
     "Security",
@@ -215,7 +276,7 @@
   ],
   "pending": [
     "More storefront components",
-    "Phone, tablet and Android checks",
+    "Phone, tablet and other device checks",
     "Full buyer journey checks",
     "Hourly monitoring bot"
   ],
@@ -360,8 +421,8 @@
   ],
   "architecture": {
     "label": "Delivery architecture",
-    "title": "From source evidence to a tested Storybook component",
-    "intro": "Agents fill structured templates with sourced decisions and stable IDs. Reviewers check the registers. A generator then reads a fixed set of inputs at a pinned Git revision.",
+    "title": "From source evidence to a tested, checked component",
+    "intro": "Agents fill structured templates with sourced decisions and stable IDs. Reviewers check the registers. A scripted checker validates the inputs, a proof gate must pass before changes land, and a generator reads a fixed set of inputs at a pinned Git revision.",
     "stages": [
       {
         "icon": "book",
@@ -394,10 +455,9 @@
         ]
       },
       {
-        "mark": "nodejs",
-        "markLabel": "Node.js",
+        "icon": "code",
         "title": "Generate artifacts",
-        "text": "Produce component data and copy in JSON, seven synthetic fixtures, and design tokens in JSON and CSS. Check for drift.",
+        "text": "Produce component data and copy in JSON, seven synthetic fixtures, and design tokens in JSON and CSS. A checker flags any drift from the pinned inputs.",
         "links": [
           [
             "Read the generator",
@@ -414,13 +474,12 @@
         ]
       },
       {
-        "mark": "react",
-        "markLabel": "React",
+        "icon": "box",
         "title": "Compose the story",
-        "text": "The Storybook story combines the generated data and fixtures with a React quantity selector written in JSX.",
+        "text": "A component workshop story combines the generated data and fixtures with a reusable quantity control written in JavaScript.",
         "links": [
           [
-            "Read the React component",
+            "Read the UI component",
             "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
           ],
           [
@@ -430,10 +489,9 @@
         ]
       },
       {
-        "mark": "playwright",
-        "markLabel": "Playwright",
+        "icon": "check",
         "title": "Test and publish",
-        "text": "Exercise the seven states in Storybook. Playwright checks behaviour and axe checks accessibility before publishing.",
+        "text": "Exercise the seven states in the component workshop. Browser tests check behaviour and automated accessibility checks run before the proof gate allows publishing.",
         "links": [
           [
             "Read the proof matrix",
@@ -510,14 +568,14 @@
       "Screen states",
       "Labels and messages",
       "Design token values",
-      "Salesforce styling hooks"
+      "Platform styling hooks"
     ],
     "inputRevision": "2f497589a7ea6b82a0885454006fff5e20909773",
     "sectionNumber": "02"
   },
   "quantityDemo": {
     "title": "Try the quantity rule",
-    "hint": "Try entering 7, then 10, in the Available state. Select any state to see its Storybook example.",
+    "hint": "Try entering 7, then 10, in the Available state. Select any state to see its component workshop example.",
     "embed": "https://aispanda.github.io/abc-b2b-storefront-preview/embed.html",
     "story": "scr-015-cmp-107-quantity-selector",
     "states": [
