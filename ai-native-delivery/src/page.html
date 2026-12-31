@@ -68,8 +68,8 @@
  .arch .tag b{background:#1a466e;color:#bcf9f6}
 #example article .btn{min-height:47px}
 
-.team-practice{margin:0 0 22px;background:var(--soft);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}.team-practice h3{font-size:19px;margin-bottom:4px}.team-practice a{white-space:nowrap}
-@media(max-width:780px){.team-practice{grid-template-columns:1fr;padding:16px}.team-practice a{white-space:normal}}
+.role-practice{margin:0 0 22px;background:var(--soft);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}.role-practice h3{font-size:19px;margin-bottom:4px}.role-practice a{white-space:nowrap}
+@media(max-width:780px){.role-practice{grid-template-columns:1fr;padding:16px}.role-practice a{white-space:normal}}
 
 .model-options{margin-top:24px;background:#e0ebfb;padding:20px;border-radius:16px;text-align:left}
 .model-options h3{margin-bottom:6px}.model-grid{margin:12px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.model-option{--model-bg:#fce5d9;--model-ink:#793821;background:var(--model-bg);color:var(--model-ink);padding:13px;border-radius:10px}.model-option:nth-child(2){--model-bg:#dbf5ec;--model-ink:#145347}.model-option:nth-child(3){--model-bg:#e0edff;--model-ink:#163e83}.model-option:nth-child(4){--model-bg:#eee4ff;--model-ink:#523495}.model-option:nth-child(5){--model-bg:#fff0cb;--model-ink:#704100}.model-option:nth-child(6){--model-bg:#d9eff7;--model-ink:#07566a}.model-icon{display:grid;place-items:center;width:32px;height:32px;background:#ffffffc9;border-radius:7px}.model-icon img{width:20px;height:20px;object-fit:contain}.model-option ul{padding-left:19px;margin:7px 0;font-size:14px;color:var(--ink)}.model-option p{margin-bottom:6px}.model-option a{font-size:13px;color:var(--model-ink)}
@@ -121,17 +121,19 @@ const download=key=>{
  return fileRow({key,label,type,href:'data:application/octet-stream;charset=utf-8,'+encodeURIComponent(body),downloadName:`${key}.${type}`})
 }
 const intro=([num,name,title,description])=>`<div class="tag"><b>${num}</b>${name}</div><h2>${title}</h2><p class="lead">${description}</p>`
-const cards=(list)=>`<div class="grid ${list.length===4?'four':''}">${join(list,([id,title,body,cta,url])=>`<article><div class="icon">${icon(id,27)}</div><h3>${title}</h3><p>${body}</p>${url?link(cta,url):cta?`<small>${cta}</small>`:''}</article>`)}</div>`
+const cards=(list,headingLevel=3)=>`<div class="grid ${list.length===4?'four':''}">${join(list,([id,title,body,cta,url])=>`<article><div class="icon">${icon(id,27)}</div><h3${headingLevel!==3?` aria-level="${headingLevel}"`:''}>${title}</h3><p>${body}</p>${url?link(cta,url):cta?`<small>${cta}</small>`:''}</article>`)}</div>`
 const section=(id,inside)=>`<section id="${id}" class="${['method','security'].includes(id)?'wash':''}"><div class="wrap">${intro(d[id])}${inside}</div></section>`
 const logo=`<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">${join(['#082b6a','#4889ff','#1555dc'],(color,i)=>`<path d="M1 ${24-i*7}l17 -9 17 9-17 9z" fill="${color}" stroke="white" stroke-width="1.5"/>`)}</svg>`
 const node=(x,y,w,label,sub='',primary=false)=>`<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-33" width="${w}" height="66" fill="${primary?'var(--action)':'white'}" rx="14"/><text text-anchor="middle" fill="${primary?'white':'var(--ink)'}" font-size="21" font-weight="650" y="${sub?-3:7}">${label}</text>${sub?`<text y="20" text-anchor="middle" fill="var(--text)" font-size="18">${sub}</text>`:''}</g>`
 const n=d.network
 const network=`<div class="network"><figure class="map"><svg viewBox="0 0 550 428" aria-hidden="true">
-<defs><marker id="team-arrow" viewBox="0 0 10 12" refX="8" refY="6" markerWidth="10" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2 1l6 5-6 5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<defs><marker id="role-arrow" viewBox="0 0 10 12" refX="8" refY="6" markerWidth="10" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2 1l6 5-6 5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <g fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round">
-${join(['M136 79V120','M233 159H350','M435 199V260','M136 200V255'],line=>`<path d="${line}" marker-start="url(#team-arrow)" marker-end="url(#team-arrow)"/>`)}
+${join(['M136 79V120','M233 159H322','M435 199V260','M136 200V255','M220 200V245H350V260'],line=>`<path d="${line}" marker-start="url(#role-arrow)" marker-end="url(#role-arrow)"/>`)}
 </g>
-${node(136,40,128,n[0])}${node(136,159,182,n[1],'',true)}${node(435,159,156,n[2])}${node(435,300,218,n[3])}
+${node(136,40,176,n[0])}${node(136,159,182,n[1],'',true)}${node(435,159,212,n[2])}${node(435,300,218,n[3],'/ '+n[4])}
+<rect x="50" y="220" width="164" height="22" rx="11" fill="white" stroke="#c7d7f4" stroke-width="1"/>
+<text x="132" y="235" text-anchor="middle" font-size="11" font-weight="650" fill="#092e70">Plan · Analyze · Design</text>
 <defs><linearGradient id="deep" x2="1" y2=".45"><stop stop-color="#09295e"/><stop offset="1" stop-color="#201957"/></linearGradient>
 <radialGradient id="shine"><stop stop-color="currentColor" stop-opacity=".7"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
 <rect x="2" y="263" width="308" height="158" rx="19" fill="url(#deep)"/>
@@ -140,9 +142,9 @@ ${['#54f5ff','#c29aff'].map((c,j)=>`<g transform="translate(${82+j*148} 318)" co
 <g stroke="currentColor" fill="none" stroke-width="1.65">${Array.from({length:j?12:4},(_,i)=>`<ellipse cy="${j?-16:0}" rx="${j?10:37}" ry="${j?20:15}" transform="rotate(${i*(j?30:45)})"/>`).join('')}</g>
 <path d="M0 -15 Q2 -2 14 0 Q2 2 0 15 Q-2 2 -14 0 Q-2 -2 0 -15" fill="white"/>
 ${[[-43,-22],[39,19],[43,-13],[-34,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?2:1.4}" fill="currentColor"/>`).join('')}</g>`).join('')}
-<g text-anchor="middle"><text x="156" y="383" font-size="24" font-weight="700" fill="white">${n[4]}</text><text x="156" y="407" font-size="19" fill="#d4e5ff">${n[5]}</text></g></svg>
+<g text-anchor="middle"><text x="156" y="383" font-size="24" font-weight="700" fill="white">${n[5]}</text><text x="156" y="407" font-size="19" fill="#d4e5ff">${n[6]}</text></g></svg>
 <figcaption>${d.relay[1]}</figcaption></figure><div class="loops">${join(d.loops,([title,body])=>`<h3>${title}</h3><p>${body}</p>`)}</div></div>
-<div class="team-practice"><div><h3>${d.teamPractice[0]}</h3><p>${d.teamPractice[1]}</p></div>${link(d.teamPractice[2],d.teamPractice[3],'textlink')}</div>
+<div class="role-practice"><div><h3>${d.rolePractice[0]}</h3><p>${d.rolePractice[1]}</p></div>${link(d.rolePractice[2],d.rolePractice[3],'textlink')}</div>
 <div class="relayTitle"><h3>${d.relay[0]}</h3>${link(d.relay[2],'https://github.com/aispanda/agent-relay-kit')}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('chevron'):''}</li>`)}</ol>`
 const a=d.architecture
 const pinnedInput=url=>url.replace('/blob/main/', `/blob/${a.inputRevision}/`)
@@ -218,11 +220,11 @@ ${benchmark}</div>`
 const art=`ARTHERE`
 document.body.insertAdjacentHTML('beforeend',`
 <header class="wrap"><a class="brand" href="#">${logo}${d.title}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu',25)}</button><nav id="nav">${join(d.nav,([label,id])=>id==='templates'?link(label,'#'+id):`<a href="#${id}">${label}</a>`)}</nav></header>
-<main><div class="hero"><div class="wrap"><div><div class="tag">Our vision for software delivery</div><h1>${d.headline[0]}<br><span>${d.headline[1]}</span><br>${d.headline[2]}</h1><p>${d.intro}</p><div class="row">${link('Explore the method','#method')}${link('Try the quantity selector','#quantity-demo','textlink')}</div></div>${art}</div></div>
-${section('team',network)}
+<main aria-label="AI Native Delivery"><div class="hero"><div class="wrap"><div><div class="tag">A vision for software delivery</div><h1>${d.headline[0]}<br><span>${d.headline[1]}</span><br>${d.headline[2]}</h1><p>${d.intro}</p><div class="row">${link('Explore the method','#method')}${link('Try the quantity selector','#quantity-demo','textlink')}</div></div>${art}</div></div>
+${section('roles',network)}
 ${architecture}
 ${section('method',`<div class="explore"><div class="steps">${join(d.steps,([name],i)=>`<button aria-controls="detail" aria-pressed="false"><span>${String(i+1).padStart(2,'0')}</span>${name}</button>`)}</div><div class="panel" id="detail" aria-live="polite"></div></div>`)}
-${section('example',quantityDemo+cards(d.proof)+`<div class="pending">${join(d.pending,s=>`<div class="status">${s}<b>Pending</b></div>`)}</div>`)}
+${section('example',quantityDemo+cards(d.proof,2)+`<div class="pending">${join(d.pending,s=>`<div class="status">${s}<b>Pending</b></div>`)}</div>`)}
 ${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`+`<div class="tools"><h3>${d.ecosystem[0]}</h3><div class="marks">${join(d.ecosystem[1],name=>`<div class="provider"><img src="${d.marks[name.toLowerCase()]}" alt=""><b>${name}</b></div>`)}</div><p>${d.ecosystem[2]}</p>${modelOptions}</div>`)}
 ${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','table','checklist','code'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
