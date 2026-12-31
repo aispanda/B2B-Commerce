@@ -5,7 +5,7 @@ SCR-015,out-of-stock,Inventory is zero for the selected variation.,CMP-109;CMP-1
 SCR-015,invalid-quantity,"The entered quantity is not a valid multiple of the increment, below the minimum or above the maximum.",CMP-109,storefront.pdp.invalidQuantity.message,Correct the quantity within the rule range; product detail and price stay hidden.,US-001-AC-01
 SCR-015,error,The catalog or pricing request failed.,CMP-109;CMP-110,storefront.pdp.error.message,Retry later or contact support.,US-015-AC-01
 SCR-015,unavailable,The product is not returned for the buyer.,CMP-109;CMP-110,storefront.pdp.unavailable.message,Show a not found message; no product detail or buy actions.,US-015-AC-03
-SCR-015,price-missing,The price is missing for the selected variation.,CMP-109;CMP-110,storefront.pdp.price.missing,"Show the missing price message, keep product detail visible, and disable buy actions. Named gap: no acceptance criterion covers missing price.",
+SCR-015,price-missing,The price is missing for the selected variation.,CMP-109;CMP-110,storefront.pdp.price.missing,"Show the missing price message, keep product detail visible, and disable buy actions.",
 SCR-001,populated,The authorized buyer has one or more cart lines.,,storefront.cart.populated.message,"Review lines, change a valid quantity, apply a coupon, request a quote or start checkout.",US-001-AC-01;US-002-AC-01;US-002-AC-02;US-022-AC-01;US-022-AC-02;US-023-AC-02
 SCR-001,empty,The cart has no lines.,CMP-118;CMP-119;CMP-124;CMP-125,storefront.cart.empty.message,Add a product to the cart.,US-002-AC-04
 SCR-001,invalid-quantity,The entered cart line quantity is not allowed by the purchase quantity rule.,CMP-124,storefront.cart.invalidQuantity.message,Correct the quantity within the rule range.,US-001-AC-02
@@ -33,7 +33,7 @@ SCR-002,ready,Checkout data is available for the buyer to review (Source: SRC-00
 SCR-002,recalculating,Checkout totals are recalculating after a cart or delivery change (Source: SRC-002).,CMP-150,storefront.checkout-page.recalculating.message,Wait for updated totals before submitting.,US-003-AC-01
 SCR-002,validation-error,The submitted checkout values failed validation (Source: SRC-002).,CMP-150,storefront.checkout-page.validationError.message,Correct the highlighted fields and submit again.,US-003-AC-01
 SCR-002,submitted,The buyer submitted the checkout request (Source: SRC-002).,,storefront.checkout-page.submitted.message,Wait for confirmation or review the submitted details.,US-003-AC-01
-SCR-003,confirmed,The order confirmation state changed (Source: SRC-002).,,storefront.order-confirmation-page.confirmed.message,Review the order confirmation page. Named gap: no acceptance criterion covers this state.,
+SCR-003,confirmed,The order confirmation state changed (Source: SRC-002).,,storefront.order-confirmation-page.confirmed.message,Review the order confirmation page.,
 SCR-003,pending,The order confirmation is waiting for an external status update (Source: SRC-002).,,storefront.order-confirmation-page.pending.message,Wait for the status to update.,US-003-AC-03
 SCR-003,error,The order confirmation request failed (Source: SRC-002).,CMP-153,storefront.order-confirmation-page.error.message,Retry the request or contact support.,US-003-AC-02
 SCR-004,signed-out,The buyer opened the sign-in form while signed out (Source: SRC-083).,,storefront.login-page.signedOut.message,Enter credentials and sign in.,US-011-AC-01
@@ -56,82 +56,82 @@ SCR-007,submitting,The buyer submitted the change password request (Source: SRC-
 SCR-007,success,The change password action completed successfully (Source: SRC-004).,,storefront.change-password-page.success.message,Continue to the next step.,US-006-AC-01
 SCR-008,loading,Loading my account while the page fetches its data (Source: SRC-004).,CMP-168,storefront.my-account-page.loading.message,Wait for my account to finish loading.,US-006-AC-01
 SCR-008,ready,My Account data is available for the buyer to review (Source: SRC-004).,,storefront.my-account-page.ready.message,Review my account details or take the next action.,US-006-AC-01
-SCR-008,empty,The my account returned no records for this buyer (Source: SRC-004).,CMP-168,storefront.my-account-page.empty.message,Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.,
-SCR-008,denied,The buyer is not authorized to view this my account (Source: SRC-004).,CMP-168,storefront.my-account-page.denied.message,Return to the previous page or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-008,empty,The my account returned no records for this buyer (Source: SRC-004).,CMP-168,storefront.my-account-page.empty.message,Add a record or return to the previous page.,
+SCR-008,denied,The buyer is not authorized to view this my account (Source: SRC-004).,CMP-168,storefront.my-account-page.denied.message,Return to the previous page or contact support.,
 SCR-008,error,The my account request failed (Source: SRC-004).,CMP-168,storefront.my-account-page.error.message,Retry the request or contact support.,US-006-AC-03
 SCR-009,loading,Loading profile while the page fetches its data (Source: SRC-004).,CMP-171,storefront.profile-page.loading.message,Wait for profile to finish loading.,US-006-AC-01
 SCR-009,view,The profile state changed (Source: SRC-004).,,storefront.profile-page.view.message,Review the profile page.,US-006-AC-01
-SCR-009,edit,The profile state changed (Source: SRC-004).,,storefront.profile-page.edit.message,Review the profile page. Named gap: no acceptance criterion covers this state.,
+SCR-009,edit,The profile state changed (Source: SRC-004).,,storefront.profile-page.edit.message,Review the profile page.,
 SCR-009,validation-error,The submitted profile values failed validation (Source: SRC-004).,CMP-171,storefront.profile-page.validationError.message,Correct the highlighted fields and submit again.,US-006-AC-02
 SCR-009,saved,The profile changes were saved (Source: SRC-004).,,storefront.profile-page.saved.message,Review the saved details or continue.,US-006-AC-01
 SCR-010,loading,Loading address list while the page fetches its data (Source: SRC-004).,CMP-174,storefront.address-list-page.loading.message,Wait for address list to finish loading.,US-008-AC-01
 SCR-010,empty,The address list returned no records for this buyer (Source: SRC-004).,CMP-174,storefront.address-list-page.empty.message,Add a record or return to the previous page.,US-007-AC-03
 SCR-010,populated,Address List returned one or more records (Source: SRC-004).,,storefront.address-list-page.populated.message,Select a record or continue with the next step.,US-007-AC-01
 SCR-010,delete-confirm,The buyer chose to delete an address and confirmation is shown (Source: SRC-004).,,storefront.address-list-page.deleteConfirm.message,Confirm or cancel the deletion.,US-008-AC-01
-SCR-010,error,The address list request failed (Source: SRC-004).,CMP-174,storefront.address-list-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-010,error,The address list request failed (Source: SRC-004).,CMP-174,storefront.address-list-page.error.message,Retry the request or contact support.,
 SCR-011,form,The address form form opened for buyer input (Source: SRC-004).,,storefront.address-form-page.form.message,Complete the fields and submit the form.,US-007-AC-01
 SCR-011,validating,The buyer submitted the address form form and validation is running (Source: SRC-004).,CMP-177,storefront.address-form-page.validating.message,Wait for validation or correct highlighted fields.,US-007-AC-01
-SCR-011,save-error,The address form state changed (Source: SRC-004).,CMP-177,storefront.address-form-page.saveError.message,Review the address form page. Named gap: no acceptance criterion covers this state.,
+SCR-011,save-error,The address form state changed (Source: SRC-004).,CMP-177,storefront.address-form-page.saveError.message,Review the address form page.,
 SCR-011,saved,The address form changes were saved (Source: SRC-004).,,storefront.address-form-page.saved.message,Review the saved details or continue.,US-007-AC-01
 SCR-012,loading,Loading commerce storefront (home) while the page fetches its data (Source: SRC-004).,CMP-180,storefront.commerce-storefront-home-page.loading.message,Wait for commerce storefront (home) to finish loading.,US-010-AC-01
 SCR-012,ready,Commerce Storefront (Home) data is available for the buyer to review (Source: SRC-004).,,storefront.commerce-storefront-home-page.ready.message,Review commerce storefront (home) details or take the next action.,US-010-AC-01
 SCR-012,empty,The commerce storefront (home) returned no records for this buyer (Source: SRC-004).,CMP-180,storefront.commerce-storefront-home-page.empty.message,Add a record or return to the previous page.,US-010-AC-03
-SCR-012,error,The commerce storefront (home) request failed (Source: SRC-004).,CMP-180,storefront.commerce-storefront-home-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-012,error,The commerce storefront (home) request failed (Source: SRC-004).,CMP-180,storefront.commerce-storefront-home-page.error.message,Retry the request or contact support.,
 SCR-016,loading,Loading my lists / wishlist while the page fetches its data (Source: SRC-004).,CMP-183,storefront.my-lists-wishlist-page.loading.message,Wait for my lists / wishlist to finish loading.,US-017-AC-03
 SCR-016,empty,The my lists / wishlist returned no records for this buyer (Source: SRC-004).,CMP-183,storefront.my-lists-wishlist-page.empty.message,Add a record or return to the previous page.,US-017-AC-02
 SCR-016,populated,My Lists / Wishlist returned one or more records (Source: SRC-004).,,storefront.my-lists-wishlist-page.populated.message,Select a record or continue with the next step.,US-017-AC-01
-SCR-016,error,The my lists / wishlist request failed (Source: SRC-004).,CMP-183,storefront.my-lists-wishlist-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-016,error,The my lists / wishlist request failed (Source: SRC-004).,CMP-183,storefront.my-lists-wishlist-page.error.message,Retry the request or contact support.,
 SCR-017,loading,Loading cart list while the page fetches its data (Source: SRC-004).,CMP-186,storefront.cart-list-page.loading.message,Wait for cart list to finish loading.,US-026-AC-02
-SCR-017,empty,The cart list returned no records for this buyer (Source: SRC-004).,CMP-186,storefront.cart-list-page.empty.message,Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.,
+SCR-017,empty,The cart list returned no records for this buyer (Source: SRC-004).,CMP-186,storefront.cart-list-page.empty.message,Add a record or return to the previous page.,
 SCR-017,populated,Cart List returned one or more records (Source: SRC-004).,,storefront.cart-list-page.populated.message,Select a record or continue with the next step.,US-026-AC-01
 SCR-017,error,The cart list request failed (Source: SRC-004).,CMP-186,storefront.cart-list-page.error.message,Retry the request or contact support.,US-026-AC-04
 SCR-018,loading,Loading cart detail while the page fetches its data (Source: SRC-004).,CMP-189,storefront.cart-detail-page.loading.message,Wait for cart detail to finish loading.,US-026-AC-02
 SCR-018,ready,Cart Detail data is available for the buyer to review (Source: SRC-004).,,storefront.cart-detail-page.ready.message,Review cart detail details or take the next action.,US-026-AC-01
-SCR-018,empty,The cart detail returned no records for this buyer (Source: SRC-004).,CMP-189,storefront.cart-detail-page.empty.message,Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.,
+SCR-018,empty,The cart detail returned no records for this buyer (Source: SRC-004).,CMP-189,storefront.cart-detail-page.empty.message,Add a record or return to the previous page.,
 SCR-018,locked,The saved cart is locked and cannot be edited (Source: SRC-004).,CMP-189,storefront.cart-detail-page.locked.message,Return to the cart list or contact support.,US-026-AC-01
 SCR-018,error,The cart detail request failed (Source: SRC-004).,CMP-189,storefront.cart-detail-page.error.message,Retry the request or contact support.,US-026-AC-04
 SCR-019,form,The quick order form opened for buyer input (Source: SRC-004).,,storefront.quick-order-page.form.message,Complete the fields and submit the form.,US-027-AC-01
 SCR-019,validating,The buyer submitted the quick order form and validation is running (Source: SRC-004).,CMP-192,storefront.quick-order-page.validating.message,Wait for validation or correct highlighted fields.,US-027-AC-01
 SCR-019,partial-success,Some quick-order rows were added and some failed (Source: SRC-004).,,storefront.quick-order-page.partialSuccess.message,Review the failed rows and correct them.,US-027-AC-01
 SCR-019,error,The quick order request failed (Source: SRC-004).,CMP-192,storefront.quick-order-page.error.message,Retry the request or contact support.,US-027-AC-02
-SCR-020,loading,Loading split shipment while the page fetches its data (Source: SRC-004).,CMP-195,storefront.split-shipment-page.loading.message,Wait for split shipment to finish loading. Named gap: no acceptance criterion covers this state.,
-SCR-020,editing,The buyer is editing a split shipment delivery group (Source: SRC-004).,,storefront.split-shipment-page.editing.message,Save or cancel the shipment changes. Named gap: no acceptance criterion covers this state.,
-SCR-020,validating,The buyer submitted the split shipment form and validation is running (Source: SRC-004).,CMP-195,storefront.split-shipment-page.validating.message,Wait for validation or correct highlighted fields. Named gap: no acceptance criterion covers this state.,
-SCR-020,error,The split shipment request failed (Source: SRC-004).,CMP-195,storefront.split-shipment-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
-SCR-020,ready,Split Shipment data is available for the buyer to review (Source: SRC-004).,,storefront.split-shipment-page.ready.message,Review split shipment details or take the next action. Named gap: no acceptance criterion covers this state.,
-SCR-020,placeholder,Split shipment preview is pending source-verified behavior (Source: SRC-004).,,storefront.split-shipment-page.placeholder.message,Wait for source verification before configuring this state. Named gap: no acceptance criterion covers this state.,
+SCR-020,loading,Loading split shipment while the page fetches its data (Source: SRC-004).,CMP-195,storefront.split-shipment-page.loading.message,Wait for split shipment to finish loading.,
+SCR-020,editing,The buyer is editing a split shipment delivery group (Source: SRC-004).,,storefront.split-shipment-page.editing.message,Save or cancel the shipment changes.,
+SCR-020,validating,The buyer submitted the split shipment form and validation is running (Source: SRC-004).,CMP-195,storefront.split-shipment-page.validating.message,Wait for validation or correct highlighted fields.,
+SCR-020,error,The split shipment request failed (Source: SRC-004).,CMP-195,storefront.split-shipment-page.error.message,Retry the request or contact support.,
+SCR-020,ready,Split Shipment data is available for the buyer to review (Source: SRC-004).,,storefront.split-shipment-page.ready.message,Review split shipment details or take the next action.,
+SCR-020,placeholder,Split shipment preview is pending source-verified behavior (Source: SRC-004).,,storefront.split-shipment-page.placeholder.message,Wait for source verification before configuring this state.,
 SCR-021,loading,Loading order templates list while the page fetches its data (Source: SRC-004).,CMP-198,storefront.order-templates-list-page.loading.message,Wait for order templates list to finish loading.,US-028-AC-03
 SCR-021,empty,The order templates list returned no records for this buyer (Source: SRC-004).,CMP-198,storefront.order-templates-list-page.empty.message,Add a record or return to the previous page.,US-028-AC-03
 SCR-021,populated,Order Templates list returned one or more records (Source: SRC-004).,,storefront.order-templates-list-page.populated.message,Select a record or continue with the next step.,US-028-AC-01
-SCR-021,error,The order templates list request failed (Source: SRC-004).,CMP-198,storefront.order-templates-list-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-021,error,The order templates list request failed (Source: SRC-004).,CMP-198,storefront.order-templates-list-page.error.message,Retry the request or contact support.,
 SCR-022,loading,Loading order template detail while the page fetches its data (Source: SRC-004).,CMP-201,storefront.order-template-detail-page.loading.message,Wait for order template detail to finish loading.,US-028-AC-03
 SCR-022,ready,Order Template Detail data is available for the buyer to review (Source: SRC-004).,,storefront.order-template-detail-page.ready.message,Review order template detail details or take the next action.,US-028-AC-01
 SCR-022,empty,The order template detail returned no records for this buyer (Source: SRC-004).,CMP-201,storefront.order-template-detail-page.empty.message,Add a record or return to the previous page.,US-028-AC-03
-SCR-022,error,The order template detail request failed (Source: SRC-004).,CMP-201,storefront.order-template-detail-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-022,error,The order template detail request failed (Source: SRC-004).,CMP-201,storefront.order-template-detail-page.error.message,Retry the request or contact support.,
 SCR-023,loading,Loading quote list while the page fetches its data (Source: SRC-004).,CMP-204,storefront.quote-list-page.loading.message,Wait for quote list to finish loading.,US-024-AC-01
 SCR-023,empty,The quote list returned no records for this buyer (Source: SRC-004).,CMP-204,storefront.quote-list-page.empty.message,Add a record or return to the previous page.,US-024-AC-03
 SCR-023,populated,Quote List returned one or more records (Source: SRC-004).,,storefront.quote-list-page.populated.message,Select a record or continue with the next step.,US-024-AC-01
-SCR-023,error,The quote list request failed (Source: SRC-004).,CMP-204,storefront.quote-list-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-023,error,The quote list request failed (Source: SRC-004).,CMP-204,storefront.quote-list-page.error.message,Retry the request or contact support.,
 SCR-024,loading,Loading quote details while the page fetches its data (Source: SRC-004).,CMP-207,storefront.quote-details-page.loading.message,Wait for quote details to finish loading.,US-024-AC-01
 SCR-024,open,The buyer opened the quote to review (Source: SRC-004).,,storefront.quote-details-page.open.message,Review quote lines and choose the next action.,US-024-AC-01
 SCR-024,pending,The quote details is waiting for an external status update (Source: SRC-004).,,storefront.quote-details-page.pending.message,Wait for the status to update.,US-024-AC-01
 SCR-024,renegotiated,The seller updated the quote terms (Source: SRC-004).,,storefront.quote-details-page.renegotiated.message,Review the updated quote and respond.,US-024-AC-01
-SCR-024,error,The quote details request failed (Source: SRC-004).,CMP-207,storefront.quote-details-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-024,error,The quote details request failed (Source: SRC-004).,CMP-207,storefront.quote-details-page.error.message,Retry the request or contact support.,
 SCR-025,loading,Loading quote summary details while the page fetches its data (Source: SRC-004).,CMP-210,storefront.quote-summary-details-page.loading.message,Wait for quote summary details to finish loading.,US-024-AC-01
 SCR-025,ready,Quote Summary Details data is available for the buyer to review (Source: SRC-004).,,storefront.quote-summary-details-page.ready.message,Review quote summary details details or take the next action.,US-024-AC-01
 SCR-025,accepting,The buyer chose to accept the quote (Source: SRC-004).,CMP-210,storefront.quote-summary-details-page.accepting.message,Wait for the quote acceptance to complete.,US-024-AC-01
 SCR-025,renegotiating,The buyer started renegotiating the quote (Source: SRC-004).,CMP-210,storefront.quote-summary-details-page.renegotiating.message,Submit the renegotiation request.,US-024-AC-01
-SCR-025,error,The quote summary details request failed (Source: SRC-004).,CMP-210,storefront.quote-summary-details-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-025,error,The quote summary details request failed (Source: SRC-004).,CMP-210,storefront.quote-summary-details-page.error.message,Retry the request or contact support.,
 SCR-026,submitted,The buyer submitted the quote confirmation request (Source: SRC-004).,,storefront.quote-confirmation-page.submitted.message,Wait for confirmation or review the submitted details.,US-023-AC-01
-SCR-026,pending,The quote confirmation is waiting for an external status update (Source: SRC-004).,,storefront.quote-confirmation-page.pending.message,Wait for the status to update. Named gap: no acceptance criterion covers this state.,
-SCR-026,error,The quote confirmation request failed (Source: SRC-004).,CMP-213,storefront.quote-confirmation-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-026,pending,The quote confirmation is waiting for an external status update (Source: SRC-004).,,storefront.quote-confirmation-page.pending.message,Wait for the status to update.,
+SCR-026,error,The quote confirmation request failed (Source: SRC-004).,CMP-213,storefront.quote-confirmation-page.error.message,Retry the request or contact support.,
 SCR-030,loading,Loading subscriptions while the page fetches its data (Source: SRC-004).,CMP-216,storefront.subscriptions-page.loading.message,Wait for subscriptions to finish loading.,US-033-AC-01
 SCR-030,empty,The subscriptions returned no records for this buyer (Source: SRC-004).,CMP-216,storefront.subscriptions-page.empty.message,Add a record or return to the previous page.,US-033-AC-03
 SCR-030,active,The buyer has one or more active subscriptions (Source: SRC-004).,,storefront.subscriptions-page.active.message,Review or manage the active subscriptions.,US-033-AC-01
 SCR-030,change-pending,A subscription change is pending confirmation (Source: SRC-004).,,storefront.subscriptions-page.changePending.message,Wait for the change to complete.,US-033-AC-01
-SCR-030,error,The subscriptions request failed (Source: SRC-004).,CMP-216,storefront.subscriptions-page.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-030,error,The subscriptions request failed (Source: SRC-004).,CMP-216,storefront.subscriptions-page.error.message,Retry the request or contact support.,
 SCR-031,closed,The profile menu is closed (Source: SRC-004).,CMP-219,storefront.profile-menu-account-switcher.closed.message,Open the profile menu to choose an account.,US-012-AC-01
-SCR-031,open,The buyer opened the quote to review (Source: SRC-004).,,storefront.profile-menu-account-switcher.open.message,Review quote lines and choose the next action. Named gap: no acceptance criterion covers this state.,
+SCR-031,open,The buyer opened the quote to review (Source: SRC-004).,,storefront.profile-menu-account-switcher.open.message,Review quote lines and choose the next action.,
 SCR-031,switching,The buyer selected another account and the switch is processing (Source: SRC-004).,CMP-219,storefront.profile-menu-account-switcher.switching.message,Wait for the account switch to complete.,US-012-AC-01
 SCR-031,switched,The buyer switched to another account (Source: SRC-004).,,storefront.profile-menu-account-switcher.switched.message,Continue in the selected account.,US-012-AC-01
-SCR-031,error,The profile menu (account switcher) request failed (Source: SRC-004).,CMP-219,storefront.profile-menu-account-switcher.error.message,Retry the request or contact support. Named gap: no acceptance criterion covers this state.,
+SCR-031,error,The profile menu (account switcher) request failed (Source: SRC-004).,CMP-219,storefront.profile-menu-account-switcher.error.message,Retry the request or contact support.,
