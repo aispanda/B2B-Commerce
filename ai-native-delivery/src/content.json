@@ -2,8 +2,8 @@
   "title": "AI Native Delivery",
   "nav": [
     [
-      "Team",
-      "team"
+      "Roles",
+      "roles"
     ],
     [
       "Architecture",
@@ -37,17 +37,17 @@
     "Design, build, review",
     "Run & monitor"
   ],
-  "team": [
+  "roles": [
     "01",
-    "The team",
-    "One CEO, five agents",
-    "One CEO set priorities and made release decisions. When the coordinator role changed hands, shared trackers, briefs and run reports kept the work visible."
+    "The roles",
+    "Clear roles and decision rights",
+    "A decision owner sets priorities and approves releases. When the coordinator role changes hands, shared trackers, briefs and run reports keep the work visible."
   ],
   "method": [
     "03",
     "The method",
     "From a source to a shipped change",
-    "Follow one fictional request through the delivery cycle. Select a step to see what the team records and download its template."
+    "Follow one fictional request through the delivery cycle. Select a step to see what each stage records and download its template."
   ],
   "steps": [
     [
@@ -94,14 +94,14 @@
     ],
     [
       "Acceptance criteria",
-      "What can we observe?",
+      "What can be observed?",
       "Describe an initial condition, action and visible result.",
       "With the pack rule active, entering 7 shows guidance. Entering 10 clears it.",
       "acceptance"
     ],
     [
       "KPIs",
-      "How will we measure success?",
+      "How is success measured?",
       "Define the numerator, denominator and measurement window.",
       "Measure corrected entries as a share of invalid attempts each week.",
       "kpis"
@@ -136,7 +136,7 @@
     ],
     [
       "Build",
-      "How do we implement the decision?",
+      "How is the decision implemented?",
       "Apply design tokens to the interface during the build. Test the component with synthetic data.",
       "Use the error colour and spacing tokens. Check 5, 7, 10 and 50 with the keyboard.",
       "tokens"
@@ -193,8 +193,8 @@
   "security": [
     "05",
     "Security",
-    "Keep authority with the CEO",
-    "Use the same controls across tools. A bot can flag a failed check. Only the CEO can approve an exception or release."
+    "Keep authority with the decision owner",
+    "Use the same controls across tools. A bot can flag a failed check. Only the decision owner can approve an exception or release."
   ],
   "controls": [
     [
@@ -237,30 +237,39 @@
   ],
   "note": "Planned work may change. The preview uses fictional data. Salesforce acceptance requires separate sandbox evidence.",
   "network": [
-    "CEO",
+    "Decision owner",
     "Coordinator",
-    "Builder",
+    "Primary implementer",
     "Quality engineer",
+    "Parallel implementer",
     "Two frontier models",
     "Design and review"
   ],
   "loops": [
     [
+      "Direction",
+      "The decision owner and coordinator exchange priorities and release decisions directly."
+    ],
+    [
       "Assignment",
-      "The coordinator briefs the builder. The builder sends back questions, changes and evidence."
+      "The coordinator briefs the primary implementer. The primary implementer sends back questions, changes and evidence."
     ],
     [
       "Quality review",
-      "The builder and quality engineer exchange findings and fixes directly, without waiting for the coordinator to relay each message."
+      "The primary implementer and quality engineer / parallel implementer exchange findings and fixes directly, without waiting for the coordinator to relay each message."
+    ],
+    [
+      "Quality coordination",
+      "The coordinator and quality engineer / parallel implementer exchange work and quality updates directly."
     ],
     [
       "Specialist review",
-      "Only the coordinator consults the two frontier models for design and review. Both return their advice to the coordinator."
+      "The coordinator consults the two frontier models for plan, analyze and design. Both return their advice to the coordinator."
     ]
   ],
   "relay": [
     "How the relay works",
-    "Arrows at both ends show who can exchange messages directly.",
+    "Double-headed arrows show which roles can exchange messages directly.",
     "Read the Agent Relay Kit"
   ],
   "channels": [
@@ -277,7 +286,7 @@
     [
       "code",
       "Local delivery",
-      "The local builder checks shared storage for work and writes back results. A private listener can signal new work without a public endpoint."
+      "The primary implementer checks shared storage for work and writes back results. A private listener can signal new work without a public endpoint."
     ]
   ],
   "ecosystem": [
@@ -501,9 +510,9 @@
     ],
     [
       "code",
-      "Local builder",
+      "Primary implementer",
       "Picks up the job",
-      "The builder can poll shared storage, acknowledge the brief and run the checks."
+      "The primary implementer can poll shared storage, acknowledge the brief and run the checks."
     ],
     [
       "report",
@@ -575,10 +584,10 @@
     [
       "check",
       "Approve release",
-      "The CEO reviews the evidence and makes the decision."
+      "The decision owner reviews the evidence and makes the decision."
     ]
   ],
-  "teamPractice": [
+  "rolePractice": [
     "Choose the right model for the job",
     "Use frontier models for design and review, and lower cost or local models for suitable tasks. Give agents reusable skills, rules and structured templates. Automate the steps that can run the same way each time.",
     "Browse reusable agent skills",
