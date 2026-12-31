@@ -13,9 +13,9 @@ window.DELIVERY_GUIDE_DATA = {
       "stories": 70,
       "acceptanceCriteria": 229,
       "screens": 30,
-      "screenStates": 29,
-      "components": 38,
-      "dataPoints": 54,
+      "screenStates": 136,
+      "components": 110,
+      "dataPoints": 185,
       "dataEntities": 186,
       "decisions": 39,
       "sources": 202,
@@ -13218,6 +13218,264 @@ window.DELIVERY_GUIDE_DATA = {
       "storyIds": [
         "US-003",
         "US-022"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-148",
+          "name": "Checkout page content",
+          "parentIds": [
+            "SCR-002"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-002",
+            "SRC-003",
+            "SRC-004"
+          ],
+          "notes": "Standard preview content layout for Checkout page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-149",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-002"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-002",
+            "SRC-003",
+            "SRC-004"
+          ],
+          "notes": "GAP: preview-only state notice for Checkout page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-150",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-002"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-002",
+            "SRC-003",
+            "SRC-004"
+          ],
+          "notes": "Preview primary action for Checkout page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-167",
+          "name": "Checkout page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.checkout-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-149"
+          ],
+          "acIds": [
+            "US-003-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-002/loading."
+        },
+        {
+          "id": "DP-168",
+          "name": "Checkout page ready state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.checkout-page.ready.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "ready"
+          ],
+          "componentIds": [
+            "CMP-149"
+          ],
+          "acIds": [
+            "US-003-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-002/ready."
+        },
+        {
+          "id": "DP-169",
+          "name": "Checkout page recalculating state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.checkout-page.recalculating.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "recalculating"
+          ],
+          "componentIds": [
+            "CMP-149"
+          ],
+          "acIds": [
+            "US-003-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-002/recalculating."
+        },
+        {
+          "id": "DP-170",
+          "name": "Checkout page validation-error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.checkout-page.validationError.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "validation-error"
+          ],
+          "componentIds": [
+            "CMP-149"
+          ],
+          "acIds": [
+            "US-003-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-002/validation-error."
+        },
+        {
+          "id": "DP-171",
+          "name": "Checkout page submitted state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.checkout-page.submitted.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "submitted"
+          ],
+          "componentIds": [
+            "CMP-149"
+          ],
+          "acIds": [
+            "US-003-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-002/submitted."
+        },
+        {
+          "id": "DP-172",
+          "name": "Checkout page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-002Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "ready",
+            "recalculating",
+            "validation-error",
+            "submitted"
+          ],
+          "componentIds": [
+            "CMP-148"
+          ],
+          "acIds": [
+            "US-003-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-002",
+          "stateId": "loading",
+          "trigger": "The checkout is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-150"
+          ],
+          "messageKey": "storefront.checkout-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-003-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-002",
+          "stateId": "ready",
+          "trigger": "The checkout is in the ready state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.checkout-page.ready.message",
+          "nextAction": "Continue from the ready state.",
+          "acIds": [
+            "US-003-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-002",
+          "stateId": "recalculating",
+          "trigger": "The checkout is in the recalculating state.",
+          "disabledComponentIds": [
+            "CMP-150"
+          ],
+          "messageKey": "storefront.checkout-page.recalculating.message",
+          "nextAction": "Continue from the recalculating state.",
+          "acIds": [
+            "US-003-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-002",
+          "stateId": "validation-error",
+          "trigger": "The checkout is in the validation-error state.",
+          "disabledComponentIds": [
+            "CMP-150"
+          ],
+          "messageKey": "storefront.checkout-page.validationError.message",
+          "nextAction": "Continue from the validation-error state.",
+          "acIds": [
+            "US-003-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-002",
+          "stateId": "submitted",
+          "trigger": "The checkout is in the submitted state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.checkout-page.submitted.message",
+          "nextAction": "Continue from the submitted state.",
+          "acIds": [
+            "US-003-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-003-AC-01"
       ]
     },
     {
@@ -13249,6 +13507,192 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "active",
       "storyIds": [
         "US-003"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-151",
+          "name": "Order confirmation page content",
+          "parentIds": [
+            "SCR-003"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-002",
+            "SRC-003",
+            "SRC-004"
+          ],
+          "notes": "Standard preview content layout for Order confirmation page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-152",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-003"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-002",
+            "SRC-003",
+            "SRC-004"
+          ],
+          "notes": "GAP: preview-only state notice for Order confirmation page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-153",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-003"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-002",
+            "SRC-003",
+            "SRC-004"
+          ],
+          "notes": "Preview primary action for Order confirmation page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-173",
+          "name": "Order confirmation page confirmed state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.order-confirmation-page.confirmed.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "confirmed"
+          ],
+          "componentIds": [
+            "CMP-152"
+          ],
+          "acIds": [
+            "US-003-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-003/confirmed."
+        },
+        {
+          "id": "DP-174",
+          "name": "Order confirmation page pending state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.order-confirmation-page.pending.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "pending"
+          ],
+          "componentIds": [
+            "CMP-152"
+          ],
+          "acIds": [
+            "US-003-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-003/pending."
+        },
+        {
+          "id": "DP-175",
+          "name": "Order confirmation page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.order-confirmation-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-152"
+          ],
+          "acIds": [
+            "US-003-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-003/error."
+        },
+        {
+          "id": "DP-176",
+          "name": "Order confirmation page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-003Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "confirmed",
+            "pending",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-151"
+          ],
+          "acIds": [
+            "US-003-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-003",
+          "stateId": "confirmed",
+          "trigger": "The order confirmation is in the confirmed state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.order-confirmation-page.confirmed.message",
+          "nextAction": "Continue from the confirmed state.",
+          "acIds": [
+            "US-003-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-003",
+          "stateId": "pending",
+          "trigger": "The order confirmation is in the pending state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.order-confirmation-page.pending.message",
+          "nextAction": "Continue from the pending state.",
+          "acIds": [
+            "US-003-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-003",
+          "stateId": "error",
+          "trigger": "The order confirmation is in the error state.",
+          "disabledComponentIds": [
+            "CMP-153"
+          ],
+          "messageKey": "storefront.order-confirmation-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-003-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-003-AC-01"
       ]
     },
     {
@@ -13280,6 +13724,225 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-011"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-154",
+          "name": "Login page content",
+          "parentIds": [
+            "SCR-004"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-083",
+            "SRC-004"
+          ],
+          "notes": "Standard preview content layout for Login page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-155",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-004"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-083",
+            "SRC-004"
+          ],
+          "notes": "GAP: preview-only state notice for Login page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-156",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-004"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-083",
+            "SRC-004"
+          ],
+          "notes": "Preview primary action for Login page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-177",
+          "name": "Login page signed-out state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.login-page.signedOut.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "signed-out"
+          ],
+          "componentIds": [
+            "CMP-155"
+          ],
+          "acIds": [
+            "US-011-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-004/signed-out."
+        },
+        {
+          "id": "DP-178",
+          "name": "Login page authenticating state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.login-page.authenticating.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "authenticating"
+          ],
+          "componentIds": [
+            "CMP-155"
+          ],
+          "acIds": [
+            "US-011-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-004/authenticating."
+        },
+        {
+          "id": "DP-179",
+          "name": "Login page validation-error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.login-page.validationError.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "validation-error"
+          ],
+          "componentIds": [
+            "CMP-155"
+          ],
+          "acIds": [
+            "US-011-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-004/validation-error."
+        },
+        {
+          "id": "DP-180",
+          "name": "Login page redirected state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.login-page.redirected.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "redirected"
+          ],
+          "componentIds": [
+            "CMP-155"
+          ],
+          "acIds": [
+            "US-011-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-004/redirected."
+        },
+        {
+          "id": "DP-181",
+          "name": "Login page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-004Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "signed-out",
+            "authenticating",
+            "validation-error",
+            "redirected"
+          ],
+          "componentIds": [
+            "CMP-154"
+          ],
+          "acIds": [
+            "US-011-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-004",
+          "stateId": "signed-out",
+          "trigger": "The login is in the signed-out state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.login-page.signedOut.message",
+          "nextAction": "Continue from the signed-out state.",
+          "acIds": [
+            "US-011-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-004",
+          "stateId": "authenticating",
+          "trigger": "The login is in the authenticating state.",
+          "disabledComponentIds": [
+            "CMP-156"
+          ],
+          "messageKey": "storefront.login-page.authenticating.message",
+          "nextAction": "Continue from the authenticating state.",
+          "acIds": [
+            "US-011-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-004",
+          "stateId": "validation-error",
+          "trigger": "The login is in the validation-error state.",
+          "disabledComponentIds": [
+            "CMP-156"
+          ],
+          "messageKey": "storefront.login-page.validationError.message",
+          "nextAction": "Continue from the validation-error state.",
+          "acIds": [
+            "US-011-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-004",
+          "stateId": "redirected",
+          "trigger": "The login is in the redirected state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.login-page.redirected.message",
+          "nextAction": "Continue from the redirected state.",
+          "acIds": [
+            "US-011-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-011-AC-01"
       ]
     },
     {
@@ -13314,6 +13977,300 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-009"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-157",
+          "name": "Register / Self-Registration page content",
+          "parentIds": [
+            "SCR-005"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-030",
+            "SRC-083",
+            "SRC-004"
+          ],
+          "notes": "Standard preview content layout for Register / Self-Registration page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-158",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-005"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-030",
+            "SRC-083",
+            "SRC-004"
+          ],
+          "notes": "GAP: preview-only state notice for Register / Self-Registration page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-159",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-005"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-030",
+            "SRC-083",
+            "SRC-004"
+          ],
+          "notes": "Preview primary action for Register / Self-Registration page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-182",
+          "name": "Register / Self-Registration page form state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.register-self-registration-page.form.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "form"
+          ],
+          "componentIds": [
+            "CMP-158"
+          ],
+          "acIds": [
+            "US-009-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-005/form."
+        },
+        {
+          "id": "DP-183",
+          "name": "Register / Self-Registration page validating state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.register-self-registration-page.validating.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "validating"
+          ],
+          "componentIds": [
+            "CMP-158"
+          ],
+          "acIds": [
+            "US-009-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-005/validating."
+        },
+        {
+          "id": "DP-184",
+          "name": "Register / Self-Registration page submitting state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.register-self-registration-page.submitting.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "submitting"
+          ],
+          "componentIds": [
+            "CMP-158"
+          ],
+          "acIds": [
+            "US-009-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-005/submitting."
+        },
+        {
+          "id": "DP-185",
+          "name": "Register / Self-Registration page verification-pending state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.register-self-registration-page.verificationPending.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "verification-pending"
+          ],
+          "componentIds": [
+            "CMP-158"
+          ],
+          "acIds": [
+            "US-009-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-005/verification-pending."
+        },
+        {
+          "id": "DP-186",
+          "name": "Register / Self-Registration page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.register-self-registration-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-158"
+          ],
+          "acIds": [
+            "US-009-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-005/error."
+        },
+        {
+          "id": "DP-187",
+          "name": "Register / Self-Registration page success state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.register-self-registration-page.success.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "success"
+          ],
+          "componentIds": [
+            "CMP-158"
+          ],
+          "acIds": [
+            "US-009-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-005/success."
+        },
+        {
+          "id": "DP-188",
+          "name": "Register / Self-Registration page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-005Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "form",
+            "validating",
+            "submitting",
+            "verification-pending",
+            "error",
+            "success"
+          ],
+          "componentIds": [
+            "CMP-157"
+          ],
+          "acIds": [
+            "US-009-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-005",
+          "stateId": "form",
+          "trigger": "The register / self-registration is in the form state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.register-self-registration-page.form.message",
+          "nextAction": "Continue from the form state.",
+          "acIds": [
+            "US-009-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-005",
+          "stateId": "validating",
+          "trigger": "The register / self-registration is in the validating state.",
+          "disabledComponentIds": [
+            "CMP-159"
+          ],
+          "messageKey": "storefront.register-self-registration-page.validating.message",
+          "nextAction": "Continue from the validating state.",
+          "acIds": [
+            "US-009-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-005",
+          "stateId": "submitting",
+          "trigger": "The register / self-registration is in the submitting state.",
+          "disabledComponentIds": [
+            "CMP-159"
+          ],
+          "messageKey": "storefront.register-self-registration-page.submitting.message",
+          "nextAction": "Continue from the submitting state.",
+          "acIds": [
+            "US-009-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-005",
+          "stateId": "verification-pending",
+          "trigger": "The register / self-registration is in the verification-pending state.",
+          "disabledComponentIds": [
+            "CMP-159"
+          ],
+          "messageKey": "storefront.register-self-registration-page.verificationPending.message",
+          "nextAction": "Continue from the verification-pending state.",
+          "acIds": [
+            "US-009-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-005",
+          "stateId": "error",
+          "trigger": "The register / self-registration is in the error state.",
+          "disabledComponentIds": [
+            "CMP-159"
+          ],
+          "messageKey": "storefront.register-self-registration-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-009-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-005",
+          "stateId": "success",
+          "trigger": "The register / self-registration is in the success state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.register-self-registration-page.success.message",
+          "nextAction": "Continue from the success state.",
+          "acIds": [
+            "US-009-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-009-AC-01"
       ]
     },
     {
@@ -13343,6 +14300,225 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-011"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-160",
+          "name": "Forgot Password page content",
+          "parentIds": [
+            "SCR-006"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-083",
+            "SRC-004"
+          ],
+          "notes": "Standard preview content layout for Forgot Password page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-161",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-006"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-083",
+            "SRC-004"
+          ],
+          "notes": "GAP: preview-only state notice for Forgot Password page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-162",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-006"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-083",
+            "SRC-004"
+          ],
+          "notes": "Preview primary action for Forgot Password page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-189",
+          "name": "Forgot Password page form state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.forgot-password-page.form.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "form"
+          ],
+          "componentIds": [
+            "CMP-161"
+          ],
+          "acIds": [
+            "US-011-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-006/form."
+        },
+        {
+          "id": "DP-190",
+          "name": "Forgot Password page validation-error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.forgot-password-page.validationError.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "validation-error"
+          ],
+          "componentIds": [
+            "CMP-161"
+          ],
+          "acIds": [
+            "US-011-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-006/validation-error."
+        },
+        {
+          "id": "DP-191",
+          "name": "Forgot Password page submitted state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.forgot-password-page.submitted.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "submitted"
+          ],
+          "componentIds": [
+            "CMP-161"
+          ],
+          "acIds": [
+            "US-011-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-006/submitted."
+        },
+        {
+          "id": "DP-192",
+          "name": "Forgot Password page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.forgot-password-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-161"
+          ],
+          "acIds": [
+            "US-011-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-006/error."
+        },
+        {
+          "id": "DP-193",
+          "name": "Forgot Password page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-006Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "form",
+            "validation-error",
+            "submitted",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-160"
+          ],
+          "acIds": [
+            "US-011-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-006",
+          "stateId": "form",
+          "trigger": "The forgot password is in the form state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.forgot-password-page.form.message",
+          "nextAction": "Continue from the form state.",
+          "acIds": [
+            "US-011-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-006",
+          "stateId": "validation-error",
+          "trigger": "The forgot password is in the validation-error state.",
+          "disabledComponentIds": [
+            "CMP-162"
+          ],
+          "messageKey": "storefront.forgot-password-page.validationError.message",
+          "nextAction": "Continue from the validation-error state.",
+          "acIds": [
+            "US-011-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-006",
+          "stateId": "submitted",
+          "trigger": "The forgot password is in the submitted state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.forgot-password-page.submitted.message",
+          "nextAction": "Continue from the submitted state.",
+          "acIds": [
+            "US-011-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-006",
+          "stateId": "error",
+          "trigger": "The forgot password is in the error state.",
+          "disabledComponentIds": [
+            "CMP-162"
+          ],
+          "messageKey": "storefront.forgot-password-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-011-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-011-AC-01"
       ]
     },
     {
@@ -13374,6 +14550,225 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-006"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-163",
+          "name": "Change Password page content",
+          "parentIds": [
+            "SCR-007"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-083"
+          ],
+          "notes": "Standard preview content layout for Change Password page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-164",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-007"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-083"
+          ],
+          "notes": "GAP: preview-only state notice for Change Password page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-165",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-007"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-083"
+          ],
+          "notes": "Preview primary action for Change Password page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-194",
+          "name": "Change Password page form state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.change-password-page.form.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "form"
+          ],
+          "componentIds": [
+            "CMP-164"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-007/form."
+        },
+        {
+          "id": "DP-195",
+          "name": "Change Password page validation-error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.change-password-page.validationError.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "validation-error"
+          ],
+          "componentIds": [
+            "CMP-164"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-007/validation-error."
+        },
+        {
+          "id": "DP-196",
+          "name": "Change Password page submitting state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.change-password-page.submitting.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "submitting"
+          ],
+          "componentIds": [
+            "CMP-164"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-007/submitting."
+        },
+        {
+          "id": "DP-197",
+          "name": "Change Password page success state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.change-password-page.success.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "success"
+          ],
+          "componentIds": [
+            "CMP-164"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-007/success."
+        },
+        {
+          "id": "DP-198",
+          "name": "Change Password page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-007Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "form",
+            "validation-error",
+            "submitting",
+            "success"
+          ],
+          "componentIds": [
+            "CMP-163"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-007",
+          "stateId": "form",
+          "trigger": "The change password is in the form state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.change-password-page.form.message",
+          "nextAction": "Continue from the form state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-007",
+          "stateId": "validation-error",
+          "trigger": "The change password is in the validation-error state.",
+          "disabledComponentIds": [
+            "CMP-165"
+          ],
+          "messageKey": "storefront.change-password-page.validationError.message",
+          "nextAction": "Continue from the validation-error state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-007",
+          "stateId": "submitting",
+          "trigger": "The change password is in the submitting state.",
+          "disabledComponentIds": [
+            "CMP-165"
+          ],
+          "messageKey": "storefront.change-password-page.submitting.message",
+          "nextAction": "Continue from the submitting state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-007",
+          "stateId": "success",
+          "trigger": "The change password is in the success state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.change-password-page.success.message",
+          "nextAction": "Continue from the success state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-006-AC-01"
       ]
     },
     {
@@ -13411,6 +14806,266 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-006"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-166",
+          "name": "My Account page content",
+          "parentIds": [
+            "SCR-008"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076",
+            "SRC-083"
+          ],
+          "notes": "Standard preview content layout for My Account page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-167",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-008"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076",
+            "SRC-083"
+          ],
+          "notes": "GAP: preview-only state notice for My Account page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-168",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-008"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076",
+            "SRC-083"
+          ],
+          "notes": "Preview primary action for My Account page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-199",
+          "name": "My Account page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.my-account-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-167"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-008/loading."
+        },
+        {
+          "id": "DP-200",
+          "name": "My Account page ready state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.my-account-page.ready.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "ready"
+          ],
+          "componentIds": [
+            "CMP-167"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-008/ready."
+        },
+        {
+          "id": "DP-201",
+          "name": "My Account page empty state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.my-account-page.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-167"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-008/empty."
+        },
+        {
+          "id": "DP-202",
+          "name": "My Account page denied state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.my-account-page.denied.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "denied"
+          ],
+          "componentIds": [
+            "CMP-167"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-008/denied."
+        },
+        {
+          "id": "DP-203",
+          "name": "My Account page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.my-account-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-167"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-008/error."
+        },
+        {
+          "id": "DP-204",
+          "name": "My Account page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-008Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "ready",
+            "empty",
+            "denied",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-166"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-008",
+          "stateId": "loading",
+          "trigger": "The my account is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-168"
+          ],
+          "messageKey": "storefront.my-account-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-008",
+          "stateId": "ready",
+          "trigger": "The my account is in the ready state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.my-account-page.ready.message",
+          "nextAction": "Continue from the ready state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-008",
+          "stateId": "empty",
+          "trigger": "The my account is in the empty state.",
+          "disabledComponentIds": [
+            "CMP-168"
+          ],
+          "messageKey": "storefront.my-account-page.empty.message",
+          "nextAction": "Continue from the empty state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-008",
+          "stateId": "denied",
+          "trigger": "The my account is in the denied state.",
+          "disabledComponentIds": [
+            "CMP-168"
+          ],
+          "messageKey": "storefront.my-account-page.denied.message",
+          "nextAction": "Continue from the denied state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-008",
+          "stateId": "error",
+          "trigger": "The my account is in the error state.",
+          "disabledComponentIds": [
+            "CMP-168"
+          ],
+          "messageKey": "storefront.my-account-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-006-AC-01"
       ]
     },
     {
@@ -13445,6 +15100,262 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-006"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-169",
+          "name": "Profile page content",
+          "parentIds": [
+            "SCR-009"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076",
+            "SRC-083"
+          ],
+          "notes": "Standard preview content layout for Profile page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-170",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-009"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076",
+            "SRC-083"
+          ],
+          "notes": "GAP: preview-only state notice for Profile page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-171",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-009"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076",
+            "SRC-083"
+          ],
+          "notes": "Preview primary action for Profile page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-205",
+          "name": "Profile page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.profile-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-170"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-009/loading."
+        },
+        {
+          "id": "DP-206",
+          "name": "Profile page view state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.profile-page.view.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "view"
+          ],
+          "componentIds": [
+            "CMP-170"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-009/view."
+        },
+        {
+          "id": "DP-207",
+          "name": "Profile page edit state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.profile-page.edit.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "edit"
+          ],
+          "componentIds": [
+            "CMP-170"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-009/edit."
+        },
+        {
+          "id": "DP-208",
+          "name": "Profile page validation-error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.profile-page.validationError.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "validation-error"
+          ],
+          "componentIds": [
+            "CMP-170"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-009/validation-error."
+        },
+        {
+          "id": "DP-209",
+          "name": "Profile page saved state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.profile-page.saved.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "saved"
+          ],
+          "componentIds": [
+            "CMP-170"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-009/saved."
+        },
+        {
+          "id": "DP-210",
+          "name": "Profile page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-009Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "view",
+            "edit",
+            "validation-error",
+            "saved"
+          ],
+          "componentIds": [
+            "CMP-169"
+          ],
+          "acIds": [
+            "US-006-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-009",
+          "stateId": "loading",
+          "trigger": "The profile is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-171"
+          ],
+          "messageKey": "storefront.profile-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-009",
+          "stateId": "view",
+          "trigger": "The profile is in the view state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.profile-page.view.message",
+          "nextAction": "Continue from the view state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-009",
+          "stateId": "edit",
+          "trigger": "The profile is in the edit state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.profile-page.edit.message",
+          "nextAction": "Continue from the edit state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-009",
+          "stateId": "validation-error",
+          "trigger": "The profile is in the validation-error state.",
+          "disabledComponentIds": [
+            "CMP-171"
+          ],
+          "messageKey": "storefront.profile-page.validationError.message",
+          "nextAction": "Continue from the validation-error state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-009",
+          "stateId": "saved",
+          "trigger": "The profile is in the saved state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.profile-page.saved.message",
+          "nextAction": "Continue from the saved state.",
+          "acIds": [
+            "US-006-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-006-AC-01"
       ]
     },
     {
@@ -13479,6 +15390,261 @@ window.DELIVERY_GUIDE_DATA = {
       "storyIds": [
         "US-007",
         "US-008"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-172",
+          "name": "Address List page content",
+          "parentIds": [
+            "SCR-010"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "Standard preview content layout for Address List page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-173",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-010"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "GAP: preview-only state notice for Address List page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-174",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-010"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "Preview primary action for Address List page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-211",
+          "name": "Address List page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.address-list-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-173"
+          ],
+          "acIds": [
+            "US-007-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-010/loading."
+        },
+        {
+          "id": "DP-212",
+          "name": "Address List page empty state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.address-list-page.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-173"
+          ],
+          "acIds": [
+            "US-007-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-010/empty."
+        },
+        {
+          "id": "DP-213",
+          "name": "Address List page populated state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.address-list-page.populated.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-173"
+          ],
+          "acIds": [
+            "US-007-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-010/populated."
+        },
+        {
+          "id": "DP-214",
+          "name": "Address List page delete-confirm state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.address-list-page.deleteConfirm.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "delete-confirm"
+          ],
+          "componentIds": [
+            "CMP-173"
+          ],
+          "acIds": [
+            "US-007-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-010/delete-confirm."
+        },
+        {
+          "id": "DP-215",
+          "name": "Address List page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.address-list-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-173"
+          ],
+          "acIds": [
+            "US-007-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-010/error."
+        },
+        {
+          "id": "DP-216",
+          "name": "Address List page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-010Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "empty",
+            "populated",
+            "delete-confirm",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-172"
+          ],
+          "acIds": [
+            "US-007-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-010",
+          "stateId": "loading",
+          "trigger": "The address list is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-174"
+          ],
+          "messageKey": "storefront.address-list-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-007-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-010",
+          "stateId": "empty",
+          "trigger": "The address list is in the empty state.",
+          "disabledComponentIds": [
+            "CMP-174"
+          ],
+          "messageKey": "storefront.address-list-page.empty.message",
+          "nextAction": "Continue from the empty state.",
+          "acIds": [
+            "US-007-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-010",
+          "stateId": "populated",
+          "trigger": "The address list is in the populated state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.address-list-page.populated.message",
+          "nextAction": "Continue from the populated state.",
+          "acIds": [
+            "US-007-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-010",
+          "stateId": "delete-confirm",
+          "trigger": "The address list is in the delete-confirm state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.address-list-page.deleteConfirm.message",
+          "nextAction": "Continue from the delete-confirm state.",
+          "acIds": [
+            "US-007-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-010",
+          "stateId": "error",
+          "trigger": "The address list is in the error state.",
+          "disabledComponentIds": [
+            "CMP-174"
+          ],
+          "messageKey": "storefront.address-list-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-007-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-007-AC-01"
       ]
     },
     {
@@ -13511,6 +15677,225 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-007"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-175",
+          "name": "Address Form page content",
+          "parentIds": [
+            "SCR-011"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "Standard preview content layout for Address Form page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-176",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-011"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "GAP: preview-only state notice for Address Form page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-177",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-011"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "Preview primary action for Address Form page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-217",
+          "name": "Address Form page form state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.address-form-page.form.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "form"
+          ],
+          "componentIds": [
+            "CMP-176"
+          ],
+          "acIds": [
+            "US-007-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-011/form."
+        },
+        {
+          "id": "DP-218",
+          "name": "Address Form page validating state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.address-form-page.validating.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "validating"
+          ],
+          "componentIds": [
+            "CMP-176"
+          ],
+          "acIds": [
+            "US-007-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-011/validating."
+        },
+        {
+          "id": "DP-219",
+          "name": "Address Form page save-error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.address-form-page.saveError.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "save-error"
+          ],
+          "componentIds": [
+            "CMP-176"
+          ],
+          "acIds": [
+            "US-007-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-011/save-error."
+        },
+        {
+          "id": "DP-220",
+          "name": "Address Form page saved state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.address-form-page.saved.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "saved"
+          ],
+          "componentIds": [
+            "CMP-176"
+          ],
+          "acIds": [
+            "US-007-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-011/saved."
+        },
+        {
+          "id": "DP-221",
+          "name": "Address Form page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-011Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "form",
+            "validating",
+            "save-error",
+            "saved"
+          ],
+          "componentIds": [
+            "CMP-175"
+          ],
+          "acIds": [
+            "US-007-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-011",
+          "stateId": "form",
+          "trigger": "The address form is in the form state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.address-form-page.form.message",
+          "nextAction": "Continue from the form state.",
+          "acIds": [
+            "US-007-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-011",
+          "stateId": "validating",
+          "trigger": "The address form is in the validating state.",
+          "disabledComponentIds": [
+            "CMP-177"
+          ],
+          "messageKey": "storefront.address-form-page.validating.message",
+          "nextAction": "Continue from the validating state.",
+          "acIds": [
+            "US-007-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-011",
+          "stateId": "save-error",
+          "trigger": "The address form is in the save-error state.",
+          "disabledComponentIds": [
+            "CMP-177"
+          ],
+          "messageKey": "storefront.address-form-page.saveError.message",
+          "nextAction": "Continue from the save-error state.",
+          "acIds": [
+            "US-007-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-011",
+          "stateId": "saved",
+          "trigger": "The address form is in the saved state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.address-form-page.saved.message",
+          "nextAction": "Continue from the saved state.",
+          "acIds": [
+            "US-007-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-007-AC-01"
       ]
     },
     {
@@ -13551,6 +15936,230 @@ window.DELIVERY_GUIDE_DATA = {
       "storyIds": [
         "US-010",
         "US-014"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-178",
+          "name": "Commerce Storefront (Home) page content",
+          "parentIds": [
+            "SCR-012"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-006",
+            "SRC-075"
+          ],
+          "notes": "Standard preview content layout for Commerce Storefront (Home) page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-179",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-012"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-006",
+            "SRC-075"
+          ],
+          "notes": "GAP: preview-only state notice for Commerce Storefront (Home) page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-180",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-012"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-006",
+            "SRC-075"
+          ],
+          "notes": "Preview primary action for Commerce Storefront (Home) page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-222",
+          "name": "Commerce Storefront (Home) page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.commerce-storefront-home-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-179"
+          ],
+          "acIds": [
+            "US-010-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-012/loading."
+        },
+        {
+          "id": "DP-223",
+          "name": "Commerce Storefront (Home) page ready state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.commerce-storefront-home-page.ready.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "ready"
+          ],
+          "componentIds": [
+            "CMP-179"
+          ],
+          "acIds": [
+            "US-010-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-012/ready."
+        },
+        {
+          "id": "DP-224",
+          "name": "Commerce Storefront (Home) page empty state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.commerce-storefront-home-page.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-179"
+          ],
+          "acIds": [
+            "US-010-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-012/empty."
+        },
+        {
+          "id": "DP-225",
+          "name": "Commerce Storefront (Home) page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.commerce-storefront-home-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-179"
+          ],
+          "acIds": [
+            "US-010-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-012/error."
+        },
+        {
+          "id": "DP-226",
+          "name": "Commerce Storefront (Home) page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-012Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "ready",
+            "empty",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-178"
+          ],
+          "acIds": [
+            "US-010-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-012",
+          "stateId": "loading",
+          "trigger": "The commerce storefront (home) is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-180"
+          ],
+          "messageKey": "storefront.commerce-storefront-home-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-010-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-012",
+          "stateId": "ready",
+          "trigger": "The commerce storefront (home) is in the ready state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.commerce-storefront-home-page.ready.message",
+          "nextAction": "Continue from the ready state.",
+          "acIds": [
+            "US-010-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-012",
+          "stateId": "empty",
+          "trigger": "The commerce storefront (home) is in the empty state.",
+          "disabledComponentIds": [
+            "CMP-180"
+          ],
+          "messageKey": "storefront.commerce-storefront-home-page.empty.message",
+          "nextAction": "Continue from the empty state.",
+          "acIds": [
+            "US-010-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-012",
+          "stateId": "error",
+          "trigger": "The commerce storefront (home) is in the error state.",
+          "disabledComponentIds": [
+            "CMP-180"
+          ],
+          "messageKey": "storefront.commerce-storefront-home-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-010-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-010-AC-01"
       ]
     },
     {
@@ -15109,6 +17718,227 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-017"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-181",
+          "name": "My Lists / Wishlist page content",
+          "parentIds": [
+            "SCR-016"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-075"
+          ],
+          "notes": "Standard preview content layout for My Lists / Wishlist page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-182",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-016"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-075"
+          ],
+          "notes": "GAP: preview-only state notice for My Lists / Wishlist page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-183",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-016"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-075"
+          ],
+          "notes": "Preview primary action for My Lists / Wishlist page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-227",
+          "name": "My Lists / Wishlist page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.my-lists-wishlist-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-182"
+          ],
+          "acIds": [
+            "US-017-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-016/loading."
+        },
+        {
+          "id": "DP-228",
+          "name": "My Lists / Wishlist page empty state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.my-lists-wishlist-page.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-182"
+          ],
+          "acIds": [
+            "US-017-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-016/empty."
+        },
+        {
+          "id": "DP-229",
+          "name": "My Lists / Wishlist page populated state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.my-lists-wishlist-page.populated.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-182"
+          ],
+          "acIds": [
+            "US-017-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-016/populated."
+        },
+        {
+          "id": "DP-230",
+          "name": "My Lists / Wishlist page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.my-lists-wishlist-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-182"
+          ],
+          "acIds": [
+            "US-017-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-016/error."
+        },
+        {
+          "id": "DP-231",
+          "name": "My Lists / Wishlist page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-016Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "empty",
+            "populated",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-181"
+          ],
+          "acIds": [
+            "US-017-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-016",
+          "stateId": "loading",
+          "trigger": "The my lists / wishlist is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-183"
+          ],
+          "messageKey": "storefront.my-lists-wishlist-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-017-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-016",
+          "stateId": "empty",
+          "trigger": "The my lists / wishlist is in the empty state.",
+          "disabledComponentIds": [
+            "CMP-183"
+          ],
+          "messageKey": "storefront.my-lists-wishlist-page.empty.message",
+          "nextAction": "Continue from the empty state.",
+          "acIds": [
+            "US-017-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-016",
+          "stateId": "populated",
+          "trigger": "The my lists / wishlist is in the populated state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.my-lists-wishlist-page.populated.message",
+          "nextAction": "Continue from the populated state.",
+          "acIds": [
+            "US-017-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-016",
+          "stateId": "error",
+          "trigger": "The my lists / wishlist is in the error state.",
+          "disabledComponentIds": [
+            "CMP-183"
+          ],
+          "messageKey": "storefront.my-lists-wishlist-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-017-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-017-AC-01"
       ]
     },
     {
@@ -15141,6 +17971,227 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-026"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-184",
+          "name": "Cart List page content",
+          "parentIds": [
+            "SCR-017"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-077"
+          ],
+          "notes": "Standard preview content layout for Cart List page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-185",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-017"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-077"
+          ],
+          "notes": "GAP: preview-only state notice for Cart List page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-186",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-017"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-077"
+          ],
+          "notes": "Preview primary action for Cart List page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-232",
+          "name": "Cart List page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.cart-list-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-185"
+          ],
+          "acIds": [
+            "US-026-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-017/loading."
+        },
+        {
+          "id": "DP-233",
+          "name": "Cart List page empty state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.cart-list-page.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-185"
+          ],
+          "acIds": [
+            "US-026-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-017/empty."
+        },
+        {
+          "id": "DP-234",
+          "name": "Cart List page populated state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.cart-list-page.populated.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-185"
+          ],
+          "acIds": [
+            "US-026-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-017/populated."
+        },
+        {
+          "id": "DP-235",
+          "name": "Cart List page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.cart-list-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-185"
+          ],
+          "acIds": [
+            "US-026-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-017/error."
+        },
+        {
+          "id": "DP-236",
+          "name": "Cart List page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-017Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "empty",
+            "populated",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-184"
+          ],
+          "acIds": [
+            "US-026-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-017",
+          "stateId": "loading",
+          "trigger": "The cart list is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-186"
+          ],
+          "messageKey": "storefront.cart-list-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-026-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-017",
+          "stateId": "empty",
+          "trigger": "The cart list is in the empty state.",
+          "disabledComponentIds": [
+            "CMP-186"
+          ],
+          "messageKey": "storefront.cart-list-page.empty.message",
+          "nextAction": "Continue from the empty state.",
+          "acIds": [
+            "US-026-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-017",
+          "stateId": "populated",
+          "trigger": "The cart list is in the populated state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.cart-list-page.populated.message",
+          "nextAction": "Continue from the populated state.",
+          "acIds": [
+            "US-026-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-017",
+          "stateId": "error",
+          "trigger": "The cart list is in the error state.",
+          "disabledComponentIds": [
+            "CMP-186"
+          ],
+          "messageKey": "storefront.cart-list-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-026-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-026-AC-01"
       ]
     },
     {
@@ -15177,6 +18228,266 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-026"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-187",
+          "name": "Cart Detail page content",
+          "parentIds": [
+            "SCR-018"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-075",
+            "SRC-077"
+          ],
+          "notes": "Standard preview content layout for Cart Detail page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-188",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-018"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-075",
+            "SRC-077"
+          ],
+          "notes": "GAP: preview-only state notice for Cart Detail page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-189",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-018"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-075",
+            "SRC-077"
+          ],
+          "notes": "Preview primary action for Cart Detail page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-237",
+          "name": "Cart Detail page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.cart-detail-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-188"
+          ],
+          "acIds": [
+            "US-026-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-018/loading."
+        },
+        {
+          "id": "DP-238",
+          "name": "Cart Detail page ready state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.cart-detail-page.ready.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "ready"
+          ],
+          "componentIds": [
+            "CMP-188"
+          ],
+          "acIds": [
+            "US-026-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-018/ready."
+        },
+        {
+          "id": "DP-239",
+          "name": "Cart Detail page empty state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.cart-detail-page.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-188"
+          ],
+          "acIds": [
+            "US-026-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-018/empty."
+        },
+        {
+          "id": "DP-240",
+          "name": "Cart Detail page locked state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.cart-detail-page.locked.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "locked"
+          ],
+          "componentIds": [
+            "CMP-188"
+          ],
+          "acIds": [
+            "US-026-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-018/locked."
+        },
+        {
+          "id": "DP-241",
+          "name": "Cart Detail page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.cart-detail-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-188"
+          ],
+          "acIds": [
+            "US-026-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-018/error."
+        },
+        {
+          "id": "DP-242",
+          "name": "Cart Detail page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-018Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "ready",
+            "empty",
+            "locked",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-187"
+          ],
+          "acIds": [
+            "US-026-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-018",
+          "stateId": "loading",
+          "trigger": "The cart detail is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-189"
+          ],
+          "messageKey": "storefront.cart-detail-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-026-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-018",
+          "stateId": "ready",
+          "trigger": "The cart detail is in the ready state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.cart-detail-page.ready.message",
+          "nextAction": "Continue from the ready state.",
+          "acIds": [
+            "US-026-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-018",
+          "stateId": "empty",
+          "trigger": "The cart detail is in the empty state.",
+          "disabledComponentIds": [
+            "CMP-189"
+          ],
+          "messageKey": "storefront.cart-detail-page.empty.message",
+          "nextAction": "Continue from the empty state.",
+          "acIds": [
+            "US-026-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-018",
+          "stateId": "locked",
+          "trigger": "The cart detail is in the locked state.",
+          "disabledComponentIds": [
+            "CMP-189"
+          ],
+          "messageKey": "storefront.cart-detail-page.locked.message",
+          "nextAction": "Continue from the locked state.",
+          "acIds": [
+            "US-026-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-018",
+          "stateId": "error",
+          "trigger": "The cart detail is in the error state.",
+          "disabledComponentIds": [
+            "CMP-189"
+          ],
+          "messageKey": "storefront.cart-detail-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-026-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-026-AC-01"
       ]
     },
     {
@@ -15209,6 +18520,225 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-027"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-190",
+          "name": "Quick Order page content",
+          "parentIds": [
+            "SCR-019"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-075"
+          ],
+          "notes": "Standard preview content layout for Quick Order page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-191",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-019"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-075"
+          ],
+          "notes": "GAP: preview-only state notice for Quick Order page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-192",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-019"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-075"
+          ],
+          "notes": "Preview primary action for Quick Order page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-243",
+          "name": "Quick Order page form state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quick-order-page.form.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "form"
+          ],
+          "componentIds": [
+            "CMP-191"
+          ],
+          "acIds": [
+            "US-027-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-019/form."
+        },
+        {
+          "id": "DP-244",
+          "name": "Quick Order page validating state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quick-order-page.validating.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "validating"
+          ],
+          "componentIds": [
+            "CMP-191"
+          ],
+          "acIds": [
+            "US-027-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-019/validating."
+        },
+        {
+          "id": "DP-245",
+          "name": "Quick Order page partial-success state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quick-order-page.partialSuccess.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "partial-success"
+          ],
+          "componentIds": [
+            "CMP-191"
+          ],
+          "acIds": [
+            "US-027-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-019/partial-success."
+        },
+        {
+          "id": "DP-246",
+          "name": "Quick Order page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quick-order-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-191"
+          ],
+          "acIds": [
+            "US-027-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-019/error."
+        },
+        {
+          "id": "DP-247",
+          "name": "Quick Order page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-019Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "form",
+            "validating",
+            "partial-success",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-190"
+          ],
+          "acIds": [
+            "US-027-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-019",
+          "stateId": "form",
+          "trigger": "The quick order is in the form state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.quick-order-page.form.message",
+          "nextAction": "Continue from the form state.",
+          "acIds": [
+            "US-027-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-019",
+          "stateId": "validating",
+          "trigger": "The quick order is in the validating state.",
+          "disabledComponentIds": [
+            "CMP-192"
+          ],
+          "messageKey": "storefront.quick-order-page.validating.message",
+          "nextAction": "Continue from the validating state.",
+          "acIds": [
+            "US-027-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-019",
+          "stateId": "partial-success",
+          "trigger": "The quick order is in the partial-success state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.quick-order-page.partialSuccess.message",
+          "nextAction": "Continue from the partial-success state.",
+          "acIds": [
+            "US-027-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-019",
+          "stateId": "error",
+          "trigger": "The quick order is in the error state.",
+          "disabledComponentIds": [
+            "CMP-192"
+          ],
+          "messageKey": "storefront.quick-order-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-027-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-027-AC-01"
       ]
     },
     {
@@ -15241,7 +18771,268 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-082"
       ],
       "status": "draft",
-      "storyIds": []
+      "storyIds": [],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-193",
+          "name": "Split Shipment page content",
+          "parentIds": [
+            "SCR-020"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-082"
+          ],
+          "notes": "Standard preview content layout for Split Shipment page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-194",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-020"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-082"
+          ],
+          "notes": "GAP: preview-only state notice for Split Shipment page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-195",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-020"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-082"
+          ],
+          "notes": "Preview primary action for Split Shipment page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-248",
+          "name": "Split Shipment page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.split-shipment-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-194"
+          ],
+          "acIds": [],
+          "notes": "GAP: Preview state copy for SCR-020/loading."
+        },
+        {
+          "id": "DP-249",
+          "name": "Split Shipment page editing state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.split-shipment-page.editing.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "editing"
+          ],
+          "componentIds": [
+            "CMP-194"
+          ],
+          "acIds": [],
+          "notes": "GAP: Preview state copy for SCR-020/editing."
+        },
+        {
+          "id": "DP-250",
+          "name": "Split Shipment page validating state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.split-shipment-page.validating.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "validating"
+          ],
+          "componentIds": [
+            "CMP-194"
+          ],
+          "acIds": [],
+          "notes": "GAP: Preview state copy for SCR-020/validating."
+        },
+        {
+          "id": "DP-251",
+          "name": "Split Shipment page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.split-shipment-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-194"
+          ],
+          "acIds": [],
+          "notes": "GAP: Preview state copy for SCR-020/error."
+        },
+        {
+          "id": "DP-252",
+          "name": "Split Shipment page ready state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.split-shipment-page.ready.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "ready"
+          ],
+          "componentIds": [
+            "CMP-194"
+          ],
+          "acIds": [],
+          "notes": "GAP: Preview state copy for SCR-020/ready."
+        },
+        {
+          "id": "DP-253",
+          "name": "Split Shipment page placeholder state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.split-shipment-page.placeholder.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "placeholder"
+          ],
+          "componentIds": [
+            "CMP-194"
+          ],
+          "acIds": [],
+          "notes": "GAP: Preview state copy for SCR-020/placeholder."
+        },
+        {
+          "id": "DP-254",
+          "name": "Split Shipment page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-020Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "editing",
+            "validating",
+            "error",
+            "ready",
+            "placeholder"
+          ],
+          "componentIds": [
+            "CMP-193"
+          ],
+          "acIds": [],
+          "notes": "GAP: Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-020",
+          "stateId": "loading",
+          "trigger": "The split shipment is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-195"
+          ],
+          "messageKey": "storefront.split-shipment-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": []
+        },
+        {
+          "screenId": "SCR-020",
+          "stateId": "editing",
+          "trigger": "The split shipment is in the editing state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.split-shipment-page.editing.message",
+          "nextAction": "Continue from the editing state.",
+          "acIds": []
+        },
+        {
+          "screenId": "SCR-020",
+          "stateId": "validating",
+          "trigger": "The split shipment is in the validating state.",
+          "disabledComponentIds": [
+            "CMP-195"
+          ],
+          "messageKey": "storefront.split-shipment-page.validating.message",
+          "nextAction": "Continue from the validating state.",
+          "acIds": []
+        },
+        {
+          "screenId": "SCR-020",
+          "stateId": "error",
+          "trigger": "The split shipment is in the error state.",
+          "disabledComponentIds": [
+            "CMP-195"
+          ],
+          "messageKey": "storefront.split-shipment-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": []
+        },
+        {
+          "screenId": "SCR-020",
+          "stateId": "ready",
+          "trigger": "The split shipment is in the ready state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.split-shipment-page.ready.message",
+          "nextAction": "Continue from the ready state.",
+          "acIds": []
+        },
+        {
+          "screenId": "SCR-020",
+          "stateId": "placeholder",
+          "trigger": "The split shipment is in the placeholder state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.split-shipment-page.placeholder.message",
+          "nextAction": "Continue from the placeholder state.",
+          "acIds": []
+        }
+      ],
+      "screenAcIds": []
     },
     {
       "id": "SCR-021",
@@ -15273,6 +19064,227 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-028"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-196",
+          "name": "Order Templates list page content",
+          "parentIds": [
+            "SCR-021"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-081"
+          ],
+          "notes": "Standard preview content layout for Order Templates list page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-197",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-021"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-081"
+          ],
+          "notes": "GAP: preview-only state notice for Order Templates list page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-198",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-021"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-081"
+          ],
+          "notes": "Preview primary action for Order Templates list page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-255",
+          "name": "Order Templates list page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.order-templates-list-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-197"
+          ],
+          "acIds": [
+            "US-028-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-021/loading."
+        },
+        {
+          "id": "DP-256",
+          "name": "Order Templates list page empty state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.order-templates-list-page.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-197"
+          ],
+          "acIds": [
+            "US-028-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-021/empty."
+        },
+        {
+          "id": "DP-257",
+          "name": "Order Templates list page populated state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.order-templates-list-page.populated.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-197"
+          ],
+          "acIds": [
+            "US-028-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-021/populated."
+        },
+        {
+          "id": "DP-258",
+          "name": "Order Templates list page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.order-templates-list-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-197"
+          ],
+          "acIds": [
+            "US-028-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-021/error."
+        },
+        {
+          "id": "DP-259",
+          "name": "Order Templates list page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-021Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "empty",
+            "populated",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-196"
+          ],
+          "acIds": [
+            "US-028-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-021",
+          "stateId": "loading",
+          "trigger": "The order templates list is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-198"
+          ],
+          "messageKey": "storefront.order-templates-list-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-028-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-021",
+          "stateId": "empty",
+          "trigger": "The order templates list is in the empty state.",
+          "disabledComponentIds": [
+            "CMP-198"
+          ],
+          "messageKey": "storefront.order-templates-list-page.empty.message",
+          "nextAction": "Continue from the empty state.",
+          "acIds": [
+            "US-028-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-021",
+          "stateId": "populated",
+          "trigger": "The order templates list is in the populated state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.order-templates-list-page.populated.message",
+          "nextAction": "Continue from the populated state.",
+          "acIds": [
+            "US-028-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-021",
+          "stateId": "error",
+          "trigger": "The order templates list is in the error state.",
+          "disabledComponentIds": [
+            "CMP-198"
+          ],
+          "messageKey": "storefront.order-templates-list-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-028-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-028-AC-01"
       ]
     },
     {
@@ -15305,6 +19317,227 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-028"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-199",
+          "name": "Order Template Detail page content",
+          "parentIds": [
+            "SCR-022"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-081"
+          ],
+          "notes": "Standard preview content layout for Order Template Detail page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-200",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-022"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-081"
+          ],
+          "notes": "GAP: preview-only state notice for Order Template Detail page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-201",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-022"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-081"
+          ],
+          "notes": "Preview primary action for Order Template Detail page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-260",
+          "name": "Order Template Detail page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.order-template-detail-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-200"
+          ],
+          "acIds": [
+            "US-028-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-022/loading."
+        },
+        {
+          "id": "DP-261",
+          "name": "Order Template Detail page ready state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.order-template-detail-page.ready.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "ready"
+          ],
+          "componentIds": [
+            "CMP-200"
+          ],
+          "acIds": [
+            "US-028-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-022/ready."
+        },
+        {
+          "id": "DP-262",
+          "name": "Order Template Detail page empty state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.order-template-detail-page.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-200"
+          ],
+          "acIds": [
+            "US-028-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-022/empty."
+        },
+        {
+          "id": "DP-263",
+          "name": "Order Template Detail page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.order-template-detail-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-200"
+          ],
+          "acIds": [
+            "US-028-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-022/error."
+        },
+        {
+          "id": "DP-264",
+          "name": "Order Template Detail page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-022Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "ready",
+            "empty",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-199"
+          ],
+          "acIds": [
+            "US-028-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-022",
+          "stateId": "loading",
+          "trigger": "The order template detail is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-201"
+          ],
+          "messageKey": "storefront.order-template-detail-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-028-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-022",
+          "stateId": "ready",
+          "trigger": "The order template detail is in the ready state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.order-template-detail-page.ready.message",
+          "nextAction": "Continue from the ready state.",
+          "acIds": [
+            "US-028-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-022",
+          "stateId": "empty",
+          "trigger": "The order template detail is in the empty state.",
+          "disabledComponentIds": [
+            "CMP-201"
+          ],
+          "messageKey": "storefront.order-template-detail-page.empty.message",
+          "nextAction": "Continue from the empty state.",
+          "acIds": [
+            "US-028-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-022",
+          "stateId": "error",
+          "trigger": "The order template detail is in the error state.",
+          "disabledComponentIds": [
+            "CMP-201"
+          ],
+          "messageKey": "storefront.order-template-detail-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-028-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-028-AC-01"
       ]
     },
     {
@@ -15338,6 +19571,227 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-024"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-202",
+          "name": "Quote List page content",
+          "parentIds": [
+            "SCR-023"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "Standard preview content layout for Quote List page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-203",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-023"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "GAP: preview-only state notice for Quote List page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-204",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-023"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "Preview primary action for Quote List page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-265",
+          "name": "Quote List page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-list-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-203"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-023/loading."
+        },
+        {
+          "id": "DP-266",
+          "name": "Quote List page empty state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-list-page.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-203"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-023/empty."
+        },
+        {
+          "id": "DP-267",
+          "name": "Quote List page populated state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-list-page.populated.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-203"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-023/populated."
+        },
+        {
+          "id": "DP-268",
+          "name": "Quote List page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-list-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-203"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-023/error."
+        },
+        {
+          "id": "DP-269",
+          "name": "Quote List page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-023Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "empty",
+            "populated",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-202"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-023",
+          "stateId": "loading",
+          "trigger": "The quote list is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-204"
+          ],
+          "messageKey": "storefront.quote-list-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-023",
+          "stateId": "empty",
+          "trigger": "The quote list is in the empty state.",
+          "disabledComponentIds": [
+            "CMP-204"
+          ],
+          "messageKey": "storefront.quote-list-page.empty.message",
+          "nextAction": "Continue from the empty state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-023",
+          "stateId": "populated",
+          "trigger": "The quote list is in the populated state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.quote-list-page.populated.message",
+          "nextAction": "Continue from the populated state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-023",
+          "stateId": "error",
+          "trigger": "The quote list is in the error state.",
+          "disabledComponentIds": [
+            "CMP-204"
+          ],
+          "messageKey": "storefront.quote-list-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-024-AC-01"
       ]
     },
     {
@@ -15372,6 +19826,259 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-024"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-205",
+          "name": "Quote Details page content",
+          "parentIds": [
+            "SCR-024"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "Standard preview content layout for Quote Details page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-206",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-024"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "GAP: preview-only state notice for Quote Details page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-207",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-024"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "Preview primary action for Quote Details page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-270",
+          "name": "Quote Details page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-details-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-206"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-024/loading."
+        },
+        {
+          "id": "DP-271",
+          "name": "Quote Details page open state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-details-page.open.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "open"
+          ],
+          "componentIds": [
+            "CMP-206"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-024/open."
+        },
+        {
+          "id": "DP-272",
+          "name": "Quote Details page pending state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-details-page.pending.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "pending"
+          ],
+          "componentIds": [
+            "CMP-206"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-024/pending."
+        },
+        {
+          "id": "DP-273",
+          "name": "Quote Details page renegotiated state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-details-page.renegotiated.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "renegotiated"
+          ],
+          "componentIds": [
+            "CMP-206"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-024/renegotiated."
+        },
+        {
+          "id": "DP-274",
+          "name": "Quote Details page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-details-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-206"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-024/error."
+        },
+        {
+          "id": "DP-275",
+          "name": "Quote Details page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-024Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "open",
+            "pending",
+            "renegotiated",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-205"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-024",
+          "stateId": "loading",
+          "trigger": "The quote details is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-207"
+          ],
+          "messageKey": "storefront.quote-details-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-024",
+          "stateId": "open",
+          "trigger": "The quote details is in the open state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.quote-details-page.open.message",
+          "nextAction": "Continue from the open state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-024",
+          "stateId": "pending",
+          "trigger": "The quote details is in the pending state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.quote-details-page.pending.message",
+          "nextAction": "Continue from the pending state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-024",
+          "stateId": "renegotiated",
+          "trigger": "The quote details is in the renegotiated state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.quote-details-page.renegotiated.message",
+          "nextAction": "Continue from the renegotiated state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-024",
+          "stateId": "error",
+          "trigger": "The quote details is in the error state.",
+          "disabledComponentIds": [
+            "CMP-207"
+          ],
+          "messageKey": "storefront.quote-details-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-024-AC-01"
       ]
     },
     {
@@ -15408,6 +20115,263 @@ window.DELIVERY_GUIDE_DATA = {
       "storyIds": [
         "US-024",
         "US-025"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-208",
+          "name": "Quote Summary Details page content",
+          "parentIds": [
+            "SCR-025"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "Standard preview content layout for Quote Summary Details page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-209",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-025"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "GAP: preview-only state notice for Quote Summary Details page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-210",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-025"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "Preview primary action for Quote Summary Details page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-276",
+          "name": "Quote Summary Details page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-summary-details-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-209"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-025/loading."
+        },
+        {
+          "id": "DP-277",
+          "name": "Quote Summary Details page ready state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-summary-details-page.ready.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "ready"
+          ],
+          "componentIds": [
+            "CMP-209"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-025/ready."
+        },
+        {
+          "id": "DP-278",
+          "name": "Quote Summary Details page accepting state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-summary-details-page.accepting.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "accepting"
+          ],
+          "componentIds": [
+            "CMP-209"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-025/accepting."
+        },
+        {
+          "id": "DP-279",
+          "name": "Quote Summary Details page renegotiating state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-summary-details-page.renegotiating.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "renegotiating"
+          ],
+          "componentIds": [
+            "CMP-209"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-025/renegotiating."
+        },
+        {
+          "id": "DP-280",
+          "name": "Quote Summary Details page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-summary-details-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-209"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-025/error."
+        },
+        {
+          "id": "DP-281",
+          "name": "Quote Summary Details page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-025Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "ready",
+            "accepting",
+            "renegotiating",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-208"
+          ],
+          "acIds": [
+            "US-024-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-025",
+          "stateId": "loading",
+          "trigger": "The quote summary details is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-210"
+          ],
+          "messageKey": "storefront.quote-summary-details-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-025",
+          "stateId": "ready",
+          "trigger": "The quote summary details is in the ready state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.quote-summary-details-page.ready.message",
+          "nextAction": "Continue from the ready state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-025",
+          "stateId": "accepting",
+          "trigger": "The quote summary details is in the accepting state.",
+          "disabledComponentIds": [
+            "CMP-210"
+          ],
+          "messageKey": "storefront.quote-summary-details-page.accepting.message",
+          "nextAction": "Continue from the accepting state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-025",
+          "stateId": "renegotiating",
+          "trigger": "The quote summary details is in the renegotiating state.",
+          "disabledComponentIds": [
+            "CMP-210"
+          ],
+          "messageKey": "storefront.quote-summary-details-page.renegotiating.message",
+          "nextAction": "Continue from the renegotiating state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-025",
+          "stateId": "error",
+          "trigger": "The quote summary details is in the error state.",
+          "disabledComponentIds": [
+            "CMP-210"
+          ],
+          "messageKey": "storefront.quote-summary-details-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-024-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-024-AC-01"
       ]
     },
     {
@@ -15439,6 +20403,189 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-023"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-211",
+          "name": "Quote Confirmation page content",
+          "parentIds": [
+            "SCR-026"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "Standard preview content layout for Quote Confirmation page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-212",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-026"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "GAP: preview-only state notice for Quote Confirmation page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-213",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-026"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "Preview primary action for Quote Confirmation page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-282",
+          "name": "Quote Confirmation page submitted state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-confirmation-page.submitted.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "submitted"
+          ],
+          "componentIds": [
+            "CMP-212"
+          ],
+          "acIds": [
+            "US-023-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-026/submitted."
+        },
+        {
+          "id": "DP-283",
+          "name": "Quote Confirmation page pending state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-confirmation-page.pending.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "pending"
+          ],
+          "componentIds": [
+            "CMP-212"
+          ],
+          "acIds": [
+            "US-023-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-026/pending."
+        },
+        {
+          "id": "DP-284",
+          "name": "Quote Confirmation page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.quote-confirmation-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-212"
+          ],
+          "acIds": [
+            "US-023-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-026/error."
+        },
+        {
+          "id": "DP-285",
+          "name": "Quote Confirmation page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-026Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "submitted",
+            "pending",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-211"
+          ],
+          "acIds": [
+            "US-023-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-026",
+          "stateId": "submitted",
+          "trigger": "The quote confirmation is in the submitted state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.quote-confirmation-page.submitted.message",
+          "nextAction": "Continue from the submitted state.",
+          "acIds": [
+            "US-023-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-026",
+          "stateId": "pending",
+          "trigger": "The quote confirmation is in the pending state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.quote-confirmation-page.pending.message",
+          "nextAction": "Continue from the pending state.",
+          "acIds": [
+            "US-023-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-026",
+          "stateId": "error",
+          "trigger": "The quote confirmation is in the error state.",
+          "disabledComponentIds": [
+            "CMP-213"
+          ],
+          "messageKey": "storefront.quote-confirmation-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-023-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-023-AC-01"
       ]
     },
     {
@@ -15902,6 +21049,261 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-033"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-214",
+          "name": "Subscriptions page content",
+          "parentIds": [
+            "SCR-030"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "Standard preview content layout for Subscriptions page; synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-215",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-030"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "GAP: preview-only state notice for Subscriptions page; standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-216",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-030"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-080"
+          ],
+          "notes": "Preview primary action for Subscriptions page; disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-286",
+          "name": "Subscriptions page loading state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.subscriptions-page.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-215"
+          ],
+          "acIds": [
+            "US-033-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-030/loading."
+        },
+        {
+          "id": "DP-287",
+          "name": "Subscriptions page empty state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.subscriptions-page.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-215"
+          ],
+          "acIds": [
+            "US-033-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-030/empty."
+        },
+        {
+          "id": "DP-288",
+          "name": "Subscriptions page active state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.subscriptions-page.active.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "active"
+          ],
+          "componentIds": [
+            "CMP-215"
+          ],
+          "acIds": [
+            "US-033-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-030/active."
+        },
+        {
+          "id": "DP-289",
+          "name": "Subscriptions page change-pending state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.subscriptions-page.changePending.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "change-pending"
+          ],
+          "componentIds": [
+            "CMP-215"
+          ],
+          "acIds": [
+            "US-033-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-030/change-pending."
+        },
+        {
+          "id": "DP-290",
+          "name": "Subscriptions page error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.subscriptions-page.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-215"
+          ],
+          "acIds": [
+            "US-033-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-030/error."
+        },
+        {
+          "id": "DP-291",
+          "name": "Subscriptions page content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-030Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading",
+            "empty",
+            "active",
+            "change-pending",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-214"
+          ],
+          "acIds": [
+            "US-033-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-030",
+          "stateId": "loading",
+          "trigger": "The subscriptions is in the loading state.",
+          "disabledComponentIds": [
+            "CMP-216"
+          ],
+          "messageKey": "storefront.subscriptions-page.loading.message",
+          "nextAction": "Continue from the loading state.",
+          "acIds": [
+            "US-033-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-030",
+          "stateId": "empty",
+          "trigger": "The subscriptions is in the empty state.",
+          "disabledComponentIds": [
+            "CMP-216"
+          ],
+          "messageKey": "storefront.subscriptions-page.empty.message",
+          "nextAction": "Continue from the empty state.",
+          "acIds": [
+            "US-033-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-030",
+          "stateId": "active",
+          "trigger": "The subscriptions is in the active state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.subscriptions-page.active.message",
+          "nextAction": "Continue from the active state.",
+          "acIds": [
+            "US-033-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-030",
+          "stateId": "change-pending",
+          "trigger": "The subscriptions is in the change-pending state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.subscriptions-page.changePending.message",
+          "nextAction": "Continue from the change-pending state.",
+          "acIds": [
+            "US-033-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-030",
+          "stateId": "error",
+          "trigger": "The subscriptions is in the error state.",
+          "disabledComponentIds": [
+            "CMP-216"
+          ],
+          "messageKey": "storefront.subscriptions-page.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-033-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-033-AC-01"
       ]
     },
     {
@@ -15933,6 +21335,261 @@ window.DELIVERY_GUIDE_DATA = {
       "status": "draft",
       "storyIds": [
         "US-012"
+      ],
+      "hasScreenSpec": true,
+      "componentTree": [
+        {
+          "id": "CMP-217",
+          "name": "Profile menu (Account Switcher) content",
+          "parentIds": [
+            "SCR-031"
+          ],
+          "lwrComponent": "Content",
+          "lwrSetting": "Standard page content",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-090"
+          ],
+          "notes": "Standard preview content layout for Profile menu (Account Switcher); synthetic preview mapping.",
+          "children": []
+        },
+        {
+          "id": "CMP-218",
+          "name": "Screen state notice",
+          "parentIds": [
+            "SCR-031"
+          ],
+          "lwrComponent": "Page",
+          "lwrSetting": "State message",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-090"
+          ],
+          "notes": "GAP: preview-only state notice for Profile menu (Account Switcher); standard Salesforce component mapping is pending source-specific verification.",
+          "children": []
+        },
+        {
+          "id": "CMP-219",
+          "name": "Primary action",
+          "parentIds": [
+            "SCR-031"
+          ],
+          "lwrComponent": "Button",
+          "lwrSetting": "Primary action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-090"
+          ],
+          "notes": "Preview primary action for Profile menu (Account Switcher); disabled states follow the screen-state register.",
+          "children": []
+        }
+      ],
+      "dataPoints": [
+        {
+          "id": "DP-292",
+          "name": "Profile menu (Account Switcher) closed state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.profile-menu-account-switcher.closed.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "closed"
+          ],
+          "componentIds": [
+            "CMP-218"
+          ],
+          "acIds": [
+            "US-012-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-031/closed."
+        },
+        {
+          "id": "DP-293",
+          "name": "Profile menu (Account Switcher) open state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.profile-menu-account-switcher.open.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "open"
+          ],
+          "componentIds": [
+            "CMP-218"
+          ],
+          "acIds": [
+            "US-012-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-031/open."
+        },
+        {
+          "id": "DP-294",
+          "name": "Profile menu (Account Switcher) switching state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.profile-menu-account-switcher.switching.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "switching"
+          ],
+          "componentIds": [
+            "CMP-218"
+          ],
+          "acIds": [
+            "US-012-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-031/switching."
+        },
+        {
+          "id": "DP-295",
+          "name": "Profile menu (Account Switcher) switched state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.profile-menu-account-switcher.switched.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "switched"
+          ],
+          "componentIds": [
+            "CMP-218"
+          ],
+          "acIds": [
+            "US-012-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-031/switched."
+        },
+        {
+          "id": "DP-296",
+          "name": "Profile menu (Account Switcher) error state message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "storefront.profile-menu-account-switcher.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-218"
+          ],
+          "acIds": [
+            "US-012-AC-01"
+          ],
+          "notes": "Preview state copy for SCR-031/error."
+        },
+        {
+          "id": "DP-297",
+          "name": "Profile menu (Account Switcher) content",
+          "kind": "text",
+          "sourceSystem": "computed",
+          "sourceObject": "Screen",
+          "sourceField": "SCR-031Content",
+          "apiStatus": "",
+          "apiSourceId": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "closed",
+            "open",
+            "switching",
+            "switched",
+            "error"
+          ],
+          "componentIds": [
+            "CMP-217"
+          ],
+          "acIds": [
+            "US-012-AC-01"
+          ],
+          "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+        }
+      ],
+      "states": [
+        {
+          "screenId": "SCR-031",
+          "stateId": "closed",
+          "trigger": "The profile menu (account switcher) is in the closed state.",
+          "disabledComponentIds": [
+            "CMP-219"
+          ],
+          "messageKey": "storefront.profile-menu-account-switcher.closed.message",
+          "nextAction": "Continue from the closed state.",
+          "acIds": [
+            "US-012-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-031",
+          "stateId": "open",
+          "trigger": "The profile menu (account switcher) is in the open state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.profile-menu-account-switcher.open.message",
+          "nextAction": "Continue from the open state.",
+          "acIds": [
+            "US-012-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-031",
+          "stateId": "switching",
+          "trigger": "The profile menu (account switcher) is in the switching state.",
+          "disabledComponentIds": [
+            "CMP-219"
+          ],
+          "messageKey": "storefront.profile-menu-account-switcher.switching.message",
+          "nextAction": "Continue from the switching state.",
+          "acIds": [
+            "US-012-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-031",
+          "stateId": "switched",
+          "trigger": "The profile menu (account switcher) is in the switched state.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.profile-menu-account-switcher.switched.message",
+          "nextAction": "Continue from the switched state.",
+          "acIds": [
+            "US-012-AC-01"
+          ]
+        },
+        {
+          "screenId": "SCR-031",
+          "stateId": "error",
+          "trigger": "The profile menu (account switcher) is in the error state.",
+          "disabledComponentIds": [
+            "CMP-219"
+          ],
+          "messageKey": "storefront.profile-menu-account-switcher.error.message",
+          "nextAction": "Continue from the error state.",
+          "acIds": [
+            "US-012-AC-01"
+          ]
+        }
+      ],
+      "screenAcIds": [
+        "US-012-AC-01"
       ]
     }
   ],
@@ -25805,6 +31462,1107 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-076"
       ],
       "notes": "Shows order amounts status and products"
+    },
+    {
+      "id": "CMP-148",
+      "name": "Checkout page content",
+      "parentIds": [
+        "SCR-002"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "notes": "Standard preview content layout for Checkout page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-149",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-002"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "notes": "GAP: preview-only state notice for Checkout page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-150",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-002"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "notes": "Preview primary action for Checkout page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-151",
+      "name": "Order confirmation page content",
+      "parentIds": [
+        "SCR-003"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "notes": "Standard preview content layout for Order confirmation page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-152",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-003"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "notes": "GAP: preview-only state notice for Order confirmation page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-153",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-003"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "notes": "Preview primary action for Order confirmation page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-154",
+      "name": "Login page content",
+      "parentIds": [
+        "SCR-004"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-083",
+        "SRC-004"
+      ],
+      "notes": "Standard preview content layout for Login page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-155",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-004"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-083",
+        "SRC-004"
+      ],
+      "notes": "GAP: preview-only state notice for Login page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-156",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-004"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-083",
+        "SRC-004"
+      ],
+      "notes": "Preview primary action for Login page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-157",
+      "name": "Register / Self-Registration page content",
+      "parentIds": [
+        "SCR-005"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-030",
+        "SRC-083",
+        "SRC-004"
+      ],
+      "notes": "Standard preview content layout for Register / Self-Registration page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-158",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-005"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-030",
+        "SRC-083",
+        "SRC-004"
+      ],
+      "notes": "GAP: preview-only state notice for Register / Self-Registration page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-159",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-005"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-030",
+        "SRC-083",
+        "SRC-004"
+      ],
+      "notes": "Preview primary action for Register / Self-Registration page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-160",
+      "name": "Forgot Password page content",
+      "parentIds": [
+        "SCR-006"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-083",
+        "SRC-004"
+      ],
+      "notes": "Standard preview content layout for Forgot Password page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-161",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-006"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-083",
+        "SRC-004"
+      ],
+      "notes": "GAP: preview-only state notice for Forgot Password page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-162",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-006"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-083",
+        "SRC-004"
+      ],
+      "notes": "Preview primary action for Forgot Password page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-163",
+      "name": "Change Password page content",
+      "parentIds": [
+        "SCR-007"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-083"
+      ],
+      "notes": "Standard preview content layout for Change Password page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-164",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-007"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-083"
+      ],
+      "notes": "GAP: preview-only state notice for Change Password page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-165",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-007"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-083"
+      ],
+      "notes": "Preview primary action for Change Password page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-166",
+      "name": "My Account page content",
+      "parentIds": [
+        "SCR-008"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076",
+        "SRC-083"
+      ],
+      "notes": "Standard preview content layout for My Account page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-167",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-008"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076",
+        "SRC-083"
+      ],
+      "notes": "GAP: preview-only state notice for My Account page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-168",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-008"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076",
+        "SRC-083"
+      ],
+      "notes": "Preview primary action for My Account page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-169",
+      "name": "Profile page content",
+      "parentIds": [
+        "SCR-009"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076",
+        "SRC-083"
+      ],
+      "notes": "Standard preview content layout for Profile page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-170",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-009"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076",
+        "SRC-083"
+      ],
+      "notes": "GAP: preview-only state notice for Profile page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-171",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-009"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076",
+        "SRC-083"
+      ],
+      "notes": "Preview primary action for Profile page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-172",
+      "name": "Address List page content",
+      "parentIds": [
+        "SCR-010"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076"
+      ],
+      "notes": "Standard preview content layout for Address List page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-173",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-010"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076"
+      ],
+      "notes": "GAP: preview-only state notice for Address List page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-174",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-010"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076"
+      ],
+      "notes": "Preview primary action for Address List page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-175",
+      "name": "Address Form page content",
+      "parentIds": [
+        "SCR-011"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076"
+      ],
+      "notes": "Standard preview content layout for Address Form page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-176",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-011"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076"
+      ],
+      "notes": "GAP: preview-only state notice for Address Form page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-177",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-011"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-076"
+      ],
+      "notes": "Preview primary action for Address Form page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-178",
+      "name": "Commerce Storefront (Home) page content",
+      "parentIds": [
+        "SCR-012"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-006",
+        "SRC-075"
+      ],
+      "notes": "Standard preview content layout for Commerce Storefront (Home) page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-179",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-012"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-006",
+        "SRC-075"
+      ],
+      "notes": "GAP: preview-only state notice for Commerce Storefront (Home) page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-180",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-012"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-006",
+        "SRC-075"
+      ],
+      "notes": "Preview primary action for Commerce Storefront (Home) page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-181",
+      "name": "My Lists / Wishlist page content",
+      "parentIds": [
+        "SCR-016"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-075"
+      ],
+      "notes": "Standard preview content layout for My Lists / Wishlist page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-182",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-016"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-075"
+      ],
+      "notes": "GAP: preview-only state notice for My Lists / Wishlist page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-183",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-016"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-075"
+      ],
+      "notes": "Preview primary action for My Lists / Wishlist page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-184",
+      "name": "Cart List page content",
+      "parentIds": [
+        "SCR-017"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-077"
+      ],
+      "notes": "Standard preview content layout for Cart List page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-185",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-017"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-077"
+      ],
+      "notes": "GAP: preview-only state notice for Cart List page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-186",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-017"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-077"
+      ],
+      "notes": "Preview primary action for Cart List page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-187",
+      "name": "Cart Detail page content",
+      "parentIds": [
+        "SCR-018"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-075",
+        "SRC-077"
+      ],
+      "notes": "Standard preview content layout for Cart Detail page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-188",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-018"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-075",
+        "SRC-077"
+      ],
+      "notes": "GAP: preview-only state notice for Cart Detail page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-189",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-018"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-075",
+        "SRC-077"
+      ],
+      "notes": "Preview primary action for Cart Detail page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-190",
+      "name": "Quick Order page content",
+      "parentIds": [
+        "SCR-019"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-075"
+      ],
+      "notes": "Standard preview content layout for Quick Order page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-191",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-019"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-075"
+      ],
+      "notes": "GAP: preview-only state notice for Quick Order page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-192",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-019"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-075"
+      ],
+      "notes": "Preview primary action for Quick Order page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-193",
+      "name": "Split Shipment page content",
+      "parentIds": [
+        "SCR-020"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-082"
+      ],
+      "notes": "Standard preview content layout for Split Shipment page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-194",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-020"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-082"
+      ],
+      "notes": "GAP: preview-only state notice for Split Shipment page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-195",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-020"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-082"
+      ],
+      "notes": "Preview primary action for Split Shipment page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-196",
+      "name": "Order Templates list page content",
+      "parentIds": [
+        "SCR-021"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-081"
+      ],
+      "notes": "Standard preview content layout for Order Templates list page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-197",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-021"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-081"
+      ],
+      "notes": "GAP: preview-only state notice for Order Templates list page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-198",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-021"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-081"
+      ],
+      "notes": "Preview primary action for Order Templates list page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-199",
+      "name": "Order Template Detail page content",
+      "parentIds": [
+        "SCR-022"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-081"
+      ],
+      "notes": "Standard preview content layout for Order Template Detail page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-200",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-022"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-081"
+      ],
+      "notes": "GAP: preview-only state notice for Order Template Detail page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-201",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-022"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-081"
+      ],
+      "notes": "Preview primary action for Order Template Detail page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-202",
+      "name": "Quote List page content",
+      "parentIds": [
+        "SCR-023"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Standard preview content layout for Quote List page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-203",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-023"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "GAP: preview-only state notice for Quote List page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-204",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-023"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Preview primary action for Quote List page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-205",
+      "name": "Quote Details page content",
+      "parentIds": [
+        "SCR-024"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Standard preview content layout for Quote Details page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-206",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-024"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "GAP: preview-only state notice for Quote Details page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-207",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-024"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Preview primary action for Quote Details page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-208",
+      "name": "Quote Summary Details page content",
+      "parentIds": [
+        "SCR-025"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Standard preview content layout for Quote Summary Details page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-209",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-025"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "GAP: preview-only state notice for Quote Summary Details page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-210",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-025"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Preview primary action for Quote Summary Details page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-211",
+      "name": "Quote Confirmation page content",
+      "parentIds": [
+        "SCR-026"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Standard preview content layout for Quote Confirmation page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-212",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-026"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "GAP: preview-only state notice for Quote Confirmation page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-213",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-026"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Preview primary action for Quote Confirmation page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-214",
+      "name": "Subscriptions page content",
+      "parentIds": [
+        "SCR-030"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Standard preview content layout for Subscriptions page; synthetic preview mapping."
+    },
+    {
+      "id": "CMP-215",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-030"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "GAP: preview-only state notice for Subscriptions page; standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-216",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-030"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Preview primary action for Subscriptions page; disabled states follow the screen-state register."
+    },
+    {
+      "id": "CMP-217",
+      "name": "Profile menu (Account Switcher) content",
+      "parentIds": [
+        "SCR-031"
+      ],
+      "lwrComponent": "Content",
+      "lwrSetting": "Standard page content",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-090"
+      ],
+      "notes": "Standard preview content layout for Profile menu (Account Switcher); synthetic preview mapping."
+    },
+    {
+      "id": "CMP-218",
+      "name": "Screen state notice",
+      "parentIds": [
+        "SCR-031"
+      ],
+      "lwrComponent": "Page",
+      "lwrSetting": "State message",
+      "disposition": "gap",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-090"
+      ],
+      "notes": "GAP: preview-only state notice for Profile menu (Account Switcher); standard Salesforce component mapping is pending source-specific verification."
+    },
+    {
+      "id": "CMP-219",
+      "name": "Primary action",
+      "parentIds": [
+        "SCR-031"
+      ],
+      "lwrComponent": "Button",
+      "lwrSetting": "Primary action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-090"
+      ],
+      "notes": "Preview primary action for Profile menu (Account Switcher); disabled states follow the screen-state register."
     }
   ],
   "dataPoints": [
@@ -27019,6 +33777,2957 @@ window.DELIVERY_GUIDE_DATA = {
         "US-031-AC-02"
       ],
       "notes": "GAP: no AC for order detail error"
+    },
+    {
+      "id": "DP-167",
+      "name": "Checkout page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.checkout-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-149"
+      ],
+      "acIds": [
+        "US-003-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-002/loading."
+    },
+    {
+      "id": "DP-168",
+      "name": "Checkout page ready state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.checkout-page.ready.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "ready"
+      ],
+      "componentIds": [
+        "CMP-149"
+      ],
+      "acIds": [
+        "US-003-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-002/ready."
+    },
+    {
+      "id": "DP-169",
+      "name": "Checkout page recalculating state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.checkout-page.recalculating.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "recalculating"
+      ],
+      "componentIds": [
+        "CMP-149"
+      ],
+      "acIds": [
+        "US-003-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-002/recalculating."
+    },
+    {
+      "id": "DP-170",
+      "name": "Checkout page validation-error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.checkout-page.validationError.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "validation-error"
+      ],
+      "componentIds": [
+        "CMP-149"
+      ],
+      "acIds": [
+        "US-003-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-002/validation-error."
+    },
+    {
+      "id": "DP-171",
+      "name": "Checkout page submitted state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.checkout-page.submitted.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "submitted"
+      ],
+      "componentIds": [
+        "CMP-149"
+      ],
+      "acIds": [
+        "US-003-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-002/submitted."
+    },
+    {
+      "id": "DP-172",
+      "name": "Checkout page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-002Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "ready",
+        "recalculating",
+        "validation-error",
+        "submitted"
+      ],
+      "componentIds": [
+        "CMP-148"
+      ],
+      "acIds": [
+        "US-003-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-173",
+      "name": "Order confirmation page confirmed state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.order-confirmation-page.confirmed.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "confirmed"
+      ],
+      "componentIds": [
+        "CMP-152"
+      ],
+      "acIds": [
+        "US-003-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-003/confirmed."
+    },
+    {
+      "id": "DP-174",
+      "name": "Order confirmation page pending state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.order-confirmation-page.pending.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "pending"
+      ],
+      "componentIds": [
+        "CMP-152"
+      ],
+      "acIds": [
+        "US-003-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-003/pending."
+    },
+    {
+      "id": "DP-175",
+      "name": "Order confirmation page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.order-confirmation-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-152"
+      ],
+      "acIds": [
+        "US-003-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-003/error."
+    },
+    {
+      "id": "DP-176",
+      "name": "Order confirmation page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-003Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "confirmed",
+        "pending",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-151"
+      ],
+      "acIds": [
+        "US-003-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-177",
+      "name": "Login page signed-out state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.login-page.signedOut.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "signed-out"
+      ],
+      "componentIds": [
+        "CMP-155"
+      ],
+      "acIds": [
+        "US-011-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-004/signed-out."
+    },
+    {
+      "id": "DP-178",
+      "name": "Login page authenticating state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.login-page.authenticating.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "authenticating"
+      ],
+      "componentIds": [
+        "CMP-155"
+      ],
+      "acIds": [
+        "US-011-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-004/authenticating."
+    },
+    {
+      "id": "DP-179",
+      "name": "Login page validation-error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.login-page.validationError.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "validation-error"
+      ],
+      "componentIds": [
+        "CMP-155"
+      ],
+      "acIds": [
+        "US-011-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-004/validation-error."
+    },
+    {
+      "id": "DP-180",
+      "name": "Login page redirected state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.login-page.redirected.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "redirected"
+      ],
+      "componentIds": [
+        "CMP-155"
+      ],
+      "acIds": [
+        "US-011-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-004/redirected."
+    },
+    {
+      "id": "DP-181",
+      "name": "Login page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-004Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "signed-out",
+        "authenticating",
+        "validation-error",
+        "redirected"
+      ],
+      "componentIds": [
+        "CMP-154"
+      ],
+      "acIds": [
+        "US-011-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-182",
+      "name": "Register / Self-Registration page form state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.register-self-registration-page.form.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "form"
+      ],
+      "componentIds": [
+        "CMP-158"
+      ],
+      "acIds": [
+        "US-009-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-005/form."
+    },
+    {
+      "id": "DP-183",
+      "name": "Register / Self-Registration page validating state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.register-self-registration-page.validating.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "validating"
+      ],
+      "componentIds": [
+        "CMP-158"
+      ],
+      "acIds": [
+        "US-009-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-005/validating."
+    },
+    {
+      "id": "DP-184",
+      "name": "Register / Self-Registration page submitting state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.register-self-registration-page.submitting.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "submitting"
+      ],
+      "componentIds": [
+        "CMP-158"
+      ],
+      "acIds": [
+        "US-009-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-005/submitting."
+    },
+    {
+      "id": "DP-185",
+      "name": "Register / Self-Registration page verification-pending state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.register-self-registration-page.verificationPending.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "verification-pending"
+      ],
+      "componentIds": [
+        "CMP-158"
+      ],
+      "acIds": [
+        "US-009-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-005/verification-pending."
+    },
+    {
+      "id": "DP-186",
+      "name": "Register / Self-Registration page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.register-self-registration-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-158"
+      ],
+      "acIds": [
+        "US-009-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-005/error."
+    },
+    {
+      "id": "DP-187",
+      "name": "Register / Self-Registration page success state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.register-self-registration-page.success.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "success"
+      ],
+      "componentIds": [
+        "CMP-158"
+      ],
+      "acIds": [
+        "US-009-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-005/success."
+    },
+    {
+      "id": "DP-188",
+      "name": "Register / Self-Registration page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-005Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "form",
+        "validating",
+        "submitting",
+        "verification-pending",
+        "error",
+        "success"
+      ],
+      "componentIds": [
+        "CMP-157"
+      ],
+      "acIds": [
+        "US-009-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-189",
+      "name": "Forgot Password page form state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.forgot-password-page.form.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "form"
+      ],
+      "componentIds": [
+        "CMP-161"
+      ],
+      "acIds": [
+        "US-011-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-006/form."
+    },
+    {
+      "id": "DP-190",
+      "name": "Forgot Password page validation-error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.forgot-password-page.validationError.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "validation-error"
+      ],
+      "componentIds": [
+        "CMP-161"
+      ],
+      "acIds": [
+        "US-011-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-006/validation-error."
+    },
+    {
+      "id": "DP-191",
+      "name": "Forgot Password page submitted state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.forgot-password-page.submitted.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "submitted"
+      ],
+      "componentIds": [
+        "CMP-161"
+      ],
+      "acIds": [
+        "US-011-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-006/submitted."
+    },
+    {
+      "id": "DP-192",
+      "name": "Forgot Password page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.forgot-password-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-161"
+      ],
+      "acIds": [
+        "US-011-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-006/error."
+    },
+    {
+      "id": "DP-193",
+      "name": "Forgot Password page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-006Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "form",
+        "validation-error",
+        "submitted",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-160"
+      ],
+      "acIds": [
+        "US-011-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-194",
+      "name": "Change Password page form state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.change-password-page.form.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "form"
+      ],
+      "componentIds": [
+        "CMP-164"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-007/form."
+    },
+    {
+      "id": "DP-195",
+      "name": "Change Password page validation-error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.change-password-page.validationError.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "validation-error"
+      ],
+      "componentIds": [
+        "CMP-164"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-007/validation-error."
+    },
+    {
+      "id": "DP-196",
+      "name": "Change Password page submitting state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.change-password-page.submitting.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "submitting"
+      ],
+      "componentIds": [
+        "CMP-164"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-007/submitting."
+    },
+    {
+      "id": "DP-197",
+      "name": "Change Password page success state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.change-password-page.success.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "success"
+      ],
+      "componentIds": [
+        "CMP-164"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-007/success."
+    },
+    {
+      "id": "DP-198",
+      "name": "Change Password page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-007Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "form",
+        "validation-error",
+        "submitting",
+        "success"
+      ],
+      "componentIds": [
+        "CMP-163"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-199",
+      "name": "My Account page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.my-account-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-167"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-008/loading."
+    },
+    {
+      "id": "DP-200",
+      "name": "My Account page ready state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.my-account-page.ready.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "ready"
+      ],
+      "componentIds": [
+        "CMP-167"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-008/ready."
+    },
+    {
+      "id": "DP-201",
+      "name": "My Account page empty state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.my-account-page.empty.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "empty"
+      ],
+      "componentIds": [
+        "CMP-167"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-008/empty."
+    },
+    {
+      "id": "DP-202",
+      "name": "My Account page denied state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.my-account-page.denied.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "denied"
+      ],
+      "componentIds": [
+        "CMP-167"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-008/denied."
+    },
+    {
+      "id": "DP-203",
+      "name": "My Account page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.my-account-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-167"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-008/error."
+    },
+    {
+      "id": "DP-204",
+      "name": "My Account page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-008Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "ready",
+        "empty",
+        "denied",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-166"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-205",
+      "name": "Profile page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.profile-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-170"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-009/loading."
+    },
+    {
+      "id": "DP-206",
+      "name": "Profile page view state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.profile-page.view.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "view"
+      ],
+      "componentIds": [
+        "CMP-170"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-009/view."
+    },
+    {
+      "id": "DP-207",
+      "name": "Profile page edit state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.profile-page.edit.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "edit"
+      ],
+      "componentIds": [
+        "CMP-170"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-009/edit."
+    },
+    {
+      "id": "DP-208",
+      "name": "Profile page validation-error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.profile-page.validationError.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "validation-error"
+      ],
+      "componentIds": [
+        "CMP-170"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-009/validation-error."
+    },
+    {
+      "id": "DP-209",
+      "name": "Profile page saved state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.profile-page.saved.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "saved"
+      ],
+      "componentIds": [
+        "CMP-170"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-009/saved."
+    },
+    {
+      "id": "DP-210",
+      "name": "Profile page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-009Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "view",
+        "edit",
+        "validation-error",
+        "saved"
+      ],
+      "componentIds": [
+        "CMP-169"
+      ],
+      "acIds": [
+        "US-006-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-211",
+      "name": "Address List page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.address-list-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-173"
+      ],
+      "acIds": [
+        "US-007-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-010/loading."
+    },
+    {
+      "id": "DP-212",
+      "name": "Address List page empty state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.address-list-page.empty.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "empty"
+      ],
+      "componentIds": [
+        "CMP-173"
+      ],
+      "acIds": [
+        "US-007-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-010/empty."
+    },
+    {
+      "id": "DP-213",
+      "name": "Address List page populated state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.address-list-page.populated.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "populated"
+      ],
+      "componentIds": [
+        "CMP-173"
+      ],
+      "acIds": [
+        "US-007-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-010/populated."
+    },
+    {
+      "id": "DP-214",
+      "name": "Address List page delete-confirm state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.address-list-page.deleteConfirm.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "delete-confirm"
+      ],
+      "componentIds": [
+        "CMP-173"
+      ],
+      "acIds": [
+        "US-007-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-010/delete-confirm."
+    },
+    {
+      "id": "DP-215",
+      "name": "Address List page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.address-list-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-173"
+      ],
+      "acIds": [
+        "US-007-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-010/error."
+    },
+    {
+      "id": "DP-216",
+      "name": "Address List page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-010Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "empty",
+        "populated",
+        "delete-confirm",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-172"
+      ],
+      "acIds": [
+        "US-007-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-217",
+      "name": "Address Form page form state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.address-form-page.form.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "form"
+      ],
+      "componentIds": [
+        "CMP-176"
+      ],
+      "acIds": [
+        "US-007-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-011/form."
+    },
+    {
+      "id": "DP-218",
+      "name": "Address Form page validating state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.address-form-page.validating.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "validating"
+      ],
+      "componentIds": [
+        "CMP-176"
+      ],
+      "acIds": [
+        "US-007-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-011/validating."
+    },
+    {
+      "id": "DP-219",
+      "name": "Address Form page save-error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.address-form-page.saveError.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "save-error"
+      ],
+      "componentIds": [
+        "CMP-176"
+      ],
+      "acIds": [
+        "US-007-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-011/save-error."
+    },
+    {
+      "id": "DP-220",
+      "name": "Address Form page saved state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.address-form-page.saved.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "saved"
+      ],
+      "componentIds": [
+        "CMP-176"
+      ],
+      "acIds": [
+        "US-007-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-011/saved."
+    },
+    {
+      "id": "DP-221",
+      "name": "Address Form page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-011Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "form",
+        "validating",
+        "save-error",
+        "saved"
+      ],
+      "componentIds": [
+        "CMP-175"
+      ],
+      "acIds": [
+        "US-007-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-222",
+      "name": "Commerce Storefront (Home) page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.commerce-storefront-home-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-179"
+      ],
+      "acIds": [
+        "US-010-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-012/loading."
+    },
+    {
+      "id": "DP-223",
+      "name": "Commerce Storefront (Home) page ready state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.commerce-storefront-home-page.ready.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "ready"
+      ],
+      "componentIds": [
+        "CMP-179"
+      ],
+      "acIds": [
+        "US-010-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-012/ready."
+    },
+    {
+      "id": "DP-224",
+      "name": "Commerce Storefront (Home) page empty state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.commerce-storefront-home-page.empty.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "empty"
+      ],
+      "componentIds": [
+        "CMP-179"
+      ],
+      "acIds": [
+        "US-010-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-012/empty."
+    },
+    {
+      "id": "DP-225",
+      "name": "Commerce Storefront (Home) page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.commerce-storefront-home-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-179"
+      ],
+      "acIds": [
+        "US-010-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-012/error."
+    },
+    {
+      "id": "DP-226",
+      "name": "Commerce Storefront (Home) page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-012Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "ready",
+        "empty",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-178"
+      ],
+      "acIds": [
+        "US-010-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-227",
+      "name": "My Lists / Wishlist page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.my-lists-wishlist-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-182"
+      ],
+      "acIds": [
+        "US-017-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-016/loading."
+    },
+    {
+      "id": "DP-228",
+      "name": "My Lists / Wishlist page empty state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.my-lists-wishlist-page.empty.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "empty"
+      ],
+      "componentIds": [
+        "CMP-182"
+      ],
+      "acIds": [
+        "US-017-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-016/empty."
+    },
+    {
+      "id": "DP-229",
+      "name": "My Lists / Wishlist page populated state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.my-lists-wishlist-page.populated.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "populated"
+      ],
+      "componentIds": [
+        "CMP-182"
+      ],
+      "acIds": [
+        "US-017-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-016/populated."
+    },
+    {
+      "id": "DP-230",
+      "name": "My Lists / Wishlist page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.my-lists-wishlist-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-182"
+      ],
+      "acIds": [
+        "US-017-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-016/error."
+    },
+    {
+      "id": "DP-231",
+      "name": "My Lists / Wishlist page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-016Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "empty",
+        "populated",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-181"
+      ],
+      "acIds": [
+        "US-017-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-232",
+      "name": "Cart List page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.cart-list-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-185"
+      ],
+      "acIds": [
+        "US-026-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-017/loading."
+    },
+    {
+      "id": "DP-233",
+      "name": "Cart List page empty state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.cart-list-page.empty.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "empty"
+      ],
+      "componentIds": [
+        "CMP-185"
+      ],
+      "acIds": [
+        "US-026-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-017/empty."
+    },
+    {
+      "id": "DP-234",
+      "name": "Cart List page populated state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.cart-list-page.populated.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "populated"
+      ],
+      "componentIds": [
+        "CMP-185"
+      ],
+      "acIds": [
+        "US-026-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-017/populated."
+    },
+    {
+      "id": "DP-235",
+      "name": "Cart List page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.cart-list-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-185"
+      ],
+      "acIds": [
+        "US-026-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-017/error."
+    },
+    {
+      "id": "DP-236",
+      "name": "Cart List page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-017Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "empty",
+        "populated",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-184"
+      ],
+      "acIds": [
+        "US-026-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-237",
+      "name": "Cart Detail page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.cart-detail-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-188"
+      ],
+      "acIds": [
+        "US-026-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-018/loading."
+    },
+    {
+      "id": "DP-238",
+      "name": "Cart Detail page ready state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.cart-detail-page.ready.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "ready"
+      ],
+      "componentIds": [
+        "CMP-188"
+      ],
+      "acIds": [
+        "US-026-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-018/ready."
+    },
+    {
+      "id": "DP-239",
+      "name": "Cart Detail page empty state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.cart-detail-page.empty.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "empty"
+      ],
+      "componentIds": [
+        "CMP-188"
+      ],
+      "acIds": [
+        "US-026-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-018/empty."
+    },
+    {
+      "id": "DP-240",
+      "name": "Cart Detail page locked state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.cart-detail-page.locked.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "locked"
+      ],
+      "componentIds": [
+        "CMP-188"
+      ],
+      "acIds": [
+        "US-026-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-018/locked."
+    },
+    {
+      "id": "DP-241",
+      "name": "Cart Detail page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.cart-detail-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-188"
+      ],
+      "acIds": [
+        "US-026-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-018/error."
+    },
+    {
+      "id": "DP-242",
+      "name": "Cart Detail page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-018Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "ready",
+        "empty",
+        "locked",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-187"
+      ],
+      "acIds": [
+        "US-026-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-243",
+      "name": "Quick Order page form state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quick-order-page.form.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "form"
+      ],
+      "componentIds": [
+        "CMP-191"
+      ],
+      "acIds": [
+        "US-027-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-019/form."
+    },
+    {
+      "id": "DP-244",
+      "name": "Quick Order page validating state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quick-order-page.validating.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "validating"
+      ],
+      "componentIds": [
+        "CMP-191"
+      ],
+      "acIds": [
+        "US-027-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-019/validating."
+    },
+    {
+      "id": "DP-245",
+      "name": "Quick Order page partial-success state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quick-order-page.partialSuccess.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "partial-success"
+      ],
+      "componentIds": [
+        "CMP-191"
+      ],
+      "acIds": [
+        "US-027-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-019/partial-success."
+    },
+    {
+      "id": "DP-246",
+      "name": "Quick Order page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quick-order-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-191"
+      ],
+      "acIds": [
+        "US-027-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-019/error."
+    },
+    {
+      "id": "DP-247",
+      "name": "Quick Order page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-019Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "form",
+        "validating",
+        "partial-success",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-190"
+      ],
+      "acIds": [
+        "US-027-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-248",
+      "name": "Split Shipment page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.split-shipment-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-194"
+      ],
+      "acIds": [],
+      "notes": "GAP: Preview state copy for SCR-020/loading."
+    },
+    {
+      "id": "DP-249",
+      "name": "Split Shipment page editing state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.split-shipment-page.editing.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "editing"
+      ],
+      "componentIds": [
+        "CMP-194"
+      ],
+      "acIds": [],
+      "notes": "GAP: Preview state copy for SCR-020/editing."
+    },
+    {
+      "id": "DP-250",
+      "name": "Split Shipment page validating state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.split-shipment-page.validating.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "validating"
+      ],
+      "componentIds": [
+        "CMP-194"
+      ],
+      "acIds": [],
+      "notes": "GAP: Preview state copy for SCR-020/validating."
+    },
+    {
+      "id": "DP-251",
+      "name": "Split Shipment page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.split-shipment-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-194"
+      ],
+      "acIds": [],
+      "notes": "GAP: Preview state copy for SCR-020/error."
+    },
+    {
+      "id": "DP-252",
+      "name": "Split Shipment page ready state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.split-shipment-page.ready.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "ready"
+      ],
+      "componentIds": [
+        "CMP-194"
+      ],
+      "acIds": [],
+      "notes": "GAP: Preview state copy for SCR-020/ready."
+    },
+    {
+      "id": "DP-253",
+      "name": "Split Shipment page placeholder state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.split-shipment-page.placeholder.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "placeholder"
+      ],
+      "componentIds": [
+        "CMP-194"
+      ],
+      "acIds": [],
+      "notes": "GAP: Preview state copy for SCR-020/placeholder."
+    },
+    {
+      "id": "DP-254",
+      "name": "Split Shipment page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-020Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "editing",
+        "validating",
+        "error",
+        "ready",
+        "placeholder"
+      ],
+      "componentIds": [
+        "CMP-193"
+      ],
+      "acIds": [],
+      "notes": "GAP: Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-255",
+      "name": "Order Templates list page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.order-templates-list-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-197"
+      ],
+      "acIds": [
+        "US-028-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-021/loading."
+    },
+    {
+      "id": "DP-256",
+      "name": "Order Templates list page empty state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.order-templates-list-page.empty.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "empty"
+      ],
+      "componentIds": [
+        "CMP-197"
+      ],
+      "acIds": [
+        "US-028-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-021/empty."
+    },
+    {
+      "id": "DP-257",
+      "name": "Order Templates list page populated state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.order-templates-list-page.populated.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "populated"
+      ],
+      "componentIds": [
+        "CMP-197"
+      ],
+      "acIds": [
+        "US-028-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-021/populated."
+    },
+    {
+      "id": "DP-258",
+      "name": "Order Templates list page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.order-templates-list-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-197"
+      ],
+      "acIds": [
+        "US-028-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-021/error."
+    },
+    {
+      "id": "DP-259",
+      "name": "Order Templates list page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-021Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "empty",
+        "populated",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-196"
+      ],
+      "acIds": [
+        "US-028-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-260",
+      "name": "Order Template Detail page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.order-template-detail-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-200"
+      ],
+      "acIds": [
+        "US-028-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-022/loading."
+    },
+    {
+      "id": "DP-261",
+      "name": "Order Template Detail page ready state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.order-template-detail-page.ready.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "ready"
+      ],
+      "componentIds": [
+        "CMP-200"
+      ],
+      "acIds": [
+        "US-028-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-022/ready."
+    },
+    {
+      "id": "DP-262",
+      "name": "Order Template Detail page empty state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.order-template-detail-page.empty.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "empty"
+      ],
+      "componentIds": [
+        "CMP-200"
+      ],
+      "acIds": [
+        "US-028-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-022/empty."
+    },
+    {
+      "id": "DP-263",
+      "name": "Order Template Detail page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.order-template-detail-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-200"
+      ],
+      "acIds": [
+        "US-028-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-022/error."
+    },
+    {
+      "id": "DP-264",
+      "name": "Order Template Detail page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-022Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "ready",
+        "empty",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-199"
+      ],
+      "acIds": [
+        "US-028-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-265",
+      "name": "Quote List page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-list-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-203"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-023/loading."
+    },
+    {
+      "id": "DP-266",
+      "name": "Quote List page empty state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-list-page.empty.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "empty"
+      ],
+      "componentIds": [
+        "CMP-203"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-023/empty."
+    },
+    {
+      "id": "DP-267",
+      "name": "Quote List page populated state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-list-page.populated.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "populated"
+      ],
+      "componentIds": [
+        "CMP-203"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-023/populated."
+    },
+    {
+      "id": "DP-268",
+      "name": "Quote List page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-list-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-203"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-023/error."
+    },
+    {
+      "id": "DP-269",
+      "name": "Quote List page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-023Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "empty",
+        "populated",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-202"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-270",
+      "name": "Quote Details page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-details-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-206"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-024/loading."
+    },
+    {
+      "id": "DP-271",
+      "name": "Quote Details page open state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-details-page.open.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "open"
+      ],
+      "componentIds": [
+        "CMP-206"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-024/open."
+    },
+    {
+      "id": "DP-272",
+      "name": "Quote Details page pending state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-details-page.pending.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "pending"
+      ],
+      "componentIds": [
+        "CMP-206"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-024/pending."
+    },
+    {
+      "id": "DP-273",
+      "name": "Quote Details page renegotiated state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-details-page.renegotiated.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "renegotiated"
+      ],
+      "componentIds": [
+        "CMP-206"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-024/renegotiated."
+    },
+    {
+      "id": "DP-274",
+      "name": "Quote Details page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-details-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-206"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-024/error."
+    },
+    {
+      "id": "DP-275",
+      "name": "Quote Details page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-024Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "open",
+        "pending",
+        "renegotiated",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-205"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-276",
+      "name": "Quote Summary Details page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-summary-details-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-209"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-025/loading."
+    },
+    {
+      "id": "DP-277",
+      "name": "Quote Summary Details page ready state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-summary-details-page.ready.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "ready"
+      ],
+      "componentIds": [
+        "CMP-209"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-025/ready."
+    },
+    {
+      "id": "DP-278",
+      "name": "Quote Summary Details page accepting state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-summary-details-page.accepting.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "accepting"
+      ],
+      "componentIds": [
+        "CMP-209"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-025/accepting."
+    },
+    {
+      "id": "DP-279",
+      "name": "Quote Summary Details page renegotiating state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-summary-details-page.renegotiating.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "renegotiating"
+      ],
+      "componentIds": [
+        "CMP-209"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-025/renegotiating."
+    },
+    {
+      "id": "DP-280",
+      "name": "Quote Summary Details page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-summary-details-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-209"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-025/error."
+    },
+    {
+      "id": "DP-281",
+      "name": "Quote Summary Details page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-025Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "ready",
+        "accepting",
+        "renegotiating",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-208"
+      ],
+      "acIds": [
+        "US-024-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-282",
+      "name": "Quote Confirmation page submitted state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-confirmation-page.submitted.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "submitted"
+      ],
+      "componentIds": [
+        "CMP-212"
+      ],
+      "acIds": [
+        "US-023-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-026/submitted."
+    },
+    {
+      "id": "DP-283",
+      "name": "Quote Confirmation page pending state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-confirmation-page.pending.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "pending"
+      ],
+      "componentIds": [
+        "CMP-212"
+      ],
+      "acIds": [
+        "US-023-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-026/pending."
+    },
+    {
+      "id": "DP-284",
+      "name": "Quote Confirmation page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.quote-confirmation-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-212"
+      ],
+      "acIds": [
+        "US-023-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-026/error."
+    },
+    {
+      "id": "DP-285",
+      "name": "Quote Confirmation page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-026Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "submitted",
+        "pending",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-211"
+      ],
+      "acIds": [
+        "US-023-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-286",
+      "name": "Subscriptions page loading state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.subscriptions-page.loading.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading"
+      ],
+      "componentIds": [
+        "CMP-215"
+      ],
+      "acIds": [
+        "US-033-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-030/loading."
+    },
+    {
+      "id": "DP-287",
+      "name": "Subscriptions page empty state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.subscriptions-page.empty.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "empty"
+      ],
+      "componentIds": [
+        "CMP-215"
+      ],
+      "acIds": [
+        "US-033-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-030/empty."
+    },
+    {
+      "id": "DP-288",
+      "name": "Subscriptions page active state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.subscriptions-page.active.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "active"
+      ],
+      "componentIds": [
+        "CMP-215"
+      ],
+      "acIds": [
+        "US-033-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-030/active."
+    },
+    {
+      "id": "DP-289",
+      "name": "Subscriptions page change-pending state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.subscriptions-page.changePending.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "change-pending"
+      ],
+      "componentIds": [
+        "CMP-215"
+      ],
+      "acIds": [
+        "US-033-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-030/change-pending."
+    },
+    {
+      "id": "DP-290",
+      "name": "Subscriptions page error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.subscriptions-page.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-215"
+      ],
+      "acIds": [
+        "US-033-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-030/error."
+    },
+    {
+      "id": "DP-291",
+      "name": "Subscriptions page content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-030Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "loading",
+        "empty",
+        "active",
+        "change-pending",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-214"
+      ],
+      "acIds": [
+        "US-033-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
+    },
+    {
+      "id": "DP-292",
+      "name": "Profile menu (Account Switcher) closed state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.profile-menu-account-switcher.closed.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "closed"
+      ],
+      "componentIds": [
+        "CMP-218"
+      ],
+      "acIds": [
+        "US-012-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-031/closed."
+    },
+    {
+      "id": "DP-293",
+      "name": "Profile menu (Account Switcher) open state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.profile-menu-account-switcher.open.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "open"
+      ],
+      "componentIds": [
+        "CMP-218"
+      ],
+      "acIds": [
+        "US-012-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-031/open."
+    },
+    {
+      "id": "DP-294",
+      "name": "Profile menu (Account Switcher) switching state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.profile-menu-account-switcher.switching.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "switching"
+      ],
+      "componentIds": [
+        "CMP-218"
+      ],
+      "acIds": [
+        "US-012-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-031/switching."
+    },
+    {
+      "id": "DP-295",
+      "name": "Profile menu (Account Switcher) switched state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.profile-menu-account-switcher.switched.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "switched"
+      ],
+      "componentIds": [
+        "CMP-218"
+      ],
+      "acIds": [
+        "US-012-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-031/switched."
+    },
+    {
+      "id": "DP-296",
+      "name": "Profile menu (Account Switcher) error state message",
+      "kind": "message",
+      "sourceSystem": "ui-copy",
+      "sourceObject": "",
+      "sourceField": "",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "storefront.profile-menu-account-switcher.error.message",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "error"
+      ],
+      "componentIds": [
+        "CMP-218"
+      ],
+      "acIds": [
+        "US-012-AC-01"
+      ],
+      "notes": "Preview state copy for SCR-031/error."
+    },
+    {
+      "id": "DP-297",
+      "name": "Profile menu (Account Switcher) content",
+      "kind": "text",
+      "sourceSystem": "computed",
+      "sourceObject": "Screen",
+      "sourceField": "SCR-031Content",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "closed",
+        "open",
+        "switching",
+        "switched",
+        "error"
+      ],
+      "componentIds": [
+        "CMP-217"
+      ],
+      "acIds": [
+        "US-012-AC-01"
+      ],
+      "notes": "Preview-only synthetic screen content; not a Salesforce object field mapping."
     }
   ],
   "screenStates": [
@@ -27414,6 +37123,1301 @@ window.DELIVERY_GUIDE_DATA = {
       "nextAction": "Retry later or contact support.",
       "acIds": [
         "US-031-AC-02"
+      ]
+    },
+    {
+      "screenId": "SCR-002",
+      "stateId": "loading",
+      "trigger": "The checkout is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-150"
+      ],
+      "messageKey": "storefront.checkout-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-003-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-002",
+      "stateId": "ready",
+      "trigger": "The checkout is in the ready state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.checkout-page.ready.message",
+      "nextAction": "Continue from the ready state.",
+      "acIds": [
+        "US-003-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-002",
+      "stateId": "recalculating",
+      "trigger": "The checkout is in the recalculating state.",
+      "disabledComponentIds": [
+        "CMP-150"
+      ],
+      "messageKey": "storefront.checkout-page.recalculating.message",
+      "nextAction": "Continue from the recalculating state.",
+      "acIds": [
+        "US-003-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-002",
+      "stateId": "validation-error",
+      "trigger": "The checkout is in the validation-error state.",
+      "disabledComponentIds": [
+        "CMP-150"
+      ],
+      "messageKey": "storefront.checkout-page.validationError.message",
+      "nextAction": "Continue from the validation-error state.",
+      "acIds": [
+        "US-003-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-002",
+      "stateId": "submitted",
+      "trigger": "The checkout is in the submitted state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.checkout-page.submitted.message",
+      "nextAction": "Continue from the submitted state.",
+      "acIds": [
+        "US-003-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-003",
+      "stateId": "confirmed",
+      "trigger": "The order confirmation is in the confirmed state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.order-confirmation-page.confirmed.message",
+      "nextAction": "Continue from the confirmed state.",
+      "acIds": [
+        "US-003-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-003",
+      "stateId": "pending",
+      "trigger": "The order confirmation is in the pending state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.order-confirmation-page.pending.message",
+      "nextAction": "Continue from the pending state.",
+      "acIds": [
+        "US-003-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-003",
+      "stateId": "error",
+      "trigger": "The order confirmation is in the error state.",
+      "disabledComponentIds": [
+        "CMP-153"
+      ],
+      "messageKey": "storefront.order-confirmation-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-003-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-004",
+      "stateId": "signed-out",
+      "trigger": "The login is in the signed-out state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.login-page.signedOut.message",
+      "nextAction": "Continue from the signed-out state.",
+      "acIds": [
+        "US-011-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-004",
+      "stateId": "authenticating",
+      "trigger": "The login is in the authenticating state.",
+      "disabledComponentIds": [
+        "CMP-156"
+      ],
+      "messageKey": "storefront.login-page.authenticating.message",
+      "nextAction": "Continue from the authenticating state.",
+      "acIds": [
+        "US-011-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-004",
+      "stateId": "validation-error",
+      "trigger": "The login is in the validation-error state.",
+      "disabledComponentIds": [
+        "CMP-156"
+      ],
+      "messageKey": "storefront.login-page.validationError.message",
+      "nextAction": "Continue from the validation-error state.",
+      "acIds": [
+        "US-011-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-004",
+      "stateId": "redirected",
+      "trigger": "The login is in the redirected state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.login-page.redirected.message",
+      "nextAction": "Continue from the redirected state.",
+      "acIds": [
+        "US-011-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-005",
+      "stateId": "form",
+      "trigger": "The register / self-registration is in the form state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.register-self-registration-page.form.message",
+      "nextAction": "Continue from the form state.",
+      "acIds": [
+        "US-009-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-005",
+      "stateId": "validating",
+      "trigger": "The register / self-registration is in the validating state.",
+      "disabledComponentIds": [
+        "CMP-159"
+      ],
+      "messageKey": "storefront.register-self-registration-page.validating.message",
+      "nextAction": "Continue from the validating state.",
+      "acIds": [
+        "US-009-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-005",
+      "stateId": "submitting",
+      "trigger": "The register / self-registration is in the submitting state.",
+      "disabledComponentIds": [
+        "CMP-159"
+      ],
+      "messageKey": "storefront.register-self-registration-page.submitting.message",
+      "nextAction": "Continue from the submitting state.",
+      "acIds": [
+        "US-009-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-005",
+      "stateId": "verification-pending",
+      "trigger": "The register / self-registration is in the verification-pending state.",
+      "disabledComponentIds": [
+        "CMP-159"
+      ],
+      "messageKey": "storefront.register-self-registration-page.verificationPending.message",
+      "nextAction": "Continue from the verification-pending state.",
+      "acIds": [
+        "US-009-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-005",
+      "stateId": "error",
+      "trigger": "The register / self-registration is in the error state.",
+      "disabledComponentIds": [
+        "CMP-159"
+      ],
+      "messageKey": "storefront.register-self-registration-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-009-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-005",
+      "stateId": "success",
+      "trigger": "The register / self-registration is in the success state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.register-self-registration-page.success.message",
+      "nextAction": "Continue from the success state.",
+      "acIds": [
+        "US-009-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-006",
+      "stateId": "form",
+      "trigger": "The forgot password is in the form state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.forgot-password-page.form.message",
+      "nextAction": "Continue from the form state.",
+      "acIds": [
+        "US-011-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-006",
+      "stateId": "validation-error",
+      "trigger": "The forgot password is in the validation-error state.",
+      "disabledComponentIds": [
+        "CMP-162"
+      ],
+      "messageKey": "storefront.forgot-password-page.validationError.message",
+      "nextAction": "Continue from the validation-error state.",
+      "acIds": [
+        "US-011-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-006",
+      "stateId": "submitted",
+      "trigger": "The forgot password is in the submitted state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.forgot-password-page.submitted.message",
+      "nextAction": "Continue from the submitted state.",
+      "acIds": [
+        "US-011-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-006",
+      "stateId": "error",
+      "trigger": "The forgot password is in the error state.",
+      "disabledComponentIds": [
+        "CMP-162"
+      ],
+      "messageKey": "storefront.forgot-password-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-011-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-007",
+      "stateId": "form",
+      "trigger": "The change password is in the form state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.change-password-page.form.message",
+      "nextAction": "Continue from the form state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-007",
+      "stateId": "validation-error",
+      "trigger": "The change password is in the validation-error state.",
+      "disabledComponentIds": [
+        "CMP-165"
+      ],
+      "messageKey": "storefront.change-password-page.validationError.message",
+      "nextAction": "Continue from the validation-error state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-007",
+      "stateId": "submitting",
+      "trigger": "The change password is in the submitting state.",
+      "disabledComponentIds": [
+        "CMP-165"
+      ],
+      "messageKey": "storefront.change-password-page.submitting.message",
+      "nextAction": "Continue from the submitting state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-007",
+      "stateId": "success",
+      "trigger": "The change password is in the success state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.change-password-page.success.message",
+      "nextAction": "Continue from the success state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-008",
+      "stateId": "loading",
+      "trigger": "The my account is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-168"
+      ],
+      "messageKey": "storefront.my-account-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-008",
+      "stateId": "ready",
+      "trigger": "The my account is in the ready state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.my-account-page.ready.message",
+      "nextAction": "Continue from the ready state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-008",
+      "stateId": "empty",
+      "trigger": "The my account is in the empty state.",
+      "disabledComponentIds": [
+        "CMP-168"
+      ],
+      "messageKey": "storefront.my-account-page.empty.message",
+      "nextAction": "Continue from the empty state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-008",
+      "stateId": "denied",
+      "trigger": "The my account is in the denied state.",
+      "disabledComponentIds": [
+        "CMP-168"
+      ],
+      "messageKey": "storefront.my-account-page.denied.message",
+      "nextAction": "Continue from the denied state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-008",
+      "stateId": "error",
+      "trigger": "The my account is in the error state.",
+      "disabledComponentIds": [
+        "CMP-168"
+      ],
+      "messageKey": "storefront.my-account-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-009",
+      "stateId": "loading",
+      "trigger": "The profile is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-171"
+      ],
+      "messageKey": "storefront.profile-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-009",
+      "stateId": "view",
+      "trigger": "The profile is in the view state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.profile-page.view.message",
+      "nextAction": "Continue from the view state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-009",
+      "stateId": "edit",
+      "trigger": "The profile is in the edit state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.profile-page.edit.message",
+      "nextAction": "Continue from the edit state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-009",
+      "stateId": "validation-error",
+      "trigger": "The profile is in the validation-error state.",
+      "disabledComponentIds": [
+        "CMP-171"
+      ],
+      "messageKey": "storefront.profile-page.validationError.message",
+      "nextAction": "Continue from the validation-error state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-009",
+      "stateId": "saved",
+      "trigger": "The profile is in the saved state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.profile-page.saved.message",
+      "nextAction": "Continue from the saved state.",
+      "acIds": [
+        "US-006-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-010",
+      "stateId": "loading",
+      "trigger": "The address list is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-174"
+      ],
+      "messageKey": "storefront.address-list-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-007-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-010",
+      "stateId": "empty",
+      "trigger": "The address list is in the empty state.",
+      "disabledComponentIds": [
+        "CMP-174"
+      ],
+      "messageKey": "storefront.address-list-page.empty.message",
+      "nextAction": "Continue from the empty state.",
+      "acIds": [
+        "US-007-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-010",
+      "stateId": "populated",
+      "trigger": "The address list is in the populated state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.address-list-page.populated.message",
+      "nextAction": "Continue from the populated state.",
+      "acIds": [
+        "US-007-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-010",
+      "stateId": "delete-confirm",
+      "trigger": "The address list is in the delete-confirm state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.address-list-page.deleteConfirm.message",
+      "nextAction": "Continue from the delete-confirm state.",
+      "acIds": [
+        "US-007-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-010",
+      "stateId": "error",
+      "trigger": "The address list is in the error state.",
+      "disabledComponentIds": [
+        "CMP-174"
+      ],
+      "messageKey": "storefront.address-list-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-007-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-011",
+      "stateId": "form",
+      "trigger": "The address form is in the form state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.address-form-page.form.message",
+      "nextAction": "Continue from the form state.",
+      "acIds": [
+        "US-007-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-011",
+      "stateId": "validating",
+      "trigger": "The address form is in the validating state.",
+      "disabledComponentIds": [
+        "CMP-177"
+      ],
+      "messageKey": "storefront.address-form-page.validating.message",
+      "nextAction": "Continue from the validating state.",
+      "acIds": [
+        "US-007-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-011",
+      "stateId": "save-error",
+      "trigger": "The address form is in the save-error state.",
+      "disabledComponentIds": [
+        "CMP-177"
+      ],
+      "messageKey": "storefront.address-form-page.saveError.message",
+      "nextAction": "Continue from the save-error state.",
+      "acIds": [
+        "US-007-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-011",
+      "stateId": "saved",
+      "trigger": "The address form is in the saved state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.address-form-page.saved.message",
+      "nextAction": "Continue from the saved state.",
+      "acIds": [
+        "US-007-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-012",
+      "stateId": "loading",
+      "trigger": "The commerce storefront (home) is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-180"
+      ],
+      "messageKey": "storefront.commerce-storefront-home-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-010-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-012",
+      "stateId": "ready",
+      "trigger": "The commerce storefront (home) is in the ready state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.commerce-storefront-home-page.ready.message",
+      "nextAction": "Continue from the ready state.",
+      "acIds": [
+        "US-010-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-012",
+      "stateId": "empty",
+      "trigger": "The commerce storefront (home) is in the empty state.",
+      "disabledComponentIds": [
+        "CMP-180"
+      ],
+      "messageKey": "storefront.commerce-storefront-home-page.empty.message",
+      "nextAction": "Continue from the empty state.",
+      "acIds": [
+        "US-010-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-012",
+      "stateId": "error",
+      "trigger": "The commerce storefront (home) is in the error state.",
+      "disabledComponentIds": [
+        "CMP-180"
+      ],
+      "messageKey": "storefront.commerce-storefront-home-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-010-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-016",
+      "stateId": "loading",
+      "trigger": "The my lists / wishlist is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-183"
+      ],
+      "messageKey": "storefront.my-lists-wishlist-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-017-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-016",
+      "stateId": "empty",
+      "trigger": "The my lists / wishlist is in the empty state.",
+      "disabledComponentIds": [
+        "CMP-183"
+      ],
+      "messageKey": "storefront.my-lists-wishlist-page.empty.message",
+      "nextAction": "Continue from the empty state.",
+      "acIds": [
+        "US-017-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-016",
+      "stateId": "populated",
+      "trigger": "The my lists / wishlist is in the populated state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.my-lists-wishlist-page.populated.message",
+      "nextAction": "Continue from the populated state.",
+      "acIds": [
+        "US-017-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-016",
+      "stateId": "error",
+      "trigger": "The my lists / wishlist is in the error state.",
+      "disabledComponentIds": [
+        "CMP-183"
+      ],
+      "messageKey": "storefront.my-lists-wishlist-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-017-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-017",
+      "stateId": "loading",
+      "trigger": "The cart list is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-186"
+      ],
+      "messageKey": "storefront.cart-list-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-026-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-017",
+      "stateId": "empty",
+      "trigger": "The cart list is in the empty state.",
+      "disabledComponentIds": [
+        "CMP-186"
+      ],
+      "messageKey": "storefront.cart-list-page.empty.message",
+      "nextAction": "Continue from the empty state.",
+      "acIds": [
+        "US-026-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-017",
+      "stateId": "populated",
+      "trigger": "The cart list is in the populated state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.cart-list-page.populated.message",
+      "nextAction": "Continue from the populated state.",
+      "acIds": [
+        "US-026-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-017",
+      "stateId": "error",
+      "trigger": "The cart list is in the error state.",
+      "disabledComponentIds": [
+        "CMP-186"
+      ],
+      "messageKey": "storefront.cart-list-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-026-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-018",
+      "stateId": "loading",
+      "trigger": "The cart detail is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-189"
+      ],
+      "messageKey": "storefront.cart-detail-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-026-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-018",
+      "stateId": "ready",
+      "trigger": "The cart detail is in the ready state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.cart-detail-page.ready.message",
+      "nextAction": "Continue from the ready state.",
+      "acIds": [
+        "US-026-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-018",
+      "stateId": "empty",
+      "trigger": "The cart detail is in the empty state.",
+      "disabledComponentIds": [
+        "CMP-189"
+      ],
+      "messageKey": "storefront.cart-detail-page.empty.message",
+      "nextAction": "Continue from the empty state.",
+      "acIds": [
+        "US-026-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-018",
+      "stateId": "locked",
+      "trigger": "The cart detail is in the locked state.",
+      "disabledComponentIds": [
+        "CMP-189"
+      ],
+      "messageKey": "storefront.cart-detail-page.locked.message",
+      "nextAction": "Continue from the locked state.",
+      "acIds": [
+        "US-026-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-018",
+      "stateId": "error",
+      "trigger": "The cart detail is in the error state.",
+      "disabledComponentIds": [
+        "CMP-189"
+      ],
+      "messageKey": "storefront.cart-detail-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-026-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-019",
+      "stateId": "form",
+      "trigger": "The quick order is in the form state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.quick-order-page.form.message",
+      "nextAction": "Continue from the form state.",
+      "acIds": [
+        "US-027-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-019",
+      "stateId": "validating",
+      "trigger": "The quick order is in the validating state.",
+      "disabledComponentIds": [
+        "CMP-192"
+      ],
+      "messageKey": "storefront.quick-order-page.validating.message",
+      "nextAction": "Continue from the validating state.",
+      "acIds": [
+        "US-027-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-019",
+      "stateId": "partial-success",
+      "trigger": "The quick order is in the partial-success state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.quick-order-page.partialSuccess.message",
+      "nextAction": "Continue from the partial-success state.",
+      "acIds": [
+        "US-027-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-019",
+      "stateId": "error",
+      "trigger": "The quick order is in the error state.",
+      "disabledComponentIds": [
+        "CMP-192"
+      ],
+      "messageKey": "storefront.quick-order-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-027-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-020",
+      "stateId": "loading",
+      "trigger": "The split shipment is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-195"
+      ],
+      "messageKey": "storefront.split-shipment-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": []
+    },
+    {
+      "screenId": "SCR-020",
+      "stateId": "editing",
+      "trigger": "The split shipment is in the editing state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.split-shipment-page.editing.message",
+      "nextAction": "Continue from the editing state.",
+      "acIds": []
+    },
+    {
+      "screenId": "SCR-020",
+      "stateId": "validating",
+      "trigger": "The split shipment is in the validating state.",
+      "disabledComponentIds": [
+        "CMP-195"
+      ],
+      "messageKey": "storefront.split-shipment-page.validating.message",
+      "nextAction": "Continue from the validating state.",
+      "acIds": []
+    },
+    {
+      "screenId": "SCR-020",
+      "stateId": "error",
+      "trigger": "The split shipment is in the error state.",
+      "disabledComponentIds": [
+        "CMP-195"
+      ],
+      "messageKey": "storefront.split-shipment-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": []
+    },
+    {
+      "screenId": "SCR-020",
+      "stateId": "ready",
+      "trigger": "The split shipment is in the ready state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.split-shipment-page.ready.message",
+      "nextAction": "Continue from the ready state.",
+      "acIds": []
+    },
+    {
+      "screenId": "SCR-020",
+      "stateId": "placeholder",
+      "trigger": "The split shipment is in the placeholder state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.split-shipment-page.placeholder.message",
+      "nextAction": "Continue from the placeholder state.",
+      "acIds": []
+    },
+    {
+      "screenId": "SCR-021",
+      "stateId": "loading",
+      "trigger": "The order templates list is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-198"
+      ],
+      "messageKey": "storefront.order-templates-list-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-028-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-021",
+      "stateId": "empty",
+      "trigger": "The order templates list is in the empty state.",
+      "disabledComponentIds": [
+        "CMP-198"
+      ],
+      "messageKey": "storefront.order-templates-list-page.empty.message",
+      "nextAction": "Continue from the empty state.",
+      "acIds": [
+        "US-028-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-021",
+      "stateId": "populated",
+      "trigger": "The order templates list is in the populated state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.order-templates-list-page.populated.message",
+      "nextAction": "Continue from the populated state.",
+      "acIds": [
+        "US-028-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-021",
+      "stateId": "error",
+      "trigger": "The order templates list is in the error state.",
+      "disabledComponentIds": [
+        "CMP-198"
+      ],
+      "messageKey": "storefront.order-templates-list-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-028-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-022",
+      "stateId": "loading",
+      "trigger": "The order template detail is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-201"
+      ],
+      "messageKey": "storefront.order-template-detail-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-028-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-022",
+      "stateId": "ready",
+      "trigger": "The order template detail is in the ready state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.order-template-detail-page.ready.message",
+      "nextAction": "Continue from the ready state.",
+      "acIds": [
+        "US-028-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-022",
+      "stateId": "empty",
+      "trigger": "The order template detail is in the empty state.",
+      "disabledComponentIds": [
+        "CMP-201"
+      ],
+      "messageKey": "storefront.order-template-detail-page.empty.message",
+      "nextAction": "Continue from the empty state.",
+      "acIds": [
+        "US-028-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-022",
+      "stateId": "error",
+      "trigger": "The order template detail is in the error state.",
+      "disabledComponentIds": [
+        "CMP-201"
+      ],
+      "messageKey": "storefront.order-template-detail-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-028-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-023",
+      "stateId": "loading",
+      "trigger": "The quote list is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-204"
+      ],
+      "messageKey": "storefront.quote-list-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-023",
+      "stateId": "empty",
+      "trigger": "The quote list is in the empty state.",
+      "disabledComponentIds": [
+        "CMP-204"
+      ],
+      "messageKey": "storefront.quote-list-page.empty.message",
+      "nextAction": "Continue from the empty state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-023",
+      "stateId": "populated",
+      "trigger": "The quote list is in the populated state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.quote-list-page.populated.message",
+      "nextAction": "Continue from the populated state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-023",
+      "stateId": "error",
+      "trigger": "The quote list is in the error state.",
+      "disabledComponentIds": [
+        "CMP-204"
+      ],
+      "messageKey": "storefront.quote-list-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-024",
+      "stateId": "loading",
+      "trigger": "The quote details is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-207"
+      ],
+      "messageKey": "storefront.quote-details-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-024",
+      "stateId": "open",
+      "trigger": "The quote details is in the open state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.quote-details-page.open.message",
+      "nextAction": "Continue from the open state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-024",
+      "stateId": "pending",
+      "trigger": "The quote details is in the pending state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.quote-details-page.pending.message",
+      "nextAction": "Continue from the pending state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-024",
+      "stateId": "renegotiated",
+      "trigger": "The quote details is in the renegotiated state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.quote-details-page.renegotiated.message",
+      "nextAction": "Continue from the renegotiated state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-024",
+      "stateId": "error",
+      "trigger": "The quote details is in the error state.",
+      "disabledComponentIds": [
+        "CMP-207"
+      ],
+      "messageKey": "storefront.quote-details-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-025",
+      "stateId": "loading",
+      "trigger": "The quote summary details is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-210"
+      ],
+      "messageKey": "storefront.quote-summary-details-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-025",
+      "stateId": "ready",
+      "trigger": "The quote summary details is in the ready state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.quote-summary-details-page.ready.message",
+      "nextAction": "Continue from the ready state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-025",
+      "stateId": "accepting",
+      "trigger": "The quote summary details is in the accepting state.",
+      "disabledComponentIds": [
+        "CMP-210"
+      ],
+      "messageKey": "storefront.quote-summary-details-page.accepting.message",
+      "nextAction": "Continue from the accepting state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-025",
+      "stateId": "renegotiating",
+      "trigger": "The quote summary details is in the renegotiating state.",
+      "disabledComponentIds": [
+        "CMP-210"
+      ],
+      "messageKey": "storefront.quote-summary-details-page.renegotiating.message",
+      "nextAction": "Continue from the renegotiating state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-025",
+      "stateId": "error",
+      "trigger": "The quote summary details is in the error state.",
+      "disabledComponentIds": [
+        "CMP-210"
+      ],
+      "messageKey": "storefront.quote-summary-details-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-024-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-026",
+      "stateId": "submitted",
+      "trigger": "The quote confirmation is in the submitted state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.quote-confirmation-page.submitted.message",
+      "nextAction": "Continue from the submitted state.",
+      "acIds": [
+        "US-023-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-026",
+      "stateId": "pending",
+      "trigger": "The quote confirmation is in the pending state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.quote-confirmation-page.pending.message",
+      "nextAction": "Continue from the pending state.",
+      "acIds": [
+        "US-023-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-026",
+      "stateId": "error",
+      "trigger": "The quote confirmation is in the error state.",
+      "disabledComponentIds": [
+        "CMP-213"
+      ],
+      "messageKey": "storefront.quote-confirmation-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-023-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-030",
+      "stateId": "loading",
+      "trigger": "The subscriptions is in the loading state.",
+      "disabledComponentIds": [
+        "CMP-216"
+      ],
+      "messageKey": "storefront.subscriptions-page.loading.message",
+      "nextAction": "Continue from the loading state.",
+      "acIds": [
+        "US-033-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-030",
+      "stateId": "empty",
+      "trigger": "The subscriptions is in the empty state.",
+      "disabledComponentIds": [
+        "CMP-216"
+      ],
+      "messageKey": "storefront.subscriptions-page.empty.message",
+      "nextAction": "Continue from the empty state.",
+      "acIds": [
+        "US-033-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-030",
+      "stateId": "active",
+      "trigger": "The subscriptions is in the active state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.subscriptions-page.active.message",
+      "nextAction": "Continue from the active state.",
+      "acIds": [
+        "US-033-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-030",
+      "stateId": "change-pending",
+      "trigger": "The subscriptions is in the change-pending state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.subscriptions-page.changePending.message",
+      "nextAction": "Continue from the change-pending state.",
+      "acIds": [
+        "US-033-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-030",
+      "stateId": "error",
+      "trigger": "The subscriptions is in the error state.",
+      "disabledComponentIds": [
+        "CMP-216"
+      ],
+      "messageKey": "storefront.subscriptions-page.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-033-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-031",
+      "stateId": "closed",
+      "trigger": "The profile menu (account switcher) is in the closed state.",
+      "disabledComponentIds": [
+        "CMP-219"
+      ],
+      "messageKey": "storefront.profile-menu-account-switcher.closed.message",
+      "nextAction": "Continue from the closed state.",
+      "acIds": [
+        "US-012-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-031",
+      "stateId": "open",
+      "trigger": "The profile menu (account switcher) is in the open state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.profile-menu-account-switcher.open.message",
+      "nextAction": "Continue from the open state.",
+      "acIds": [
+        "US-012-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-031",
+      "stateId": "switching",
+      "trigger": "The profile menu (account switcher) is in the switching state.",
+      "disabledComponentIds": [
+        "CMP-219"
+      ],
+      "messageKey": "storefront.profile-menu-account-switcher.switching.message",
+      "nextAction": "Continue from the switching state.",
+      "acIds": [
+        "US-012-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-031",
+      "stateId": "switched",
+      "trigger": "The profile menu (account switcher) is in the switched state.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.profile-menu-account-switcher.switched.message",
+      "nextAction": "Continue from the switched state.",
+      "acIds": [
+        "US-012-AC-01"
+      ]
+    },
+    {
+      "screenId": "SCR-031",
+      "stateId": "error",
+      "trigger": "The profile menu (account switcher) is in the error state.",
+      "disabledComponentIds": [
+        "CMP-219"
+      ],
+      "messageKey": "storefront.profile-menu-account-switcher.error.message",
+      "nextAction": "Continue from the error state.",
+      "acIds": [
+        "US-012-AC-01"
       ]
     }
   ],
@@ -30184,6 +41188,113 @@ window.DELIVERY_GUIDE_DATA = {
     "storefront.orderDetail.loading.message": "Loading order details",
     "storefront.orderDetail.ready.message": "Review the order details",
     "storefront.orderDetail.denied.message": "You cannot view this order",
-    "storefront.orderDetail.error.message": "Order details could not be loaded"
+    "storefront.orderDetail.error.message": "Order details could not be loaded",
+    "storefront.checkout-page.loading.message": "Loading Checkout",
+    "storefront.checkout-page.ready.message": "Review checkout",
+    "storefront.checkout-page.recalculating.message": "Review checkout",
+    "storefront.checkout-page.validationError.message": "Check the highlighted fields and try again",
+    "storefront.checkout-page.submitted.message": "Your request was submitted",
+    "storefront.order-confirmation-page.confirmed.message": "Review order confirmation",
+    "storefront.order-confirmation-page.pending.message": "Review order confirmation",
+    "storefront.order-confirmation-page.error.message": "Order confirmation could not be loaded",
+    "storefront.login-page.signedOut.message": "Review login",
+    "storefront.login-page.authenticating.message": "Review login",
+    "storefront.login-page.validationError.message": "Check the highlighted fields and try again",
+    "storefront.login-page.redirected.message": "Review login",
+    "storefront.register-self-registration-page.form.message": "Review register / self-registration",
+    "storefront.register-self-registration-page.validating.message": "Review register / self-registration",
+    "storefront.register-self-registration-page.submitting.message": "Review register / self-registration",
+    "storefront.register-self-registration-page.verificationPending.message": "Check your email to continue verification",
+    "storefront.register-self-registration-page.error.message": "Register / Self-Registration could not be loaded",
+    "storefront.register-self-registration-page.success.message": "Saved successfully",
+    "storefront.forgot-password-page.form.message": "Review forgot password",
+    "storefront.forgot-password-page.validationError.message": "Check the highlighted fields and try again",
+    "storefront.forgot-password-page.submitted.message": "Your request was submitted",
+    "storefront.forgot-password-page.error.message": "Forgot Password could not be loaded",
+    "storefront.change-password-page.form.message": "Review change password",
+    "storefront.change-password-page.validationError.message": "Check the highlighted fields and try again",
+    "storefront.change-password-page.submitting.message": "Review change password",
+    "storefront.change-password-page.success.message": "Saved successfully",
+    "storefront.my-account-page.loading.message": "Loading My Account",
+    "storefront.my-account-page.ready.message": "Review my account",
+    "storefront.my-account-page.empty.message": "No my account to show",
+    "storefront.my-account-page.denied.message": "You cannot view this my account",
+    "storefront.my-account-page.error.message": "My Account could not be loaded",
+    "storefront.profile-page.loading.message": "Loading Profile",
+    "storefront.profile-page.view.message": "Review profile",
+    "storefront.profile-page.edit.message": "Review profile",
+    "storefront.profile-page.validationError.message": "Check the highlighted fields and try again",
+    "storefront.profile-page.saved.message": "Saved successfully",
+    "storefront.address-list-page.loading.message": "Loading Address List",
+    "storefront.address-list-page.empty.message": "No address list to show",
+    "storefront.address-list-page.populated.message": "Review address list",
+    "storefront.address-list-page.deleteConfirm.message": "Review address list",
+    "storefront.address-list-page.error.message": "Address List could not be loaded",
+    "storefront.address-form-page.form.message": "Review address form",
+    "storefront.address-form-page.validating.message": "Review address form",
+    "storefront.address-form-page.saveError.message": "The changes could not be saved",
+    "storefront.address-form-page.saved.message": "Saved successfully",
+    "storefront.commerce-storefront-home-page.loading.message": "Loading Commerce Storefront (Home)",
+    "storefront.commerce-storefront-home-page.ready.message": "Review commerce storefront (home)",
+    "storefront.commerce-storefront-home-page.empty.message": "No commerce storefront (home) to show",
+    "storefront.commerce-storefront-home-page.error.message": "Commerce Storefront (Home) could not be loaded",
+    "storefront.my-lists-wishlist-page.loading.message": "Loading My Lists / Wishlist",
+    "storefront.my-lists-wishlist-page.empty.message": "No my lists / wishlist to show",
+    "storefront.my-lists-wishlist-page.populated.message": "Review my lists / wishlist",
+    "storefront.my-lists-wishlist-page.error.message": "My Lists / Wishlist could not be loaded",
+    "storefront.cart-list-page.loading.message": "Loading Cart List",
+    "storefront.cart-list-page.empty.message": "No cart list to show",
+    "storefront.cart-list-page.populated.message": "Review cart list",
+    "storefront.cart-list-page.error.message": "Cart List could not be loaded",
+    "storefront.cart-detail-page.loading.message": "Loading Cart Detail",
+    "storefront.cart-detail-page.ready.message": "Review cart detail",
+    "storefront.cart-detail-page.empty.message": "No cart detail to show",
+    "storefront.cart-detail-page.locked.message": "Review cart detail",
+    "storefront.cart-detail-page.error.message": "Cart Detail could not be loaded",
+    "storefront.quick-order-page.form.message": "Review quick order",
+    "storefront.quick-order-page.validating.message": "Review quick order",
+    "storefront.quick-order-page.partialSuccess.message": "Review quick order",
+    "storefront.quick-order-page.error.message": "Quick Order could not be loaded",
+    "storefront.split-shipment-page.loading.message": "Loading Split Shipment",
+    "storefront.split-shipment-page.editing.message": "Review split shipment",
+    "storefront.split-shipment-page.validating.message": "Review split shipment",
+    "storefront.split-shipment-page.error.message": "Split Shipment could not be loaded",
+    "storefront.split-shipment-page.ready.message": "Review split shipment",
+    "storefront.split-shipment-page.placeholder.message": "Split shipment preview is pending source-verified behavior",
+    "storefront.order-templates-list-page.loading.message": "Loading Order Templates list",
+    "storefront.order-templates-list-page.empty.message": "No order templates list to show",
+    "storefront.order-templates-list-page.populated.message": "Review order templates list",
+    "storefront.order-templates-list-page.error.message": "Order Templates list could not be loaded",
+    "storefront.order-template-detail-page.loading.message": "Loading Order Template Detail",
+    "storefront.order-template-detail-page.ready.message": "Review order template detail",
+    "storefront.order-template-detail-page.empty.message": "No order template detail to show",
+    "storefront.order-template-detail-page.error.message": "Order Template Detail could not be loaded",
+    "storefront.quote-list-page.loading.message": "Loading Quote List",
+    "storefront.quote-list-page.empty.message": "No quote list to show",
+    "storefront.quote-list-page.populated.message": "Review quote list",
+    "storefront.quote-list-page.error.message": "Quote List could not be loaded",
+    "storefront.quote-details-page.loading.message": "Loading Quote Details",
+    "storefront.quote-details-page.open.message": "Review quote details",
+    "storefront.quote-details-page.pending.message": "Review quote details",
+    "storefront.quote-details-page.renegotiated.message": "Review quote details",
+    "storefront.quote-details-page.error.message": "Quote Details could not be loaded",
+    "storefront.quote-summary-details-page.loading.message": "Loading Quote Summary Details",
+    "storefront.quote-summary-details-page.ready.message": "Review quote summary details",
+    "storefront.quote-summary-details-page.accepting.message": "Review quote summary details",
+    "storefront.quote-summary-details-page.renegotiating.message": "Review quote summary details",
+    "storefront.quote-summary-details-page.error.message": "Quote Summary Details could not be loaded",
+    "storefront.quote-confirmation-page.submitted.message": "Your request was submitted",
+    "storefront.quote-confirmation-page.pending.message": "Review quote confirmation",
+    "storefront.quote-confirmation-page.error.message": "Quote Confirmation could not be loaded",
+    "storefront.subscriptions-page.loading.message": "Loading Subscriptions",
+    "storefront.subscriptions-page.empty.message": "No subscriptions to show",
+    "storefront.subscriptions-page.active.message": "Review subscriptions",
+    "storefront.subscriptions-page.changePending.message": "Review subscriptions",
+    "storefront.subscriptions-page.error.message": "Subscriptions could not be loaded",
+    "storefront.profile-menu-account-switcher.closed.message": "Review profile menu (account switcher)",
+    "storefront.profile-menu-account-switcher.open.message": "Review profile menu (account switcher)",
+    "storefront.profile-menu-account-switcher.switching.message": "Review profile menu (account switcher)",
+    "storefront.profile-menu-account-switcher.switched.message": "Review profile menu (account switcher)",
+    "storefront.profile-menu-account-switcher.error.message": "Profile menu (Account Switcher) could not be loaded"
   }
 };

@@ -53,3 +53,134 @@ DP-163,Order detail loading message,message,ui-copy,,,,,storefront.orderDetail.l
 DP-164,Order detail ready message,message,ui-copy,,,,,storefront.orderDetail.ready.message,,ready,CMP-146,US-031-AC-02,Ready order detail state copy
 DP-165,Order detail denied message,message,ui-copy,,,,,storefront.orderDetail.denied.message,,denied,CMP-146,US-031-AC-02,GAP: no AC for denied order detail access
 DP-166,Order detail error message,message,ui-copy,,,,,storefront.orderDetail.error.message,,error,CMP-146,US-031-AC-02,GAP: no AC for order detail error
+DP-167,Checkout page loading state message,message,ui-copy,,,,,storefront.checkout-page.loading.message,,loading,CMP-149,US-003-AC-01,Preview state copy for SCR-002/loading.
+DP-168,Checkout page ready state message,message,ui-copy,,,,,storefront.checkout-page.ready.message,,ready,CMP-149,US-003-AC-01,Preview state copy for SCR-002/ready.
+DP-169,Checkout page recalculating state message,message,ui-copy,,,,,storefront.checkout-page.recalculating.message,,recalculating,CMP-149,US-003-AC-01,Preview state copy for SCR-002/recalculating.
+DP-170,Checkout page validation-error state message,message,ui-copy,,,,,storefront.checkout-page.validationError.message,,validation-error,CMP-149,US-003-AC-01,Preview state copy for SCR-002/validation-error.
+DP-171,Checkout page submitted state message,message,ui-copy,,,,,storefront.checkout-page.submitted.message,,submitted,CMP-149,US-003-AC-01,Preview state copy for SCR-002/submitted.
+DP-172,Checkout page content,text,computed,Screen,SCR-002Content,,,,,loading;ready;recalculating;validation-error;submitted,CMP-148,US-003-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-173,Order confirmation page confirmed state message,message,ui-copy,,,,,storefront.order-confirmation-page.confirmed.message,,confirmed,CMP-152,US-003-AC-01,Preview state copy for SCR-003/confirmed.
+DP-174,Order confirmation page pending state message,message,ui-copy,,,,,storefront.order-confirmation-page.pending.message,,pending,CMP-152,US-003-AC-01,Preview state copy for SCR-003/pending.
+DP-175,Order confirmation page error state message,message,ui-copy,,,,,storefront.order-confirmation-page.error.message,,error,CMP-152,US-003-AC-01,Preview state copy for SCR-003/error.
+DP-176,Order confirmation page content,text,computed,Screen,SCR-003Content,,,,,confirmed;pending;error,CMP-151,US-003-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-177,Login page signed-out state message,message,ui-copy,,,,,storefront.login-page.signedOut.message,,signed-out,CMP-155,US-011-AC-01,Preview state copy for SCR-004/signed-out.
+DP-178,Login page authenticating state message,message,ui-copy,,,,,storefront.login-page.authenticating.message,,authenticating,CMP-155,US-011-AC-01,Preview state copy for SCR-004/authenticating.
+DP-179,Login page validation-error state message,message,ui-copy,,,,,storefront.login-page.validationError.message,,validation-error,CMP-155,US-011-AC-01,Preview state copy for SCR-004/validation-error.
+DP-180,Login page redirected state message,message,ui-copy,,,,,storefront.login-page.redirected.message,,redirected,CMP-155,US-011-AC-01,Preview state copy for SCR-004/redirected.
+DP-181,Login page content,text,computed,Screen,SCR-004Content,,,,,signed-out;authenticating;validation-error;redirected,CMP-154,US-011-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-182,Register / Self-Registration page form state message,message,ui-copy,,,,,storefront.register-self-registration-page.form.message,,form,CMP-158,US-009-AC-01,Preview state copy for SCR-005/form.
+DP-183,Register / Self-Registration page validating state message,message,ui-copy,,,,,storefront.register-self-registration-page.validating.message,,validating,CMP-158,US-009-AC-01,Preview state copy for SCR-005/validating.
+DP-184,Register / Self-Registration page submitting state message,message,ui-copy,,,,,storefront.register-self-registration-page.submitting.message,,submitting,CMP-158,US-009-AC-01,Preview state copy for SCR-005/submitting.
+DP-185,Register / Self-Registration page verification-pending state message,message,ui-copy,,,,,storefront.register-self-registration-page.verificationPending.message,,verification-pending,CMP-158,US-009-AC-01,Preview state copy for SCR-005/verification-pending.
+DP-186,Register / Self-Registration page error state message,message,ui-copy,,,,,storefront.register-self-registration-page.error.message,,error,CMP-158,US-009-AC-01,Preview state copy for SCR-005/error.
+DP-187,Register / Self-Registration page success state message,message,ui-copy,,,,,storefront.register-self-registration-page.success.message,,success,CMP-158,US-009-AC-01,Preview state copy for SCR-005/success.
+DP-188,Register / Self-Registration page content,text,computed,Screen,SCR-005Content,,,,,form;validating;submitting;verification-pending;error;success,CMP-157,US-009-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-189,Forgot Password page form state message,message,ui-copy,,,,,storefront.forgot-password-page.form.message,,form,CMP-161,US-011-AC-01,Preview state copy for SCR-006/form.
+DP-190,Forgot Password page validation-error state message,message,ui-copy,,,,,storefront.forgot-password-page.validationError.message,,validation-error,CMP-161,US-011-AC-01,Preview state copy for SCR-006/validation-error.
+DP-191,Forgot Password page submitted state message,message,ui-copy,,,,,storefront.forgot-password-page.submitted.message,,submitted,CMP-161,US-011-AC-01,Preview state copy for SCR-006/submitted.
+DP-192,Forgot Password page error state message,message,ui-copy,,,,,storefront.forgot-password-page.error.message,,error,CMP-161,US-011-AC-01,Preview state copy for SCR-006/error.
+DP-193,Forgot Password page content,text,computed,Screen,SCR-006Content,,,,,form;validation-error;submitted;error,CMP-160,US-011-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-194,Change Password page form state message,message,ui-copy,,,,,storefront.change-password-page.form.message,,form,CMP-164,US-006-AC-01,Preview state copy for SCR-007/form.
+DP-195,Change Password page validation-error state message,message,ui-copy,,,,,storefront.change-password-page.validationError.message,,validation-error,CMP-164,US-006-AC-01,Preview state copy for SCR-007/validation-error.
+DP-196,Change Password page submitting state message,message,ui-copy,,,,,storefront.change-password-page.submitting.message,,submitting,CMP-164,US-006-AC-01,Preview state copy for SCR-007/submitting.
+DP-197,Change Password page success state message,message,ui-copy,,,,,storefront.change-password-page.success.message,,success,CMP-164,US-006-AC-01,Preview state copy for SCR-007/success.
+DP-198,Change Password page content,text,computed,Screen,SCR-007Content,,,,,form;validation-error;submitting;success,CMP-163,US-006-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-199,My Account page loading state message,message,ui-copy,,,,,storefront.my-account-page.loading.message,,loading,CMP-167,US-006-AC-01,Preview state copy for SCR-008/loading.
+DP-200,My Account page ready state message,message,ui-copy,,,,,storefront.my-account-page.ready.message,,ready,CMP-167,US-006-AC-01,Preview state copy for SCR-008/ready.
+DP-201,My Account page empty state message,message,ui-copy,,,,,storefront.my-account-page.empty.message,,empty,CMP-167,US-006-AC-01,Preview state copy for SCR-008/empty.
+DP-202,My Account page denied state message,message,ui-copy,,,,,storefront.my-account-page.denied.message,,denied,CMP-167,US-006-AC-01,Preview state copy for SCR-008/denied.
+DP-203,My Account page error state message,message,ui-copy,,,,,storefront.my-account-page.error.message,,error,CMP-167,US-006-AC-01,Preview state copy for SCR-008/error.
+DP-204,My Account page content,text,computed,Screen,SCR-008Content,,,,,loading;ready;empty;denied;error,CMP-166,US-006-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-205,Profile page loading state message,message,ui-copy,,,,,storefront.profile-page.loading.message,,loading,CMP-170,US-006-AC-01,Preview state copy for SCR-009/loading.
+DP-206,Profile page view state message,message,ui-copy,,,,,storefront.profile-page.view.message,,view,CMP-170,US-006-AC-01,Preview state copy for SCR-009/view.
+DP-207,Profile page edit state message,message,ui-copy,,,,,storefront.profile-page.edit.message,,edit,CMP-170,US-006-AC-01,Preview state copy for SCR-009/edit.
+DP-208,Profile page validation-error state message,message,ui-copy,,,,,storefront.profile-page.validationError.message,,validation-error,CMP-170,US-006-AC-01,Preview state copy for SCR-009/validation-error.
+DP-209,Profile page saved state message,message,ui-copy,,,,,storefront.profile-page.saved.message,,saved,CMP-170,US-006-AC-01,Preview state copy for SCR-009/saved.
+DP-210,Profile page content,text,computed,Screen,SCR-009Content,,,,,loading;view;edit;validation-error;saved,CMP-169,US-006-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-211,Address List page loading state message,message,ui-copy,,,,,storefront.address-list-page.loading.message,,loading,CMP-173,US-007-AC-01,Preview state copy for SCR-010/loading.
+DP-212,Address List page empty state message,message,ui-copy,,,,,storefront.address-list-page.empty.message,,empty,CMP-173,US-007-AC-01,Preview state copy for SCR-010/empty.
+DP-213,Address List page populated state message,message,ui-copy,,,,,storefront.address-list-page.populated.message,,populated,CMP-173,US-007-AC-01,Preview state copy for SCR-010/populated.
+DP-214,Address List page delete-confirm state message,message,ui-copy,,,,,storefront.address-list-page.deleteConfirm.message,,delete-confirm,CMP-173,US-007-AC-01,Preview state copy for SCR-010/delete-confirm.
+DP-215,Address List page error state message,message,ui-copy,,,,,storefront.address-list-page.error.message,,error,CMP-173,US-007-AC-01,Preview state copy for SCR-010/error.
+DP-216,Address List page content,text,computed,Screen,SCR-010Content,,,,,loading;empty;populated;delete-confirm;error,CMP-172,US-007-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-217,Address Form page form state message,message,ui-copy,,,,,storefront.address-form-page.form.message,,form,CMP-176,US-007-AC-01,Preview state copy for SCR-011/form.
+DP-218,Address Form page validating state message,message,ui-copy,,,,,storefront.address-form-page.validating.message,,validating,CMP-176,US-007-AC-01,Preview state copy for SCR-011/validating.
+DP-219,Address Form page save-error state message,message,ui-copy,,,,,storefront.address-form-page.saveError.message,,save-error,CMP-176,US-007-AC-01,Preview state copy for SCR-011/save-error.
+DP-220,Address Form page saved state message,message,ui-copy,,,,,storefront.address-form-page.saved.message,,saved,CMP-176,US-007-AC-01,Preview state copy for SCR-011/saved.
+DP-221,Address Form page content,text,computed,Screen,SCR-011Content,,,,,form;validating;save-error;saved,CMP-175,US-007-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-222,Commerce Storefront (Home) page loading state message,message,ui-copy,,,,,storefront.commerce-storefront-home-page.loading.message,,loading,CMP-179,US-010-AC-01,Preview state copy for SCR-012/loading.
+DP-223,Commerce Storefront (Home) page ready state message,message,ui-copy,,,,,storefront.commerce-storefront-home-page.ready.message,,ready,CMP-179,US-010-AC-01,Preview state copy for SCR-012/ready.
+DP-224,Commerce Storefront (Home) page empty state message,message,ui-copy,,,,,storefront.commerce-storefront-home-page.empty.message,,empty,CMP-179,US-010-AC-01,Preview state copy for SCR-012/empty.
+DP-225,Commerce Storefront (Home) page error state message,message,ui-copy,,,,,storefront.commerce-storefront-home-page.error.message,,error,CMP-179,US-010-AC-01,Preview state copy for SCR-012/error.
+DP-226,Commerce Storefront (Home) page content,text,computed,Screen,SCR-012Content,,,,,loading;ready;empty;error,CMP-178,US-010-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-227,My Lists / Wishlist page loading state message,message,ui-copy,,,,,storefront.my-lists-wishlist-page.loading.message,,loading,CMP-182,US-017-AC-01,Preview state copy for SCR-016/loading.
+DP-228,My Lists / Wishlist page empty state message,message,ui-copy,,,,,storefront.my-lists-wishlist-page.empty.message,,empty,CMP-182,US-017-AC-01,Preview state copy for SCR-016/empty.
+DP-229,My Lists / Wishlist page populated state message,message,ui-copy,,,,,storefront.my-lists-wishlist-page.populated.message,,populated,CMP-182,US-017-AC-01,Preview state copy for SCR-016/populated.
+DP-230,My Lists / Wishlist page error state message,message,ui-copy,,,,,storefront.my-lists-wishlist-page.error.message,,error,CMP-182,US-017-AC-01,Preview state copy for SCR-016/error.
+DP-231,My Lists / Wishlist page content,text,computed,Screen,SCR-016Content,,,,,loading;empty;populated;error,CMP-181,US-017-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-232,Cart List page loading state message,message,ui-copy,,,,,storefront.cart-list-page.loading.message,,loading,CMP-185,US-026-AC-01,Preview state copy for SCR-017/loading.
+DP-233,Cart List page empty state message,message,ui-copy,,,,,storefront.cart-list-page.empty.message,,empty,CMP-185,US-026-AC-01,Preview state copy for SCR-017/empty.
+DP-234,Cart List page populated state message,message,ui-copy,,,,,storefront.cart-list-page.populated.message,,populated,CMP-185,US-026-AC-01,Preview state copy for SCR-017/populated.
+DP-235,Cart List page error state message,message,ui-copy,,,,,storefront.cart-list-page.error.message,,error,CMP-185,US-026-AC-01,Preview state copy for SCR-017/error.
+DP-236,Cart List page content,text,computed,Screen,SCR-017Content,,,,,loading;empty;populated;error,CMP-184,US-026-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-237,Cart Detail page loading state message,message,ui-copy,,,,,storefront.cart-detail-page.loading.message,,loading,CMP-188,US-026-AC-01,Preview state copy for SCR-018/loading.
+DP-238,Cart Detail page ready state message,message,ui-copy,,,,,storefront.cart-detail-page.ready.message,,ready,CMP-188,US-026-AC-01,Preview state copy for SCR-018/ready.
+DP-239,Cart Detail page empty state message,message,ui-copy,,,,,storefront.cart-detail-page.empty.message,,empty,CMP-188,US-026-AC-01,Preview state copy for SCR-018/empty.
+DP-240,Cart Detail page locked state message,message,ui-copy,,,,,storefront.cart-detail-page.locked.message,,locked,CMP-188,US-026-AC-01,Preview state copy for SCR-018/locked.
+DP-241,Cart Detail page error state message,message,ui-copy,,,,,storefront.cart-detail-page.error.message,,error,CMP-188,US-026-AC-01,Preview state copy for SCR-018/error.
+DP-242,Cart Detail page content,text,computed,Screen,SCR-018Content,,,,,loading;ready;empty;locked;error,CMP-187,US-026-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-243,Quick Order page form state message,message,ui-copy,,,,,storefront.quick-order-page.form.message,,form,CMP-191,US-027-AC-01,Preview state copy for SCR-019/form.
+DP-244,Quick Order page validating state message,message,ui-copy,,,,,storefront.quick-order-page.validating.message,,validating,CMP-191,US-027-AC-01,Preview state copy for SCR-019/validating.
+DP-245,Quick Order page partial-success state message,message,ui-copy,,,,,storefront.quick-order-page.partialSuccess.message,,partial-success,CMP-191,US-027-AC-01,Preview state copy for SCR-019/partial-success.
+DP-246,Quick Order page error state message,message,ui-copy,,,,,storefront.quick-order-page.error.message,,error,CMP-191,US-027-AC-01,Preview state copy for SCR-019/error.
+DP-247,Quick Order page content,text,computed,Screen,SCR-019Content,,,,,form;validating;partial-success;error,CMP-190,US-027-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-248,Split Shipment page loading state message,message,ui-copy,,,,,storefront.split-shipment-page.loading.message,,loading,CMP-194,,GAP: Preview state copy for SCR-020/loading.
+DP-249,Split Shipment page editing state message,message,ui-copy,,,,,storefront.split-shipment-page.editing.message,,editing,CMP-194,,GAP: Preview state copy for SCR-020/editing.
+DP-250,Split Shipment page validating state message,message,ui-copy,,,,,storefront.split-shipment-page.validating.message,,validating,CMP-194,,GAP: Preview state copy for SCR-020/validating.
+DP-251,Split Shipment page error state message,message,ui-copy,,,,,storefront.split-shipment-page.error.message,,error,CMP-194,,GAP: Preview state copy for SCR-020/error.
+DP-252,Split Shipment page ready state message,message,ui-copy,,,,,storefront.split-shipment-page.ready.message,,ready,CMP-194,,GAP: Preview state copy for SCR-020/ready.
+DP-253,Split Shipment page placeholder state message,message,ui-copy,,,,,storefront.split-shipment-page.placeholder.message,,placeholder,CMP-194,,GAP: Preview state copy for SCR-020/placeholder.
+DP-254,Split Shipment page content,text,computed,Screen,SCR-020Content,,,,,loading;editing;validating;error;ready;placeholder,CMP-193,,GAP: Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-255,Order Templates list page loading state message,message,ui-copy,,,,,storefront.order-templates-list-page.loading.message,,loading,CMP-197,US-028-AC-01,Preview state copy for SCR-021/loading.
+DP-256,Order Templates list page empty state message,message,ui-copy,,,,,storefront.order-templates-list-page.empty.message,,empty,CMP-197,US-028-AC-01,Preview state copy for SCR-021/empty.
+DP-257,Order Templates list page populated state message,message,ui-copy,,,,,storefront.order-templates-list-page.populated.message,,populated,CMP-197,US-028-AC-01,Preview state copy for SCR-021/populated.
+DP-258,Order Templates list page error state message,message,ui-copy,,,,,storefront.order-templates-list-page.error.message,,error,CMP-197,US-028-AC-01,Preview state copy for SCR-021/error.
+DP-259,Order Templates list page content,text,computed,Screen,SCR-021Content,,,,,loading;empty;populated;error,CMP-196,US-028-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-260,Order Template Detail page loading state message,message,ui-copy,,,,,storefront.order-template-detail-page.loading.message,,loading,CMP-200,US-028-AC-01,Preview state copy for SCR-022/loading.
+DP-261,Order Template Detail page ready state message,message,ui-copy,,,,,storefront.order-template-detail-page.ready.message,,ready,CMP-200,US-028-AC-01,Preview state copy for SCR-022/ready.
+DP-262,Order Template Detail page empty state message,message,ui-copy,,,,,storefront.order-template-detail-page.empty.message,,empty,CMP-200,US-028-AC-01,Preview state copy for SCR-022/empty.
+DP-263,Order Template Detail page error state message,message,ui-copy,,,,,storefront.order-template-detail-page.error.message,,error,CMP-200,US-028-AC-01,Preview state copy for SCR-022/error.
+DP-264,Order Template Detail page content,text,computed,Screen,SCR-022Content,,,,,loading;ready;empty;error,CMP-199,US-028-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-265,Quote List page loading state message,message,ui-copy,,,,,storefront.quote-list-page.loading.message,,loading,CMP-203,US-024-AC-01,Preview state copy for SCR-023/loading.
+DP-266,Quote List page empty state message,message,ui-copy,,,,,storefront.quote-list-page.empty.message,,empty,CMP-203,US-024-AC-01,Preview state copy for SCR-023/empty.
+DP-267,Quote List page populated state message,message,ui-copy,,,,,storefront.quote-list-page.populated.message,,populated,CMP-203,US-024-AC-01,Preview state copy for SCR-023/populated.
+DP-268,Quote List page error state message,message,ui-copy,,,,,storefront.quote-list-page.error.message,,error,CMP-203,US-024-AC-01,Preview state copy for SCR-023/error.
+DP-269,Quote List page content,text,computed,Screen,SCR-023Content,,,,,loading;empty;populated;error,CMP-202,US-024-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-270,Quote Details page loading state message,message,ui-copy,,,,,storefront.quote-details-page.loading.message,,loading,CMP-206,US-024-AC-01,Preview state copy for SCR-024/loading.
+DP-271,Quote Details page open state message,message,ui-copy,,,,,storefront.quote-details-page.open.message,,open,CMP-206,US-024-AC-01,Preview state copy for SCR-024/open.
+DP-272,Quote Details page pending state message,message,ui-copy,,,,,storefront.quote-details-page.pending.message,,pending,CMP-206,US-024-AC-01,Preview state copy for SCR-024/pending.
+DP-273,Quote Details page renegotiated state message,message,ui-copy,,,,,storefront.quote-details-page.renegotiated.message,,renegotiated,CMP-206,US-024-AC-01,Preview state copy for SCR-024/renegotiated.
+DP-274,Quote Details page error state message,message,ui-copy,,,,,storefront.quote-details-page.error.message,,error,CMP-206,US-024-AC-01,Preview state copy for SCR-024/error.
+DP-275,Quote Details page content,text,computed,Screen,SCR-024Content,,,,,loading;open;pending;renegotiated;error,CMP-205,US-024-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-276,Quote Summary Details page loading state message,message,ui-copy,,,,,storefront.quote-summary-details-page.loading.message,,loading,CMP-209,US-024-AC-01,Preview state copy for SCR-025/loading.
+DP-277,Quote Summary Details page ready state message,message,ui-copy,,,,,storefront.quote-summary-details-page.ready.message,,ready,CMP-209,US-024-AC-01,Preview state copy for SCR-025/ready.
+DP-278,Quote Summary Details page accepting state message,message,ui-copy,,,,,storefront.quote-summary-details-page.accepting.message,,accepting,CMP-209,US-024-AC-01,Preview state copy for SCR-025/accepting.
+DP-279,Quote Summary Details page renegotiating state message,message,ui-copy,,,,,storefront.quote-summary-details-page.renegotiating.message,,renegotiating,CMP-209,US-024-AC-01,Preview state copy for SCR-025/renegotiating.
+DP-280,Quote Summary Details page error state message,message,ui-copy,,,,,storefront.quote-summary-details-page.error.message,,error,CMP-209,US-024-AC-01,Preview state copy for SCR-025/error.
+DP-281,Quote Summary Details page content,text,computed,Screen,SCR-025Content,,,,,loading;ready;accepting;renegotiating;error,CMP-208,US-024-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-282,Quote Confirmation page submitted state message,message,ui-copy,,,,,storefront.quote-confirmation-page.submitted.message,,submitted,CMP-212,US-023-AC-01,Preview state copy for SCR-026/submitted.
+DP-283,Quote Confirmation page pending state message,message,ui-copy,,,,,storefront.quote-confirmation-page.pending.message,,pending,CMP-212,US-023-AC-01,Preview state copy for SCR-026/pending.
+DP-284,Quote Confirmation page error state message,message,ui-copy,,,,,storefront.quote-confirmation-page.error.message,,error,CMP-212,US-023-AC-01,Preview state copy for SCR-026/error.
+DP-285,Quote Confirmation page content,text,computed,Screen,SCR-026Content,,,,,submitted;pending;error,CMP-211,US-023-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-286,Subscriptions page loading state message,message,ui-copy,,,,,storefront.subscriptions-page.loading.message,,loading,CMP-215,US-033-AC-01,Preview state copy for SCR-030/loading.
+DP-287,Subscriptions page empty state message,message,ui-copy,,,,,storefront.subscriptions-page.empty.message,,empty,CMP-215,US-033-AC-01,Preview state copy for SCR-030/empty.
+DP-288,Subscriptions page active state message,message,ui-copy,,,,,storefront.subscriptions-page.active.message,,active,CMP-215,US-033-AC-01,Preview state copy for SCR-030/active.
+DP-289,Subscriptions page change-pending state message,message,ui-copy,,,,,storefront.subscriptions-page.changePending.message,,change-pending,CMP-215,US-033-AC-01,Preview state copy for SCR-030/change-pending.
+DP-290,Subscriptions page error state message,message,ui-copy,,,,,storefront.subscriptions-page.error.message,,error,CMP-215,US-033-AC-01,Preview state copy for SCR-030/error.
+DP-291,Subscriptions page content,text,computed,Screen,SCR-030Content,,,,,loading;empty;active;change-pending;error,CMP-214,US-033-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
+DP-292,Profile menu (Account Switcher) closed state message,message,ui-copy,,,,,storefront.profile-menu-account-switcher.closed.message,,closed,CMP-218,US-012-AC-01,Preview state copy for SCR-031/closed.
+DP-293,Profile menu (Account Switcher) open state message,message,ui-copy,,,,,storefront.profile-menu-account-switcher.open.message,,open,CMP-218,US-012-AC-01,Preview state copy for SCR-031/open.
+DP-294,Profile menu (Account Switcher) switching state message,message,ui-copy,,,,,storefront.profile-menu-account-switcher.switching.message,,switching,CMP-218,US-012-AC-01,Preview state copy for SCR-031/switching.
+DP-295,Profile menu (Account Switcher) switched state message,message,ui-copy,,,,,storefront.profile-menu-account-switcher.switched.message,,switched,CMP-218,US-012-AC-01,Preview state copy for SCR-031/switched.
+DP-296,Profile menu (Account Switcher) error state message,message,ui-copy,,,,,storefront.profile-menu-account-switcher.error.message,,error,CMP-218,US-012-AC-01,Preview state copy for SCR-031/error.
+DP-297,Profile menu (Account Switcher) content,text,computed,Screen,SCR-031Content,,,,,closed;open;switching;switched;error,CMP-217,US-012-AC-01,Preview-only synthetic screen content; not a Salesforce object field mapping.
