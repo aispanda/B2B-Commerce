@@ -2,7 +2,7 @@ id,name,parentIds,lwrComponent,lwrSetting,disposition,sourceIds,notes
 CMP-101,Product media gallery,SCR-015,Product Media Gallery,Media gallery,configure,SRC-004;SRC-068,Media part for SCR-015
 CMP-102,Product summary,SCR-015,Product Detail Summary,Summary block,configure,SRC-004;SRC-068,"Container for title, price and description"
 CMP-103,Product title,CMP-102,Product Title,Title field,standard,SRC-004;SRC-068,Shows product name
-CMP-104,Product price,CMP-102,Product Price,Price display,standard,SRC-004;SRC-068,Shows price or missing price message
+CMP-104,Product price,CMP-102,Product Price,Price display,standard,SRC-004;SRC-068,Shows price when available or out of stock
 CMP-105,Product description,CMP-102,Product Description,Description field,standard,SRC-004;SRC-068,Shows product details
 CMP-106,Variation selector,CMP-102,Product Variation Selector,Attribute selector,configure,SRC-004;SRC-068,Selects variation attributes
 CMP-107,Quantity selector,CMP-108,Product Quantity Selector,Quantity field,configure,SRC-004;SRC-068;SRC-048,Applies purchase quantity rule
@@ -12,7 +12,7 @@ CMP-110,Request quote action,CMP-108,Request Quote for Product,Quote action,conf
 CMP-111,Bundle and set section,SCR-015,Product Bundle and Set,Configured section,configure,SRC-004;SRC-103,"Shows bundle, set and configurable content"
 CMP-112,Bundle components,CMP-111,Product Bundle Components,Child product list,configure,SRC-004;SRC-103,Shows child products in a bundle
 CMP-113,Product set actions,CMP-111,Product Set Actions,Add selected products,configure,SRC-004;SRC-103,Adds selected products from a set
-CMP-114,Product state notice,SCR-015,Product State Notice,Message panel,configure,SRC-004;SRC-068,Shows state messages and unavailable notice
+CMP-114,Product state notice,SCR-015,Product State Notice,Message panel,configure,SRC-004;SRC-068,Shows state messages and missing price message
 CMP-115,Cart,SCR-001,Cart,Cart page,configure,SRC-004;SRC-078,Contains cart items and empty cart state
 CMP-116,Cart items,CMP-115,Cart Items,Line list,configure,SRC-004;SRC-078,Shows products in the cart
 CMP-117,Cart line product,CMP-116,Cart Items,Product details,standard,SRC-004;SRC-078,Shows product details for each line
