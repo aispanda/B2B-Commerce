@@ -2,7 +2,7 @@
 
 - Version: 0.1 · Snapshot: 2026-12-27
 - ABC Med — fictional illustrative example · Release: unverified
-- Counts: 14 stages, 68 capabilities, 20 enablers, 70 stories, 229 acceptance criteria, 202 sources, 16 KPIs, 5 dashboards
+- Counts: 14 stages, 68 capabilities, 20 enablers, 70 stories, 229 acceptance criteria, 218 sources, 16 KPIs, 5 dashboards
 - Fictional illustrative example — synthetic data; not a real company, not approved requirements, not org-verified.
 
 ## Stages
@@ -5703,6 +5703,22 @@ Scenario: No Slack notification for account field updates
 - SRC-200 — ProductMedia Standard Object Reference — https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-productmedia.html (last checked 2026-12-30)
 - SRC-201 — ProductAttribute Standard Object Reference — https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-productattribute.html (last checked 2026-12-30)
 - SRC-202 — ProductRelatedComponent Standard Object Reference — https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-productrelatedcomponent.html (last checked 2026-12-30)
+- SRC-203 — Design the Checkout Page in a Commerce Store — https://help.salesforce.com/s/articleView?id=commerce.comm_edit_checkout_sections_for_a_b2c_store.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-204 — Commerce Cart, Checkout, and Shipping (Release 264) — https://help.salesforce.com/s/articleView?id=release-notes.rn_comm_cart_checkout_shipping.htm&language=en_US&release=264&type=5 (last checked 2026-12-31)
+- SRC-205 — Order Confirmation — https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-comm-headless-order-confirmation.html (last checked 2026-12-31)
+- SRC-206 — Customize Login, Self-Registration, and Password Management for Your Experience Cloud Site — https://help.salesforce.com/s/articleView?id=experience.networks_customize_login.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-207 — Update the My Account Theme Layout for a Commerce Store — https://help.salesforce.com/s/articleView?id=commerce.comm_my_account_theme_layout.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-208 — Secure Buyer Contact Updates with Two-Step Verification — https://help.salesforce.com/s/articleView?id=commerce.comm_two_factor_authentication.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-209 — Customize the Address List Page in a Commerce Store — https://help.salesforce.com/s/articleView?id=commerce.comm_address_list_page.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-210 — Customize the Address Form Page in a Commerce Store — https://help.salesforce.com/s/articleView?id=commerce.comm_address_form_page.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-211 — Configure Default Store Navigation — https://help.salesforce.com/s/articleView?id=commerce.comm_store_navigation.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-212 — New and Changed Commerce LWR Store Components (Release 258) — https://help.salesforce.com/s/articleView?id=release-notes.rn_comm_lwr_store_components.htm&language=en_US&release=258&type=5 (last checked 2026-12-31)
+- SRC-213 — Enable Shipping to Multiple Addresses for Custom Checkout — https://help.salesforce.com/s/articleView?id=commerce.comm_enable_split_shipping_for_commerce_stores.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-214 — Configure Subscription Shopping in a Commerce Store — https://help.salesforce.com/s/articleView?id=commerce.comm_subscriptions_configure_shopper_experience.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-215 — Customize the Profile Menu in a B2B Commerce Store — https://help.salesforce.com/s/articleView?id=commerce.comm_user_profile_menu.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-216 — Create a Buyer Manager Profile Menu for B2B Stores — https://help.salesforce.com/s/articleView?id=commerce.comm_buyer_manager_user_profile_menu.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-217 — LWR and Aura Store Templates — https://help.salesforce.com/s/articleView?id=commerce.comm_lwr_aura_comps.htm&language=en_US&type=5 (last checked 2026-12-31)
+- SRC-218 — Customize Login, Logout, and Password Management Pages — https://help.salesforce.com/s/articleView?id=xcloud.external_identity_login_page_use_cases.htm&language=en_US&type=5 (last checked 2026-12-31)
 
 ## Decisions
 
