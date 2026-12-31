@@ -26,7 +26,7 @@ TABLE_FILES = {
     "screens": "external-screens.csv",
     "dataEntities": "data-entities.csv",
     "decisions": "decisions.csv",
-    "sources": "sources.csv",
+    "sources": "docsources.csv",
     "kpis": "kpis.csv",
     "dashboards": "dashboards.csv",
 }

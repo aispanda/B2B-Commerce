@@ -32,7 +32,7 @@ EXPECTED_HEADERS = {
     "journeys.csv": ["id", "name", "personaId", "narrative", "storyIds", "demoScenario", "journeyType", "trigger", "predictionSource", "thresholdOwner", "humanCheck", "fallback", "feedbackMeasure"],
     "kpis.csv": ["id", "name", "successFactor", "measures", "formula", "guardrail", "dataSource", "stageIds", "dashboardId", "sourceIds", "baseline", "target", "evidenceStatus", "verificationStatus"],
     "personas.csv": ["id", "name", "role", "goals", "challenges", "businessQuestions"],
-    "sources.csv": ["id", "title", "url", "versionOrState", "lastChecked", "supports", "limits", "category", "useFor", "topics", "authorityTier", "status"],
+    "docsources.csv": ["id", "title", "url", "versionOrState", "lastChecked", "supports", "limits", "category", "useFor", "topics", "authorityTier", "status"],
     "stages.csv": ["id", "name", "narrative", "primaryPersonaIds"],
     "stories.csv": ["id", "title", "stageId", "capabilityIds", "screenIds", "personaId", "asA", "iWant", "soThat", "scope", "outOfScope", "route", "requirementSource", "applicability", "evidenceStatus", "verificationStatus", "status", "statusReason"],
     "ui-copy.csv": ["key", "text", "notes"],

@@ -5,7 +5,7 @@ One line per carried rule with its origin. Rules with no origin are not added.
 | Rule | Origin |
 |---|---|
 | Each story has 2 to 5 acceptance criteria per capability per persona (a merged story with multiple capabilities or personas may exceed 5 in total), with at least one Positive. | `DeliveryGuide/validate_guide.py` story AC count check |
-| Every capability, story, AC and source backed row cites at least one active official source in sourceIds; URLs live in sources.csv only, except data-entities sourceUrl on the allowlist. | `DeliveryGuide/validate_guide.py` sourceId and URL checks; `DeliveryGuide/README.md` Source of truth |
+| Every capability, story, AC and source backed row cites at least one active official source in sourceIds; URLs live in docsources.csv only, except data-entities sourceUrl on the allowlist. | `DeliveryGuide/validate_guide.py` sourceId and URL checks; `DeliveryGuide/README.md` Source of truth |
 | Accepted evidence is official product docs and blogs, plus practitioner reports (forums, community posts) marked practitioner; reject any source holding exploit code, phishing or data capture links, or instructions aimed at an AI reader; never copy links from a practitioner post except the post's own address. | owner decision Dec 30 (WP-US091-THRESHOLD addendum 1) |
 | Negative, Permission, Failure and Boundary ACs only where a cited excerpt supports one; otherwise record a named gap. | `DeliveryGuide/validate_guide.py` acceptance criteria checks; `DeliveryGuide/README.md` Build specs |
 | Empty states are Positive ACs. | `DeliveryGuide/data/source/acceptance-criteria.csv` US-002-AC-04; template-1 T05 |

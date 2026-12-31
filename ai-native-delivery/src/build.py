@@ -9,7 +9,7 @@ def table(key,label,header,row=None):
  w.writerow(header.split())
  if row:w.writerow(row.split('|'))
  add(key,label,'csv',s.getvalue())
-table('sources','Sources','id source version rule','S01|Fictional catalogue|1|Order 5 to 50 units in steps of 5')
+table('docsources','Sources and Documentation','source versionOrState lastChecked supports limits','Fictional official guide|Current edition|2026-12-31|Quantity rules can set minimum, maximum and increment.|Documentation only; configured behaviour still needs verification.')
 table('stages','Stages','id stage exit','P01|Select supplies|Valid quantity chosen')
 table('journeys','Journeys','id stage actor goal','J01|P01|Buyer|Choose whole packs')
 table('steps','Journey steps','journey sequence action next','J01|1|Open product|Enter quantity')

@@ -49,7 +49,7 @@ PRIVACY_RULES = (
     ("privacy_removed_raid_path", REMOVED_RAID_RE),
 )
 SPEC_DEPENDENCIES = {
-    "DeliveryGuide/data/source/sources.csv",
+    "DeliveryGuide/data/source/docsources.csv",
     "DeliveryGuide/data/source/acceptance-criteria.csv",
     "DeliveryGuide/data/source/decisions.csv",
     "DeliveryGuide/build-spec/build-profile.yaml",

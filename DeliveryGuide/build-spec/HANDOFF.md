@@ -23,7 +23,7 @@ All paths are relative to the repository root (the directory that contains `Deli
 - `DeliveryGuide/data/source/acceptance-criteria.csv`
 - `DeliveryGuide/data/source/capabilities.csv`
 - `DeliveryGuide/data/source/external-screens.csv`
-- `DeliveryGuide/data/source/sources.csv`
+- `DeliveryGuide/data/source/docsources.csv`
 - Excerpts: stage `doc-excerpts.md`, only blocks for sourceIds the story cites (owner-provided)
 - Older epic notes for the same feature, if present: `epics/<epic>/stories/<story>/README.md`
 
@@ -56,7 +56,7 @@ Work one batch at a time. After each batch, stop and report.
 ## Hard rules
 
 - Never invent an API name, id, flow, field or URL. Unknown is TODO plus an openQuestions line.
-- devDocs use sourceIds from sources.csv only. Missing doc is an openQuestions source request.
+- devDocs use sourceIds from docsources.csv only. Missing doc is an openQuestions source request.
 - Every AC of the story gets at least one check. Prefer CLI or MCP reads with exact expected values.
 - Permission ACs need a second user or account in testData.
 - Never write credentials, tokens, passwords, org IDs, real customer emails or private paths into specs or logs.

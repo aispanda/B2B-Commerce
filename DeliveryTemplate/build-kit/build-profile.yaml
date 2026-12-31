@@ -41,5 +41,5 @@ outsideWrites: none            # no ClickUp or tracker writes during a build
 runLog: runs/<storyId>/run.jsonl
 checkStatusDefault: NOT RUN
 
-commonDevDocs: []              # fill per run from sources.csv
+commonDevDocs: []              # fill per run from docsources.csv
 commonPitfalls: []             # fill per run from earlier runs

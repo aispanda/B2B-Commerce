@@ -24,7 +24,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SOURCES = BASE.parent / "data" / "source" / "sources.csv"
+SOURCES = BASE.parent / "data" / "source" / "docsources.csv"
 ALLOWED_HOSTS = {
     "help.salesforce.com",
     "developer.salesforce.com",
@@ -174,7 +174,7 @@ def main() -> int:
                 continue
             url = sources.get(source_id)
             if not url:
-                print(f"ERROR quote_unverified {spec_path.name}:{ac_id}: source not found in sources.csv | fix: Use an existing source id.")
+                print(f"ERROR quote_unverified {spec_path.name}:{ac_id}: source not found in docsources.csv | fix: Use an existing source id.")
                 failed = True
                 continue
             text, reason = fetch_page(url, cache_dir)

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SRC = BASE / "data" / "source" / "sources.csv"
+SRC = BASE / "data" / "source" / "docsources.csv"
 
 
 def csv_list(value):
