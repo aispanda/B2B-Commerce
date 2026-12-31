@@ -1,6 +1,6 @@
 # AI Native Delivery
 
-This page describes a reusable delivery method. It uses the fictional ABC Med storefront as a worked example. Open [index.html](index.html) in a browser to review it. The page and template downloads work locally. The embedded quantity demo loads the compact preview route and needs internet access.
+This page describes a reusable delivery method. It uses a fictional storefront as a worked example. Open [index.html](index.html) in a browser to review it. The page and template downloads work locally. The embedded quantity demo loads the compact preview route and needs internet access.
 
 ## Rebuild
 
@@ -14,14 +14,16 @@ The script uses the Python standard library. Commit the changed sources alongsid
 
 | Source | Edit here |
 | --- | --- |
-| [content.json](src/content.json) | Copy, workflow steps, examples, proof links and Storybook settings |
+| [content.json](src/content.json) | Copy, workflow steps, examples, proof links and preview settings |
 | [page.html](src/page.html) | Layout, styles, interactive panels, role diagram and shared icons |
 | [diagram.svg](src/diagram.svg) | Hero artwork with labels supplied by the page |
-| [marks](src/marks/) | Third-party product marks and their sources |
+| [marks](src/marks/) | Archived marks, excluded from the public build |
 | [build.py](src/build.py) | Fictional download templates and the page build |
 
-Product marks identify the corresponding tools. The artwork comes from [CodeRabbit](https://www.coderabbit.ai/press-kit), [Greptile](https://www.greptile.com/design), [Gitar](https://gitar.ai), [Muse](https://muse.ai/images/favicon/app-squiggle.svg), [Devicon](https://github.com/devicons/devicon), [Simple Icons](https://github.com/simple-icons/simple-icons), [Lobe Icons](https://github.com/lobehub/lobe-icons), [Google Antigravity press assets](https://antigravity.google/press/) and the [TypeSafe AI](https://typesafe.ai/) site icon.
+## Review before publishing
 
-## Benchmark preview
+The framework and downloads use Direction, Design, Build and Governance. The build checks the register map against the guide CSV filenames when the source folder is present. It also checks that each download appears once. The downloads are small fictional examples or blank forms for practice. The register links open the full schemas and records.
 
-The chart is the original public Artificial Analysis export from 30 December 2026. It is stored in `src/assets/` and embedded by the build. Use the [live chart](https://artificialanalysis.ai/models#intelligence-per-task-tabs) to export a newer snapshot. Keep the source credit in the image, update the asset name and capture date in `content.json`, and rebuild.
+Keep public copy role based. Provider artwork and benchmark assets stay out of the build. Verify the linked evidence before changing preview counts or removing a Pending label. A preview story can include a placeholder. User acceptance requires separate evidence.
+
+Check the register disclosure, all 15 method steps, seven preview states and template downloads at desktop and phone widths. Run the repository proof gate before review.
