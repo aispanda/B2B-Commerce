@@ -410,17 +410,19 @@ def main():
             extra = number_set(row.get(f)) - allowed_nums
             check(not extra, f"{sid}.{f}: numbers {sorted(extra)} come from capability text")
         caps_by_story = [ac for ac in tables["acceptanceCriteria"] if ac.get("storyId") == sid]
-        cap_count = max(1, len(caps))
-        by_persona = {}
-        for ac in caps_by_story:
-            key = ac.get("personaId") or ""
-            by_persona[key] = by_persona.get(key, 0) + 1
-        check(
-            2 <= len(caps_by_story) and all(n <= 5 * cap_count for n in by_persona.values()),
-            f"{sid}: has 2 to 5 acceptance criteria per capability per persona",
-        )
-        types = {ac.get("type") for ac in caps_by_story}
-        check("Positive" in types, f"{sid}: has at least one Positive AC")
+        no_ac_blocked = (row.get("status") or "").strip() == "BLOCKED" and (row.get("statusReason") or "").strip().lower() == "no ac"
+        if not no_ac_blocked:
+            cap_count = max(1, len(caps))
+            by_persona = {}
+            for ac in caps_by_story:
+                key = ac.get("personaId") or ""
+                by_persona[key] = by_persona.get(key, 0) + 1
+            check(
+                2 <= len(caps_by_story) and all(n <= 5 * cap_count for n in by_persona.values()),
+                f"{sid}: has 2 to 5 acceptance criteria per capability per persona",
+            )
+            types = {ac.get("type") for ac in caps_by_story}
+            check("Positive" in types, f"{sid}: has at least one Positive AC")
         # Negative/Failure/Permission is expected where a cited source supports one; otherwise it is a named gap.
 
     for row in tables["acceptanceCriteria"]:
@@ -609,6 +611,8 @@ def main():
         in_journey = {r.get("storyId") for r in srows}
         for st in tables["stories"]:
             if st.get("status", "").lower() in ("deferred", "out of scope"):
+                continue
+            if st.get("status") == "BLOCKED" and (st.get("statusReason") or "").strip().lower() == "no ac":
                 continue
             check(st["id"] in in_journey, f"journeys: {st['id']} is mapped to a journey step")
         print(f"Journeys: {len(jrows)} journeys, {len(srows)} steps, {len(in_journey)}/{len(tables['stories'])} stories in a journey")

@@ -1,0 +1,8 @@
+id,name,kind,sourceSystem,sourceObject,sourceField,apiStatus,apiSourceId,copyKey,helpTextKey,shownInStateIds,componentIds,acIds,notes
+DP-901,Item title,text,ui-copy,,,,,item.title,,ready;unavailable,CMP-901,US-901-AC-01,synthetic title
+DP-902,Item price,currency,computed,Item,price,,,,item.price.help,ready,CMP-902,US-901-AC-02,computed by pricing service
+DP-903,Item image alt,accessibilityLabel,ui-copy,,,,,item.image.alt,,ready,CMP-901,US-901-AC-01,synthetic alt text
+DP-904,Loading message,message,ui-copy,,,,,item.message.loading,,loading,CMP-903,US-901-AC-01,
+DP-905,Ready message,message,ui-copy,,,,,item.message.ready,,ready,CMP-903,US-901-AC-01,
+DP-906,Unavailable message,message,ui-copy,,,,,item.message.unavailable,,unavailable,CMP-903,US-901-AC-03,
+DP-907,Error message,message,ui-copy,,,,,item.message.error,,error,CMP-903,US-901-AC-01,
