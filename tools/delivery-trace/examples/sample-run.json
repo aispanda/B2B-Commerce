@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "run_id": "WP-SAMPLE-OBSERVABILITY",
+  "brief": {
+    "id": "sample-brief-20261231",
+    "subject": "Sample delivery trace metadata",
+    "priority": "normal"
+  },
+  "run": {
+    "started_at": "2026-12-31T00:00:00Z",
+    "ended_at": "2026-12-31T00:12:30Z",
+    "status": "done",
+    "cycle_minutes": 12.5
+  },
+  "roles": [
+    {
+      "role": "coordinator",
+      "model": "executor-role-default",
+      "status": "done",
+      "tokens": { "input": 1200, "output": 400, "total": 1600 },
+      "cost_usd": 0.0042
+    },
+    {
+      "role": "primary_implementer",
+      "model": "executor-role-default",
+      "status": "done",
+      "tokens": { "input": 4800, "output": 1800, "total": 6600 },
+      "cost_usd": 0.0185
+    },
+    {
+      "role": "quality_engineer",
+      "model": "quality-role-default",
+      "status": "done",
+      "tokens": { "input": 1500, "output": 500, "total": 2000 },
+      "cost_usd": 0.0056
+    },
+    {
+      "role": "frontier_review",
+      "model": "frontier-review-default",
+      "status": "done",
+      "tokens": { "input": 900, "output": 300, "total": 1200 },
+      "cost_usd": 0.0034
+    }
+  ],
+  "checks": [
+    { "name": "unit_tests", "status": "PASS", "count": 12 },
+    { "name": "playwright", "status": "PASS", "count": 21 },
+    { "name": "axe", "status": "PASS", "count": 1 },
+    { "name": "live_follow_up", "status": "NOT RUN" }
+  ],
+  "merge": {
+    "authorized": true,
+    "performed": true,
+    "commit": "0123456789abcdef0123456789abcdef01234567"
+  },
+  "caught_by": [
+    {
+      "role": "quality_engineer",
+      "finding": "Missing fixture assertion before review",
+      "phase": "review"
+    }
+  ]
+}
