@@ -1249,7 +1249,7 @@ const storyPage=(state)=>`${demo.storybook}?path=/story/${demo.story}--${state}`
 const quantityDemo=`<div class="quantity-demo" id="quantity-demo"><h3>${demo.title}</h3><p>${demo.hint}</p>
 <div class="demo-controls" role="group" aria-label="Quantity preview states">${join(demo.states,([label,state],i)=>`<button type="button" data-demo-state="${state}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
 <iframe id="quantity-frame" src="${storyUrl(demo.states[0][1])}" loading="lazy" title="Interactive quantity selector preview" referrerpolicy="no-referrer"></iframe>
-<div class="demo-footer">${link('Walk the fictional storefront',demo.storybook+'mock-site.html','textlink')}${link('Open this preview state',storyPage(demo.states[0][1]),'textlink')}</div></div>`
+<div class="demo-footer">${link('Walk the fictional storefront',demo.storybook+'mock-site.html','textlink')}${link('Open this preview state',storyPage(demo.states[0][1]),'textlink state-link')}</div></div>`
 const securityFlow=`<ol class="security-flow" aria-label="Notification, brief access, and release approval">${join(d.securityFlow,([symbol,title,body],i)=>`<li><div class="row">${icon(symbol,20)}<b>${title}</b></div><p>${body}</p>${i<d.securityFlow.length-1?icon('right'):''}</li>`)}</ol>`
 const g=d.gate
 const reg=g.registers
@@ -1355,7 +1355,7 @@ demoButtons.forEach((button,index)=>button.addEventListener('click',()=>{
  const state=demo.states[index][1]
  const url=storyUrl(state)
  demoFrame.src=url
- document.querySelector('.demo-footer a').href=storyPage(state)
+ document.querySelector('.demo-footer .state-link').href=storyPage(state)
 }))
 const buttons=[...document.querySelectorAll('.steps button')],detail=document.querySelector('#detail')
 function artifactPreview(key){
