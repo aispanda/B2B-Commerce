@@ -16907,7 +16907,7 @@ window.DELIVERY_GUIDE_DATA = {
                 "SRC-004",
                 "SRC-068"
               ],
-              "notes": "Shows price or missing price message",
+              "notes": "Shows price when available or out of stock",
               "children": []
             },
             {
@@ -17072,7 +17072,7 @@ window.DELIVERY_GUIDE_DATA = {
             "SRC-004",
             "SRC-068"
           ],
-          "notes": "Shows state messages and unavailable notice",
+          "notes": "Shows state messages and missing price message",
           "children": []
         }
       ],
@@ -17090,7 +17090,8 @@ window.DELIVERY_GUIDE_DATA = {
           "helpTextKey": "",
           "shownInStateIds": [
             "available",
-            "out-of-stock"
+            "out-of-stock",
+            "price-missing"
           ],
           "componentIds": [
             "CMP-103"
@@ -17113,7 +17114,8 @@ window.DELIVERY_GUIDE_DATA = {
           "helpTextKey": "",
           "shownInStateIds": [
             "available",
-            "out-of-stock"
+            "out-of-stock",
+            "price-missing"
           ],
           "componentIds": [
             "CMP-105"
@@ -17137,7 +17139,7 @@ window.DELIVERY_GUIDE_DATA = {
           "shownInStateIds": [
             "available",
             "out-of-stock",
-            "loading"
+            "price-missing"
           ],
           "componentIds": [
             "CMP-101"
@@ -17160,7 +17162,8 @@ window.DELIVERY_GUIDE_DATA = {
           "helpTextKey": "",
           "shownInStateIds": [
             "available",
-            "out-of-stock"
+            "out-of-stock",
+            "price-missing"
           ],
           "componentIds": [
             "CMP-101"
@@ -17250,7 +17253,8 @@ window.DELIVERY_GUIDE_DATA = {
           "helpTextKey": "",
           "shownInStateIds": [
             "available",
-            "out-of-stock"
+            "out-of-stock",
+            "price-missing"
           ],
           "componentIds": [
             "CMP-106"
@@ -17272,7 +17276,8 @@ window.DELIVERY_GUIDE_DATA = {
           "copyKey": "",
           "helpTextKey": "",
           "shownInStateIds": [
-            "available"
+            "available",
+            "out-of-stock"
           ],
           "componentIds": [
             "CMP-106"
@@ -17367,6 +17372,7 @@ window.DELIVERY_GUIDE_DATA = {
           "helpTextKey": "storefront.pdp.quantity.help",
           "shownInStateIds": [
             "available",
+            "out-of-stock",
             "invalid-quantity"
           ],
           "componentIds": [
@@ -17631,7 +17637,7 @@ window.DELIVERY_GUIDE_DATA = {
             "CMP-109"
           ],
           "messageKey": "storefront.pdp.invalidQuantity.message",
-          "nextAction": "Correct the quantity within the rule range.",
+          "nextAction": "Correct the quantity within the rule range; product detail and price stay hidden.",
           "acIds": [
             "US-001-AC-01"
           ]
@@ -17673,7 +17679,7 @@ window.DELIVERY_GUIDE_DATA = {
             "CMP-110"
           ],
           "messageKey": "storefront.pdp.price.missing",
-          "nextAction": "Show the missing price message and disable buy actions. Named gap: no acceptance criterion covers missing price.",
+          "nextAction": "Show the missing price message, keep product detail visible, and disable buy actions. Named gap: no acceptance criterion covers missing price.",
           "acIds": []
         }
       ],
@@ -18755,7 +18761,8 @@ window.DELIVERY_GUIDE_DATA = {
         "editing",
         "validating",
         "error",
-        "ready"
+        "ready",
+        "placeholder"
       ],
       "relatedCapabilityIds": [
         "CAP-033"
@@ -30952,7 +30959,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-004",
         "SRC-068"
       ],
-      "notes": "Shows price or missing price message"
+      "notes": "Shows price when available or out of stock"
     },
     {
       "id": "CMP-105",
@@ -31103,7 +31110,7 @@ window.DELIVERY_GUIDE_DATA = {
         "SRC-004",
         "SRC-068"
       ],
-      "notes": "Shows state messages and unavailable notice"
+      "notes": "Shows state messages and missing price message"
     },
     {
       "id": "CMP-115",
@@ -32579,7 +32586,8 @@ window.DELIVERY_GUIDE_DATA = {
       "helpTextKey": "",
       "shownInStateIds": [
         "available",
-        "out-of-stock"
+        "out-of-stock",
+        "price-missing"
       ],
       "componentIds": [
         "CMP-103"
@@ -32602,7 +32610,8 @@ window.DELIVERY_GUIDE_DATA = {
       "helpTextKey": "",
       "shownInStateIds": [
         "available",
-        "out-of-stock"
+        "out-of-stock",
+        "price-missing"
       ],
       "componentIds": [
         "CMP-105"
@@ -32626,7 +32635,7 @@ window.DELIVERY_GUIDE_DATA = {
       "shownInStateIds": [
         "available",
         "out-of-stock",
-        "loading"
+        "price-missing"
       ],
       "componentIds": [
         "CMP-101"
@@ -32649,7 +32658,8 @@ window.DELIVERY_GUIDE_DATA = {
       "helpTextKey": "",
       "shownInStateIds": [
         "available",
-        "out-of-stock"
+        "out-of-stock",
+        "price-missing"
       ],
       "componentIds": [
         "CMP-101"
@@ -32739,7 +32749,8 @@ window.DELIVERY_GUIDE_DATA = {
       "helpTextKey": "",
       "shownInStateIds": [
         "available",
-        "out-of-stock"
+        "out-of-stock",
+        "price-missing"
       ],
       "componentIds": [
         "CMP-106"
@@ -32761,7 +32772,8 @@ window.DELIVERY_GUIDE_DATA = {
       "copyKey": "",
       "helpTextKey": "",
       "shownInStateIds": [
-        "available"
+        "available",
+        "out-of-stock"
       ],
       "componentIds": [
         "CMP-106"
@@ -32856,6 +32868,7 @@ window.DELIVERY_GUIDE_DATA = {
       "helpTextKey": "storefront.pdp.quantity.help",
       "shownInStateIds": [
         "available",
+        "out-of-stock",
         "invalid-quantity"
       ],
       "componentIds": [
@@ -36785,7 +36798,7 @@ window.DELIVERY_GUIDE_DATA = {
         "CMP-109"
       ],
       "messageKey": "storefront.pdp.invalidQuantity.message",
-      "nextAction": "Correct the quantity within the rule range.",
+      "nextAction": "Correct the quantity within the rule range; product detail and price stay hidden.",
       "acIds": [
         "US-001-AC-01"
       ]
@@ -36827,7 +36840,7 @@ window.DELIVERY_GUIDE_DATA = {
         "CMP-110"
       ],
       "messageKey": "storefront.pdp.price.missing",
-      "nextAction": "Show the missing price message and disable buy actions. Named gap: no acceptance criterion covers missing price.",
+      "nextAction": "Show the missing price message, keep product detail visible, and disable buy actions. Named gap: no acceptance criterion covers missing price.",
       "acIds": []
     },
     {
