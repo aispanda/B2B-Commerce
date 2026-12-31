@@ -4,6 +4,16 @@ priority: normal
 base: <full 40-character commit SHA on main>
 branch: wp-example
 pr_title: WP-EXAMPLE
+run_on:
+  ide: <actual IDE>
+  thread: <actual thread name>
+  model: <provider/model>
+  reasoning: <actual reasoning setting>
+skills:
+  - name: <skill name>
+    source: <local path or URL>
+    version: <version>
+merge: no
 repos:
   - owner/repo
 goal: >

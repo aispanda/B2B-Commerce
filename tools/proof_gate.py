@@ -392,6 +392,15 @@ def self_test() -> int:
     rc, out = run_child([CHECK_BRIEF, "--brief", rel(brief), "--decisions", rel(decisions), "--since", since])
     cases.append(("bad-brief", rc, out, "ERROR decision_not_cited"))
 
+    example_decisions = ROOT / "DeliveryTemplate" / "examples" / "brief-check" / "positive" / "decisions.csv"
+    for fixture_name, expected in (
+        ("brief-invalid-run-on", "ERROR brief_invalid_field brief.yaml:run_on.ide"),
+        ("brief-open-decision", "ERROR decision_not_accepted brief.yaml:DEC-003"),
+    ):
+        fixture_brief = FIXTURES / fixture_name / "brief.yaml"
+        rc, out = run_child([CHECK_BRIEF, "--brief", rel(fixture_brief), "--decisions", rel(example_decisions), "--since", since])
+        cases.append((fixture_name, rc, out, expected))
+
     missing_fields = FIXTURES / "brief-missing-fields"
     rc, out = run_child([
         CHECK_BRIEF,

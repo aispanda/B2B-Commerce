@@ -28,7 +28,7 @@ These project confirmations follow the canonical rules and the owner words above
 - Owner words: quoted `owner_words` or an accepted decisions-register row are accepted; a relay that adds a new claim still needs the recorded words.
 - Direct coordination: the executor may communicate directly with the parallel role and the reviewer as permitted by the owner words above, keeping the coordinator copied and within the role limits: no merges by parallel or reviewer, no decisions, RAID logging, scope changes or final calls.
 - Assumptions A1 to A4 are adopted except where they conflict with the rules above.
-- Enforcement scripts for the full brief schema are the follow-up run `WP-ROLE-ENFORCE`; they are not claimed in this docs run.
+- Enforcement scripts for the full brief schema are implemented in `check_brief.py` and `brief-template.yaml`: concrete `run_on` values, `skills`, `merge`, `edits`, `gates`, Stop conditions, and Accepted-or-quoted owner-words decision validation.
 
 ## Related repository files
 

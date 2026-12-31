@@ -4,6 +4,16 @@ priority: normal
 base: 0000000000000000000000000000000000000000
 branch: example-positive
 pr_title: EXAMPLE-POSITIVE
+run_on:
+  ide: Example IDE
+  thread: Example thread
+  model: example/model
+  reasoning: high
+skills:
+  - name: example-skill
+    source: example
+    version: "1"
+merge: no
 repos:
   - example/repo
 goal: Check brief decision references.

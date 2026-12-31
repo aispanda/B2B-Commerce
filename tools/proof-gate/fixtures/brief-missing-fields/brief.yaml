@@ -4,6 +4,16 @@ priority: normal
 base: 0000000000000000000000000000000000000000
 branch: example-missing-fields
 pr_title: EXAMPLE-MISSING-FIELDS
+run_on:
+  ide: Example IDE
+  thread: Example thread
+  model: example/model
+  reasoning: high
+skills:
+  - name: example-skill
+    source: example
+    version: "1"
+merge: no
 repos:
   - example/repo
 goal: Check that a brief with a missing required field fails.
