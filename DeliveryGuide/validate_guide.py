@@ -91,6 +91,8 @@ ALLOWED_URLS = (
     "https://cloud.mail.salesforce.com/b2bcommercepocketguide",
     "https://github.com/trailheadapps/",
     "https://github.com/forcedotcom/",
+    "https://github.com/salesforce-ux/",
+    "https://www.figma.com/design/6vQytVEZW30WU3yrSHApPu/",
     "https://github.com/OWASP/",
     "https://github.com/cucumber/",
     "https://github.com/bpmn-io/",
