@@ -356,3 +356,30 @@ table.dataPoints.components,Components,table header
 table.dataPoints.acs,Acceptance criteria,table header
 table.dataPoints.notes,Notes,table header
 storefront.preview.synthetic.notice,All preview data is synthetic. This preview has no Salesforce connection and does not touch a live org. It is a fictional demo and learning resource.,global notice shown above every Storybook preview story
+storefront.cart.quantity.help,Enter a quantity allowed by the purchase rule,help text for cart quantity selector
+storefront.cart.coupon.placeholder,Enter a coupon code,coupon field placeholder
+storefront.cart.quote.help,Request a quote for the products in the cart,help text for cart quote action
+storefront.cart.quotedCoupon.message,Coupons cannot be applied to a quoted cart,quoted cart coupon rejection
+storefront.cart.empty.message,Your cart is empty,state message
+storefront.cart.populated.message,Review the products in your cart,state message
+storefront.cart.invalidQuantity.message,Enter a quantity that matches the purchase rule,state message
+storefront.cart.denied.message,You cannot view this cart,state message
+storefront.cart.loading.message,Loading cart,state message
+storefront.plp.loading.message,Loading products,state message
+storefront.plp.populated.message,Browse the products in this category,state message
+storefront.plp.empty.message,No products are available in this category,state message
+storefront.plp.noResults.message,No products match the selected filters,state message
+storefront.plp.error.message,Products could not be loaded,state message
+storefront.search.loading.message,Searching,state message
+storefront.search.results.message,Review the search results,state message
+storefront.search.noResults.message,No products match your search,state message
+storefront.search.error.message,Search results could not be loaded,state message
+storefront.productCard.field.label,Product field,label for a configured product card field
+storefront.orders.loading.message,Loading orders,state message
+storefront.orders.empty.message,You have no previous orders,state message
+storefront.orders.populated.message,Review your previous orders,state message
+storefront.orders.error.message,Orders could not be loaded,state message
+storefront.orderDetail.loading.message,Loading order details,state message
+storefront.orderDetail.ready.message,Review the order details,state message
+storefront.orderDetail.denied.message,You cannot view this order,state message
+storefront.orderDetail.error.message,Order details could not be loaded,state message

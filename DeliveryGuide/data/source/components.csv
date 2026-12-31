@@ -13,3 +13,27 @@ CMP-111,Bundle and set section,SCR-015,Product Bundle and Set,Configured section
 CMP-112,Bundle components,CMP-111,Product Bundle Components,Child product list,configure,SRC-004;SRC-103,Shows child products in a bundle
 CMP-113,Product set actions,CMP-111,Product Set Actions,Add selected products,configure,SRC-004;SRC-103,Adds selected products from a set
 CMP-114,Product state notice,SCR-015,Product State Notice,Message panel,configure,SRC-004;SRC-068,Shows state messages and unavailable notice
+CMP-115,Cart,SCR-001,Cart,Cart page,configure,SRC-004;SRC-078,Contains cart items and empty cart state
+CMP-116,Cart items,CMP-115,Cart Items,Line list,configure,SRC-004;SRC-078,Shows products in the cart
+CMP-117,Cart line product,CMP-116,Cart Items,Product details,standard,SRC-004;SRC-078,Shows product details for each line
+CMP-118,Cart line quantity,CMP-116,Cart Items,Quantity selector,configure,SRC-001;SRC-004;SRC-078,Applies purchase quantity rule on the cart line
+CMP-119,Remove cart line,CMP-116,Cart Items,Show remove item option,configure,SRC-004;SRC-078,Removes a cart line
+CMP-120,Cart summary,SCR-001,Cart Summary,Totals,configure,SRC-004;SRC-078,"Shows subtotal, promotions, shipping and tax"
+CMP-121,Cart promotions,SCR-001,Promotions,Coupon and applied promotions,configure,SRC-004;SRC-078,Contains Coupons and Applied Promotions
+CMP-122,Cart coupons,CMP-121,Coupons,Coupon field,configure,SRC-004;SRC-078,Coupon code entry
+CMP-123,Cart applied promotions,CMP-121,Applied Promotions,Applied list,standard,SRC-004;SRC-078,Shows applied promotions
+CMP-124,Checkout button,SCR-001,Checkout Button,Primary action,standard,SRC-004;SRC-078,Starts checkout
+CMP-125,Request quote action,SCR-001,Request Quote,Quote action,configure,SRC-080,Opens quote request from cart
+CMP-126,Cart state notice,SCR-001,Cart,Message panel,gap,SRC-004;SRC-078,GAP: unclear Salesforce standard component for a dedicated cart state notice; Cart empty state is inside Cart
+CMP-136,Results layout,SCR-013,Results Layout,Category results layout,configure,SRC-004;SRC-076,Layout holding Filters and Results on the category page; Filter placement on the category page is UNVERIFIED
+CMP-137,Results,CMP-136,Results,Product cards,configure,SRC-004;SRC-076,Shows category products as product cards with up to 4 product fields
+CMP-138,Filters,CMP-136,Filters,Facet filters,configure,SRC-004;SRC-017,Filters the category product list; placement on the category page is UNVERIFIED
+CMP-139,Search results layout,SCR-014,Results Layout,Search results layout,configure,SRC-004;SRC-076,Layout holding Filters Sort Menu and Results on the search page
+CMP-140,Search results,CMP-139,Results,Product cards,configure,SRC-004;SRC-076,Shows matching products as product cards with up to 4 product fields
+CMP-141,Search filters,CMP-139,Filters,Facet filters,configure,SRC-004;SRC-017,Filters search results
+CMP-142,Search sort menu,CMP-139,Sort Menu,Sort options,configure,SRC-004;SRC-017,Sorts search results
+CMP-143,No results layout,SCR-014,No Results Layout,No results layout,standard,SRC-004,Shows a layout with no results on the search page
+CMP-144,Order list,SCR-027,Order List,Order rows,configure,SRC-004;SRC-076,Lists previous orders and their summaries
+CMP-145,Reorder button,CMP-144,Reorder Button,Reorder action,configure,SRC-004,Starts a new order from a previous order
+CMP-146,Order details,SCR-028,Order Details,Order detail,configure,SRC-004;SRC-076,Shows one previous order
+CMP-147,Order summary,CMP-146,Order Summary,Amounts status and products,configure,SRC-004;SRC-076,Shows order amounts status and products
