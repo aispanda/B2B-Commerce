@@ -195,6 +195,14 @@
 .fixture-image img{width:clamp(80px,20vw,152px);aspect-ratio:4 / 3;object-fit:contain;border-radius:8px}
 .fixture-image figcaption{font-size:14px;color:var(--text)}
 .fixture-image strong{display:block;color:var(--ink);margin-bottom:4px}
+.arch-links .file{width:100%;padding:5px 0;background:transparent;border-radius:0;justify-content:start;gap:6px}
+.arch-links .file .artifact-icon,.arch-links .file-type{display:none}
+.arch-links .file .file-title{margin-right:0}
+.arch-links .file:hover{text-decoration:underline}
+.directory .file{display:flex;width:100%;gap:8px}
+.directory .file span.file-title{margin-right:auto}
+.directory .file-type{background:var(--rg);color:white}
+.directory .file:hover .file-type{background:white;color:var(--rg)}
 </style>
 </head>
 <body>
@@ -387,25 +395,31 @@ const d={
         "pending": ""
       },
       {
-        "id": "02",
+        "title": "Lock one sample first",
+        "text": "A person reviews the template, plan, design, data and visible screen on one example. Approve that sample before automation populates and checks the rest. Review visual and audio work early, while changes are still easy to make.",
+        "pending": "",
+        "id": "02"
+      },
+      {
+        "id": "03",
         "title": "Run the checker and unit tests",
         "text": "Trace each component, state and field to its acceptance criteria. Test each rule, then introduce a known defect and confirm the checker catches it for the right reason.",
         "pending": "Full enforcement across all previews awaits verification."
       },
       {
-        "id": "03",
+        "id": "04",
         "title": "Limit the AI judge to the criteria",
         "text": "Calibrate against examples scored by people. Require evidence for each criterion and refer uncertainty to a reviewer.",
         "pending": "Human calibration and review are required before use."
       },
       {
-        "id": "04",
+        "id": "05",
         "title": "Walk the page in a browser",
         "text": "Follow the buyer’s actions. Compare what appears with the criterion, including the error and the recovery.",
         "pending": ""
       },
       {
-        "id": "05",
+        "id": "06",
         "title": "Make the human decision",
         "text": "Inspect the visible outcome and the test evidence. Record the decision and any conditions before a merge.",
         "pending": ""
@@ -466,12 +480,8 @@ const d={
     ],
     "stripLinks": [
       [
-        "Read the proof matrix",
+        "See how to rerun the example checks",
         "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
-      ],
-      [
-        "Inspect the seeded tests",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/tools/automation-v2/seeds.mjs"
       ]
     ],
     "registers": {
@@ -541,50 +551,34 @@ const d={
           "summary": "Check the result against the criteria and put the evidence in front of a person."
         }
       ],
-      "evidenceTitle": "Explore the working example",
-      "base": "https://github.com/aispanda/abc-b2b-storefront-preview/blob/bbd6652af8a3f8a39959cca9ba63c96a617c2271/",
+      "evidenceTitle": "Download the fictional example",
       "evidence": [
-        [
-          "box",
-          "Product data",
-          "fixtures/slice-products.json"
-        ],
-        [
-          "table",
-          "Interface copy",
-          "fixtures/registers/ui-copy.csv"
-        ],
-        [
-          "code",
-          "Design tokens",
-          "fixtures/registers/tokens.csv"
-        ],
-        [
-          "screen",
-          "Images and icons",
-          "fixtures/registers/assets.csv"
-        ],
-        [
-          "route",
-          "Design patterns",
-          "fixtures/registers/patterns.csv"
-        ],
-        [
-          "book",
-          "Search metadata",
-          "fixtures/registers/seo-metadata.csv"
-        ],
-        [
-          "checklist",
-          "Automated checks",
-          "scripts/check-registers.mjs"
-        ],
-        [
-          "lock",
-          "Review gates",
-          "GATES.md"
-        ]
-      ]
+        "requirements",
+        "acceptance",
+        "checks",
+        "report"
+      ],
+      "sampleFiles": {
+        "personas.csv": "personas",
+        "kpis.csv": "kpis",
+        "decisions.csv": "decisions",
+        "stages.csv": "stages",
+        "capabilities.csv": "capabilities",
+        "journeys.csv": "journeys",
+        "journey-steps.csv": "steps",
+        "stories.csv": "stories",
+        "acceptance-criteria.csv": "acceptance",
+        "docsources.csv": "docsources",
+        "external-screens.csv": "screens",
+        "components.csv": "components",
+        "screen-states.csv": "states",
+        "data-entities.csv": "entities",
+        "data-points.csv": "data",
+        "ui-copy.csv": "copy",
+        "dashboards.csv": "dashboards",
+        "enablers.csv": "enablers",
+        "om-template-map.csv": "mapping"
+      }
     },
     "product": {
       "tag": [
@@ -592,24 +586,7 @@ const d={
         "Fictional storefront"
       ],
       "title": "What the preview demonstrates",
-      "lead": "These counts cover the generated catalogue across 30 screens, including marked placeholders. Additional journey and stress examples sit outside this count. A preview alone cannot prove a working transaction.",
-      "stats": [
-        [
-          "666",
-          "core previews",
-          "across 30 screens"
-        ],
-        [
-          "530",
-          "component examples",
-          "show individual states"
-        ],
-        [
-          "136",
-          "page examples",
-          "combine components on a screen"
-        ]
-      ],
+      "lead": "A fictional storefront shows how linked registers supply data to component and page previews. Try the behaviour in the preview. Confirm transactions through separate acceptance testing.",
       "points": [
         [
           "Generated examples",
@@ -617,7 +594,7 @@ const d={
         ],
         [
           "Browser evidence",
-          "The sample checks quantity errors, recovery and the empty cart. Automated checks cover a subset of accessibility concerns."
+          "Enter 7, then 10. Look for the guidance and check that the primary action becomes available again."
         ],
         [
           "Test the checker",
@@ -628,16 +605,12 @@ const d={
           "Preview results cannot establish live behaviour. User acceptance requires a separate environment and human review."
         ]
       ],
-      "pending": {
-        "title": "Acceptance evidence for three screens",
-        "text": "The reported checks cover 29 components, 15 states and 5 data points. Verify the ten test results against the catalogue, product and cart criteria."
-      },
       "note": "All examples use fictional data. No purchase is made."
     },
     "close": "When a check misses a problem, revisit the source, the journey stage and the capability. Update the criterion and keep the failure as a regression test.",
     "learning": [
-      "How review becomes repeatable",
-      "A reviewer checks one sample before specialist review. A specialist uses a capable model to refine the pattern. The reviewer then approves the plan, data and visible design. An efficient model can repeat those checks and flag exceptions for a person."
+      "Review before and after specialist input",
+      "Ask a person for a quick review before involving a specialist. After specialist input, a person tries the result again. Routine comparisons can then follow the approved pattern, with exceptions returned for human judgment."
     ]
   },
   "security": [
@@ -669,16 +642,7 @@ const d={
     "Start with one job",
     "Download a fictional example or a blank tracker. The task checklist covers all work. Each job sheet defines one assignment. Keep working records in controlled storage."
   ],
-  "repos": [
-    [
-      "Browse the template library",
-      "B2B-Commerce/tree/main/DeliveryTemplate"
-    ],
-    [
-      "Browse the storefront source",
-      "abc-b2b-storefront-preview"
-    ]
-  ],
+  "repos": [],
   "note": "Pending marks proposed work or evidence awaiting verification. Examples are fictional. User acceptance requires separate testing.",
   "network": [
     "Approver",
@@ -710,7 +674,7 @@ const d={
   "relay": [
     "How the relay works",
     "Arrows show which roles can exchange messages directly.",
-    "Explore the relay pattern"
+    "Read the handover template"
   ],
   "architecture": {
     "label": "Build · Delivery architecture",
@@ -721,30 +685,19 @@ const d={
         "icon": "table",
         "title": "Registers",
         "text": "Link a requirement to approved words, data and design choices. Generate JSON examples from those records.",
-        "links": [
-          [
-            "Read the guide schema",
-            "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/SCHEMA.md"
-          ],
-          [
-            "Read the generator",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
-          ]
+        "links": [],
+        "downloads": [
+          "docsources",
+          "requirements"
         ]
       },
       {
         "icon": "box",
         "title": "Reusable components",
         "text": "Build the interaction once. The same control can appear alone or inside a complete page.",
-        "links": [
-          [
-            "Read the UI component",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
-          ],
-          [
-            "Read the story source",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/stories/QuantitySelector.stories.jsx"
-          ]
+        "links": [],
+        "downloads": [
+          "components"
         ]
       },
       {
@@ -753,28 +706,23 @@ const d={
         "text": "Select a component, layout and sample data. Switch states without rebuilding the screen.",
         "links": [
           [
-            "Inspect the seven fixtures",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/fixtures/quantity-selector.fixtures.json"
-          ],
-          [
             "Try the quantity selector",
             "#quantity-demo"
           ]
+        ],
+        "downloads": [
+          "states",
+          "data"
         ]
       },
       {
         "icon": "checklist",
         "title": "Checkers",
         "text": "Compare the visible result with the acceptance criteria. Introduce a known error to test the check itself.",
-        "links": [
-          [
-            "Read the proof matrix",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
-          ],
-          [
-            "Inspect the seeded tests",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/tools/automation-v2/seeds.mjs"
-          ]
+        "links": [],
+        "downloads": [
+          "acceptance",
+          "checks"
         ]
       },
       {
@@ -785,45 +733,18 @@ const d={
           [
             "See the review steps",
             "#proof"
-          ],
-          [
-            "Try the example",
-            "#example"
           ]
+        ],
+        "downloads": [
+          "review"
         ]
       }
     ],
-    "inventoryBase": "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/source/",
-    "designInputs": [
-      [
-        "tokens.json",
-        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/tokens.json"
-      ],
-      [
-        "dxp-hook-inventory.json",
-        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/dxp-hook-inventory.json"
-      ]
-    ],
-    "scope": "These six inputs support the quantity control. The wider delivery method uses 19 CSV registers.",
-    "inputLabels": [
-      "Component hierarchy",
-      "Data fields and mappings",
-      "Screen states",
-      "Labels and messages",
-      "Design token values",
-      "Platform styling hooks"
-    ],
-    "inputRevision": "2f497589a7ea6b82a0885454006fff5e20909773",
+    "scope": "These sample files show how inputs are separated. Use the worked example below to try the behaviour.",
     "sectionNumber": "03",
-    "inputs": [
-      "components.csv",
-      "data-points.csv",
-      "screen-states.csv",
-      "ui-copy.csv"
-    ],
     "configuration": {
-      "title": "What can the preview team configure?",
-      "lead": "These four groups separate the inputs the preview renders, the behaviour it exercises and the rules used to assess it.",
+      "title": "Configure once. Reuse everywhere.",
+      "lead": "Define each shared value once. Every screen and preview that references it picks up the change.",
       "items": [
         [
           "table",
@@ -843,11 +764,11 @@ const d={
         [
           "checklist",
           "Verification policy",
-          "Define what the checks must inspect and what makes them fail. For example, reject a preview that references a missing copy key."
+          "Set the criteria the checker enforces. For example, fail when a required copy key is missing. Add a seeded failure to verify that the check catches it."
         ]
       ],
       "status": "Pending",
-      "scope": "Coverage of these controls across every screen remains to be verified."
+      "scope": "The sample demonstrates shared inputs and checks. Coverage across every screen and asset remains to be verified."
     },
     "trace": {
       "title": "Follow a fictional change",
@@ -890,22 +811,23 @@ const d={
         ]
       ]
     },
-    "resources": [
+    "exampleInputs": [
       [
-        "Check the input revision",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
+        "table",
+        "Screen registers",
+        [
+          "components",
+          "data",
+          "states",
+          "copy"
+        ]
       ],
       [
-        "Inspect the quantity JSON",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/generated/quantity-selector.json"
-      ],
-      [
-        "Browse delivery CSV templates",
-        "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
-      ],
-      [
-        "Browse screen CSV templates",
-        "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/screen-spec/templates"
+        "code",
+        "Presentation",
+        [
+          "tokens"
+        ]
       ]
     ]
   },
@@ -981,7 +903,7 @@ const d={
       "src": "src/assets/sku-nit-100.webp",
       "alt": "Fictional image of boxed nitrile examination gloves",
       "title": "Product image from the storefront example",
-      "caption": "The published page story uses a placeholder. This sample image comes from the richer fictional product fixture.",
+      "caption": "Fictional product image from the sample fixture. The published page preview still shows a placeholder.",
       "viewPattern": "page"
     }
   },
@@ -1087,9 +1009,7 @@ const d={
   ],
   "rolePractice": [
     "Give agents a repeatable task",
-    "A skill describes the inputs, the steps and when to stop. A job sheet applies that skill to one change. A run report records the result.",
-    "Browse reusable agent skills",
-    "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/skills"
+    "A skill describes the inputs, the steps and when to stop. A job sheet applies that skill to one change. A run report records the result."
   ],
   "methodDownloads": {
     "journeys": [
@@ -1111,6 +1031,7 @@ const d={
     "label": "Open the product documentation",
     "url": "https://help.salesforce.com/s/articleView?id=commerce.comm_products_qr_intro.htm&language=en_US&type=5"
   },
+  "heroLabel": "A vision for AI-native delivery",
   "files": {
     "docsources": [
       "Sources",
@@ -1401,29 +1322,11 @@ ${['#54f5ff','#c29aff'].map((c,j)=>`<g transform="translate(${82+j*148} 318)" co
 ${[[-43,-22],[39,19],[43,-13],[-34,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?2:1.4}" fill="currentColor"/>`).join('')}</g>`).join('')}
 <g text-anchor="middle"><text x="156" y="383" font-size="24" font-weight="700" fill="white">${n[5]}</text><text x="156" y="407" font-size="19" fill="#d4e5ff">${n[6]}</text></g></svg>
 <figcaption>${d.relay[1]}</figcaption></figure><div class="loops">${join(d.loops,([title,body])=>`<h3>${title}</h3><p>${body}</p>`)}</div></div>
-<div class="role-practice"><div><h3>${d.rolePractice[0]}</h3><p>${d.rolePractice[1]}</p></div>${link(d.rolePractice[2],d.rolePractice[3],'textlink')}</div>
-<div class="relayTitle"><h3>${d.relay[0]}</h3>${link(d.relay[2],'https://github.com/aispanda/agent-relay-kit')}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('chevron'):''}</li>`)}</ol>`
+<div class="role-practice"><div><h3>${d.rolePractice[0]}</h3><p>${d.rolePractice[1]}</p></div>${download("job")}</div>
+<div class="relayTitle"><h3>${d.relay[0]}</h3>${download("handover")}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('chevron'):''}</li>`)}</ol>`
 const a=d.architecture
-const pinnedInput=url=>url.replace('/blob/main/', `/blob/${a.inputRevision}/`)
-const registerLabels={
- 'docsources.csv':'Sources','personas.csv':'Personas','stages.csv':'Journey stages',
- 'journeys.csv':'Journeys','journey-steps.csv':'Journey steps','capabilities.csv':'Capabilities',
- 'enablers.csv':'Enablers','stories.csv':'User stories','acceptance-criteria.csv':'Acceptance criteria',
- 'kpis.csv':'KPIs','dashboards.csv':'Dashboards','decisions.csv':'Decisions',
- 'om-template-map.csv':'Order management mapping','external-screens.csv':'External screens',
- 'data-entities.csv':'Data entities'
-}
-const registerKeys={
- 'personas':'stories','journey-steps':'steps','acceptance-criteria':'acceptance',
- 'dashboards':'kpis','om-template-map':'rules','external-screens':'screens',
- 'data-entities':'data','data-points':'data','screen-states':'states',
- 'ui-copy':'requirements','dxp-hook-inventory':'rules','enablers':'build'
-}
-const inputPanel=(symbol,title,files,labels=[])=>`<section class="input-panel"><h4 class="row">${icon(symbol,20)}${title}</h4><ul>
-${join(files,([filename,href],i)=>{
- const [stem,type]=filename.split('.')
- return `<li>${fileRow({key:registerKeys[stem]||stem,label:labels[i]||registerLabels[filename],type,href,filename})}</li>`
-})}</ul></section>`
+const inputPanel=(symbol,title,keys)=>`<section class="input-panel"><h4 class="row">${icon(symbol,20)}${title}</h4><ul>
+${join(keys,key=>`<li>${download(key)}</li>`)}</ul></section>`
 const config=a.configuration
 const architecture=`<section class="arch" id="architecture"><div class="wrap">
 <div class="tag"><b>${a.sectionNumber}</b>${a.label}</div><h2>${a.title}</h2><p class="lead">${a.intro}</p>
@@ -1432,14 +1335,12 @@ const architecture=`<section class="arch" id="architecture"><div class="wrap">
 <ol class="arch-path">${join(a.stages,(stage,i)=>`<li>
 <span class="arch-symbol">${icon(stage.icon,22)}</span>
 <h3>${stage.title}</h3><p>${stage.text}</p><b class="sample">${a.trace.options[0][1][i]}</b><div class="arch-links">
-${join(stage.links,([label,url])=>link(label,url,'textlink'))}</div>
+${join(stage.downloads,download)}${join(stage.links,([label,url])=>link(label,url,'textlink'))}</div>
 ${i<a.stages.length-1?icon('right',18):''}</li>`)}</ol>
 <div class="review-loop" aria-live="polite" aria-atomic="true">${icon('route',24)}<div><strong>${a.trace.options[0][2]}</strong><span>${a.trace.options[0][3]}</span></div></div>
-<div class="build-files">${join(a.resources,([label,url])=>link(label,url,'textlink'))}</div>
-<div class="input-heading"><div><h3>What the generator reads</h3><p>Four screen registers and two design files at a fixed revision.</p></div>${link('Get reusable templates','#templates','textlink')}</div>
+<div class="input-heading"><div><h3>Sample configuration files</h3></div>${link('Get reusable templates','#templates','textlink')}</div>
 <div class="input-panels">
-${inputPanel('table','Screen registers',a.inputs.map(file=>[file,pinnedInput(a.inventoryBase+file)]),a.inputLabels.slice(0,4))}
-${inputPanel('code','Design inputs',a.designInputs.map(([file,url])=>[file,pinnedInput(url)]),a.inputLabels.slice(4))}
+${join(a.exampleInputs,([icon,title,keys])=>inputPanel(icon,title,keys))}
 </div>
 </figure><small>${a.scope}</small>
 <div class="config-panel" id="configuration">
@@ -1466,12 +1367,12 @@ const registerMap=`<div class="wrap register-map" id="register-map">
 <div><strong>${grp.question}</strong><p>${grp.summary}</p></div>
 ${link(grp.cta,'#'+grp.target,'textlink')}
 </div>`)}</div>
-<details class="register-index"><summary>Browse all 19 CSV registers ${icon('chevron')}</summary>
+<details class="register-index"><summary>Browse sample registers ${icon('chevron')}</summary>
 <div class="directory">${join(reg.groups.slice(0,3),grp=>`<div class="register-group tone-${grp.tone}"><h3>${grp.name}<span class="register-count">${grp.items.length}</span></h3>
-${join(grp.items,file=>`<a href="${a.inventoryBase+file}"><span>${registerLabels[file]||a.inputLabels[a.inputs.indexOf(file)]}<code>${file}</code></span>${icon('right',16)}</a>`)}</div>`)}</div>
+${join(grp.items,file=>download(reg.sampleFiles[file]))}</div>`)}</div>
 </details>
 <h3 class="evidence-title">${reg.evidenceTitle}</h3>
-<div class="evidence-files">${join(reg.evidence,([symbol,label,path])=>`<a href="${reg.base+path}">${icon(symbol,18)}${label}${icon('right',16)}</a>`)}</div>
+<div class="evidence-files">${join(reg.evidence,download)}</div>
 </div>`
 const proofGate=`<div class="gate" id="proof">
 <div class="gate-head"><div class="tag"><b>${g.tag[0]}</b>${g.tag[1]}</div><h2 class="gate-title">${g.title}</h2><p class="gate-lead">${g.lead}</p></div>
@@ -1487,12 +1388,10 @@ ${cards(g.beats)}
 <div class="synthetic-proof">
 <div class="synthetic-head"><div><div class="tag"><b>${g.product.tag[0]}</b>${g.product.tag[1]}</div><h3>${g.product.title}</h3></div></div>
 <p class="synthetic-lead">${g.product.lead}</p>
-<dl class="proof-stats">${join(g.product.stats,([num,label,sub])=>`<div class="proof-stat"><dt>${num}</dt><dd><b>${label}</b>${sub}</dd></div>`)}</dl>
 <ul class="proof-points">${join(g.product.points,([title,body])=>`<li>${icon('check',18)}<div><b>${title}</b>${body}</div></li>`)}</ul>
-<div class="synthetic-pending"><span class="gate-pending">Pending</span><p><b>${g.product.pending.title}.</b> ${g.product.pending.text}</p></div>
 <p class="synthetic-note">${g.product.note}</p>
 </div>
-<div class="role-practice governance-loop"><div><h3>${g.learning[0]} <span class="gate-pending">Pending</span></h3><p>${g.learning[1]}</p></div>${link('Revisit the method','#method','textlink')}</div>
+<div class="role-practice governance-loop"><div><h3>${g.learning[0]}</h3><p>${g.learning[1]}</p></div>${link('Revisit the method','#method','textlink')}</div>
 <p class="gate-close">${g.close}</p>
 </div>`
 const art=`<svg class="art" viewBox="0 0 580 470" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -1535,7 +1434,7 @@ ${join(d.tags,(tag,i)=>`<g transform="translate(404 ${[84,232,344][i]})"><path d
 `
 document.body.insertAdjacentHTML('beforeend',`
 <header class="wrap"><a class="brand" href="#">${logo}${d.title}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu',25)}</button><nav id="nav">${join(d.nav,([label,id])=>id==='templates'?link(label,'#'+id):`<a href="#${id}">${label}</a>`)}</nav></header>
-<main aria-label="AI Native Delivery"><div class="hero"><div class="wrap"><div><div class="tag">A vision for software delivery</div><h1>${d.headline[0]}<br><span>${d.headline[1]}</span><br>${d.headline[2]}</h1><p>${d.intro}</p><div class="row">${link('Get the templates','#templates')}${link('Explore the framework','#register-map','textlink')}</div></div>${art}</div></div>
+<main aria-label="AI Native Delivery"><div class="hero"><div class="wrap"><div><div class="tag">${d.heroLabel}</div><h1>${d.headline[0]}<br><span>${d.headline[1]}</span><br>${d.headline[2]}</h1><p>${d.intro}</p><div class="row">${link('Get the templates','#templates')}${link('Explore the framework','#register-map','textlink')}</div></div>${art}</div></div>
 ${registerMap}
 ${section('roles',network)}
 ${section('method',`<div class="explore"><div class="steps">${join(d.steps,([name],i)=>`<button aria-controls="detail" aria-pressed="false"><span>${String(i+1).padStart(2,'0')}</span>${name}</button>`)}</div><div class="panel" id="detail" aria-live="polite"></div></div>`)}
@@ -1543,7 +1442,7 @@ ${architecture}
 ${section('example',quantityDemo)}
 <div class="wrap">${proofGate}</div>
 ${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`)}
-${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','route','code','lock'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
+${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','route','code','lock'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
 const choices=document.querySelectorAll('.walk button')
 choices.forEach((button,i)=>button.onclick=()=>{

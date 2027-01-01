@@ -186,25 +186,31 @@
         "pending": ""
       },
       {
-        "id": "02",
+        "title": "Lock one sample first",
+        "text": "A person reviews the template, plan, design, data and visible screen on one example. Approve that sample before automation populates and checks the rest. Review visual and audio work early, while changes are still easy to make.",
+        "pending": "",
+        "id": "02"
+      },
+      {
+        "id": "03",
         "title": "Run the checker and unit tests",
         "text": "Trace each component, state and field to its acceptance criteria. Test each rule, then introduce a known defect and confirm the checker catches it for the right reason.",
         "pending": "Full enforcement across all previews awaits verification."
       },
       {
-        "id": "03",
+        "id": "04",
         "title": "Limit the AI judge to the criteria",
         "text": "Calibrate against examples scored by people. Require evidence for each criterion and refer uncertainty to a reviewer.",
         "pending": "Human calibration and review are required before use."
       },
       {
-        "id": "04",
+        "id": "05",
         "title": "Walk the page in a browser",
         "text": "Follow the buyer’s actions. Compare what appears with the criterion, including the error and the recovery.",
         "pending": ""
       },
       {
-        "id": "05",
+        "id": "06",
         "title": "Make the human decision",
         "text": "Inspect the visible outcome and the test evidence. Record the decision and any conditions before a merge.",
         "pending": ""
@@ -265,12 +271,8 @@
     ],
     "stripLinks": [
       [
-        "Read the proof matrix",
+        "See how to rerun the example checks",
         "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
-      ],
-      [
-        "Inspect the seeded tests",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/tools/automation-v2/seeds.mjs"
       ]
     ],
     "registers": {
@@ -340,50 +342,34 @@
           "summary": "Check the result against the criteria and put the evidence in front of a person."
         }
       ],
-      "evidenceTitle": "Explore the working example",
-      "base": "https://github.com/aispanda/abc-b2b-storefront-preview/blob/bbd6652af8a3f8a39959cca9ba63c96a617c2271/",
+      "evidenceTitle": "Download the fictional example",
       "evidence": [
-        [
-          "box",
-          "Product data",
-          "fixtures/slice-products.json"
-        ],
-        [
-          "table",
-          "Interface copy",
-          "fixtures/registers/ui-copy.csv"
-        ],
-        [
-          "code",
-          "Design tokens",
-          "fixtures/registers/tokens.csv"
-        ],
-        [
-          "screen",
-          "Images and icons",
-          "fixtures/registers/assets.csv"
-        ],
-        [
-          "route",
-          "Design patterns",
-          "fixtures/registers/patterns.csv"
-        ],
-        [
-          "book",
-          "Search metadata",
-          "fixtures/registers/seo-metadata.csv"
-        ],
-        [
-          "checklist",
-          "Automated checks",
-          "scripts/check-registers.mjs"
-        ],
-        [
-          "lock",
-          "Review gates",
-          "GATES.md"
-        ]
-      ]
+        "requirements",
+        "acceptance",
+        "checks",
+        "report"
+      ],
+      "sampleFiles": {
+        "personas.csv": "personas",
+        "kpis.csv": "kpis",
+        "decisions.csv": "decisions",
+        "stages.csv": "stages",
+        "capabilities.csv": "capabilities",
+        "journeys.csv": "journeys",
+        "journey-steps.csv": "steps",
+        "stories.csv": "stories",
+        "acceptance-criteria.csv": "acceptance",
+        "docsources.csv": "docsources",
+        "external-screens.csv": "screens",
+        "components.csv": "components",
+        "screen-states.csv": "states",
+        "data-entities.csv": "entities",
+        "data-points.csv": "data",
+        "ui-copy.csv": "copy",
+        "dashboards.csv": "dashboards",
+        "enablers.csv": "enablers",
+        "om-template-map.csv": "mapping"
+      }
     },
     "product": {
       "tag": [
@@ -391,24 +377,7 @@
         "Fictional storefront"
       ],
       "title": "What the preview demonstrates",
-      "lead": "These counts cover the generated catalogue across 30 screens, including marked placeholders. Additional journey and stress examples sit outside this count. A preview alone cannot prove a working transaction.",
-      "stats": [
-        [
-          "666",
-          "core previews",
-          "across 30 screens"
-        ],
-        [
-          "530",
-          "component examples",
-          "show individual states"
-        ],
-        [
-          "136",
-          "page examples",
-          "combine components on a screen"
-        ]
-      ],
+      "lead": "A fictional storefront shows how linked registers supply data to component and page previews. Try the behaviour in the preview. Confirm transactions through separate acceptance testing.",
       "points": [
         [
           "Generated examples",
@@ -416,7 +385,7 @@
         ],
         [
           "Browser evidence",
-          "The sample checks quantity errors, recovery and the empty cart. Automated checks cover a subset of accessibility concerns."
+          "Enter 7, then 10. Look for the guidance and check that the primary action becomes available again."
         ],
         [
           "Test the checker",
@@ -427,16 +396,12 @@
           "Preview results cannot establish live behaviour. User acceptance requires a separate environment and human review."
         ]
       ],
-      "pending": {
-        "title": "Acceptance evidence for three screens",
-        "text": "The reported checks cover 29 components, 15 states and 5 data points. Verify the ten test results against the catalogue, product and cart criteria."
-      },
       "note": "All examples use fictional data. No purchase is made."
     },
     "close": "When a check misses a problem, revisit the source, the journey stage and the capability. Update the criterion and keep the failure as a regression test.",
     "learning": [
-      "How review becomes repeatable",
-      "A reviewer checks one sample before specialist review. A specialist uses a capable model to refine the pattern. The reviewer then approves the plan, data and visible design. An efficient model can repeat those checks and flag exceptions for a person."
+      "Review before and after specialist input",
+      "Ask a person for a quick review before involving a specialist. After specialist input, a person tries the result again. Routine comparisons can then follow the approved pattern, with exceptions returned for human judgment."
     ]
   },
   "security": [
@@ -468,16 +433,7 @@
     "Start with one job",
     "Download a fictional example or a blank tracker. The task checklist covers all work. Each job sheet defines one assignment. Keep working records in controlled storage."
   ],
-  "repos": [
-    [
-      "Browse the template library",
-      "B2B-Commerce/tree/main/DeliveryTemplate"
-    ],
-    [
-      "Browse the storefront source",
-      "abc-b2b-storefront-preview"
-    ]
-  ],
+  "repos": [],
   "note": "Pending marks proposed work or evidence awaiting verification. Examples are fictional. User acceptance requires separate testing.",
   "network": [
     "Approver",
@@ -509,7 +465,7 @@
   "relay": [
     "How the relay works",
     "Arrows show which roles can exchange messages directly.",
-    "Explore the relay pattern"
+    "Read the handover template"
   ],
   "architecture": {
     "label": "Build · Delivery architecture",
@@ -520,30 +476,19 @@
         "icon": "table",
         "title": "Registers",
         "text": "Link a requirement to approved words, data and design choices. Generate JSON examples from those records.",
-        "links": [
-          [
-            "Read the guide schema",
-            "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/SCHEMA.md"
-          ],
-          [
-            "Read the generator",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
-          ]
+        "links": [],
+        "downloads": [
+          "docsources",
+          "requirements"
         ]
       },
       {
         "icon": "box",
         "title": "Reusable components",
         "text": "Build the interaction once. The same control can appear alone or inside a complete page.",
-        "links": [
-          [
-            "Read the UI component",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
-          ],
-          [
-            "Read the story source",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/stories/QuantitySelector.stories.jsx"
-          ]
+        "links": [],
+        "downloads": [
+          "components"
         ]
       },
       {
@@ -552,28 +497,23 @@
         "text": "Select a component, layout and sample data. Switch states without rebuilding the screen.",
         "links": [
           [
-            "Inspect the seven fixtures",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/fixtures/quantity-selector.fixtures.json"
-          ],
-          [
             "Try the quantity selector",
             "#quantity-demo"
           ]
+        ],
+        "downloads": [
+          "states",
+          "data"
         ]
       },
       {
         "icon": "checklist",
         "title": "Checkers",
         "text": "Compare the visible result with the acceptance criteria. Introduce a known error to test the check itself.",
-        "links": [
-          [
-            "Read the proof matrix",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
-          ],
-          [
-            "Inspect the seeded tests",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/tools/automation-v2/seeds.mjs"
-          ]
+        "links": [],
+        "downloads": [
+          "acceptance",
+          "checks"
         ]
       },
       {
@@ -584,45 +524,18 @@
           [
             "See the review steps",
             "#proof"
-          ],
-          [
-            "Try the example",
-            "#example"
           ]
+        ],
+        "downloads": [
+          "review"
         ]
       }
     ],
-    "inventoryBase": "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/source/",
-    "designInputs": [
-      [
-        "tokens.json",
-        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/tokens.json"
-      ],
-      [
-        "dxp-hook-inventory.json",
-        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/dxp-hook-inventory.json"
-      ]
-    ],
-    "scope": "These six inputs support the quantity control. The wider delivery method uses 19 CSV registers.",
-    "inputLabels": [
-      "Component hierarchy",
-      "Data fields and mappings",
-      "Screen states",
-      "Labels and messages",
-      "Design token values",
-      "Platform styling hooks"
-    ],
-    "inputRevision": "2f497589a7ea6b82a0885454006fff5e20909773",
+    "scope": "These sample files show how inputs are separated. Use the worked example below to try the behaviour.",
     "sectionNumber": "03",
-    "inputs": [
-      "components.csv",
-      "data-points.csv",
-      "screen-states.csv",
-      "ui-copy.csv"
-    ],
     "configuration": {
-      "title": "What can the preview team configure?",
-      "lead": "These four groups separate the inputs the preview renders, the behaviour it exercises and the rules used to assess it.",
+      "title": "Configure once. Reuse everywhere.",
+      "lead": "Define each shared value once. Every screen and preview that references it picks up the change.",
       "items": [
         [
           "records",
@@ -642,11 +555,11 @@
         [
           "checks",
           "Verification policy",
-          "Define what the checks must inspect and what makes them fail. For example, reject a preview that references a missing copy key."
+          "Set the criteria the checker enforces. For example, fail when a required copy key is missing. Add a seeded failure to verify that the check catches it."
         ]
       ],
       "status": "Pending",
-      "scope": "Coverage of these controls across every screen remains to be verified."
+      "scope": "The sample demonstrates shared inputs and checks. Coverage across every screen and asset remains to be verified."
     },
     "trace": {
       "title": "Follow a fictional change",
@@ -689,22 +602,23 @@
         ]
       ]
     },
-    "resources": [
+    "exampleInputs": [
       [
-        "Check the input revision",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
+        "table",
+        "Screen registers",
+        [
+          "components",
+          "data",
+          "states",
+          "copy"
+        ]
       ],
       [
-        "Inspect the quantity JSON",
-        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/generated/quantity-selector.json"
-      ],
-      [
-        "Browse delivery CSV templates",
-        "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
-      ],
-      [
-        "Browse screen CSV templates",
-        "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/screen-spec/templates"
+        "code",
+        "Presentation",
+        [
+          "tokens"
+        ]
       ]
     ]
   },
@@ -759,7 +673,7 @@
       "src": "src/assets/sku-nit-100.webp",
       "alt": "Fictional image of boxed nitrile examination gloves",
       "title": "Product image from the storefront example",
-      "caption": "The published page story uses a placeholder. This sample image comes from the richer fictional product fixture.",
+      "caption": "Fictional product image from the sample fixture. The published page preview still shows a placeholder.",
       "viewPattern": "page"
     }
   },
@@ -865,9 +779,7 @@
   ],
   "rolePractice": [
     "Give agents a repeatable task",
-    "A skill describes the inputs, the steps and when to stop. A job sheet applies that skill to one change. A run report records the result.",
-    "Browse reusable agent skills",
-    "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/skills"
+    "A skill describes the inputs, the steps and when to stop. A job sheet applies that skill to one change. A run report records the result."
   ],
   "previewBindings": {
     "states": {
@@ -1422,5 +1334,6 @@
   },
   "sourceExample": {
     "label": "Open the product documentation"
-  }
+  },
+  "heroLabel": "A vision for AI-native delivery"
 }

@@ -195,6 +195,14 @@
 .fixture-image img{width:clamp(80px,20vw,152px);aspect-ratio:4 / 3;object-fit:contain;border-radius:8px}
 .fixture-image figcaption{font-size:14px;color:var(--text)}
 .fixture-image strong{display:block;color:var(--ink);margin-bottom:4px}
+.arch-links .file{width:100%;padding:5px 0;background:transparent;border-radius:0;justify-content:start;gap:6px}
+.arch-links .file .artifact-icon,.arch-links .file-type{display:none}
+.arch-links .file .file-title{margin-right:0}
+.arch-links .file:hover{text-decoration:underline}
+.directory .file{display:flex;width:100%;gap:8px}
+.directory .file span.file-title{margin-right:auto}
+.directory .file-type{background:var(--rg);color:white}
+.directory .file:hover .file-type{background:white;color:var(--rg)}
 </style>
 </head>
 <body>
@@ -261,29 +269,11 @@ ${['#54f5ff','#c29aff'].map((c,j)=>`<g transform="translate(${82+j*148} 318)" co
 ${[[-43,-22],[39,19],[43,-13],[-34,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?2:1.4}" fill="currentColor"/>`).join('')}</g>`).join('')}
 <g text-anchor="middle"><text x="156" y="383" font-size="24" font-weight="700" fill="white">${n[5]}</text><text x="156" y="407" font-size="19" fill="#d4e5ff">${n[6]}</text></g></svg>
 <figcaption>${d.relay[1]}</figcaption></figure><div class="loops">${join(d.loops,([title,body])=>`<h3>${title}</h3><p>${body}</p>`)}</div></div>
-<div class="role-practice"><div><h3>${d.rolePractice[0]}</h3><p>${d.rolePractice[1]}</p></div>${link(d.rolePractice[2],d.rolePractice[3],'textlink')}</div>
-<div class="relayTitle"><h3>${d.relay[0]}</h3>${link(d.relay[2],'https://github.com/aispanda/agent-relay-kit')}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('chevron'):''}</li>`)}</ol>`
+<div class="role-practice"><div><h3>${d.rolePractice[0]}</h3><p>${d.rolePractice[1]}</p></div>${download("job")}</div>
+<div class="relayTitle"><h3>${d.relay[0]}</h3>${download("handover")}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('chevron'):''}</li>`)}</ol>`
 const a=d.architecture
-const pinnedInput=url=>url.replace('/blob/main/', `/blob/${a.inputRevision}/`)
-const registerLabels={
- 'docsources.csv':'Sources','personas.csv':'Personas','stages.csv':'Journey stages',
- 'journeys.csv':'Journeys','journey-steps.csv':'Journey steps','capabilities.csv':'Capabilities',
- 'enablers.csv':'Enablers','stories.csv':'User stories','acceptance-criteria.csv':'Acceptance criteria',
- 'kpis.csv':'KPIs','dashboards.csv':'Dashboards','decisions.csv':'Decisions',
- 'om-template-map.csv':'Order management mapping','external-screens.csv':'External screens',
- 'data-entities.csv':'Data entities'
-}
-const registerKeys={
- 'personas':'stories','journey-steps':'steps','acceptance-criteria':'acceptance',
- 'dashboards':'kpis','om-template-map':'rules','external-screens':'screens',
- 'data-entities':'data','data-points':'data','screen-states':'states',
- 'ui-copy':'requirements','dxp-hook-inventory':'rules','enablers':'build'
-}
-const inputPanel=(symbol,title,files,labels=[])=>`<section class="input-panel"><h4 class="row">${icon(symbol,20)}${title}</h4><ul>
-${join(files,([filename,href],i)=>{
- const [stem,type]=filename.split('.')
- return `<li>${fileRow({key:registerKeys[stem]||stem,label:labels[i]||registerLabels[filename],type,href,filename})}</li>`
-})}</ul></section>`
+const inputPanel=(symbol,title,keys)=>`<section class="input-panel"><h4 class="row">${icon(symbol,20)}${title}</h4><ul>
+${join(keys,key=>`<li>${download(key)}</li>`)}</ul></section>`
 const config=a.configuration
 const architecture=`<section class="arch" id="architecture"><div class="wrap">
 <div class="tag"><b>${a.sectionNumber}</b>${a.label}</div><h2>${a.title}</h2><p class="lead">${a.intro}</p>
@@ -292,14 +282,12 @@ const architecture=`<section class="arch" id="architecture"><div class="wrap">
 <ol class="arch-path">${join(a.stages,(stage,i)=>`<li>
 <span class="arch-symbol">${icon(stage.icon,22)}</span>
 <h3>${stage.title}</h3><p>${stage.text}</p><b class="sample">${a.trace.options[0][1][i]}</b><div class="arch-links">
-${join(stage.links,([label,url])=>link(label,url,'textlink'))}</div>
+${join(stage.downloads,download)}${join(stage.links,([label,url])=>link(label,url,'textlink'))}</div>
 ${i<a.stages.length-1?icon('right',18):''}</li>`)}</ol>
 <div class="review-loop" aria-live="polite" aria-atomic="true">${icon('route',24)}<div><strong>${a.trace.options[0][2]}</strong><span>${a.trace.options[0][3]}</span></div></div>
-<div class="build-files">${join(a.resources,([label,url])=>link(label,url,'textlink'))}</div>
-<div class="input-heading"><div><h3>What the generator reads</h3><p>Four screen registers and two design files at a fixed revision.</p></div>${link('Get reusable templates','#templates','textlink')}</div>
+<div class="input-heading"><div><h3>Sample configuration files</h3></div>${link('Get reusable templates','#templates','textlink')}</div>
 <div class="input-panels">
-${inputPanel('table','Screen registers',a.inputs.map(file=>[file,pinnedInput(a.inventoryBase+file)]),a.inputLabels.slice(0,4))}
-${inputPanel('code','Design inputs',a.designInputs.map(([file,url])=>[file,pinnedInput(url)]),a.inputLabels.slice(4))}
+${join(a.exampleInputs,([icon,title,keys])=>inputPanel(icon,title,keys))}
 </div>
 </figure><small>${a.scope}</small>
 <div class="config-panel" id="configuration">
@@ -326,12 +314,12 @@ const registerMap=`<div class="wrap register-map" id="register-map">
 <div><strong>${grp.question}</strong><p>${grp.summary}</p></div>
 ${link(grp.cta,'#'+grp.target,'textlink')}
 </div>`)}</div>
-<details class="register-index"><summary>Browse all 19 CSV registers ${icon('chevron')}</summary>
+<details class="register-index"><summary>Browse sample registers ${icon('chevron')}</summary>
 <div class="directory">${join(reg.groups.slice(0,3),grp=>`<div class="register-group tone-${grp.tone}"><h3>${grp.name}<span class="register-count">${grp.items.length}</span></h3>
-${join(grp.items,file=>`<a href="${a.inventoryBase+file}"><span>${registerLabels[file]||a.inputLabels[a.inputs.indexOf(file)]}<code>${file}</code></span>${icon('right',16)}</a>`)}</div>`)}</div>
+${join(grp.items,file=>download(reg.sampleFiles[file]))}</div>`)}</div>
 </details>
 <h3 class="evidence-title">${reg.evidenceTitle}</h3>
-<div class="evidence-files">${join(reg.evidence,([symbol,label,path])=>`<a href="${reg.base+path}">${icon(symbol,18)}${label}${icon('right',16)}</a>`)}</div>
+<div class="evidence-files">${join(reg.evidence,download)}</div>
 </div>`
 const proofGate=`<div class="gate" id="proof">
 <div class="gate-head"><div class="tag"><b>${g.tag[0]}</b>${g.tag[1]}</div><h2 class="gate-title">${g.title}</h2><p class="gate-lead">${g.lead}</p></div>
@@ -347,18 +335,16 @@ ${cards(g.beats)}
 <div class="synthetic-proof">
 <div class="synthetic-head"><div><div class="tag"><b>${g.product.tag[0]}</b>${g.product.tag[1]}</div><h3>${g.product.title}</h3></div></div>
 <p class="synthetic-lead">${g.product.lead}</p>
-<dl class="proof-stats">${join(g.product.stats,([num,label,sub])=>`<div class="proof-stat"><dt>${num}</dt><dd><b>${label}</b>${sub}</dd></div>`)}</dl>
 <ul class="proof-points">${join(g.product.points,([title,body])=>`<li>${icon('check',18)}<div><b>${title}</b>${body}</div></li>`)}</ul>
-<div class="synthetic-pending"><span class="gate-pending">Pending</span><p><b>${g.product.pending.title}.</b> ${g.product.pending.text}</p></div>
 <p class="synthetic-note">${g.product.note}</p>
 </div>
-<div class="role-practice governance-loop"><div><h3>${g.learning[0]} <span class="gate-pending">Pending</span></h3><p>${g.learning[1]}</p></div>${link('Revisit the method','#method','textlink')}</div>
+<div class="role-practice governance-loop"><div><h3>${g.learning[0]}</h3><p>${g.learning[1]}</p></div>${link('Revisit the method','#method','textlink')}</div>
 <p class="gate-close">${g.close}</p>
 </div>`
 const art=`ARTHERE`
 document.body.insertAdjacentHTML('beforeend',`
 <header class="wrap"><a class="brand" href="#">${logo}${d.title}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu',25)}</button><nav id="nav">${join(d.nav,([label,id])=>id==='templates'?link(label,'#'+id):`<a href="#${id}">${label}</a>`)}</nav></header>
-<main aria-label="AI Native Delivery"><div class="hero"><div class="wrap"><div><div class="tag">A vision for software delivery</div><h1>${d.headline[0]}<br><span>${d.headline[1]}</span><br>${d.headline[2]}</h1><p>${d.intro}</p><div class="row">${link('Get the templates','#templates')}${link('Explore the framework','#register-map','textlink')}</div></div>${art}</div></div>
+<main aria-label="AI Native Delivery"><div class="hero"><div class="wrap"><div><div class="tag">${d.heroLabel}</div><h1>${d.headline[0]}<br><span>${d.headline[1]}</span><br>${d.headline[2]}</h1><p>${d.intro}</p><div class="row">${link('Get the templates','#templates')}${link('Explore the framework','#register-map','textlink')}</div></div>${art}</div></div>
 ${registerMap}
 ${section('roles',network)}
 ${section('method',`<div class="explore"><div class="steps">${join(d.steps,([name],i)=>`<button aria-controls="detail" aria-pressed="false"><span>${String(i+1).padStart(2,'0')}</span>${name}</button>`)}</div><div class="panel" id="detail" aria-live="polite"></div></div>`)}
@@ -366,7 +352,7 @@ ${architecture}
 ${section('example',quantityDemo)}
 <div class="wrap">${proofGate}</div>
 ${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`)}
-${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','route','code','lock'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
+${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','route','code','lock'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
 const choices=document.querySelectorAll('.walk button')
 choices.forEach((button,i)=>button.onclick=()=>{
