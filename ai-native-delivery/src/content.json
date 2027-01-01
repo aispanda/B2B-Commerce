@@ -2,20 +2,24 @@
   "title": "AI Native Delivery",
   "nav": [
     [
-      "Roles",
+      "Direction",
       "roles"
     ],
     [
-      "Architecture",
-      "architecture"
+      "Design",
+      "method"
     ],
     [
-      "Method",
-      "method"
+      "Build",
+      "architecture"
     ],
     [
       "Example",
       "example"
+    ],
+    [
+      "Governance",
+      "proof"
     ],
     [
       "Security",
@@ -26,11 +30,11 @@
       "templates"
     ]
   ],
-  "intro": "People set direction. Agents design, build and review the work. They create automation that runs repeatable tasks, checks results and flags problems.",
+  "intro": "Requirements you can click. Proof you can rerun. Keep decisions connected from the first brief to release. People set the rules, agents build from approved records, and the accountable owner decides what ships.",
   "headline": [
     "People lead.",
     "Agents deliver.",
-    "Automation keeps it moving."
+    "Automation checks it."
   ],
   "tags": [
     "Leadership",
@@ -39,162 +43,327 @@
   ],
   "roles": [
     "01",
-    "The roles",
-    "Clear roles and decision rights",
-    "A decision owner sets priorities and approves releases. When the coordinator role changes hands, shared trackers, briefs and run reports keep the work visible."
+    "Direction · Roles",
+    "Who decides what ships?",
+    "The accountable owner sets the outcome and decides what ships. Each builder agent takes one bounded job at a time. Anyone can raise a concern and pause the work."
   ],
   "method": [
-    "03",
-    "The method",
-    "From trusted evidence to a shipped change",
-    "Follow one fictional request through the delivery cycle. Select a step to see what each stage records and download its template."
+    "02",
+    "Design · Method",
+    "What should the buyer be able to do?",
+    "Follow one fictional quantity rule from decision to proof. Select any step to see its example and template. Start with Requirements, User stories and Acceptance criteria to see the core of the method."
   ],
   "steps": [
     [
-      "Sources and Documentation",
-      "What evidence supports the need?",
-      "Record the authoritative source, version or state, date checked, what it supports and its limits. Flag assumptions for review.",
-      "A fictional official guide describes how quantity rules set a minimum, maximum and increment.",
+      "Sources",
+      "Which sources should an agent use?",
+      "Give the agent a starting point for research. Record URLs to official documentation, reference material and approved resources. Capture what each source supports, its limits and how it should be used.",
+      "The source register points to documentation on minimum, maximum and increment. The values 2, 10 and 2 are fictional inputs introduced in Requirements.",
       "docsources"
     ],
     [
       "Stages",
-      "Where is the customer?",
-      "Name the part of the customer experience and its exit condition.",
-      "The buyer is choosing supplies and needs a valid quantity.",
+      "Where does the buyer’s goal fit?",
+      "Name a stage in the customer experience and define what marks its completion.",
+      "The buyer finishes selecting supplies when the product and an allowed quantity are chosen.",
       "stages"
     ],
     [
       "Journeys",
-      "What does the buyer do?",
-      "Connect actions, decisions and recovery paths in order.",
-      "Open an item, enter a quantity and correct an invalid entry.",
+      "How does the buyer reach the goal?",
+      "Record who takes the journey, where it starts and what success looks like. Put the ordered actions and recovery paths in Journey steps.",
+      "The buyer opens a product, enters a quantity and corrects it when the page shows an error.",
       "journeys"
     ],
     [
       "Capabilities",
-      "What must be possible?",
-      "Describe the outcome in the buyer’s language.",
-      "The buyer can select whole packs.",
+      "What must the buyer be able to do?",
+      "Describe an observable business outcome and link it to the journey. Record technical mechanisms separately.",
+      "The buyer can choose an allowed quantity.",
       "capabilities"
     ],
     [
       "Requirements",
-      "Which rule applies?",
-      "Connect each business constraint to its source and decision owner.",
-      "Accept quantities from 5 to 50 in steps of 5.",
+      "Which rule applies to this example?",
+      "Link the rule to the capability, supporting documentation and the decision that sets the values.",
+      "The fictional product accepts 2 to 10 units in steps of 2.",
       "requirements"
     ],
     [
       "User stories",
-      "Who benefits?",
-      "Give each story one goal and a reason to care.",
-      "As a buyer, I want to choose whole packs so my order can be filled.",
+      "Why does the buyer need this?",
+      "Give the story one actor, one goal and a reason the actor cares.",
+      "As a buyer, I want to choose an allowed quantity so I can add the supplies I need to my cart.",
       "stories"
     ],
     [
       "Acceptance criteria",
-      "What can be observed?",
-      "Describe an initial condition, action and visible result.",
-      "With the pack rule active, entering 7 shows guidance. Entering 10 clears it.",
+      "What should a test observe?",
+      "Record the starting conditions, buyer action and observable result. Track execution separately.",
+      "With an available product, 7 shows guidance and disables Add to cart. Changing it to 10 clears the error and enables the button.",
       "acceptance"
     ],
     [
       "KPIs",
-      "How is success measured?",
-      "Define the numerator, denominator and measurement window.",
-      "Measure corrected entries as a share of invalid attempts each week.",
+      "How often can buyers recover?",
+      "Define what counts, the unit of measurement and the reporting window.",
+      "Each week, of the sessions in which a buyer entered an invalid quantity, measure the share in which the buyer later entered a valid one.",
       "kpis"
     ],
     [
       "Screens",
-      "Where does the rule appear?",
-      "Map the flow, visible fields, states and actions to the criteria.",
-      "The product page shows a quantity field and guidance beside it.",
+      "Where does the buyer see it?",
+      "Identify the screen and connect it to the journey and criteria. Use linked records to specify components, data and states.",
+      "The purchase section on the product page shows the quantity control and its guidance.",
       "screens"
     ],
     [
-      "Other CSV registers",
-      "Which details must agree?",
-      "Link data, integrations, screen states, components and decisions by stable IDs.",
-      "The product data record supplies the pack size. A decision records what happens if it is missing.",
+      "Connected records",
+      "Which records make the screen work?",
+      "Use stable IDs to connect components, data, states and interface copy. Record integration dependencies and unresolved decisions separately.",
+      "The quantity control links to its increment field and invalid state. The invalid state points to the guidance in the interface copy register.",
       "data"
     ],
     [
       "Task checklist",
-      "What can run in parallel?",
-      "Track the whole project with owners, status, dependencies and proof. Expand each ready task into its own job sheet.",
-      "Once the rule is agreed, one agent prepares sample data while another writes checks.",
+      "Which jobs are ready?",
+      "Track tasks, dependencies and evidence. Create a job sheet when the work is ready to assign.",
+      "Once the rule is agreed, sample data and test cases can be prepared in parallel.",
       "tracker"
     ],
     [
       "Job sheet",
-      "What is one agent allowed to change?",
-      "Specify one task, its starting version, allowed files, checks and stop conditions.",
-      "Change only the quantity control. Stop if the product data rule is missing.",
+      "What is one agent authorised to do?",
+      "Specify the starting revision, allowed files, checks, evidence and stop conditions for one job.",
+      "Implement the quantity guidance for A01. Stop if the rule is missing or files outside the assignment need to change.",
       "job"
     ],
     [
       "Build",
-      "How is the decision implemented?",
-      "Apply design tokens to the interface during the build. Test the component with synthetic data.",
-      "Use the error colour and spacing tokens. Check 5, 7, 10 and 50 with the keyboard.",
-      "tokens"
+      "How does the design become a working control?",
+      "Use the build specification to connect the acceptance criteria, component, data, states and tests. Apply shared tokens for appearance.",
+      "Use a shared error style. Exercise valid entry, invalid entry and recovery with fictional data.",
+      "build"
     ],
     [
       "Run report",
-      "What actually happened?",
-      "Record the revision, checks, observed results and proof. Keep unrun checks explicit.",
-      "Attach the observed message for 7 and the recovery for 10. Until executed, both remain NOT RUN.",
+      "What did the run establish?",
+      "Record what ran, the observed results, the revision and evidence. Mark unexecuted checks NOT RUN.",
+      "This sample report shows the planned quantity check before execution.",
       "report"
     ],
     [
       "Lessons",
-      "What changes next time?",
-      "Turn a reviewed finding into a specific check on the next job sheet.",
-      "Add a missing pack size case to the next quantity control review.",
+      "How should the next job change?",
+      "Turn an observed finding into an improvement with a specific check.",
+      "Add a journey check that compares the selected quantity with the quantity shown at checkout.",
       "lessons"
     ]
   ],
   "groups": [
-    "Product design",
-    "Work control",
-    "Build and review"
+    "Act 1 · Define the behaviour",
+    "Act 2 · Assign one job",
+    "Act 3 · Build and verify"
   ],
   "example": [
     "04",
-    "Salesforce example",
-    "From structured requirements to a live component",
-    "The fictional ABC Med pilot follows one quantity rule from the delivery guide into an interactive React component. Storybook shows the same control in seven states."
+    "Build · Worked example",
+    "Same rule. Two views. One behaviour.",
+    "In the Available state, enter 7 to see what the rule allows. Change it to 10 and the buyer can continue. The same method can test other rules, such as availability or eligibility."
   ],
-  "proof": [
-    [
-      "book",
-      "Read the specification",
-      "See the product detail screen, its states and the links to the delivery records.",
-      "Open the screen spec",
-      "https://aispanda.github.io/B2B-Commerce/DeliveryGuide/#/screens/SCR-015"
+  "gate": {
+    "tag": [
+      "05",
+      "Governance · Human gates"
     ],
-    [
-      "code",
-      "Inspect the component",
-      "See how the React quantity selector uses state and copy to render the field, guidance and actions.",
-      "Read the component source",
-      "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
+    "title": "What earns a release decision?",
+    "lead": "A quantity field can pass its own checks while checkout still shows the old value. Walk the whole journey, review the evidence and record the release decision. Automation can stop a change. Approval belongs to the accountable owner.",
+    "ladder": [
+      {
+        "id": "01",
+        "title": "Agree on observable behaviour",
+        "text": "Link the journey, story and acceptance criteria. Convert CSV records into realistic JSON examples and agree on the expected result.",
+        "pending": ""
+      },
+      {
+        "title": "Lock one sample first",
+        "text": "A person reviews the template, plan, design, data and visible screen on one example. Approve that sample before automation populates and checks the rest. Review visual and audio work early, while changes are still easy to make.",
+        "pending": "",
+        "id": "02"
+      },
+      {
+        "id": "03",
+        "title": "Run the checker and unit tests",
+        "text": "Trace each component, state and field to its acceptance criteria. Test each rule, then introduce a known defect and confirm the checker catches it for the right reason.",
+        "pending": ""
+      },
+      {
+        "id": "04",
+        "title": "Limit the AI judge to the criteria",
+        "text": "Calibrate against examples scored by people. Require evidence for each criterion and refer uncertainty to a reviewer.",
+        "pending": "Calibration with human scored examples"
+      },
+      {
+        "id": "05",
+        "title": "Walk the page in a browser",
+        "text": "Follow the buyer’s actions. Compare what appears with the criterion, including the error and the recovery.",
+        "pending": ""
+      },
+      {
+        "id": "06",
+        "title": "Make the human decision",
+        "text": "Inspect the visible outcome and the test evidence. Record the decision and any conditions before a merge.",
+        "pending": ""
+      }
     ],
-    [
-      "check",
-      "Inspect the checks",
-      "See the recorded generator, component, browser and accessibility checks for a published build.",
-      "View the test run",
-      "https://github.com/aispanda/abc-b2b-storefront-preview/actions/runs/52854995207"
-    ]
-  ],
+    "stripTitle": "What earns a merge decision?",
+    "stripLead": "Follow one change and the evidence it needs.",
+    "strip": [
+      [
+        "Registers",
+        "Link the rule to a story.",
+        "book"
+      ],
+      [
+        "Stories",
+        "Generate preview states.",
+        "screen"
+      ],
+      [
+        "Checker",
+        "Test the criterion.",
+        "checklist"
+      ],
+      [
+        "Seeded failure",
+        "Catch a known defect.",
+        "target"
+      ],
+      [
+        "Human gate",
+        "Review the result.",
+        "person"
+      ],
+      [
+        "Merge",
+        "Proceed after approval.",
+        "check"
+      ]
+    ],
+    "stripLinks": [
+      [
+        "See how to rerun the example checks",
+        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
+      ]
+    ],
+    "registers": {
+      "title": "Four stages, one thread",
+      "lead": "Connected records carry each decision through Direction, Design and Build. Governance applies throughout.",
+      "groups": [
+        {
+          "name": "Direction",
+          "tone": "direction",
+          "items": [
+            "personas.csv",
+            "kpis.csv",
+            "decisions.csv"
+          ],
+          "icon": "target",
+          "cta": "See the roles",
+          "target": "roles",
+          "question": "What matters?",
+          "summary": "Name the customer, the need and the measure of success."
+        },
+        {
+          "name": "Design",
+          "tone": "design",
+          "items": [
+            "stages.csv",
+            "capabilities.csv",
+            "journeys.csv",
+            "journey-steps.csv",
+            "stories.csv",
+            "acceptance-criteria.csv"
+          ],
+          "icon": "route",
+          "cta": "Follow the method",
+          "target": "method",
+          "question": "What should change?",
+          "summary": "Define the journey and the behaviour a customer should see."
+        },
+        {
+          "name": "Build",
+          "tone": "build",
+          "items": [
+            "docsources.csv",
+            "external-screens.csv",
+            "components.csv",
+            "screen-states.csv",
+            "data-entities.csv",
+            "data-points.csv",
+            "ui-copy.csv",
+            "dashboards.csv",
+            "enablers.csv",
+            "om-template-map.csv"
+          ],
+          "icon": "code",
+          "cta": "Explore the build",
+          "target": "architecture",
+          "question": "What can we try?",
+          "summary": "Turn approved inputs into a working preview with realistic data."
+        },
+        {
+          "name": "Governance",
+          "tone": "governance",
+          "icon": "lock",
+          "cta": "Review the proof",
+          "target": "proof",
+          "items": [],
+          "question": "What earns approval?",
+          "summary": "Check the result against the criteria and put the evidence in front of a person."
+        }
+      ],
+      "evidenceTitle": "Download the fictional example",
+      "evidence": [
+        "requirements",
+        "acceptance",
+        "checks",
+        "report"
+      ],
+      "sampleFiles": {
+        "personas.csv": "personas",
+        "kpis.csv": "kpis",
+        "decisions.csv": "decisions",
+        "stages.csv": "stages",
+        "capabilities.csv": "capabilities",
+        "journeys.csv": "journeys",
+        "journey-steps.csv": "steps",
+        "stories.csv": "stories",
+        "acceptance-criteria.csv": "acceptance",
+        "docsources.csv": "docsources",
+        "external-screens.csv": "screens",
+        "components.csv": "components",
+        "screen-states.csv": "states",
+        "data-entities.csv": "entities",
+        "data-points.csv": "data",
+        "ui-copy.csv": "copy",
+        "dashboards.csv": "dashboards",
+        "enablers.csv": "enablers",
+        "om-template-map.csv": "mapping"
+      }
+    },
+    "close": "When a check misses a problem, revisit the source, the journey stage and the capability. Update the criterion and keep the failure as a regression test.",
+    "learning": [
+      "Review before and after specialist input",
+      "Ask a person for a quick review before involving a specialist. After specialist input, a person tries the result again. Routine comparisons can then follow the approved pattern, with exceptions returned for human judgement."
+    ],
+    "risk": "Match the checks to the risk. For high impact changes, walk all six gates. For reversible changes that follow an approved pattern, use automated checks and sample the results. Record the risk tier and accountable owner for either route."
+  },
   "security": [
-    "05",
-    "Security",
-    "Keep authority with the decision owner",
-    "Use the same controls across tools. A bot can flag a failed check. Only the decision owner can approve an exception or release."
+    "06",
+    "Governance · Security",
+    "Give agents a bounded job",
+    "Grant only the access the job needs, for as long as it needs it. Keep credentials and customer records out of briefs and public examples. Log the decision, revision, evidence and accountable person."
   ],
   "controls": [
     [
@@ -211,396 +380,313 @@
       "eye",
       "Verify independently",
       "Review the actual changes and rerun required checks. Remove sensitive details from evidence before sharing it."
-    ]
-  ],
-  "pending": [
-    "More storefront components",
-    "Phone, tablet and Android checks",
-    "Full buyer journey checks",
-    "Hourly monitoring bot"
-  ],
-  "templates": [
-    "06",
-    "Templates",
-    "Start with one job",
-    "Use the fictional samples to plan a small change. The project tracker and RAID register start empty. Keep working copies and evidence in your own controlled workspace."
-  ],
-  "repos": [
-    [
-      "Read the Delivery Template",
-      "B2B-Commerce/tree/main/DeliveryTemplate"
     ],
     [
-      "Browse the storefront source",
-      "abc-b2b-storefront-preview"
+      "lock",
+      "Contain the agent",
+      "Run the job in a sandbox with approved tools and restricted network access. Treat retrieved content as data."
     ]
   ],
-  "note": "Planned work may change. The preview uses fictional data. Salesforce acceptance requires separate sandbox evidence.",
+  "templates": [
+    "07",
+    "Templates",
+    "Start with one job",
+    "Start with the three files for one bounded change. Inspect the fictional quantity example, then use the blank tracker and risk register for your own work."
+  ],
+  "repos": [],
+  "note": "Pending marks proposed work or evidence awaiting verification. Examples are fictional. Live release requires separate acceptance testing.",
   "network": [
-    "Decision owner",
-    "Coordinator",
-    "Primary implementer",
-    "Quality engineer",
-    "Parallel implementer",
-    "Two frontier models",
-    "Design and review"
+    "Accountable owner",
+    "Delivery lead",
+    "Builder agent",
+    "Independent checker",
+    "Builder agent",
+    "Design and domain",
+    "Reviewers"
   ],
   "loops": [
     [
       "Direction",
-      "The decision owner and coordinator exchange priorities and release decisions directly."
+      "The accountable owner sets priorities and makes the release decision. The delivery lead records it."
     ],
     [
       "Assignment",
-      "The coordinator briefs the primary implementer. The primary implementer sends back questions, changes and evidence."
+      "The delivery lead gives each builder agent a bounded job with required checks and stop conditions."
     ],
     [
-      "Quality review",
-      "The primary implementer and quality engineer / parallel implementer exchange findings and fixes directly, without waiting for the coordinator to relay each message."
-    ],
-    [
-      "Quality coordination",
-      "The coordinator and quality engineer / parallel implementer exchange work and quality updates directly."
+      "Independent review",
+      "The independent checker and builder agents exchange findings and fixes. Both report progress to the delivery lead."
     ],
     [
       "Specialist review",
-      "The coordinator consults the two frontier models for plan, analyze and design. Both return their advice to the coordinator."
+      "The delivery lead brings questions to design and domain reviewers and records their advice."
     ]
   ],
   "relay": [
     "How the relay works",
-    "Double-headed arrows show which roles can exchange messages directly.",
-    "Read the Agent Relay Kit"
-  ],
-  "channels": [
-    [
-      "book",
-      "Shared records",
-      "Project trackers show dependencies and status. A brief defines one job. The receiving agent acknowledges it and returns a run report."
-    ],
-    [
-      "route",
-      "Cloud alerts",
-      "An approved browser message or webhook can send a file link, subject and urgency. The brief stays in shared storage. An alert grants no approval."
-    ],
-    [
-      "code",
-      "Local delivery",
-      "The primary implementer checks shared storage for work and writes back results. A private listener can signal new work without a public endpoint."
-    ]
-  ],
-  "ecosystem": [
-    "Tools and technologies",
-    [
-      "Anthropic",
-      "Google",
-      "Grok",
-      "Muse",
-      "OpenAI",
-      "OpenCode"
-    ],
-    "Tools and models are illustrative. The storefront demo shows what the pilot verifies."
-  ],
-  "toolGroups": [
-    [
-      "AI roles",
-      "ai",
-      [
-        ["Muse", "brand", "muse"],
-        ["Claude Duet", "text", "CD"],
-        ["Codex", "text", "CX"],
-        ["OpenCode", "brand", "opencode"],
-        ["Grok Bot", "brand", "grok"],
-        ["Antigravity", "brand", "antigravity"]
-      ]
-    ],
-    [
-      "Local control",
-      "local",
-      [
-        ["Desktop Commander", "text", "DC"],
-        ["Peekaboo", "text", "PB"],
-        ["CUA Driver", "text", "CUA"],
-        ["OpenSky", "text", "OS"]
-      ]
-    ],
-    [
-      "Build and proof",
-      "build",
-      [
-        ["GitHub", "brand", "github"],
-        ["GitHub Pages", "brand", "github"],
-        ["Storybook", "brand", "storybook"],
-        ["Playwright", "brand", "playwright"],
-        ["React", "brand", "react"],
-        ["Vite", "text", "V"]
-      ]
-    ],
-    [
-      "Delivery",
-      "delivery",
-      [
-        ["YAML", "text", "YAML"],
-        ["CSV", "text", "CSV"],
-        ["JSON", "text", "JSON"],
-        ["Markdown", "text", "MD"],
-        ["Shared Drive handover", "glyph", "folder"],
-        ["Webhooks", "glyph", "route"]
-      ]
-    ],
-    [
-      "Platform",
-      "platform",
-      [
-        ["Salesforce B2B Commerce", "text", "SF"],
-        ["LWR", "text", "LWR"],
-        ["SLDS", "text", "SLDS"]
-      ]
-    ]
+    "Arrows show which roles can exchange messages directly.",
+    "Read the handover template"
   ],
   "architecture": {
-    "label": "Delivery architecture",
-    "title": "From source evidence to a tested Storybook component",
-    "intro": "Agents fill structured templates with sourced decisions and stable IDs. Reviewers check the registers. A generator then reads a fixed set of inputs at a pinned Git revision.",
+    "label": "Build · Delivery architecture",
+    "title": "Configure once. Reuse across screens.",
+    "intro": "Change a shared rule, label or colour once and the screens and previews that reference it pick up the change. Agents build from approved inputs, checkers compare the result with the acceptance criteria and people decide what ships.",
     "stages": [
       {
-        "icon": "book",
-        "title": "Capture evidence",
-        "text": "Use trusted sources and documentation plus reusable templates to record the business goal, behaviour and screen requirements.",
-        "links": [
-          [
-            "Browse delivery CSV templates",
-            "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
-          ],
-          [
-            "Browse screen CSV templates",
-            "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/screen-spec/templates"
-          ]
-        ]
-      },
-      {
         "icon": "table",
-        "title": "Specify in CSV",
-        "text": "Link the guide registers by ID. The quantity pilot reads four CSVs and two design JSON files from a fixed revision.",
-        "links": [
-          [
-            "Read the guide schema",
-            "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/SCHEMA.md"
-          ],
-          [
-            "See the generator input pin",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
-          ]
+        "title": "Registers",
+        "text": "Link a requirement to approved words, data and design choices. Generate JSON examples from those records.",
+        "links": [],
+        "downloads": [
+          "docsources",
+          "requirements"
         ]
       },
       {
-        "mark": "nodejs",
-        "markLabel": "Node.js",
-        "title": "Generate artifacts",
-        "text": "Produce component data and copy in JSON, seven synthetic fixtures, and design tokens in JSON and CSS. Check for drift.",
-        "links": [
-          [
-            "Read the generator",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
-          ],
-          [
-            "Inspect the quantity JSON",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/generated/quantity-selector.json"
-          ],
-          [
-            "Inspect the seven fixtures",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/fixtures/quantity-selector.fixtures.json"
-          ]
+        "icon": "box",
+        "title": "Reusable components",
+        "text": "Build the interaction once. The same control can appear alone or inside a complete page.",
+        "links": [],
+        "downloads": [
+          "components"
         ]
       },
       {
-        "mark": "react",
-        "markLabel": "React",
-        "title": "Compose the story",
-        "text": "The Storybook story combines the generated data and fixtures with a React quantity selector written in JSX.",
+        "icon": "screen",
+        "title": "Live preview",
+        "text": "Select a component, layout and sample data. Switch states without rebuilding the screen.",
         "links": [
-          [
-            "Read the React component",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/components/QuantitySelector.jsx"
-          ],
-          [
-            "Read the story source",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/stories/QuantitySelector.stories.jsx"
-          ]
-        ]
-      },
-      {
-        "mark": "playwright",
-        "markLabel": "Playwright",
-        "title": "Test and publish",
-        "text": "Exercise the seven states in Storybook. Playwright checks behaviour and axe checks accessibility before publishing.",
-        "links": [
-          [
-            "Read the proof matrix",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
-          ],
           [
             "Try the quantity selector",
             "#quantity-demo"
           ]
+        ],
+        "downloads": [
+          "states",
+          "data"
+        ]
+      },
+      {
+        "icon": "checklist",
+        "title": "Checkers",
+        "text": "Check the result against the acceptance criteria. Plant a deliberate error, called a seeded failure, to confirm the checker catches it.",
+        "links": [],
+        "downloads": [
+          "acceptance",
+          "checks"
+        ]
+      },
+      {
+        "icon": "person",
+        "title": "Human gates",
+        "text": "Review a sample before reuse. Walk the journey and decide whether to approve, revise or stop.",
+        "links": [
+          [
+            "See the review steps",
+            "#proof"
+          ]
+        ],
+        "downloads": [
+          "review"
         ]
       }
     ],
-    "inventory": [
-      [
-        "Evidence and people",
+    "scope": "These sample files show how inputs are separated. Use the worked example below to try the behaviour.",
+    "sectionNumber": "03",
+    "configuration": {
+      "title": "Four shared inputs to maintain",
+      "lead": "Separate the values and layout the preview renders from the behaviour it exercises and the rules that assess it.",
+      "items": [
         [
-          "docsources.csv",
-          "personas.csv"
+          "records",
+          "Content and data",
+          "Define labels, messages, product values and example records. Link them to their sources."
+        ],
+        [
+          "layout",
+          "Presentation and composition",
+          "Set colours and spacing with tokens. Choose components, layout patterns and asset bindings."
+        ],
+        [
+          "behaviour",
+          "Behaviour and states",
+          "Define what triggers each state, how the control responds and how the buyer can recover. For example, reject 7 and allow 10."
+        ],
+        [
+          "checks",
+          "Verification policy",
+          "Set the criteria the checker enforces. For example, fail when a required copy key is missing. Add a seeded failure to verify that the check catches it."
         ]
       ],
-      [
-        "Journey and requirements",
+      "status": "Pending",
+      "scope": "Verification across all screens and assets"
+    },
+    "trace": {
+      "title": "Follow a fictional change",
+      "options": [
         [
-          "stages.csv",
-          "journeys.csv",
-          "journey-steps.csv",
-          "capabilities.csv",
-          "enablers.csv",
-          "stories.csv",
-          "acceptance-criteria.csv"
-        ]
-      ],
-      [
-        "Measurement and decisions",
+          "Expected result",
+          [
+            "Even quantities from 2 to 10",
+            "Buyer enters 8",
+            "Preview shows 8",
+            "Checkout shows 8",
+            "Ready for review"
+          ],
+          "Review the journey",
+          "A reviewer checks the total and decides whether to approve. Passing checks alone cannot release a change."
+        ],
         [
-          "kpis.csv",
-          "dashboards.csv",
-          "decisions.csv",
-          "om-template-map.csv"
-        ]
-      ],
-      [
-        "Screen scope and data model",
+          "Failed check",
+          [
+            "Even quantities from 2 to 10",
+            "Buyer enters 8",
+            "Preview shows 8",
+            "Checkout shows 2",
+            "Release paused"
+          ],
+          "Return to the component",
+          "Correct how the cart saves the change. Keep the failing example as a test and rerun the journey."
+        ],
         [
-          "external-screens.csv",
-          "data-entities.csv"
-        ]
-      ],
-      [
-        "Direct pilot inputs",
-        [
-          "components.csv",
-          "data-points.csv",
-          "screen-states.csv",
-          "ui-copy.csv"
+          "Human objection",
+          [
+            "Explain invalid entries",
+            "Buyer enters 7",
+            "An error appears",
+            "Message is present",
+            "Reviewer asks for clarity"
+          ],
+          "Return to design",
+          "The buyer still cannot tell which quantities work. Revise the wording and the criterion, then show the example again."
         ]
       ]
-    ],
-    "inventoryBase": "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/source/",
-    "designInputs": [
+    },
+    "exampleInputs": [
       [
-        "tokens.json",
-        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/tokens.json"
+        "table",
+        "Screen records",
+        [
+          "components",
+          "data",
+          "states",
+          "copy"
+        ]
       ],
       [
-        "dxp-hook-inventory.json",
-        "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/design/dxp-hook-inventory.json"
+        "code",
+        "Presentation",
+        [
+          "tokens"
+        ]
       ]
-    ],
-    "scope": "The complete guide has 19 CSV registers. The current pilot proves one quantity selector, inside the product purchase story. The same process can be applied to more components and pages.",
-    "inputLabels": [
-      "Component hierarchy",
-      "Data fields and mappings",
-      "Screen states",
-      "Labels and messages",
-      "Design token values",
-      "Salesforce styling hooks"
-    ],
-    "inputRevision": "2f497589a7ea6b82a0885454006fff5e20909773",
-    "sectionNumber": "02"
+    ]
   },
   "quantityDemo": {
-    "title": "Try the quantity rule",
-    "hint": "Try entering 7, then 10, in the Available state. Select any state to see its Storybook example.",
-    "embed": "https://aispanda.github.io/abc-b2b-storefront-preview/embed.html",
-    "story": "scr-015-cmp-107-quantity-selector",
+    "title": "Try the quantity rule live",
+    "hint": "Choose a state, then switch between the control and the product page. In Available, enter 7 and then 10 to see how the control responds. Switching views reloads the example.",
     "states": [
-      [
-        "Available",
-        "available"
-      ],
-      [
-        "Invalid quantity",
-        "invalid-quantity"
-      ],
-      [
-        "Loading",
-        "loading"
-      ],
-      [
-        "Out of stock",
-        "out-of-stock"
-      ],
-      [
-        "Error",
-        "error"
-      ],
-      [
-        "Unavailable",
-        "unavailable"
-      ],
-      [
-        "Price missing",
-        "price-missing"
-      ]
+      "available",
+      "invalid-quantity",
+      "loading",
+      "out-of-stock",
+      "error",
+      "unavailable",
+      "price-missing"
     ],
-    "storybook": "https://aispanda.github.io/abc-b2b-storefront-preview/"
+    "viewLabel": "Preview view",
+    "stateLabel": "Preview state",
+    "walkLabel": "Walk the fictional storefront",
+    "walkUrl": "https://aispanda.github.io/abc-b2b-storefront-preview/mock-site.html",
+    "openLabel": "Open this preview state",
+    "views": [
+      {
+        "label": "Quantity control",
+        "pattern": "control",
+        "story": "quantity"
+      },
+      {
+        "label": "Product page",
+        "pattern": "page",
+        "story": "product"
+      }
+    ],
+    "patterns": {
+      "control": {
+        "frame": "https://aispanda.github.io/abc-b2b-storefront-preview/embed.html?state={state}",
+        "height": 410,
+        "resize": true
+      },
+      "page": {
+        "frame": "https://aispanda.github.io/abc-b2b-storefront-preview/iframe.html?id={story}{state}&viewMode=story",
+        "height": 620,
+        "resize": false
+      }
+    },
+    "storyUrl": "https://aispanda.github.io/abc-b2b-storefront-preview/?path=/story/{story}{state}",
+    "resize": {
+      "min": 180,
+      "max": 900,
+      "event": "quantity-embed-height"
+    },
+    "productImage": {
+      "src": "src/assets/sku-nit-100.webp",
+      "alt": "Fictional image of boxed nitrile examination gloves",
+      "title": "Product image from the storefront example",
+      "caption": "Sample product image from the fictional fixture.",
+      "viewPattern": "page"
+    },
+    "takeaway": "The acceptance criterion is running in this preview. The control rejects 7, accepts 10 and makes Add to cart available again."
   },
   "relayFlow": [
     [
       "brief",
-      "Coordinator",
+      "Delivery lead",
       "Writes a brief",
       "Scope, starting revision and required checks go into shared storage."
     ],
     [
       "route",
-      "Cloud alert",
-      "Sends the link",
-      "An approved browser message or webhook carries the file link, subject and urgency."
+      "Notification",
+      "Shares a link",
+      "Send a link, subject and urgency. Keep the brief in controlled storage."
     ],
     [
       "code",
-      "Primary implementer",
+      "Builder agent",
       "Picks up the job",
-      "The primary implementer can poll shared storage, acknowledge the brief and run the checks."
+      "The builder agent acknowledges the brief, checks the starting revision and runs the agreed checks."
     ],
     [
       "report",
       "Run report",
       "Returns the evidence",
-      "The coordinator reads the results and updates the project tracker."
+      "The delivery lead reviews the results and updates the project tracker."
     ]
   ],
   "artifactPreviews": {
     "docsources": [
-      "Sample source row",
+      "Source register example",
       [
         [
-          "Source",
-          "Fictional official guide"
+          "Source ID",
+          "id"
         ],
         [
-          "Version or state",
-          "Current edition"
+          "Title",
+          "title"
         ],
         [
-          "Checked",
-          "2026-12-31"
+          "Recorded as checked",
+          "lastChecked"
         ],
         [
           "Supports",
-          "Quantity rules can set minimum, maximum and increment."
+          "supports"
         ],
         [
           "Limit",
-          "Documentation only; configured behaviour still needs verification."
+          "limits"
         ]
       ]
     ],
@@ -613,7 +699,7 @@
         ],
         [
           "Guidance",
-          "Choose a multiple of five"
+          "Order 2 to 10, in steps of 2"
         ]
       ]
     ],
@@ -635,114 +721,570 @@
       ]
     ]
   },
-  "securityFlow": [
-    [
-      "route",
-      "Notify",
-      "Send a link, subject and urgency."
-    ],
-    [
-      "lock",
-      "Read the brief",
-      "The assigned agent opens the brief in controlled storage."
-    ],
-    [
-      "check",
-      "Approve release",
-      "The decision owner reviews the evidence and makes the decision."
-    ]
-  ],
   "rolePractice": [
-    "Choose the right model for the job",
-    "Use frontier models for design and review, and lower cost or local models for suitable tasks. Give agents reusable skills, rules and structured templates. Automate the steps that can run the same way each time.",
-    "Browse reusable agent skills",
-    "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/skills"
+    "Give agents a repeatable task",
+    "A business analyst or product manager can act as delivery lead. They turn the need into stories and acceptance criteria, brief the builder agents and bring back evidence for a human decision."
   ],
-  "modelOptions": {
-    "title": "Choose the model for the work",
-    "intro": "Use stronger models for complex work, efficient models for routine tasks, and local models when needed. Keep the same skills, inputs and checks.",
-    "rows": [
-      [
-        "anthropic",
-        "Anthropic",
-        [
-          ["Claude Opus 5.6", "anthropic"],
-          ["Claude Sonnet 5.6", "anthropic"],
-          ["Claude Haiku 5.5", "anthropic"]
-        ],
-        "",
-        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-        "Claude model release"
+  "previewBindings": {
+    "states": {
+      "available": "Available",
+      "invalid-quantity": "Invalid quantity",
+      "loading": "Loading",
+      "out-of-stock": "Out of stock",
+      "error": "Error",
+      "unavailable": "Unavailable",
+      "price-missing": "Price missing"
+    },
+    "stories": {
+      "quantity": "scr-015-cmp-107-quantity-selector--",
+      "product": "pages-scr-015-product-detail-page-pdp--page-"
+    },
+    "icons": {
+      "records": "table",
+      "layout": "screen",
+      "checks": "checklist",
+      "behaviour": "route"
+    },
+    "rules": {
+      "requiredViewFields": [
+        "label",
+        "pattern",
+        "story"
       ],
-      [
-        "openai",
-        "OpenAI",
-        [
-          ["GPT-6.3 Astra", "openai"],
-          ["GPT-6.2 Sol", "openai"],
-          ["GPT-6.1 Terra", "openai"]
-        ],
-        "",
-        "https://developers.openai.com/api/docs/guides/model-selection",
-        "OpenAI model guide"
+      "requiredPatternFields": [
+        "frame",
+        "height",
+        "resize"
       ],
-      [
-        "google",
-        "Google",
-        [
-          ["Gemini 4 Carbon", "google"],
-          ["Gemini 4 Neon", "google"],
-          ["Gemini Helium", "google"]
-        ],
-        "",
-        "https://blog.google/innovation-and-ai/models-and-research/",
-        "Google model overview"
-      ],
-      [
-        "code",
-        "Local deployment",
-        [
-          ["Meta Muse Glimmer 1.5", "meta"],
-          ["Qwen4", "qwen"],
-          ["Mistral 5 Nano", "mistralai"]
-        ],
-        "Match the model to your hardware.",
-        "https://huggingface.co/models",
-        "Browse models on Hugging Face"
-      ],
-      [
-        "book",
-        "Public research",
-        [
-          ["Hosted DeepSeek", "deepseek"]
-        ],
-        "Use hosted research tools for public material.",
-        "https://api-docs.deepseek.com/",
-        "DeepSeek documentation"
-      ],
-      [
-        "check",
-        "Structured evaluation",
-        [
-          ["TypeSafe Jev", "typesafe"]
-        ],
-        "Check structured judgments against trusted examples.",
-        "https://docs.typesafe.ai/introduction",
-        "TypeSafe documentation"
-      ]
-    ],
-    "comparison": [
-      "Open the live Artificial Analysis chart",
-      "https://artificialanalysis.ai/models#intelligence-per-task-tabs"
-    ],
-    "chart": {
-      "asset": "artificial-analysis-intelligence-cost-2026-12-30.png",
-      "title": "Intelligence versus cost per task",
-      "alt": "Artificial Analysis scatter chart of model intelligence scores versus weighted average US dollar cost per benchmark task. The cost axis is logarithmic.",
-      "caption": "At a similar benchmark score, models can cost very different amounts per task.",
-      "credit": "Source: Artificial Analysis · 30 December 2026",
-      "width": 2464,
-      "height": 1184
+      "minimumStates": 1,
+      "minimumViews": 2
     }
-  }
+  },
+  "downloads": {
+    "docsources": {
+      "label": "Sources",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "title",
+          "url",
+          "versionOrState",
+          "lastChecked",
+          "supports",
+          "limits",
+          "category",
+          "useFor",
+          "topics",
+          "authorityTier",
+          "status"
+        ],
+        [
+          "SRC-001",
+          "Purchase Quantity Rules for a B2B Store",
+          "https://help.salesforce.com/s/articleView?id=commerce.comm_products_qr_intro.htm&language=en_US&type=5",
+          "Current",
+          "2026-12-26",
+          "Quantity rule minimum, maximum and increment; assignment to simple products or variations.",
+          "Documentation only; target org setup and tests are not verified.",
+          "Salesforce B2B Commerce",
+          "capability-catalog;solution-design;story-authoring",
+          "catalog;quantity-rules;cart;validation",
+          "primary-official",
+          "active"
+        ]
+      ]
+    },
+    "stages": {
+      "label": "Stages",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "stage",
+          "exit"
+        ],
+        [
+          "P01",
+          "Select supplies",
+          "Valid quantity chosen"
+        ]
+      ]
+    },
+    "journeys": {
+      "label": "Journeys",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "stage",
+          "actor",
+          "goal"
+        ],
+        [
+          "J01",
+          "P01",
+          "Buyer",
+          "Choose a valid quantity"
+        ]
+      ]
+    },
+    "steps": {
+      "label": "Journey steps",
+      "type": "csv",
+      "rows": [
+        [
+          "journey",
+          "sequence",
+          "action",
+          "next"
+        ],
+        [
+          "J01",
+          "1",
+          "Open product",
+          "Enter quantity"
+        ]
+      ]
+    },
+    "capabilities": {
+      "label": "Capabilities",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "journey",
+          "outcome"
+        ],
+        [
+          "C01",
+          "J01",
+          "Choose a valid quantity"
+        ]
+      ]
+    },
+    "requirements": {
+      "label": "Requirements",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "capability",
+          "source",
+          "rule",
+          "decision"
+        ],
+        [
+          "R01",
+          "C01",
+          "SRC-001",
+          "For the fictional SKU, accept 2 to 10 units in steps of 2",
+          "Q01"
+        ]
+      ]
+    },
+    "stories": {
+      "label": "User stories",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "requirement",
+          "actor",
+          "goal",
+          "reason"
+        ],
+        [
+          "U01",
+          "R01",
+          "Buyer",
+          "Select a valid quantity",
+          "I can add the supplies I need to my cart"
+        ]
+      ]
+    },
+    "acceptance": {
+      "label": "Acceptance criteria",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "story",
+          "given",
+          "when",
+          "then",
+          "status"
+        ],
+        [
+          "A01",
+          "U01",
+          "R01 applies and the product is available",
+          "Enter 7 then 10",
+          "7 shows guidance and disables Add to cart. 10 clears the error and enables Add to cart.",
+          "NOT RUN"
+        ]
+      ]
+    },
+    "kpis": {
+      "label": "KPIs",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "story",
+          "numerator",
+          "denominator",
+          "period"
+        ],
+        [
+          "K01",
+          "U01",
+          "Sessions with an invalid entry followed by a valid entry",
+          "Sessions with at least one invalid entry",
+          "Weekly"
+        ]
+      ]
+    },
+    "screens": {
+      "label": "Screens",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "journey",
+          "criterion",
+          "section",
+          "field",
+          "states"
+        ],
+        [
+          "V01",
+          "J01",
+          "A01",
+          "Purchase",
+          "Quantity",
+          "Ready and invalid"
+        ]
+      ]
+    },
+    "components": {
+      "label": "Components",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "screen",
+          "name",
+          "criterion"
+        ],
+        [
+          "W01",
+          "V01",
+          "Quantity control",
+          "A01"
+        ]
+      ]
+    },
+    "states": {
+      "label": "Screen states",
+      "type": "csv",
+      "rows": [
+        [
+          "screen",
+          "state",
+          "trigger",
+          "message",
+          "recovery",
+          "criterion",
+          "component",
+          "messageKey"
+        ],
+        [
+          "V01",
+          "Invalid",
+          "Enter 7",
+          "Order 2 to 10 in steps of 2",
+          "Enter 10",
+          "A01",
+          "W01",
+          "M01"
+        ]
+      ]
+    },
+    "data": {
+      "label": "Data points",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "component",
+          "field",
+          "type",
+          "source"
+        ],
+        [
+          "D01",
+          "W01",
+          "Quantity increment",
+          "Integer",
+          "SRC-001"
+        ]
+      ]
+    },
+    "integration": {
+      "label": "Integrations",
+      "type": "csv",
+      "rows": [
+        [
+          "name",
+          "field",
+          "source",
+          "fallback"
+        ],
+        [
+          "Product quantity rules",
+          "D01",
+          "SRC-001",
+          "Request the missing rule before implementing validation"
+        ]
+      ]
+    },
+    "decisions": {
+      "label": "Decisions",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "question",
+          "role",
+          "status",
+          "evidence"
+        ],
+        [
+          "Q01",
+          "Which limits should the fictional sample use?",
+          "Accountable owner",
+          "Sample decision",
+          "R01 uses 2 to 10 in steps of 2 as fixture values"
+        ]
+      ]
+    },
+    "raid": {
+      "label": "Blank RAID register",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "type_risk_assumption_issue_dependency",
+          "description",
+          "role",
+          "impact",
+          "likelihood",
+          "status",
+          "next_action",
+          "due_date",
+          "linked_task",
+          "evidence",
+          "closed_on"
+        ]
+      ]
+    },
+    "tracker": {
+      "label": "Blank task checklist",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "task",
+          "role",
+          "status",
+          "depends_on",
+          "parallel_group",
+          "job_sheet",
+          "proof",
+          "next_action"
+        ]
+      ]
+    },
+    "project": {
+      "label": "Blank project tracker",
+      "type": "yaml",
+      "body": "updated: null\n# Each task needs id, task, role, status, depends_on, parallel_group, job_sheet and proof.\ntasks: []\n"
+    },
+    "job": {
+      "label": "Job sheet",
+      "type": "yaml",
+      "body": "task: T01\nrole: builder agent\nbase: REPLACE_WITH_REVISION\ngoal: Show quantity guidance for A01\nallowed_files: [ui/quantity.js]\nchecks: [enter_7_then_10, keyboard_navigation]\nstop_if: [missing_rule, stale_revision, outside_scope]\nevidence: run-report.md\nreviewer: reviewer\nrelease_authority: accountable owner\n"
+    },
+    "tokens": {
+      "label": "Design tokens",
+      "type": "json",
+      "body": "{\n  \"error\": {\n    \"$type\": \"color\",\n    \"$value\": {\n      \"colorSpace\": \"srgb\",\n      \"components\": [\n        0.6,\n        0.05,\n        0.2\n      ]\n    }\n  },\n  \"gap\": {\n    \"$type\": \"dimension\",\n    \"$value\": {\n      \"value\": 8,\n      \"unit\": \"px\"\n    }\n  }\n}\n"
+    },
+    "rules": {
+      "label": "Role rules",
+      "type": "md",
+      "body": "# Role rules\n\n## Accountable owner\n\n\n## Allowed actions by role\n\n\n## Prohibited actions\n\n\n## Escalation path\n"
+    },
+    "review": {
+      "label": "Job review checklist",
+      "type": "md",
+      "body": "# Job review checklist\n\n## Revision confirmed\n\n\n## Scope bounded\n\n\n## Checks specified\n\n\n## Stop conditions agreed\n"
+    },
+    "handover": {
+      "label": "Handover",
+      "type": "md",
+      "body": "# Handover\n\n## Task ID\n\n\n## Sender\n\n\n## Recipient\n\n\n## Revision\n\n\n## Evidence\n\n\n## Next action\n\n\n## Stop conditions\n"
+    },
+    "receipt": {
+      "label": "Acknowledgement",
+      "type": "md",
+      "body": "# Acknowledgement\n\n## Task ID\n\n\n## Recipient\n\n\n## Received at\n\n\n## Scope understood\n\n\n## Blockers\n"
+    },
+    "build": {
+      "label": "Build specification",
+      "type": "md",
+      "body": "# Build specification\n\n## Requirement\n\n\n## Criterion\n\n\n## Files\n\n\n## Data contract\n\n\n## States\n\n\n## Failure behaviour\n\n\n## Checks\n"
+    },
+    "checks": {
+      "label": "Check plan",
+      "type": "md",
+      "body": "# Check plan\n\n## Criterion\n\n\n## Preconditions\n\n\n## Action\n\n\n## Expected result\n\n\n## Command\n\n\n## Evidence location\n"
+    },
+    "report": {
+      "label": "Run report",
+      "type": "md",
+      "body": "# Run report\n\n## Job ID\n\n\n## Base and final revisions\n\n\n## Changed files\n\n\n## Checks and observed results\n\n\n## Status (NOT RUN by default)\n\n\n## Evidence\n\n\n## Open risks\n\n\n## Reviewer decision\n"
+    },
+    "lessons": {
+      "label": "Lessons",
+      "type": "md",
+      "body": "# Lessons\n\n## Run ID\n\n\n## Observation\n\n\n## Cause\n\n\n## Proposed change\n\n\n## Reviewer\n\n\n## Next job check\n"
+    },
+    "personas": {
+      "label": "Personas",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "role",
+          "goal"
+        ],
+        [
+          "B01",
+          "Buyer",
+          "Choose a valid quantity"
+        ]
+      ]
+    },
+    "entities": {
+      "label": "Data entities",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "entity",
+          "source"
+        ],
+        [
+          "E01",
+          "Product",
+          "SRC-001"
+        ]
+      ]
+    },
+    "copy": {
+      "label": "Interface copy",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "state",
+          "text",
+          "screen"
+        ],
+        [
+          "M01",
+          "Invalid",
+          "Order 2 to 10 in steps of 2",
+          "V01"
+        ]
+      ]
+    },
+    "dashboards": {
+      "label": "Dashboards",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "kpi",
+          "view"
+        ],
+        [
+          "H01",
+          "K01",
+          "Weekly correction rate"
+        ]
+      ]
+    },
+    "enablers": {
+      "label": "Enablers",
+      "type": "csv",
+      "rows": [
+        [
+          "id",
+          "criterion",
+          "mechanism"
+        ],
+        [
+          "N01",
+          "A01",
+          "Quantity validation"
+        ]
+      ]
+    },
+    "mapping": {
+      "label": "Order management mapping",
+      "type": "csv",
+      "rows": [
+        [
+          "templateId",
+          "name",
+          "disposition",
+          "capabilityId",
+          "storyIds",
+          "decisionId",
+          "sourceIds",
+          "reason"
+        ]
+      ]
+    }
+  },
+  "methodDownloads": {
+    "journeys": [
+      "steps"
+    ],
+    "data": [
+      "components",
+      "states",
+      "copy",
+      "integration",
+      "decisions"
+    ],
+    "build": [
+      "tokens",
+      "checks"
+    ]
+  },
+  "sourceExample": {
+    "label": "Open the product documentation"
+  },
+  "heroLabel": "A vision for AI-native delivery",
+  "securityScope": "These controls govern delivery. Compliance certification requires separate assessment.",
+  "starter": [
+    "acceptance",
+    "job",
+    "report"
+  ],
+  "closing": "Pick one change you cannot afford to get wrong. Trace it from business decision to a preview anyone can try, with an accountable owner deciding what ships."
 }
