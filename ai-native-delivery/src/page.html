@@ -203,6 +203,10 @@
 .directory .file span.file-title{margin-right:auto}
 .directory .file-type{background:var(--rg);color:white}
 .directory .file:hover .file-type{background:white;color:var(--rg)}
+.starter-files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.section-note{margin-top:20px}
+.demo-takeaway{font-weight:650}
+@media(max-width:640px){.starter-files{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -256,9 +260,9 @@ const network=`<div class="network"><figure class="map"><svg viewBox="0 0 550 42
 <g fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round">
 ${join(['M136 79V120','M233 159H322','M435 199V260','M136 200V255','M220 200V245H350V260'],line=>`<path d="${line}" marker-start="url(#role-arrow)" marker-end="url(#role-arrow)"/>`)}
 </g>
-${node(136,40,176,n[0])}${node(136,159,182,n[1],'',true)}${node(435,159,212,n[2])}${node(435,300,218,n[3],'/ '+n[4])}
+${node(136,40,212,n[0])}${node(136,159,182,n[1],'',true)}${node(435,159,212,n[2])}${node(435,300,226,n[3])}
 <rect x="50" y="220" width="164" height="22" rx="11" fill="white" stroke="#c7d7f4" stroke-width="1"/>
-<text x="132" y="235" text-anchor="middle" font-size="11" font-weight="650" fill="#092e70">Plan · Analyze · Design</text>
+<text x="132" y="235" text-anchor="middle" font-size="11" font-weight="650" fill="#092e70">Plan · Analyse · Design</text>
 <defs><linearGradient id="deep" x2="1" y2=".45"><stop stop-color="#09295e"/><stop offset="1" stop-color="#201957"/></linearGradient>
 <radialGradient id="shine"><stop stop-color="currentColor" stop-opacity=".7"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
 <rect x="2" y="263" width="308" height="158" rx="19" fill="url(#deep)"/>
@@ -267,7 +271,7 @@ ${['#54f5ff','#c29aff'].map((c,j)=>`<g transform="translate(${82+j*148} 318)" co
 <g stroke="currentColor" fill="none" stroke-width="1.65">${Array.from({length:j?12:4},(_,i)=>`<ellipse cy="${j?-16:0}" rx="${j?10:37}" ry="${j?20:15}" transform="rotate(${i*(j?30:45)})"/>`).join('')}</g>
 <path d="M0 -15 Q2 -2 14 0 Q2 2 0 15 Q-2 2 -14 0 Q-2 -2 0 -15" fill="white"/>
 ${[[-43,-22],[39,19],[43,-13],[-34,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?2:1.4}" fill="currentColor"/>`).join('')}</g>`).join('')}
-<g text-anchor="middle"><text x="156" y="383" font-size="24" font-weight="700" fill="white">${n[5]}</text><text x="156" y="407" font-size="19" fill="#d4e5ff">${n[6]}</text></g></svg>
+<g text-anchor="middle"><text x="156" y="383" font-size="21" font-weight="700" fill="white">${n[5]}</text><text x="156" y="407" font-size="19" fill="#d4e5ff">${n[6]}</text></g></svg>
 <figcaption>${d.relay[1]}</figcaption></figure><div class="loops">${join(d.loops,([title,body])=>`<h3>${title}</h3><p>${body}</p>`)}</div></div>
 <div class="role-practice"><div><h3>${d.rolePractice[0]}</h3><p>${d.rolePractice[1]}</p></div>${download("job")}</div>
 <div class="relayTitle"><h3>${d.relay[0]}</h3>${download("handover")}</div><ol class="relay-flow" id="relay-flow">${join(d.relayFlow,([symbol,role,title,body],i)=>`<li><div class="icon">${icon(symbol,24)}</div><div class="tag">${role}</div><h4>${title}</h4><p>${body}</p>${i<d.relayFlow.length-1?icon('chevron'):''}</li>`)}</ol>`
@@ -302,9 +306,8 @@ const quantityDemo=`<div class="quantity-demo" id="quantity-demo"><h3>${demo.tit
 <div class="demo-controls view-controls" role="group" aria-label="${demo.viewLabel}">${join(demo.views,({label},i)=>`<button type="button" data-view="${i}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
 <div class="demo-controls" role="group" aria-label="${demo.stateLabel}">${join(demo.states,([label,state],i)=>`<button type="button" data-demo-state="${state}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
 <figure class="fixture-image" hidden><img src="${demo.productImage.src}" alt="${demo.productImage.alt}" loading="lazy"><figcaption><strong>${demo.productImage.title}</strong>${demo.productImage.caption}</figcaption></figure>
-<iframe id="quantity-frame" src="${previewUrl(demo.patterns[view.pattern].frame)}" loading="lazy" title="${view.label} · ${demo.states[0][0]}" referrerpolicy="no-referrer"></iframe>
+<iframe id="quantity-frame" src="${previewUrl(demo.patterns[view.pattern].frame)}" loading="lazy" title="${view.label} · ${demo.states[0][0]}" referrerpolicy="no-referrer"></iframe><p class="demo-takeaway">${demo.takeaway}</p>
 <div class="demo-footer">${link(demo.walkLabel,demo.walkUrl,'textlink')}${link(demo.openLabel,previewUrl(demo.storyUrl),'textlink state-link')}</div></div>`
-const securityFlow=`<ol class="security-flow" aria-label="Notification, brief access, and release approval">${join(d.securityFlow,([symbol,title,body],i)=>`<li><div class="row">${icon(symbol,20)}<b>${title}</b></div><p>${body}</p>${i<d.securityFlow.length-1?icon('right'):''}</li>`)}</ol>`
 const g=d.gate
 const reg=g.registers
 const registerMap=`<div class="wrap register-map" id="register-map">
@@ -314,7 +317,7 @@ const registerMap=`<div class="wrap register-map" id="register-map">
 <div><strong>${grp.question}</strong><p>${grp.summary}</p></div>
 ${link(grp.cta,'#'+grp.target,'textlink')}
 </div>`)}</div>
-<details class="register-index"><summary>Browse sample registers ${icon('chevron')}</summary>
+<details class="register-index"><summary>Inspect 19 sample registers ${icon('chevron')}</summary>
 <div class="directory">${join(reg.groups.slice(0,3),grp=>`<div class="register-group tone-${grp.tone}"><h3>${grp.name}<span class="register-count">${grp.items.length}</span></h3>
 ${join(grp.items,file=>download(reg.sampleFiles[file]))}</div>`)}</div>
 </details>
@@ -327,32 +330,25 @@ const proofGate=`<div class="gate" id="proof">
 <span class="ladder-num">${r.id}</span>
 <div class="ladder-body"><h3>${r.title}${r.pending?'<span class="gate-pending">Pending</span>':''}</h3><p>${r.text}</p>${r.pending?`<p class="ladder-pending">${r.pending}</p>`:''}</div>
 </li>`)}</ol>
-<blockquote class="gate-lesson"><b>${g.lessonTitle}</b> ${g.lesson}</blockquote>
-${cards(g.beats)}
 <div class="proof-strip-wrap"><h3 class="proof-strip-title">${g.stripTitle}</h3><p class="proof-strip-lead">${g.stripLead}</p>
 <ol class="proof-strip" aria-label="${g.stripTitle}">${join(g.strip,([title,body,symbol],i)=>`<li><span class="proof-strip-icon" aria-hidden="true">${icon(symbol,20)}</span><h4>${title}</h4><p>${body}</p>${i<g.strip.length-1?icon('right',18):''}</li>`)}</ol>
 <div class="proof-strip-links">${join(g.stripLinks,([label,url])=>link(label,url,'textlink'))}</div></div>
-<div class="synthetic-proof">
-<div class="synthetic-head"><div><div class="tag"><b>${g.product.tag[0]}</b>${g.product.tag[1]}</div><h3>${g.product.title}</h3></div></div>
-<p class="synthetic-lead">${g.product.lead}</p>
-<ul class="proof-points">${join(g.product.points,([title,body])=>`<li>${icon('check',18)}<div><b>${title}</b>${body}</div></li>`)}</ul>
-<p class="synthetic-note">${g.product.note}</p>
-</div>
+<p class="gate-lesson">${g.risk}</p>
 <div class="role-practice governance-loop"><div><h3>${g.learning[0]}</h3><p>${g.learning[1]}</p></div>${link('Revisit the method','#method','textlink')}</div>
 <p class="gate-close">${g.close}</p>
 </div>`
 const art=`ARTHERE`
 document.body.insertAdjacentHTML('beforeend',`
 <header class="wrap"><a class="brand" href="#">${logo}${d.title}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu',25)}</button><nav id="nav">${join(d.nav,([label,id])=>id==='templates'?link(label,'#'+id):`<a href="#${id}">${label}</a>`)}</nav></header>
-<main aria-label="AI Native Delivery"><div class="hero"><div class="wrap"><div><div class="tag">${d.heroLabel}</div><h1>${d.headline[0]}<br><span>${d.headline[1]}</span><br>${d.headline[2]}</h1><p>${d.intro}</p><div class="row">${link('Get the templates','#templates')}${link('Explore the framework','#register-map','textlink')}</div></div>${art}</div></div>
+<main aria-label="AI Native Delivery"><div class="hero"><div class="wrap"><div><div class="tag">${d.heroLabel}</div><h1>${d.headline[0]}<br><span>${d.headline[1]}</span><br>${d.headline[2]}</h1><p>${d.intro}</p><div class="row">${link('Get the templates','#templates')}${link('Try the 7 → 10 example','#quantity-demo','textlink')}</div></div>${art}</div></div>
 ${registerMap}
 ${section('roles',network)}
 ${section('method',`<div class="explore"><div class="steps">${join(d.steps,([name],i)=>`<button aria-controls="detail" aria-pressed="false"><span>${String(i+1).padStart(2,'0')}</span>${name}</button>`)}</div><div class="panel" id="detail" aria-live="polite"></div></div>`)}
 ${architecture}
 ${section('example',quantityDemo)}
 <div class="wrap">${proofGate}</div>
-${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`)}
-${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','route','code','lock'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div>`)}
+${section('security',`<div class="security-controls">${cards(d.controls)}</div><p class="section-note">${d.securityScope}</p>`)}
+${section('templates',`<div class="starter-files" aria-label="Starter files">${join(d.starter,download)}</div><div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','route','code','lock'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><p class="section-note">${d.closing}</p>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
 const choices=document.querySelectorAll('.walk button')
 choices.forEach((button,i)=>button.onclick=()=>{

@@ -30,11 +30,11 @@
       "templates"
     ]
   ],
-  "intro": "Requirements you can click. Proof you can rerun. People set the goal, agents build the experience and automation checks the result. A person decides what ships.",
+  "intro": "Requirements you can click. Proof you can rerun. Keep decisions connected from the first brief to release. People set the rules, agents build from approved records, and the accountable owner decides what ships.",
   "headline": [
     "People lead.",
     "Agents deliver.",
-    "Automation keeps it moving."
+    "Automation checks it."
   ],
   "tags": [
     "Leadership",
@@ -45,13 +45,13 @@
     "01",
     "Direction · Roles",
     "Who decides what ships?",
-    "Start with the person who needs the change. Agree on a measure of success and record who can approve the work, pause it or send it back."
+    "The accountable owner sets the outcome and decides what ships. Each builder agent takes one bounded job at a time. Anyone can raise a concern and pause the work."
   ],
   "method": [
     "02",
     "Design · Method",
     "What should the buyer be able to do?",
-    "Follow one fictional quantity rule through 15 steps. Choose a step to see its decision, an example and a reusable file."
+    "Follow one fictional quantity rule from decision to proof. Select any step to see its example and template. Start with Requirements, User stories and Acceptance criteria to see the core of the method."
   ],
   "steps": [
     [
@@ -118,7 +118,7 @@
       "screens"
     ],
     [
-      "Linked registers",
+      "Connected records",
       "Which records make the screen work?",
       "Use stable IDs to connect components, data, states and interface copy. Record integration dependencies and unresolved decisions separately.",
       "The quantity control links to its increment field and invalid state. The invalid state points to the guidance in the interface copy register.",
@@ -161,15 +161,15 @@
     ]
   ],
   "groups": [
-    "Design",
-    "Assignment",
-    "Build and review"
+    "Act 1 · Define the behaviour",
+    "Act 2 · Assign one job",
+    "Act 3 · Build and verify"
   ],
   "example": [
     "04",
     "Build · Worked example",
-    "Can the buyer recover from a mistake?",
-    "In this fictional storefront a buyer can order 2 to 10 units in steps of 2. Compare the same seven scenarios in isolation and in the context of the page."
+    "Same rule. Two views. One behaviour.",
+    "In the Available state, enter 7 to see what the rule allows. Change it to 10 and the buyer can continue. The same method can test other rules, such as availability or eligibility."
   ],
   "gate": {
     "tag": [
@@ -177,7 +177,7 @@
       "Governance · Human gates"
     ],
     "title": "What earns a release decision?",
-    "lead": "At each step, a reviewer can accept the evidence, ask for a correction or stop the change. Only a person can authorize release.",
+    "lead": "A quantity field can pass its own checks while checkout still shows the old value. Walk the whole journey, review the evidence and record the release decision. Automation can stop a change. Approval belongs to the accountable owner.",
     "ladder": [
       {
         "id": "01",
@@ -195,13 +195,13 @@
         "id": "03",
         "title": "Run the checker and unit tests",
         "text": "Trace each component, state and field to its acceptance criteria. Test each rule, then introduce a known defect and confirm the checker catches it for the right reason.",
-        "pending": "Full enforcement across all previews awaits verification."
+        "pending": ""
       },
       {
         "id": "04",
         "title": "Limit the AI judge to the criteria",
         "text": "Calibrate against examples scored by people. Require evidence for each criterion and refer uncertainty to a reviewer.",
-        "pending": "Human calibration and review are required before use."
+        "pending": "Calibration with human scored examples"
       },
       {
         "id": "05",
@@ -215,25 +215,6 @@
         "text": "Inspect the visible outcome and the test evidence. Record the decision and any conditions before a merge.",
         "pending": ""
       }
-    ],
-    "lessonTitle": "Did the buyer get what they chose?",
-    "lesson": "A quantity field can pass its own checks while checkout still shows the previous value. Change the quantity and continue immediately. Compare the result before approving the journey.",
-    "beats": [
-      [
-        "screen",
-        "Show the behaviour",
-        "A preview makes each example visible before release."
-      ],
-      [
-        "checklist",
-        "Trace the rule",
-        "Link each component, state and field to a criterion. Flag any missing evidence."
-      ],
-      [
-        "check",
-        "Challenge the check",
-        "Break one input on purpose. Confirm the test identifies that exact defect."
-      ]
     ],
     "stripTitle": "What earns a merge decision?",
     "stripLead": "Follow one change and the evidence it needs.",
@@ -276,8 +257,8 @@
       ]
     ],
     "registers": {
-      "title": "From a business goal to a release decision",
-      "lead": "People agree on the outcome. Agents build a working example. Reviewers test it before anyone approves a release.",
+      "title": "Four stages, one thread",
+      "lead": "Connected records carry each decision through Direction, Design and Build. Governance applies throughout.",
       "groups": [
         {
           "name": "Direction",
@@ -371,44 +352,18 @@
         "om-template-map.csv": "mapping"
       }
     },
-    "product": {
-      "tag": [
-        "Evidence",
-        "Fictional storefront"
-      ],
-      "title": "What the preview demonstrates",
-      "lead": "A fictional storefront shows how linked registers supply data to component and page previews. Try the behaviour in the preview. Confirm transactions through separate acceptance testing.",
-      "points": [
-        [
-          "Generated examples",
-          "Linked registers supply structured data for the previews. Reusable code renders the controls."
-        ],
-        [
-          "Browser evidence",
-          "Enter 7, then 10. Look for the guidance and check that the primary action becomes available again."
-        ],
-        [
-          "Test the checker",
-          "A deliberately broken example must trigger the expected diagnostic."
-        ],
-        [
-          "Separate acceptance",
-          "Preview results cannot establish live behaviour. User acceptance requires a separate environment and human review."
-        ]
-      ],
-      "note": "All examples use fictional data. No purchase is made."
-    },
     "close": "When a check misses a problem, revisit the source, the journey stage and the capability. Update the criterion and keep the failure as a regression test.",
     "learning": [
       "Review before and after specialist input",
-      "Ask a person for a quick review before involving a specialist. After specialist input, a person tries the result again. Routine comparisons can then follow the approved pattern, with exceptions returned for human judgment."
-    ]
+      "Ask a person for a quick review before involving a specialist. After specialist input, a person tries the result again. Routine comparisons can then follow the approved pattern, with exceptions returned for human judgement."
+    ],
+    "risk": "Match the checks to the risk. For high impact changes, walk all six gates. For reversible changes that follow an approved pattern, use automated checks and sample the results. Record the risk tier and accountable owner for either route."
   },
   "security": [
     "06",
     "Governance · Security",
-    "Keep release authority with people",
-    "An automated check can stop a change. Only the designated approver can grant an exception or authorize release."
+    "Give agents a bounded job",
+    "Grant only the access the job needs, for as long as it needs it. Keep credentials and customer records out of briefs and public examples. Log the decision, revision, evidence and accountable person."
   ],
   "controls": [
     [
@@ -425,41 +380,46 @@
       "eye",
       "Verify independently",
       "Review the actual changes and rerun required checks. Remove sensitive details from evidence before sharing it."
+    ],
+    [
+      "lock",
+      "Contain the agent",
+      "Run the job in a sandbox with approved tools and restricted network access. Treat retrieved content as data."
     ]
   ],
   "templates": [
     "07",
     "Templates",
     "Start with one job",
-    "Download a fictional example or a blank tracker. The task checklist covers all work. Each job sheet defines one assignment. Keep working records in controlled storage."
+    "Start with the three files for one bounded change. Inspect the fictional quantity example, then use the blank tracker and risk register for your own work."
   ],
   "repos": [],
-  "note": "Pending marks proposed work or evidence awaiting verification. Examples are fictional. User acceptance requires separate testing.",
+  "note": "Pending marks proposed work or evidence awaiting verification. Examples are fictional. Live release requires separate acceptance testing.",
   "network": [
-    "Approver",
-    "Coordinator",
-    "Primary implementer",
-    "Quality engineer",
-    "Parallel implementer",
-    "Two specialists",
-    "Design and review"
+    "Accountable owner",
+    "Delivery lead",
+    "Builder agent",
+    "Independent checker",
+    "Builder agent",
+    "Design and domain",
+    "Reviewers"
   ],
   "loops": [
     [
       "Direction",
-      "The approver sets priorities and decides whether to release. The coordinator records each decision."
+      "The accountable owner sets priorities and makes the release decision. The delivery lead records it."
     ],
     [
       "Assignment",
-      "The coordinator gives the implementer one job with a clear scope and required checks."
+      "The delivery lead gives each builder agent a bounded job with required checks and stop conditions."
     ],
     [
-      "Quality review",
-      "The quality engineer and implementer exchange findings and fixes directly. Both report progress to the coordinator."
+      "Independent review",
+      "The independent checker and builder agents exchange findings and fixes. Both report progress to the delivery lead."
     ],
     [
       "Specialist review",
-      "The coordinator brings design questions to two specialists and records their advice."
+      "The delivery lead brings questions to design and domain reviewers and records their advice."
     ]
   ],
   "relay": [
@@ -469,8 +429,8 @@
   ],
   "architecture": {
     "label": "Build · Delivery architecture",
-    "title": "How does one design work across many screens?",
-    "intro": "Define the rules once. Reuse the same components in different situations. Check what people see and give reviewers the final call.",
+    "title": "Configure once. Reuse across screens.",
+    "intro": "Change a shared rule, label or colour once and the screens and previews that reference it pick up the change. Agents build from approved inputs, checkers compare the result with the acceptance criteria and people decide what ships.",
     "stages": [
       {
         "icon": "table",
@@ -493,7 +453,7 @@
       },
       {
         "icon": "screen",
-        "title": "Configurable harness",
+        "title": "Live preview",
         "text": "Select a component, layout and sample data. Switch states without rebuilding the screen.",
         "links": [
           [
@@ -509,7 +469,7 @@
       {
         "icon": "checklist",
         "title": "Checkers",
-        "text": "Compare the visible result with the acceptance criteria. Introduce a known error to test the check itself.",
+        "text": "Check the result against the acceptance criteria. Plant a deliberate error, called a seeded failure, to confirm the checker catches it.",
         "links": [],
         "downloads": [
           "acceptance",
@@ -534,8 +494,8 @@
     "scope": "These sample files show how inputs are separated. Use the worked example below to try the behaviour.",
     "sectionNumber": "03",
     "configuration": {
-      "title": "Configure once. Reuse everywhere.",
-      "lead": "Define each shared value once. Every screen and preview that references it picks up the change.",
+      "title": "Four shared inputs to maintain",
+      "lead": "Separate the values and layout the preview renders from the behaviour it exercises and the rules that assess it.",
       "items": [
         [
           "records",
@@ -559,7 +519,7 @@
         ]
       ],
       "status": "Pending",
-      "scope": "The sample demonstrates shared inputs and checks. Coverage across every screen and asset remains to be verified."
+      "scope": "Verification across all screens and assets"
     },
     "trace": {
       "title": "Follow a fictional change",
@@ -605,7 +565,7 @@
     "exampleInputs": [
       [
         "table",
-        "Screen registers",
+        "Screen records",
         [
           "components",
           "data",
@@ -623,7 +583,7 @@
     ]
   },
   "quantityDemo": {
-    "title": "One preview harness, two views",
+    "title": "Try the quantity rule live",
     "hint": "Choose a state, then switch between the control and the product page. In Available, enter 7 and then 10 to see how the control responds. Switching views reloads the example.",
     "states": [
       "available",
@@ -673,14 +633,15 @@
       "src": "src/assets/sku-nit-100.webp",
       "alt": "Fictional image of boxed nitrile examination gloves",
       "title": "Product image from the storefront example",
-      "caption": "Fictional product image from the sample fixture. The published page preview still shows a placeholder.",
+      "caption": "Sample product image from the fictional fixture.",
       "viewPattern": "page"
-    }
+    },
+    "takeaway": "The acceptance criterion is running in this preview. The control rejects 7, accepts 10 and makes Add to cart available again."
   },
   "relayFlow": [
     [
       "brief",
-      "Coordinator",
+      "Delivery lead",
       "Writes a brief",
       "Scope, starting revision and required checks go into shared storage."
     ],
@@ -692,15 +653,15 @@
     ],
     [
       "code",
-      "Primary implementer",
+      "Builder agent",
       "Picks up the job",
-      "The implementer acknowledges the brief, checks the starting version and runs the agreed checks."
+      "The builder agent acknowledges the brief, checks the starting revision and runs the agreed checks."
     ],
     [
       "report",
       "Run report",
       "Returns the evidence",
-      "The coordinator reads the results and updates the project tracker."
+      "The delivery lead reviews the results and updates the project tracker."
     ]
   ],
   "artifactPreviews": {
@@ -760,26 +721,9 @@
       ]
     ]
   },
-  "securityFlow": [
-    [
-      "route",
-      "Notify",
-      "Send a link, subject and urgency."
-    ],
-    [
-      "lock",
-      "Read the brief",
-      "The assigned agent opens the brief in controlled storage."
-    ],
-    [
-      "check",
-      "Review release",
-      "The approver checks the evidence and records a decision."
-    ]
-  ],
   "rolePractice": [
     "Give agents a repeatable task",
-    "A skill describes the inputs, the steps and when to stop. A job sheet applies that skill to one change. A run report records the result."
+    "A business analyst or product manager can act as delivery lead. They turn the need into stories and acceptance criteria, brief the builder agents and bring back evidence for a human decision."
   ],
   "previewBindings": {
     "states": {
@@ -1119,7 +1063,7 @@
         [
           "Q01",
           "Which limits should the fictional sample use?",
-          "Approver",
+          "Accountable owner",
           "Sample decision",
           "R01 uses 2 to 10 in steps of 2 as fixture values"
         ]
@@ -1170,7 +1114,7 @@
     "job": {
       "label": "Job sheet",
       "type": "yaml",
-      "body": "task: T01\nrole: implementer\nbase: REPLACE_WITH_REVISION\ngoal: Show quantity guidance for A01\nallowed_files: [ui/quantity.js]\nchecks: [enter_7_then_10, keyboard_navigation]\nstop_if: [missing_rule, stale_revision, outside_scope]\nevidence: run-report.md\nreviewer: reviewer\nrelease_authority: approver\n"
+      "body": "task: T01\nrole: builder agent\nbase: REPLACE_WITH_REVISION\ngoal: Show quantity guidance for A01\nallowed_files: [ui/quantity.js]\nchecks: [enter_7_then_10, keyboard_navigation]\nstop_if: [missing_rule, stale_revision, outside_scope]\nevidence: run-report.md\nreviewer: reviewer\nrelease_authority: accountable owner\n"
     },
     "tokens": {
       "label": "Design tokens",
@@ -1180,7 +1124,7 @@
     "rules": {
       "label": "Role rules",
       "type": "md",
-      "body": "# Role rules\n\n## Approver\n\n\n## Allowed actions by role\n\n\n## Prohibited actions\n\n\n## Escalation path\n"
+      "body": "# Role rules\n\n## Accountable owner\n\n\n## Allowed actions by role\n\n\n## Prohibited actions\n\n\n## Escalation path\n"
     },
     "review": {
       "label": "Job review checklist",
@@ -1335,5 +1279,12 @@
   "sourceExample": {
     "label": "Open the product documentation"
   },
-  "heroLabel": "A vision for AI-native delivery"
+  "heroLabel": "A vision for AI-native delivery",
+  "securityScope": "These controls govern delivery. Compliance certification requires separate assessment.",
+  "starter": [
+    "acceptance",
+    "job",
+    "report"
+  ],
+  "closing": "Pick one change you cannot afford to get wrong. Trace it from business decision to a preview anyone can try, with an accountable owner deciding what ships."
 }
