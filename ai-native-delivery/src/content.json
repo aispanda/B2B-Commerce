@@ -274,8 +274,8 @@
       ]
     ],
     "registers": {
-      "title": "One buyer journey, four decisions",
-      "lead": "Choose a perspective. Follow a buyer changing an order quantity from the first business decision to the release review.",
+      "title": "From a business goal to a release decision",
+      "lead": "People agree on the outcome. Agents build a working example. Reviewers test it before anyone approves a release.",
       "groups": [
         {
           "name": "Direction",
@@ -287,7 +287,9 @@
           ],
           "icon": "target",
           "cta": "See the roles",
-          "target": "roles"
+          "target": "roles",
+          "question": "What matters?",
+          "summary": "Name the customer, the need and the measure of success."
         },
         {
           "name": "Design",
@@ -302,7 +304,9 @@
           ],
           "icon": "route",
           "cta": "Follow the method",
-          "target": "method"
+          "target": "method",
+          "question": "What should change?",
+          "summary": "Define the journey and the behaviour a customer should see."
         },
         {
           "name": "Build",
@@ -321,7 +325,9 @@
           ],
           "icon": "code",
           "cta": "Explore the build",
-          "target": "architecture"
+          "target": "architecture",
+          "question": "What can we try?",
+          "summary": "Turn approved inputs into a working preview with realistic data."
         },
         {
           "name": "Governance",
@@ -329,109 +335,53 @@
           "icon": "lock",
           "cta": "Review the proof",
           "target": "proof",
-          "items": []
+          "items": [],
+          "question": "What earns approval?",
+          "summary": "Check the result against the criteria and put the evidence in front of a person."
         }
       ],
-      "missingTitle": "Proposed registers",
-      "missingLead": "Pending means the register still needs definition and review. Existing samples can be used independently.",
-      "missing": [
+      "evidenceTitle": "Explore the working example",
+      "base": "https://github.com/aispanda/abc-b2b-storefront-preview/blob/bbd6652af8a3f8a39959cca9ba63c96a617c2271/",
+      "evidence": [
         [
-          "Products and fixtures",
-          "Link example products to their test data."
+          "box",
+          "Product data",
+          "fixtures/slice-products.json"
         ],
         [
+          "table",
+          "Interface copy",
+          "fixtures/registers/ui-copy.csv"
+        ],
+        [
+          "code",
           "Design tokens",
-          "Map visual values to the elements that use them."
+          "fixtures/registers/tokens.csv"
         ],
         [
-          "Gates",
-          "Record required evidence and review decisions."
-        ]
-      ],
-      "views": [
-        [
-          "Leadership",
-          [
-            [
-              "What matters to buyers?",
-              "Buyers need confidence that the quantity they choose reaches checkout. Track how often they need help."
-            ],
-            [
-              "What should we approve?",
-              "Review one realistic purchase before extending the design across the catalogue."
-            ],
-            [
-              "What can we see today?",
-              "Try the control and the full page with the same fictional product."
-            ],
-            [
-              "What would stop release?",
-              "Hold the change if the order review shows a different quantity. Ask for a repeatable test."
-            ]
-          ]
+          "screen",
+          "Images and icons",
+          "fixtures/registers/assets.csv"
         ],
         [
-          "Sales",
-          [
-            [
-              "What does the buyer expect?",
-              "Ask how the buyer orders packs and where mistakes cost time."
-            ],
-            [
-              "What should we show?",
-              "Choose a familiar product and a quantity the buyer needs to correct."
-            ],
-            [
-              "Can the buyer try it?",
-              "Invite the buyer to enter 7, then 10. Let the page explain the rule."
-            ],
-            [
-              "What can we promise?",
-              "Show the working preview. Confirm live pricing, availability and ordering separately."
-            ]
-          ]
+          "route",
+          "Design patterns",
+          "fixtures/registers/patterns.csv"
         ],
         [
-          "Product",
-          [
-            [
-              "How will we measure success?",
-              "Measure how often a buyer corrects an invalid quantity and continues without help."
-            ],
-            [
-              "What is the requirement?",
-              "In this example, accept even quantities from 2 to 10 and explain how to correct an invalid entry."
-            ],
-            [
-              "Does the choice persist?",
-              "Change the quantity and go straight to checkout. Compare the line item and total."
-            ],
-            [
-              "What becomes a test?",
-              "Record the expected quantity at each step. Repeat the journey after every change."
-            ]
-          ]
+          "book",
+          "Search metadata",
+          "fixtures/registers/seo-metadata.csv"
         ],
         [
-          "Design",
-          [
-            [
-              "Where might buyers hesitate?",
-              "Watch a first time buyer choose a pack size without coaching."
-            ],
-            [
-              "Is the rule clear?",
-              "Check whether the label, units and allowed quantities are visible before entry."
-            ],
-            [
-              "Can buyers recover?",
-              "Try an invalid quantity by keyboard. Check the message, focus and next action on a narrow screen."
-            ],
-            [
-              "Is the pattern reusable?",
-              "Review one control in context. Approve its wording, layout and error behaviour before reuse."
-            ]
-          ]
+          "checklist",
+          "Automated checks",
+          "scripts/check-registers.mjs"
+        ],
+        [
+          "lock",
+          "Review gates",
+          "GATES.md"
         ]
       ]
     },
@@ -563,62 +513,28 @@
   ],
   "architecture": {
     "label": "Build · Delivery architecture",
-    "title": "How does a requirement become a working control?",
-    "intro": "Start with a source and a rule. Link the screen, data and copy by ID. The generator supplies the examples. An implementer writes the control that responds to the buyer.",
+    "title": "How does one design work across many screens?",
+    "intro": "Define the rules once. Reuse the same components in different situations. Check what people see and give reviewers the final call.",
     "stages": [
       {
-        "icon": "book",
-        "title": "Check the source",
-        "text": "Record what the source supports and what still needs a decision.",
-        "links": [
-          [
-            "Browse delivery CSV templates",
-            "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
-          ],
-          [
-            "Browse screen CSV templates",
-            "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/screen-spec/templates"
-          ]
-        ]
-      },
-      {
         "icon": "table",
-        "title": "Link the registers",
-        "text": "Connect the component, fields, states and messages to the same rule.",
+        "title": "Registers",
+        "text": "Link a requirement to approved words, data and design choices. Generate JSON examples from those records.",
         "links": [
           [
             "Read the guide schema",
             "https://github.com/aispanda/B2B-Commerce/blob/main/DeliveryGuide/data/SCHEMA.md"
           ],
           [
-            "Check the input revision",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
-          ]
-        ]
-      },
-      {
-        "icon": "code",
-        "title": "Generate fixtures",
-        "text": "Read a fixed revision and generate JSON examples, copy and styling values.",
-        "links": [
-          [
             "Read the generator",
             "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/scripts/generate.mjs"
-          ],
-          [
-            "Inspect the quantity JSON",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/generated/quantity-selector.json"
-          ],
-          [
-            "Inspect the seven fixtures",
-            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/fixtures/quantity-selector.fixtures.json"
           ]
         ]
       },
       {
         "icon": "box",
-        "title": "Implement the control",
-        "text": "Combine the fixtures with reusable code. Render each state as a preview story.",
+        "title": "Reusable components",
+        "text": "Build the interaction once. The same control can appear alone or inside a complete page.",
         "links": [
           [
             "Read the UI component",
@@ -631,17 +547,47 @@
         ]
       },
       {
-        "icon": "check",
-        "title": "Walk the result",
-        "text": "Enter an invalid quantity, correct it and check the message and button in the browser.",
+        "icon": "screen",
+        "title": "Configurable harness",
+        "text": "Select a component, layout and sample data. Switch states without rebuilding the screen.",
+        "links": [
+          [
+            "Inspect the seven fixtures",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/fixtures/quantity-selector.fixtures.json"
+          ],
+          [
+            "Try the quantity selector",
+            "#quantity-demo"
+          ]
+        ]
+      },
+      {
+        "icon": "checklist",
+        "title": "Checkers",
+        "text": "Compare the visible result with the acceptance criteria. Introduce a known error to test the check itself.",
         "links": [
           [
             "Read the proof matrix",
             "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/docs/PROOF.md"
           ],
           [
-            "Try the quantity selector",
-            "#quantity-demo"
+            "Inspect the seeded tests",
+            "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/tools/automation-v2/seeds.mjs"
+          ]
+        ]
+      },
+      {
+        "icon": "person",
+        "title": "Human gates",
+        "text": "Review a sample before reuse. Walk the journey and decide whether to approve, revise or stop.",
+        "links": [
+          [
+            "See the review steps",
+            "#proof"
+          ],
+          [
+            "Try the example",
+            "#example"
           ]
         ]
       }
@@ -696,7 +642,66 @@
       ],
       "status": "Pending",
       "scope": "Applying these checks to every screen, asset and layout pattern still requires verification."
-    }
+    },
+    "trace": {
+      "title": "Follow a fictional change",
+      "options": [
+        [
+          "Expected result",
+          [
+            "Even quantities from 2 to 10",
+            "Buyer enters 8",
+            "Preview shows 8",
+            "Checkout shows 8",
+            "Ready for review"
+          ],
+          "Review the journey",
+          "A reviewer checks the total and decides whether to approve. Passing checks alone cannot release a change."
+        ],
+        [
+          "Failed check",
+          [
+            "Even quantities from 2 to 10",
+            "Buyer enters 8",
+            "Preview shows 8",
+            "Checkout shows 2",
+            "Release paused"
+          ],
+          "Return to the component",
+          "Correct how the cart saves the change. Keep the failing example as a test and rerun the journey."
+        ],
+        [
+          "Human objection",
+          [
+            "Explain invalid entries",
+            "Buyer enters 7",
+            "An error appears",
+            "Message is present",
+            "Reviewer asks for clarity"
+          ],
+          "Return to design",
+          "The buyer still cannot tell which quantities work. Revise the wording and the criterion, then show the example again."
+        ]
+      ]
+    },
+    "resources": [
+      [
+        "Check the input revision",
+        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/upstream.json"
+      ],
+      [
+        "Inspect the quantity JSON",
+        "https://github.com/aispanda/abc-b2b-storefront-preview/blob/main/src/generated/quantity-selector.json"
+      ],
+      [
+        "Browse delivery CSV templates",
+        "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/templates"
+      ],
+      [
+        "Browse screen CSV templates",
+        "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/screen-spec/templates"
+      ]
+    ]
   },
   "quantityDemo": {
     "title": "One preview harness, two views",

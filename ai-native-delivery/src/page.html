@@ -153,15 +153,11 @@
 .synthetic-pending .gate-pending{order:1;margin-left:auto}
 @media(max-width:1100px){.proof-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.proof-strip li:nth-child(3)>svg{display:none}.directory{grid-template-columns:1fr 1fr}.directory .register-group:last-child{grid-column:1/-1}}
 @media(max-width:640px){.directory,.directory .register-group:last-child{grid-template-columns:1fr}.register-map{padding:36px 0}.register-index summary{font-size:15px}}
-.register-missing{margin-top:20px}
-.register-missing h4{margin:0 0 2px;font-size:16px;letter-spacing:-.02em}
-.register-missing-lead{font-size:13px;margin:0 0 10px}
-.missing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.missing-register{background:var(--tint);border-radius:12px;padding:12px 14px}
-.missing-register .row{justify-content:space-between;gap:8px;flex-wrap:wrap}
-.missing-register b{font-size:14px;color:var(--pending)}
-.missing-register p{font-size:13px;line-height:1.45;margin-top:5px;color:var(--text)}
-.missing-register .gate-pending{background:rgb(255 255 255 / 68%)}
+.evidence-title{margin:22px 0 10px;font-size:19px}
+.evidence-files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px}
+.evidence-files a{display:flex;align-items:center;gap:10px;padding:12px;background:var(--action);color:white;font-size:15px;font-weight:650;border-radius:9px}
+.evidence-files a:hover{background:var(--accent)}
+.evidence-files svg:last-child{margin-left:auto}
 @media(max-width:980px){.proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.proof-strip li>svg{display:none}.register-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:780px){.gate{padding:20px 16px;border-radius:18px}.ladder-rung{grid-template-columns:38px 1fr;gap:12px;padding:15px}.ladder-num{width:36px;height:36px;border-radius:10px;font-size:12px}.ladder-body h3{font-size:17px}.proof-stats,.proof-points{grid-template-columns:1fr}.synthetic-proof,.register-map{padding:18px 16px}.gate-close{font-size:18px}.gate article{padding:19px}.missing-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.proof-strip{grid-template-columns:1fr;padding:12px}.synthetic-pending{flex-direction:column-reverse;gap:8px}}
@@ -179,10 +175,21 @@
 .view-controls{background:var(--paper);width:fit-content;padding:5px;border-radius:12px}
 .view-controls button[aria-pressed=true]{background:var(--accent)}
 @media(max-width:780px){.config-items{grid-template-columns:1fr}.config-note{align-items:start}.view-controls{width:100%}.view-controls button{flex:1}}
-.perspectives{display:flex;flex-wrap:wrap;gap:8px}
-.perspectives button{padding:10px 17px;background:var(--soft);color:var(--action);font-weight:700;border-radius:9px;min-height:44px}
-.perspectives button[aria-pressed=true]{background:var(--action);color:var(--paper)}
-@media(max-width:540px){.perspectives{display:grid;grid-template-columns:1fr 1fr}.perspectives button{padding:10px 4px}}
+.walk{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.walk strong{margin-right:auto;color:white}
+.walk button{background:#204678;color:white;border-radius:9px;font-weight:650;padding:11px 14px;min-height:44px}
+.walk button[aria-pressed=true]{background:var(--wire);color:var(--ink)}
+.arch-path .sample{padding:10px;border-radius:8px;width:100%;background:var(--ink);color:var(--wire);font-size:14px;line-height:1.4;margin-top:auto}
+.arch-path .arch-links{margin-top:5px}
+.arch-path li:last-child{background:#185162}
+.system[data-case="1"] li:nth-child(4) .sample,.system[data-case="2"] li:nth-child(5) .sample{background:var(--tint);color:var(--pending)}
+.review-loop{display:flex;align-items:center;gap:14px;padding:16px;margin:16px 0;background:var(--soft);color:var(--ink);border-radius:12px}
+.review-loop svg{flex:none;color:var(--accent)}
+.review-loop span{color:var(--text);font-size:15px}
+.review-loop strong{display:block}
+.build-files{display:flex;gap:12px 22px;flex-wrap:wrap}
+.build-files a{color:white;font-size:14px}
+@media(max-width:780px){.walk strong{width:100%}.walk button{font-size:14px}.arch-path li{gap:6px}}
 </style>
 </head>
 <body>
@@ -275,16 +282,15 @@ ${join(files,([filename,href],i)=>{
 const config=a.configuration
 const architecture=`<section class="arch" id="architecture"><div class="wrap">
 <div class="tag"><b>${a.sectionNumber}</b>${a.label}</div><h2>${a.title}</h2><p class="lead">${a.intro}</p>
-<figure class="system" aria-label="Sources and templates feed guide CSVs, generation, the component workshop and testing">
+<figure class="system" aria-label="${a.trace.title}">
+<div class="walk" role="group" aria-label="${a.trace.title}"><strong>${a.trace.title}</strong>${join(a.trace.options,([label],i)=>`<button aria-pressed="${i===0}">${label}</button>`)}</div>
 <ol class="arch-path">${join(a.stages,(stage,i)=>`<li>
 <span class="arch-symbol">${icon(stage.icon,22)}</span>
-<h3>${stage.title}</h3><p>${stage.text}</p><div class="arch-links">
+<h3>${stage.title}</h3><p>${stage.text}</p><b class="sample">${a.trace.options[0][1][i]}</b><div class="arch-links">
 ${join(stage.links,([label,url])=>link(label,url,'textlink'))}</div>
 ${i<a.stages.length-1?icon('right',18):''}</li>`)}</ol>
-<div class="arch-checks">
-<div><b>Pull request review</b><span class="arch-chip">${icon('person',18)}Reviewer</span><span class="arch-chip">${icon('checklist',18)}Scripted checker</span><span class="arch-chip">${icon('target',18)}Proof gate</span></div>
-<div><b>Preview and release</b><span class="arch-chip">${icon('screen',18)}Component workshop</span><span class="arch-chip">${icon('route',18)}Continuous integration</span><span class="arch-chip">${icon('box',18)}Static hosting</span></div>
-</div>
+<div class="review-loop" aria-live="polite" aria-atomic="true">${icon('route',24)}<div><strong>${a.trace.options[0][2]}</strong><span>${a.trace.options[0][3]}</span></div></div>
+<div class="build-files">${join(a.resources,([label,url])=>link(label,url,'textlink'))}</div>
 <div class="input-heading"><div><h3>What the generator reads</h3><p>Four screen registers and two design files at a fixed revision.</p></div>${link('Get reusable templates','#templates','textlink')}</div>
 <div class="input-panels">
 ${inputPanel('table','Screen registers',a.inputs.map(file=>[file,pinnedInput(a.inventoryBase+file)]),a.inputLabels.slice(0,4))}
@@ -309,17 +315,17 @@ const g=d.gate
 const reg=g.registers
 const registerMap=`<div class="wrap register-map" id="register-map">
 <div class="tag">Delivery framework</div><h2>${reg.title}</h2><p class="register-map-lead">${reg.lead}</p>
-<div class="perspectives" role="group" aria-label="Review perspective">${join(reg.views,([label],i)=>`<button aria-controls="decisions" aria-pressed="${i===0}">${label}</button>`)}</div>
-<div class="register-groups" id="decisions" aria-live="polite" aria-atomic="true">${join(reg.groups,(grp,i)=>`<div class="register-group tone-${grp.tone}">
+<div class="register-groups">${join(reg.groups,grp=>`<div class="register-group tone-${grp.tone}">
 <h3><span class="group-icon">${icon(grp.icon,20)}</span>${grp.name}</h3>
-<div><strong>${reg.views[0][1][i][0]}</strong><p>${reg.views[0][1][i][1]}</p></div>
+<div><strong>${grp.question}</strong><p>${grp.summary}</p></div>
 ${link(grp.cta,'#'+grp.target,'textlink')}
 </div>`)}</div>
 <details class="register-index"><summary>Browse all 19 CSV registers ${icon('chevron')}</summary>
 <div class="directory">${join(reg.groups.slice(0,3),grp=>`<div class="register-group tone-${grp.tone}"><h3>${grp.name}<span class="register-count">${grp.items.length}</span></h3>
 ${join(grp.items,file=>`<a href="${a.inventoryBase+file}"><span>${registerLabels[file]||a.inputLabels[a.inputs.indexOf(file)]}<code>${file}</code></span>${icon('right',16)}</a>`)}</div>`)}</div>
 </details>
-<div class="register-missing"><h3>${reg.missingTitle}</h3><p class="register-missing-lead">${reg.missingLead}</p><div class="missing-grid">${join(reg.missing,([title,text])=>`<div class="missing-register"><div class="row"><b>${title}</b><span class="gate-pending">Pending</span></div><p>${text}</p></div>`)}</div></div>
+<h3 class="evidence-title">${reg.evidenceTitle}</h3>
+<div class="evidence-files">${join(reg.evidence,([symbol,label,path])=>`<a href="${reg.base+path}">${icon(symbol,18)}${label}${icon('right',16)}</a>`)}</div>
 </div>`
 const proofGate=`<div class="gate" id="proof">
 <div class="gate-head"><div class="tag"><b>${g.tag[0]}</b>${g.tag[1]}</div><h2 class="gate-title">${g.title}</h2><p class="gate-lead">${g.lead}</p></div>
@@ -356,14 +362,14 @@ ${section('example',quantityDemo)}
 ${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`)}
 ${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','route','code','lock'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
-const perspectives=document.querySelectorAll('.perspectives button')
-perspectives.forEach((button,i)=>button.onclick=()=>{
-  perspectives.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
-  document.querySelectorAll('#decisions .register-group').forEach((card,j)=>{
-    const [question,summary]=reg.views[i][1][j]
-    card.querySelector('strong').textContent=question
-    card.querySelector('p').textContent=summary
-  })
+const choices=document.querySelectorAll('.walk button')
+choices.forEach((button,i)=>button.onclick=()=>{
+ const [,values,title,text]=a.trace.options[i]
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+ document.querySelector('.system').dataset.case=i
+ document.querySelectorAll('.arch-path .sample').forEach((el,k)=>el.textContent=values[k])
+ document.querySelector('.review-loop strong').textContent=title
+ document.querySelector('.review-loop span').textContent=text
 })
 const menu=document.querySelector('#menu'),nav=document.querySelector('#nav')
 function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on))}
