@@ -179,6 +179,10 @@
 .view-controls{background:var(--paper);width:fit-content;padding:5px;border-radius:12px}
 .view-controls button[aria-pressed=true]{background:var(--accent)}
 @media(max-width:780px){.config-items{grid-template-columns:1fr}.config-note{align-items:start}.view-controls{width:100%}.view-controls button{flex:1}}
+.perspectives{display:flex;flex-wrap:wrap;gap:8px}
+.perspectives button{padding:10px 17px;background:var(--soft);color:var(--action);font-weight:700;border-radius:9px;min-height:44px}
+.perspectives button[aria-pressed=true]{background:var(--action);color:var(--paper)}
+@media(max-width:540px){.perspectives{display:grid;grid-template-columns:1fr 1fr}.perspectives button{padding:10px 4px}}
 </style>
 </head>
 <body>
@@ -305,9 +309,10 @@ const g=d.gate
 const reg=g.registers
 const registerMap=`<div class="wrap register-map" id="register-map">
 <div class="tag">Delivery framework</div><h2>${reg.title}</h2><p class="register-map-lead">${reg.lead}</p>
-<div class="register-groups">${join(reg.groups,grp=>`<div class="register-group tone-${grp.tone}">
+<div class="perspectives" role="group" aria-label="Review perspective">${join(reg.views,([label],i)=>`<button aria-controls="decisions" aria-pressed="${i===0}">${label}</button>`)}</div>
+<div class="register-groups" id="decisions" aria-live="polite" aria-atomic="true">${join(reg.groups,(grp,i)=>`<div class="register-group tone-${grp.tone}">
 <h3><span class="group-icon">${icon(grp.icon,20)}</span>${grp.name}</h3>
-<div><strong>${grp.question}</strong><p>${grp.summary}</p></div>
+<div><strong>${reg.views[0][1][i][0]}</strong><p>${reg.views[0][1][i][1]}</p></div>
 ${link(grp.cta,'#'+grp.target,'textlink')}
 </div>`)}</div>
 <details class="register-index"><summary>Browse all 19 CSV registers ${icon('chevron')}</summary>
@@ -351,6 +356,15 @@ ${section('example',quantityDemo)}
 ${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`)}
 ${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','route','code','lock'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
+const perspectives=document.querySelectorAll('.perspectives button')
+perspectives.forEach((button,i)=>button.onclick=()=>{
+  perspectives.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+  document.querySelectorAll('#decisions .register-group').forEach((card,j)=>{
+    const [question,summary]=reg.views[i][1][j]
+    card.querySelector('strong').textContent=question
+    card.querySelector('p').textContent=summary
+  })
+})
 const menu=document.querySelector('#menu'),nav=document.querySelector('#nav')
 function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on))}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))

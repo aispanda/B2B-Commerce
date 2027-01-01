@@ -179,6 +179,10 @@
 .view-controls{background:var(--paper);width:fit-content;padding:5px;border-radius:12px}
 .view-controls button[aria-pressed=true]{background:var(--accent)}
 @media(max-width:780px){.config-items{grid-template-columns:1fr}.config-note{align-items:start}.view-controls{width:100%}.view-controls button{flex:1}}
+.perspectives{display:flex;flex-wrap:wrap;gap:8px}
+.perspectives button{padding:10px 17px;background:var(--soft);color:var(--action);font-weight:700;border-radius:9px;min-height:44px}
+.perspectives button[aria-pressed=true]{background:var(--action);color:var(--paper)}
+@media(max-width:540px){.perspectives{display:grid;grid-template-columns:1fr 1fr}.perspectives button{padding:10px 4px}}
 </style>
 </head>
 <body>
@@ -215,7 +219,7 @@ const d={
       "templates"
     ]
   ],
-  "intro": "People set the goal and decide what ships. Agents turn evidence into working software. Automated checks show reviewers where the result meets the requirement and where it falls short.",
+  "intro": "Requirements you can click. Proof you can rerun. People set the goal, agents build the experience and automation checks the result. A person decides what ships.",
   "headline": [
     "People lead.",
     "Agents deliver.",
@@ -361,19 +365,19 @@ const d={
       "05",
       "Governance · Human gates"
     ],
-    "title": "Requirements you can click. Proof you can rerun.",
+    "title": "What earns a release decision?",
     "lead": "At each step, a reviewer can accept the evidence, ask for a correction or stop the change. Only a person can authorize release.",
     "ladder": [
       {
         "id": "01",
         "title": "Agree on observable behaviour",
-        "text": "Connect the journey, story and acceptance criterion. Review the fictional inputs and expected result.",
+        "text": "Link the journey, story and acceptance criteria. Convert CSV records into realistic JSON examples and agree on the expected result.",
         "pending": ""
       },
       {
         "id": "02",
-        "title": "Run the checker and acceptance tests",
-        "text": "Check the source of each label, value and pattern against the configured rules. Run the acceptance tests. Seed a defect and confirm it fails for the expected reason.",
+        "title": "Run the checker and unit tests",
+        "text": "Trace each component, state and field to its acceptance criteria. Test each rule, then introduce a known defect and confirm the checker catches it for the right reason.",
         "pending": "Full enforcement across all previews awaits verification."
       },
       {
@@ -395,8 +399,8 @@ const d={
         "pending": ""
       }
     ],
-    "lessonTitle": "Would a buyer know what to do next?",
-    "lesson": "A catalogue can show a product code and pass a structural check while giving the buyer no way to open the item. Ask someone to find it without instructions and watch where they stop.",
+    "lessonTitle": "Did the buyer get what they chose?",
+    "lesson": "A quantity field can pass its own checks while checkout still shows the previous value. Change the quantity and continue immediately. Compare the result before approving the journey.",
     "beats": [
       [
         "screen",
@@ -459,8 +463,8 @@ const d={
       ]
     ],
     "registers": {
-      "title": "Four parts of the delivery cycle",
-      "lead": "Follow one decision through 19 linked registers. Governance applies at every step.",
+      "title": "One buyer journey, four decisions",
+      "lead": "Choose a perspective. Follow a buyer changing an order quantity from the first business decision to the release review.",
       "groups": [
         {
           "name": "Direction",
@@ -471,8 +475,6 @@ const d={
             "decisions.csv"
           ],
           "icon": "target",
-          "question": "Who benefits?",
-          "summary": "People, measures and decisions",
           "cta": "See the roles",
           "target": "roles"
         },
@@ -488,8 +490,6 @@ const d={
             "acceptance-criteria.csv"
           ],
           "icon": "route",
-          "question": "What should happen?",
-          "summary": "Journeys, user stories and criteria",
           "cta": "Follow the method",
           "target": "method"
         },
@@ -509,8 +509,6 @@ const d={
             "om-template-map.csv"
           ],
           "icon": "code",
-          "question": "What can we try?",
-          "summary": "Sources, screens, data and implementation",
           "cta": "Explore the build",
           "target": "architecture"
         },
@@ -518,8 +516,6 @@ const d={
           "name": "Governance",
           "tone": "governance",
           "icon": "lock",
-          "question": "Who can approve?",
-          "summary": "Checks, human decisions and lessons",
           "cta": "Review the proof",
           "target": "proof",
           "items": []
@@ -540,6 +536,92 @@ const d={
           "Gates",
           "Record required evidence and review decisions."
         ]
+      ],
+      "views": [
+        [
+          "Leadership",
+          [
+            [
+              "What matters to buyers?",
+              "Buyers need confidence that the quantity they choose reaches checkout. Track how often they need help."
+            ],
+            [
+              "What should we approve?",
+              "Review one realistic purchase before extending the design across the catalogue."
+            ],
+            [
+              "What can we see today?",
+              "Try the control and the full page with the same fictional product."
+            ],
+            [
+              "What would stop release?",
+              "Hold the change if the order review shows a different quantity. Ask for a repeatable test."
+            ]
+          ]
+        ],
+        [
+          "Sales",
+          [
+            [
+              "What does the buyer expect?",
+              "Ask how the buyer orders packs and where mistakes cost time."
+            ],
+            [
+              "What should we show?",
+              "Choose a familiar product and a quantity the buyer needs to correct."
+            ],
+            [
+              "Can the buyer try it?",
+              "Invite the buyer to enter 7, then 10. Let the page explain the rule."
+            ],
+            [
+              "What can we promise?",
+              "Show the working preview. Confirm live pricing, availability and ordering separately."
+            ]
+          ]
+        ],
+        [
+          "Product",
+          [
+            [
+              "How will we measure success?",
+              "Measure how often a buyer corrects an invalid quantity and continues without help."
+            ],
+            [
+              "What is the requirement?",
+              "In this example, accept even quantities from 2 to 10 and explain how to correct an invalid entry."
+            ],
+            [
+              "Does the choice persist?",
+              "Change the quantity and go straight to checkout. Compare the line item and total."
+            ],
+            [
+              "What becomes a test?",
+              "Record the expected quantity at each step. Repeat the journey after every change."
+            ]
+          ]
+        ],
+        [
+          "Design",
+          [
+            [
+              "Where might buyers hesitate?",
+              "Watch a first time buyer choose a pack size without coaching."
+            ],
+            [
+              "Is the rule clear?",
+              "Check whether the label, units and allowed quantities are visible before entry."
+            ],
+            [
+              "Can buyers recover?",
+              "Try an invalid quantity by keyboard. Check the message, focus and next action on a narrow screen."
+            ],
+            [
+              "Is the pattern reusable?",
+              "Review one control in context. Approve its wording, layout and error behaviour before reuse."
+            ]
+          ]
+        ]
       ]
     },
     "product": {
@@ -548,11 +630,11 @@ const d={
         "Fictional storefront"
       ],
       "title": "What the preview demonstrates",
-      "lead": "One story shows one combination of data and state. The counts describe preview coverage, including clearly marked placeholders.",
+      "lead": "These counts cover the generated catalogue across 30 screens, including marked placeholders. Additional journey and stress examples sit outside this count. A preview alone cannot prove a working transaction.",
       "stats": [
         [
           "666",
-          "preview stories",
+          "core previews",
           "across 30 screens"
         ],
         [
@@ -593,7 +675,7 @@ const d={
     "close": "When a check misses a problem, revisit the source, the journey stage and the capability. Update the criterion and keep the failure as a regression test.",
     "learning": [
       "How review becomes repeatable",
-      "Start with a frontier model and a specialist to define the review pattern. Once people verify the examples, use an efficient model for routine comparisons. Escalate new cases and disagreements to a person."
+      "A reviewer checks one sample before specialist review. A specialist uses a capable model to refine the pattern. The reviewer then approves the plan, data and visible design. An efficient model can repeat those checks and flag exceptions for a person."
     ]
   },
   "security": [
@@ -1330,9 +1412,10 @@ const g=d.gate
 const reg=g.registers
 const registerMap=`<div class="wrap register-map" id="register-map">
 <div class="tag">Delivery framework</div><h2>${reg.title}</h2><p class="register-map-lead">${reg.lead}</p>
-<div class="register-groups">${join(reg.groups,grp=>`<div class="register-group tone-${grp.tone}">
+<div class="perspectives" role="group" aria-label="Review perspective">${join(reg.views,([label],i)=>`<button aria-controls="decisions" aria-pressed="${i===0}">${label}</button>`)}</div>
+<div class="register-groups" id="decisions" aria-live="polite" aria-atomic="true">${join(reg.groups,(grp,i)=>`<div class="register-group tone-${grp.tone}">
 <h3><span class="group-icon">${icon(grp.icon,20)}</span>${grp.name}</h3>
-<div><strong>${grp.question}</strong><p>${grp.summary}</p></div>
+<div><strong>${reg.views[0][1][i][0]}</strong><p>${reg.views[0][1][i][1]}</p></div>
 ${link(grp.cta,'#'+grp.target,'textlink')}
 </div>`)}</div>
 <details class="register-index"><summary>Browse all 19 CSV registers ${icon('chevron')}</summary>
@@ -1413,6 +1496,15 @@ ${section('example',quantityDemo)}
 ${section('security',securityFlow+`<div class="security-controls">${cards(d.controls)}</div>`)}
 ${section('templates',`<div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','route','code','lock'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><div class="repos">${join(d.repos,([label,url])=>link(label,'https://github.com/aispanda/'+url,'textlink'))}</div>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
+const perspectives=document.querySelectorAll('.perspectives button')
+perspectives.forEach((button,i)=>button.onclick=()=>{
+  perspectives.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+  document.querySelectorAll('#decisions .register-group').forEach((card,j)=>{
+    const [question,summary]=reg.views[i][1][j]
+    card.querySelector('strong').textContent=question
+    card.querySelector('p').textContent=summary
+  })
+})
 const menu=document.querySelector('#menu'),nav=document.querySelector('#nav')
 function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on))}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))
