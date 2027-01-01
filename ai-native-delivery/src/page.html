@@ -165,7 +165,7 @@
 .config-panel{margin-top:32px}
 .config-panel>h3{font-size:clamp(23px,3vw,30px);letter-spacing:-.035em}
 .config-panel>p{margin:6px 0 16px}
-.config-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.config-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .config-items>div{background:var(--paper);padding:18px;border-radius:14px}
 .config-items h4.row{color:var(--action);font-size:17px;margin:0 0 8px;gap:9px}
 .config-items h4 svg{color:var(--accent);flex:none}
@@ -190,6 +190,11 @@
 .build-files{display:flex;gap:12px 22px;flex-wrap:wrap}
 .build-files a{color:white;font-size:14px}
 @media(max-width:780px){.walk strong{width:100%}.walk button{font-size:14px}.arch-path li{gap:6px}}
+.fixture-image{display:flex;align-items:center;gap:16px;background:var(--paper);border-radius:12px;margin:0 0 14px;padding:12px}
+.fixture-image[hidden]{display:none}
+.fixture-image img{width:clamp(80px,20vw,152px);aspect-ratio:4 / 3;object-fit:contain;border-radius:8px}
+.fixture-image figcaption{font-size:14px;color:var(--text)}
+.fixture-image strong{display:block;color:var(--ink);margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -308,6 +313,7 @@ const previewUrl=pattern=>pattern.replace('{story}',encodeURIComponent(view.stor
 const quantityDemo=`<div class="quantity-demo" id="quantity-demo"><h3>${demo.title}</h3><p>${demo.hint}</p>
 <div class="demo-controls view-controls" role="group" aria-label="${demo.viewLabel}">${join(demo.views,({label},i)=>`<button type="button" data-view="${i}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
 <div class="demo-controls" role="group" aria-label="${demo.stateLabel}">${join(demo.states,([label,state],i)=>`<button type="button" data-demo-state="${state}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
+<figure class="fixture-image" hidden><img src="${demo.productImage.src}" alt="${demo.productImage.alt}" loading="lazy"><figcaption><strong>${demo.productImage.title}</strong>${demo.productImage.caption}</figcaption></figure>
 <iframe id="quantity-frame" src="${previewUrl(demo.patterns[view.pattern].frame)}" loading="lazy" title="${view.label} · ${demo.states[0][0]}" referrerpolicy="no-referrer"></iframe>
 <div class="demo-footer">${link(demo.walkLabel,demo.walkUrl,'textlink')}${link(demo.openLabel,previewUrl(demo.storyUrl),'textlink state-link')}</div></div>`
 const securityFlow=`<ol class="security-flow" aria-label="Notification, brief access, and release approval">${join(d.securityFlow,([symbol,title,body],i)=>`<li><div class="row">${icon(symbol,20)}<b>${title}</b></div><p>${body}</p>${i<d.securityFlow.length-1?icon('right'):''}</li>`)}</ol>`
@@ -385,6 +391,7 @@ window.addEventListener('message',event=>{
 })
 function renderPreview(){
  const pattern=demo.patterns[view.pattern]
+ document.querySelector('.fixture-image').hidden=view.pattern!==demo.productImage.viewPattern
  viewButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(demo.views[i]===view)))
  demoButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.demoState===selectedState)))
  demoFrame.title=view.label+' · '+demo.states.find(([,id])=>id===selectedState)[0]
@@ -408,7 +415,7 @@ function artifactPreview(key){
 function show(i){
  const [label,q,body,sample,key]=d.steps[i]
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
- detail.innerHTML=`<div class="step-heading"><div class="icon">${icon(methodIcons[key],29)}</div><div><div class="tag">${d.groups[i<10?0:i<12?1:2]} · ${i+1} / 15</div><h3>${q}</h3></div></div><p>${body}</p><div class="sample"><b>Fictional example</b>${sample}</div>${artifactPreview(key)}${download(key)}`
+ detail.innerHTML=`<div class="step-heading"><div class="icon">${icon(methodIcons[key],29)}</div><div><div class="tag">${d.groups[i<10?0:i<12?1:2]} · ${i+1} / ${d.steps.length}</div><h3>${q}</h3></div></div><p>${body}</p><div class="sample"><b>${key==='docsources'?'How the source is used':'Fictional example'}</b>${sample}</div>${artifactPreview(key)}${key==='docsources'?link(d.sourceExample.label,d.sourceExample.url,'textlink'):''}${download(key)}${join(d.methodDownloads[key]||[],download)}`
 }
 buttons.forEach((button,i)=>button.onclick=()=>{show(i);if(innerWidth<981)detail.scrollIntoView({block:'nearest'})})
 show(0)
