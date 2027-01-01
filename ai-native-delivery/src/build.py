@@ -55,6 +55,29 @@ table('dashboards','Dashboards','id kpi view','H01|K01|Weekly correction rate')
 table('enablers','Enablers','id criterion mechanism','N01|A01|Quantity validation')
 table('mapping','Order management mapping','templateId name disposition capabilityId storyIds decisionId sourceIds reason')
 data=json.loads((source_dir / 'content.json').read_text(encoding='utf-8'))
+# Resolve only declared preview references. Never supply substitute copy or patterns.
+demo=data['quantityDemo']
+bindings=data.pop('previewBindings')
+rules=bindings['rules']
+def resolve(group,key):
+ value=bindings[group].get(key)
+ if not value:
+  raise ValueError(f'Unknown preview reference: {group}/{key}')
+ return value
+if len(set(demo['states']))!=len(demo['states']) or len(demo['states'])<rules['minimumStates']:
+ raise ValueError('Duplicate or missing preview states')
+if len(demo['views'])<rules['minimumViews']:
+ raise ValueError('Missing preview views')
+demo['states']=[[resolve('states',key),key] for key in demo['states']]
+for view in demo['views']:
+ if not all(view.get(key) is not None for key in rules['requiredViewFields']):
+  raise ValueError('Incomplete preview view')
+ view['story']=resolve('stories',view['story'])
+ pattern=demo['patterns'].get(view['pattern'])
+ if not pattern or not all(key in pattern for key in rules['requiredPatternFields']):
+  raise ValueError('Unknown or incomplete preview pattern')
+for row in data['architecture']['configuration']['items']:
+ row[0]=resolve('icons',row[0])
 data['files']=files
 data['sets']=[
  ('Direction',['personas','kpis','decisions']),

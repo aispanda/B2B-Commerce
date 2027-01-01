@@ -27,3 +27,7 @@ The framework and downloads use Direction, Design, Build and Governance. The bui
 Keep public copy role based. Provider artwork and benchmark assets stay out of the build. Verify the linked evidence before changing preview counts or removing a Pending label. A preview story can include a placeholder. User acceptance requires separate evidence.
 
 Check the register disclosure, all 15 method steps, seven preview states and template downloads at desktop and phone widths. Run the repository proof gate before review.
+
+## Shared preview
+
+The worked example uses one state selector and two views. In `src/content.json`, `quantityDemo` selects view patterns and state keys. `previewBindings` declares the state labels, story prefixes, icon bindings and validation requirements. The build rejects missing references and unknown patterns. Check every view and state against the published preview before release. These checks validate local references only. Human review is still required for source accuracy and broader coverage.

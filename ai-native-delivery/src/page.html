@@ -166,6 +166,19 @@
 @media(max-width:780px){.gate{padding:20px 16px;border-radius:18px}.ladder-rung{grid-template-columns:38px 1fr;gap:12px;padding:15px}.ladder-num{width:36px;height:36px;border-radius:10px;font-size:12px}.ladder-body h3{font-size:17px}.proof-stats,.proof-points{grid-template-columns:1fr}.synthetic-proof,.register-map{padding:18px 16px}.gate-close{font-size:18px}.gate article{padding:19px}.missing-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.proof-strip{grid-template-columns:1fr;padding:12px}.synthetic-pending{flex-direction:column-reverse;gap:8px}}
 @media(max-width:480px){.register-groups{grid-template-columns:1fr}}
+.config-panel{margin-top:32px}
+.config-panel>h3{font-size:clamp(23px,3vw,30px);letter-spacing:-.035em}
+.config-panel>p{margin:6px 0 16px}
+.config-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.config-items>div{background:var(--paper);padding:18px;border-radius:14px}
+.config-items h4.row{color:var(--action);font-size:17px;margin:0 0 8px;gap:9px}
+.config-items h4 svg{color:var(--accent);flex:none}
+.arch .config-items p{color:var(--text);font-size:15px}
+.config-note{display:flex;align-items:center;gap:12px;margin-top:14px;justify-content:space-between}
+.config-note p{font-size:14px}
+.view-controls{background:var(--paper);width:fit-content;padding:5px;border-radius:12px}
+.view-controls button[aria-pressed=true]{background:var(--accent)}
+@media(max-width:780px){.config-items{grid-template-columns:1fr}.config-note{align-items:start}.view-controls{width:100%}.view-controls button{flex:1}}
 </style>
 </head>
 <body>
@@ -255,6 +268,7 @@ ${join(files,([filename,href],i)=>{
  const [stem,type]=filename.split('.')
  return `<li>${fileRow({key:registerKeys[stem]||stem,label:labels[i]||registerLabels[filename],type,href,filename})}</li>`
 })}</ul></section>`
+const config=a.configuration
 const architecture=`<section class="arch" id="architecture"><div class="wrap">
 <div class="tag"><b>${a.sectionNumber}</b>${a.label}</div><h2>${a.title}</h2><p class="lead">${a.intro}</p>
 <figure class="system" aria-label="Sources and templates feed guide CSVs, generation, the component workshop and testing">
@@ -272,14 +286,20 @@ ${i<a.stages.length-1?icon('right',18):''}</li>`)}</ol>
 ${inputPanel('table','Screen registers',a.inputs.map(file=>[file,pinnedInput(a.inventoryBase+file)]),a.inputLabels.slice(0,4))}
 ${inputPanel('code','Design inputs',a.designInputs.map(([file,url])=>[file,pinnedInput(url)]),a.inputLabels.slice(4))}
 </div>
-</figure><small>${a.scope}</small></div></section>`
+</figure><small>${a.scope}</small>
+<div class="config-panel" id="configuration">
+<h3>${config.title}</h3><p>${config.lead}</p>
+<div class="config-items">${join(config.items,([symbol,title,body])=>`<div><h4 class="row">${icon(symbol,20)}${title}</h4><p>${body}</p></div>`)}</div>
+<div class="config-note"><p>${config.scope}</p><span class="gate-pending">${config.status}</span></div>
+</div></div></section>`
 const demo=d.quantityDemo
-const storyUrl=(state)=>`${demo.embed}?state=${state}`
-const storyPage=(state)=>`${demo.storybook}?path=/story/${demo.story}--${state}`
+let view=demo.views[0],selectedState=demo.states[0][1]
+const previewUrl=pattern=>pattern.replace('{story}',encodeURIComponent(view.story)).replace('{state}',encodeURIComponent(selectedState))
 const quantityDemo=`<div class="quantity-demo" id="quantity-demo"><h3>${demo.title}</h3><p>${demo.hint}</p>
-<div class="demo-controls" role="group" aria-label="Quantity preview states">${join(demo.states,([label,state],i)=>`<button type="button" data-demo-state="${state}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
-<iframe id="quantity-frame" src="${storyUrl(demo.states[0][1])}" loading="lazy" title="Interactive quantity selector preview" referrerpolicy="no-referrer"></iframe>
-<div class="demo-footer">${link('Walk the fictional storefront',demo.storybook+'mock-site.html','textlink')}${link('Open this preview state',storyPage(demo.states[0][1]),'textlink state-link')}</div></div>`
+<div class="demo-controls view-controls" role="group" aria-label="${demo.viewLabel}">${join(demo.views,({label},i)=>`<button type="button" data-view="${i}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
+<div class="demo-controls" role="group" aria-label="${demo.stateLabel}">${join(demo.states,([label,state],i)=>`<button type="button" data-demo-state="${state}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
+<iframe id="quantity-frame" src="${previewUrl(demo.patterns[view.pattern].frame)}" loading="lazy" title="${view.label} · ${demo.states[0][0]}" referrerpolicy="no-referrer"></iframe>
+<div class="demo-footer">${link(demo.walkLabel,demo.walkUrl,'textlink')}${link(demo.openLabel,previewUrl(demo.storyUrl),'textlink state-link')}</div></div>`
 const securityFlow=`<ol class="security-flow" aria-label="Notification, brief access, and release approval">${join(d.securityFlow,([symbol,title,body],i)=>`<li><div class="row">${icon(symbol,20)}<b>${title}</b></div><p>${body}</p>${i<d.securityFlow.length-1?icon('right'):''}</li>`)}</ol>`
 const g=d.gate
 const reg=g.registers
@@ -337,19 +357,27 @@ menu.onclick=()=>toggle(!nav.classList.contains('open'))
 nav.onclick=()=>toggle(false)
 const demoButtons=[...document.querySelectorAll('[data-demo-state]')]
 const demoFrame=document.querySelector('#quantity-frame')
-window.addEventListener('message',(event)=>{
- if(event.source!==demoFrame.contentWindow||!event.data||event.data.type!=='quantity-embed-height')return
+const viewButtons=[...document.querySelectorAll('[data-view]')]
+window.addEventListener('message',event=>{
+ if(!demo.patterns[view.pattern].resize||event.source!==demoFrame.contentWindow||event.origin!==new URL(demoFrame.src).origin||event.data?.type!==demo.resize.event)return
  const height=Number(event.data.height)
- if(Number.isFinite(height))demoFrame.style.height=`${Math.max(180,Math.min(900,Math.ceil(height)))}px`
+ if(Number.isFinite(height))demoFrame.style.height=Math.max(demo.resize.min,Math.min(demo.resize.max,Math.ceil(height)))+'px'
 })
-demoButtons.forEach((button,index)=>button.addEventListener('click',()=>{
- if(button.getAttribute('aria-pressed')==='true')return
- demoButtons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)))
- const state=demo.states[index][1]
- const url=storyUrl(state)
- demoFrame.src=url
- document.querySelector('.demo-footer .state-link').href=storyPage(state)
-}))
+function renderPreview(){
+ const pattern=demo.patterns[view.pattern]
+ viewButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(demo.views[i]===view)))
+ demoButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.demoState===selectedState)))
+ demoFrame.title=view.label+' · '+demo.states.find(([,id])=>id===selectedState)[0]
+ demoFrame.style.height=pattern.height+'px'
+ demoFrame.src=previewUrl(pattern.frame)
+ document.querySelector('.demo-footer .state-link').href=previewUrl(demo.storyUrl)
+}
+viewButtons.forEach((button,i)=>button.onclick=()=>{
+ if(view!==demo.views[i]){view=demo.views[i];renderPreview()}
+})
+demoButtons.forEach(button=>button.onclick=()=>{
+ if(selectedState!==button.dataset.demoState){selectedState=button.dataset.demoState;renderPreview()}
+})
 const buttons=[...document.querySelectorAll('.steps button')],detail=document.querySelector('#detail')
 function artifactPreview(key){
  const preview=d.artifactPreviews[key]

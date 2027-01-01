@@ -169,7 +169,7 @@
     "04",
     "Build · Worked example",
     "Can the buyer recover from a mistake?",
-    "Use the fictional storefront to test one rule. The buyer can order 2 to 10 units in steps of 2. The same control appears in seven states."
+    "In this fictional storefront a buyer can order 2 to 10 units in steps of 2. Compare the same seven scenarios in isolation and in the context of the page."
   ],
   "gate": {
     "tag": [
@@ -188,8 +188,8 @@
       {
         "id": "02",
         "title": "Run the checker and acceptance tests",
-        "text": "Check the links between records. Test the expected behaviour, then seed a defect and verify that the check fails for the right reason.",
-        "pending": ""
+        "text": "Check the source of each label, value and pattern against the configured rules. Run the acceptance tests. Seed a defect and confirm it fails for the expected reason.",
+        "pending": "Full enforcement across all previews awaits verification."
       },
       {
         "id": "03",
@@ -595,44 +595,78 @@
       "data-points.csv",
       "screen-states.csv",
       "ui-copy.csv"
-    ]
+    ],
+    "configuration": {
+      "title": "What belongs in configuration?",
+      "lead": "Use the same preview harness for a component or a whole screen. Change the inputs to show a different state.",
+      "items": [
+        [
+          "records",
+          "Copy and data",
+          "Read labels, messages and example values from linked registers. Keep each value tied to its source."
+        ],
+        [
+          "layout",
+          "Appearance and layout",
+          "Bind colours and spacing to design tokens. Reference images and icons by asset ID and select an approved layout pattern."
+        ],
+        [
+          "checks",
+          "Rules and thresholds",
+          "Define allowed references and limits in configuration. If a label, value or pattern lacks a source, stop and ask a reviewer."
+        ]
+      ],
+      "status": "Pending",
+      "scope": "Applying these checks to every screen, asset and layout pattern still requires verification."
+    }
   },
   "quantityDemo": {
-    "title": "Try the quantity rule",
-    "hint": "Choose Available. Enter 7 and look for the error. Change it to 10 and check that Add to cart becomes available.",
-    "embed": "https://aispanda.github.io/abc-b2b-storefront-preview/embed.html",
-    "story": "scr-015-cmp-107-quantity-selector",
+    "title": "One preview harness, two views",
+    "hint": "Choose a state, then switch between the control and the product page. In Available, enter 7 and then 10 to see how the control responds. Switching views reloads the example.",
     "states": [
-      [
-        "Available",
-        "available"
-      ],
-      [
-        "Invalid quantity",
-        "invalid-quantity"
-      ],
-      [
-        "Loading",
-        "loading"
-      ],
-      [
-        "Out of stock",
-        "out-of-stock"
-      ],
-      [
-        "Error",
-        "error"
-      ],
-      [
-        "Unavailable",
-        "unavailable"
-      ],
-      [
-        "Price missing",
-        "price-missing"
-      ]
+      "available",
+      "invalid-quantity",
+      "loading",
+      "out-of-stock",
+      "error",
+      "unavailable",
+      "price-missing"
     ],
-    "storybook": "https://aispanda.github.io/abc-b2b-storefront-preview/"
+    "viewLabel": "Preview view",
+    "stateLabel": "Preview state",
+    "walkLabel": "Walk the fictional storefront",
+    "walkUrl": "https://aispanda.github.io/abc-b2b-storefront-preview/mock-site.html",
+    "openLabel": "Open this preview state",
+    "views": [
+      {
+        "label": "Quantity control",
+        "pattern": "control",
+        "story": "quantity"
+      },
+      {
+        "label": "Product page",
+        "pattern": "page",
+        "story": "product"
+      }
+    ],
+    "patterns": {
+      "control": {
+        "frame": "https://aispanda.github.io/abc-b2b-storefront-preview/embed.html?state={state}",
+        "height": 410,
+        "resize": true
+      },
+      "page": {
+        "frame": "https://aispanda.github.io/abc-b2b-storefront-preview/iframe.html?id={story}{state}&viewMode=story",
+        "height": 620,
+        "resize": false
+      }
+    },
+    "storyUrl": "https://aispanda.github.io/abc-b2b-storefront-preview/?path=/story/{story}{state}",
+    "resize": {
+      "min": 180,
+      "max": 900,
+      "event": "quantity-embed-height"
+    }
   },
   "relayFlow": [
     [
@@ -739,5 +773,39 @@
     "A skill describes the inputs, the steps and when to stop. A job sheet applies that skill to one change. A run report records the result.",
     "Browse reusable agent skills",
     "https://github.com/aispanda/B2B-Commerce/tree/main/DeliveryTemplate/skills"
-  ]
+  ],
+  "previewBindings": {
+    "states": {
+      "available": "Available",
+      "invalid-quantity": "Invalid quantity",
+      "loading": "Loading",
+      "out-of-stock": "Out of stock",
+      "error": "Error",
+      "unavailable": "Unavailable",
+      "price-missing": "Price missing"
+    },
+    "stories": {
+      "quantity": "scr-015-cmp-107-quantity-selector--",
+      "product": "pages-scr-015-product-detail-page-pdp--page-"
+    },
+    "icons": {
+      "records": "table",
+      "layout": "screen",
+      "checks": "checklist"
+    },
+    "rules": {
+      "requiredViewFields": [
+        "label",
+        "pattern",
+        "story"
+      ],
+      "requiredPatternFields": [
+        "frame",
+        "height",
+        "resize"
+      ],
+      "minimumStates": 1,
+      "minimumViews": 2
+    }
+  }
 }
