@@ -2,6 +2,7 @@ import csv
 import io
 import json
 import pathlib
+import zipfile
 
 source_dir = pathlib.Path(__file__).resolve().parent
 data = json.loads((source_dir / 'content.json').read_text(encoding='utf-8'))
@@ -72,3 +73,43 @@ html = (
     .replace("DATAHERE", json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c"))
 )
 (source_dir.parent / "index.html").write_text(html, encoding="utf-8")
+
+# Build deterministic starter-pack.zip (quickstart + filled fictional examples + blank templates)
+quickstart = """# AI Native Delivery — Starter Pack Quickstart
+
+Use this pack to run one bounded change from business decision to human release approval.
+These files are plain CSV, YAML and Markdown templates for editing in any spreadsheet or text editor.
+
+## What is inside
+
+- `filled-fictional-example/` — a complete fictional quantity rule example (2 to 10 in steps of 2):
+  - `requirements.csv` — the agreed business rule linked to a decision and source
+  - `acceptance.csv` — the observable Given/When/Then behaviour (7 rejected, 10 accepted)
+  - `job.yaml` — one bounded assignment with allowed files, checks and stop conditions
+- `blank-templates/` — empty forms for your own first change:
+  - `report.md` — record observed results, revision and evidence (`NOT RUN` until executed)
+  - `tracker.csv` — track tasks, dependencies and proof across jobs
+  - `raid.csv` — log risks, assumptions, issues and dependencies
+
+## Suggested first change (3 steps)
+
+1. **Define the criterion (`acceptance.csv`):** Pick one rule you cannot afford to get wrong and write the observable pass and recovery behaviour.
+2. **Assign one bounded job (`job.yaml`):** Set the starting revision, allowed files, required checks and stop conditions for the builder agent.
+3. **Record evidence and decide (`report.md`):** Have an independent checker verify the output and bring the evidence to the accountable owner for the release decision.
+"""
+
+zip_path = source_dir.parent / "starter-pack.zip"
+zip_entries = [
+    ("QUICKSTART.md", quickstart),
+    ("filled-fictional-example/requirements.csv", files["requirements"][2]),
+    ("filled-fictional-example/acceptance.csv", files["acceptance"][2]),
+    ("filled-fictional-example/job.yaml", files["job"][2]),
+    ("blank-templates/report.md", files["report"][2]),
+    ("blank-templates/tracker.csv", files["tracker"][2]),
+    ("blank-templates/raid.csv", files["raid"][2]),
+]
+with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    for arcname, content in zip_entries:
+        info = zipfile.ZipInfo(arcname, date_time=(2026, 1, 1, 0, 0, 0))
+        info.compress_type = zipfile.ZIP_DEFLATED
+        zf.writestr(info, content.encode("utf-8"))
