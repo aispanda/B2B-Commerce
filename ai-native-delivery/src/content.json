@@ -580,11 +580,56 @@
           "tokens"
         ]
       ]
-    ]
+    ],
+    "contrast": {
+      "title": "When a rule changes",
+      "lead": "Compare how one quantity rule change moves through disconnected handoffs versus connected records.",
+      "headers": [
+        "Stage",
+        "Disconnected docs and tickets",
+        "Connected records"
+      ],
+      "rows": [
+        [
+          "Rule update",
+          "Edited in a ticket or slide deck; guidance copy and specs drift apart.",
+          "Updated once in the shared record; linked previews and checks pick up the change."
+        ],
+        [
+          "Verification",
+          "Checked manually late in the cycle; journey mismatches surface after handoff.",
+          "Preview states and checker assertions rerun against the updated rule and criteria."
+        ],
+        [
+          "Release decision",
+          "Accountable owner relies on static screenshots and verbal sign-off.",
+          "Accountable owner tries the preview, inspects the evidence and records the decision."
+        ]
+      ]
+    }
   },
   "quantityDemo": {
     "title": "Try the quantity rule live",
-    "hint": "Choose a state, then switch between the control and the product page. In Available, enter 7 and then 10 to see how the control responds. Switching views reloads the example.",
+    "hint": "Switch the shared rule, view or state. In Available, enter 7 (blocked) and then the valid sample to watch the control and checker expectations respond.",
+    "ruleLabel": "Shared quantity rule",
+    "rules": [
+      {
+        "id": "step-2",
+        "label": "2 to 10, step 2",
+        "guidance": "Order 2 to 10, in steps of 2",
+        "invalidSample": 7,
+        "validSample": 10,
+        "staleCheckoutSample": 2
+      },
+      {
+        "id": "step-5",
+        "label": "5 to 25, step 5",
+        "guidance": "Order 5 to 25, in steps of 5",
+        "invalidSample": 7,
+        "validSample": 15,
+        "staleCheckoutSample": 5
+      }
+    ],
     "states": [
       "available",
       "invalid-quantity",
@@ -613,30 +658,31 @@
     ],
     "patterns": {
       "control": {
-        "frame": "https://aispanda.github.io/abc-b2b-storefront-preview/embed.html?state={state}",
+        "frame": "https://aispanda.github.io/abc-b2b-storefront-preview/embed.html?state={state}&rule={rule}",
         "height": 410,
         "resize": true
       },
       "page": {
-        "frame": "https://aispanda.github.io/abc-b2b-storefront-preview/iframe.html?id={story}{state}&viewMode=story",
+        "frame": "https://aispanda.github.io/abc-b2b-storefront-preview/iframe.html?id={story}{state}&viewMode=story&rule={rule}",
         "height": 620,
         "resize": false
       }
     },
-    "storyUrl": "https://aispanda.github.io/abc-b2b-storefront-preview/?path=/story/{story}{state}",
+    "storyUrl": "https://aispanda.github.io/abc-b2b-storefront-preview/?path=/story/{story}{state}&rule={rule}",
     "resize": {
       "min": 180,
       "max": 900,
-      "event": "quantity-embed-height"
+      "event": "quantity-embed-height",
+      "stateEvent": "quantity-embed-state"
     },
-    "productImage": {
-      "src": "src/assets/sku-nit-100.webp",
-      "alt": "Fictional image of boxed nitrile examination gloves",
-      "title": "Product image from the storefront example",
-      "caption": "Sample product image from the fictional fixture.",
-      "viewPattern": "page"
+    "checker": {
+      "title": "Checker assertions for the active rule",
+      "seedLabel": "Plant seeded failure",
+      "clearLabel": "Clear seeded failure",
+      "passSummary": "All 3 assertions pass for the active rule — ready for human review.",
+      "failSummary": "Seeded defect caught — release paused until cart-to-checkout continuity is fixed."
     },
-    "takeaway": "The acceptance criterion is running in this preview. The control rejects 7, accepts 10 and makes Add to cart available again."
+    "takeaway": "The acceptance criterion is running in this preview. Under the active rule, the control rejects {invalid}, accepts {valid} and makes Add to cart available again."
   },
   "relayFlow": [
     [
@@ -1286,5 +1332,10 @@
     "job",
     "report"
   ],
+  "starterPack": {
+    "label": "Download starter pack",
+    "href": "starter-pack.zip",
+    "note": "One ZIP containing a 1-page quickstart, filled fictional quantity examples and clearly labelled blank templates (CSV, YAML and Markdown)."
+  },
   "closing": "Pick one change you cannot afford to get wrong. Trace it from business decision to a preview anyone can try, with an accountable owner deciding what ships."
 }

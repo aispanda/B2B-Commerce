@@ -204,8 +204,36 @@
 .directory .file-type{background:var(--rg);color:white}
 .directory .file:hover .file-type{background:white;color:var(--rg)}
 .starter-files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.starter-pack{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--soft);border-radius:14px;padding:18px 22px;margin-bottom:16px}
+.starter-pack p{max-width:680px;font-size:15px}
 .section-note{margin-top:20px}
 .demo-takeaway{font-weight:650}
+.demo-toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.demo-toolbar .demo-controls{margin-bottom:0}
+.demo-label{font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-right:4px}
+.checker-strip{margin-top:14px;background:var(--paper);border-radius:12px;padding:16px 18px;border:1px solid #d4e3fa}
+.checker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.checker-head strong{font-size:16px;color:var(--ink)}
+.checker-toggle{background:var(--tint);color:var(--pending);border:1px solid #e7b5c3;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:700}
+.checker-toggle[aria-pressed=true]{background:var(--pending);color:white;border-color:var(--pending)}
+.checker-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.checker-list li{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.checker-list li[data-status="fail"]{background:var(--tint);color:var(--pending)}
+.checker-list li[data-status="fail"] b{color:var(--pending)}
+.checker-badge{display:inline-block;width:fit-content;font:700 11px ui-monospace,monospace;letter-spacing:.04em;padding:3px 7px;border-radius:5px;background:#daf4ed;color:#006059}
+.checker-list li[data-status="fail"] .checker-badge{background:var(--pending);color:white}
+.checker-summary{margin:10px 0 0;font-size:14px;font-weight:600}
+.checker-summary[data-status="fail"]{color:var(--pending)}
+.contrast-wrap{margin-top:32px;background:#102b53;border-radius:16px;padding:24px}
+.contrast-wrap h3{font-size:clamp(22px,2.8vw,28px);letter-spacing:-.035em}
+.contrast-wrap>p{margin:6px 0 16px;font-size:15px}
+.contrast-table{width:100%;border-collapse:collapse;font-size:15px}
+.contrast-table th,.contrast-table td{text-align:left;padding:12px 14px;border-top:1px solid #234778;vertical-align:top}
+.contrast-table thead th{border-top:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--wire)}
+.contrast-table tbody th{color:white;font-weight:700;width:18%}
+.contrast-table td{color:var(--muted);width:41%}
+.contrast-table td:last-child{color:white;background:rgb(133 233 238 / 8%)}
+@media(max-width:780px){.checker-list{grid-template-columns:1fr}.contrast-table,.contrast-table tbody,.contrast-table tr,.contrast-table th,.contrast-table td{display:block;width:100%}.contrast-table thead{display:none}.contrast-table tr{padding:10px 0;border-top:1px solid #234778}.contrast-table th,.contrast-table td{border-top:0;padding:4px 0}}
 @media(max-width:640px){.starter-files{grid-template-columns:1fr}}
 </style>
 </head>
@@ -298,15 +326,28 @@ ${join(a.exampleInputs,([icon,title,keys])=>inputPanel(icon,title,keys))}
 <h3>${config.title}</h3><p>${config.lead}</p>
 <div class="config-items">${join(config.items,([symbol,title,body])=>`<div><h4 class="row">${icon(symbol,20)}${title}</h4><p>${body}</p></div>`)}</div>
 <div class="config-note"><p>${config.scope}</p><span class="gate-pending">${config.status}</span></div>
+</div>
+<div class="contrast-wrap" id="rule-change-contrast">
+<h3>${a.contrast.title}</h3><p>${a.contrast.lead}</p>
+<table class="contrast-table"><thead><tr>${join(a.contrast.headers,h=>`<th scope="col">${h}</th>`)}</tr></thead>
+<tbody>${join(a.contrast.rows,([stage,before,after])=>`<tr><th scope="row">${stage}</th><td>${before}</td><td>${after}</td></tr>`)}</tbody></table>
 </div></div></section>`
 const demo=d.quantityDemo
-let view=demo.views[0],selectedState=demo.states[0][1]
-const previewUrl=pattern=>pattern.replace('{story}',encodeURIComponent(view.story)).replace('{state}',encodeURIComponent(selectedState))
+let view=demo.views[0],selectedState=demo.states[0][1],selectedRule=demo.rules[0],seededFailure=false,observed=null
+const previewUrl=pattern=>pattern.replace('{story}',encodeURIComponent(view.story)).replace('{state}',encodeURIComponent(selectedState)).replace('{rule}',encodeURIComponent(selectedRule.id))
 const quantityDemo=`<div class="quantity-demo" id="quantity-demo"><h3>${demo.title}</h3><p>${demo.hint}</p>
-<div class="demo-controls view-controls" role="group" aria-label="${demo.viewLabel}">${join(demo.views,({label},i)=>`<button type="button" data-view="${i}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
+<div class="demo-toolbar">
+<div class="demo-controls view-controls" role="group" aria-label="${demo.ruleLabel}"><span class="demo-label">${demo.ruleLabel}</span>${join(demo.rules,(r,i)=>`<button type="button" data-rule="${r.id}" aria-controls="quantity-frame checker-strip" aria-pressed="${i===0}">${r.label}</button>`)}</div>
+<div class="demo-controls view-controls" role="group" aria-label="${demo.viewLabel}"><span class="demo-label">${demo.viewLabel}</span>${join(demo.views,({label},i)=>`<button type="button" data-view="${i}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
+</div>
 <div class="demo-controls" role="group" aria-label="${demo.stateLabel}">${join(demo.states,([label,state],i)=>`<button type="button" data-demo-state="${state}" aria-controls="quantity-frame" aria-pressed="${i===0}">${label}</button>`)}</div>
-<figure class="fixture-image" hidden><img src="${demo.productImage.src}" alt="${demo.productImage.alt}" loading="lazy"><figcaption><strong>${demo.productImage.title}</strong>${demo.productImage.caption}</figcaption></figure>
-<iframe id="quantity-frame" src="${previewUrl(demo.patterns[view.pattern].frame)}" loading="lazy" title="${view.label} · ${demo.states[0][0]}" referrerpolicy="no-referrer"></iframe><p class="demo-takeaway">${demo.takeaway}</p>
+<iframe id="quantity-frame" src="${previewUrl(demo.patterns[view.pattern].frame)}" loading="lazy" title="${view.label} · ${demo.states[0][0]}" referrerpolicy="no-referrer"></iframe>
+<div class="checker-strip" id="checker-strip" aria-live="polite">
+<div class="checker-head"><strong id="checker-title">${demo.checker.title}</strong><button type="button" class="checker-toggle" id="seed-toggle" aria-pressed="false">${demo.checker.seedLabel}</button></div>
+<ul class="checker-list" id="checker-list"></ul>
+<p class="checker-summary" id="checker-summary"></p>
+</div>
+<p class="demo-takeaway" id="demo-takeaway"></p>
 <div class="demo-footer">${link(demo.walkLabel,demo.walkUrl,'textlink')}${link(demo.openLabel,previewUrl(demo.storyUrl),'textlink state-link')}</div></div>`
 const g=d.gate
 const reg=g.registers
@@ -348,7 +389,7 @@ ${architecture}
 ${section('example',quantityDemo)}
 <div class="wrap">${proofGate}</div>
 ${section('security',`<div class="security-controls">${cards(d.controls)}</div><p class="section-note">${d.securityScope}</p>`)}
-${section('templates',`<div class="starter-files" aria-label="Starter files">${join(d.starter,download)}</div><div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','route','code','lock'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><p class="section-note">${d.closing}</p>`)}
+${section('templates',`<div class="starter-pack"><div><strong>${d.starterPack.label}</strong><p>${d.starterPack.note}</p></div><a class="btn" href="${d.starterPack.href}" download="${d.starterPack.href}">${d.starterPack.label}${icon('down')}</a></div><div class="starter-files" aria-label="Starter files">${join(d.starter,download)}</div><div class="template-library">${join(d.sets,([title,keys],i)=>`<div class="template-group"><h3><span class="group-icon">${icon(['target','route','code','lock'][i],19)}</span>${title}</h3><div class="files">${join(keys,k=>download(k))}</div></div>`)}</div><p class="section-note">${d.closing}</p>`)}
 </main><footer><p class="wrap"><b>Pending</b> · ${d.note}</p></footer>`)
 const choices=document.querySelectorAll('.walk button')
 choices.forEach((button,i)=>button.onclick=()=>{
@@ -366,27 +407,63 @@ nav.onclick=()=>toggle(false)
 const demoButtons=[...document.querySelectorAll('[data-demo-state]')]
 const demoFrame=document.querySelector('#quantity-frame')
 const viewButtons=[...document.querySelectorAll('[data-view]')]
+const ruleButtons=[...document.querySelectorAll('[data-rule]')]
+const seedToggle=document.querySelector('#seed-toggle')
+const checkerList=document.querySelector('#checker-list')
+const checkerSummary=document.querySelector('#checker-summary')
+const demoTakeaway=document.querySelector('#demo-takeaway')
+function renderChecker(){
+ const r=selectedRule
+ const liveBlock=observed&&observed.ruleId===r.id&&Number(observed.quantity)===r.invalidSample&&observed.addToCartDisabled
+ const liveValid=observed&&observed.ruleId===r.id&&Number(observed.quantity)===r.validSample&&!observed.addToCartDisabled
+ const items=[
+  {status:'pass',badge:liveBlock?'OBSERVED · PASS':'PASS',title:`${r.invalidSample} blocked`,body:`Rule “${r.guidance}” rejects ${r.invalidSample} and disables Add to cart.`},
+  {status:'pass',badge:liveValid?'OBSERVED · PASS':'PASS',title:`${r.validSample} enabled`,body:`Entering ${r.validSample} clears the error and re-enables Add to cart.`},
+  seededFailure
+   ?{status:'fail',badge:'FAIL · SEEDED',title:'Cart quantity matches checkout',body:`journey-quantity-mismatch: selected ${r.validSample}, checkout showed ${r.staleCheckoutSample} — release paused.`}
+   :{status:'pass',badge:'PASS',title:'Cart quantity matches checkout',body:`Selected ${r.validSample} carries through to checkout (${r.validSample} === ${r.validSample}).`}
+ ]
+ checkerList.innerHTML=join(items,it=>`<li data-status="${it.status}"><span class="checker-badge">${it.badge}</span><b>${it.title}</b><span>${it.body}</span></li>`)
+ checkerSummary.dataset.status=seededFailure?'fail':'pass'
+ checkerSummary.textContent=seededFailure?demo.checker.failSummary:demo.checker.passSummary
+ seedToggle.setAttribute('aria-pressed',String(seededFailure))
+ seedToggle.textContent=seededFailure?demo.checker.clearLabel:demo.checker.seedLabel
+ demoTakeaway.textContent=demo.takeaway.replace('{invalid}',r.invalidSample).replace('{valid}',r.validSample)
+}
 window.addEventListener('message',event=>{
- if(!demo.patterns[view.pattern].resize||event.source!==demoFrame.contentWindow||event.origin!==new URL(demoFrame.src).origin||event.data?.type!==demo.resize.event)return
- const height=Number(event.data.height)
- if(Number.isFinite(height))demoFrame.style.height=Math.max(demo.resize.min,Math.min(demo.resize.max,Math.ceil(height)))+'px'
+ if(event.source!==demoFrame.contentWindow||event.origin!==new URL(demoFrame.src).origin)return
+ if(demo.patterns[view.pattern].resize&&event.data?.type===demo.resize.event){
+  const height=Number(event.data.height)
+  if(Number.isFinite(height))demoFrame.style.height=Math.max(demo.resize.min,Math.min(demo.resize.max,Math.ceil(height)))+'px'
+ }
+ if(event.data?.type===demo.resize.stateEvent){
+  observed=event.data
+  renderChecker()
+ }
 })
 function renderPreview(){
  const pattern=demo.patterns[view.pattern]
- document.querySelector('.fixture-image').hidden=view.pattern!==demo.productImage.viewPattern
+ observed=null
+ ruleButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(demo.rules[i]===selectedRule)))
  viewButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(demo.views[i]===view)))
  demoButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.demoState===selectedState)))
- demoFrame.title=view.label+' · '+demo.states.find(([,id])=>id===selectedState)[0]
+ demoFrame.title=view.label+' · '+selectedRule.label+' · '+demo.states.find(([,id])=>id===selectedState)[0]
  demoFrame.style.height=pattern.height+'px'
  demoFrame.src=previewUrl(pattern.frame)
  document.querySelector('.demo-footer .state-link').href=previewUrl(demo.storyUrl)
+ renderChecker()
 }
+ruleButtons.forEach((button,i)=>button.onclick=()=>{
+ if(selectedRule!==demo.rules[i]){selectedRule=demo.rules[i];renderPreview()}
+})
 viewButtons.forEach((button,i)=>button.onclick=()=>{
  if(view!==demo.views[i]){view=demo.views[i];renderPreview()}
 })
 demoButtons.forEach(button=>button.onclick=()=>{
  if(selectedState!==button.dataset.demoState){selectedState=button.dataset.demoState;renderPreview()}
 })
+seedToggle.onclick=()=>{seededFailure=!seededFailure;renderChecker()}
+renderChecker()
 const buttons=[...document.querySelectorAll('.steps button')],detail=document.querySelector('#detail')
 function artifactPreview(key){
  const preview=d.artifactPreviews[key]
